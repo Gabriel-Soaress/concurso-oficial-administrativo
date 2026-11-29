@@ -168,7 +168,7 @@ export function MetodoPage() {
 
       {/* Atalhos Rápidos */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Link to="/cronograma?mes=1" className="surface-card rounded-2xl p-5 flex items-center justify-between gap-3">
+        <Link to="/cronograma" className="surface-card rounded-2xl p-5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <CalendarDays className="w-5 h-5 text-indigo-500 shrink-0" />
             <div>

@@ -4496,6 +4496,7 @@
     const STORAGE_KEY = "concurso_oficial_adm_checklist_v1";
     const EXAMS_STORAGE_KEY = "concurso_oficial_adm_exams_done_v1";
     const USER_STORAGE_KEY = "concurso_oficial_adm_user_v1";
+    const ACTIVE_MONTH_KEY = "concurso_oficial_adm_active_month_v1";
 
     let checklistState = {};
     let examsDoneState = {};
@@ -4506,7 +4507,17 @@
       currentUser = JSON.parse(localStorage.getItem(USER_STORAGE_KEY) || "null");
     } catch (e) {}
 
+    function normalizeActiveMonth(val) {
+      const n = Number(val);
+      return n === 2 ? 2 : n === 3 ? 3 : n === 1 ? 1 : null;
+    }
+
     let activeMonth = 1;
+    try {
+      const fromChecklist = normalizeActiveMonth(checklistState._activeMonth);
+      const fromLocal = normalizeActiveMonth(localStorage.getItem(ACTIVE_MONTH_KEY));
+      activeMonth = fromChecklist || fromLocal || 1;
+    } catch (e) {}
 
     async function dbQuery(query, params = []) {
       // 1ª Tentativa: Via API Vercel (/api/db) - livre de CORS no navegador
@@ -4663,6 +4674,14 @@
             checklistState._collapsedWeeks = { ...collapsedWeeksState };
           }
 
+          const cloudMonth = normalizeActiveMonth(checklistState._activeMonth);
+          if (cloudMonth) {
+            activeMonth = cloudMonth;
+            try { localStorage.setItem(ACTIVE_MONTH_KEY, String(activeMonth)); } catch (e) {}
+          } else {
+            checklistState._activeMonth = activeMonth;
+          }
+
           if (checklistState._theme === "dark" || checklistState._theme === "light") {
             document.documentElement.classList.toggle("dark", checklistState._theme === "dark");
             try { localStorage.setItem("app_theme", checklistState._theme); } catch (e) {}
@@ -4696,6 +4715,7 @@
           if (Object.keys(collapsedWeeksState).length > 0) {
             checklistState._collapsedWeeks = { ...collapsedWeeksState };
           }
+          checklistState._activeMonth = activeMonth;
           checklistState._theme = document.documentElement.classList.contains("dark") ? "dark" : "light";
           await pushProgressToCloud();
         }
@@ -4764,11 +4784,15 @@
     }
 
     function selectMonth(m) {
-      activeMonth = m;
-      [1, 2, 3].forEach(idx => {
-        document.getElementById("tab-m" + idx).classList.toggle("active", idx === m);
-      });
+      const normalized = normalizeActiveMonth(m) || 1;
+      activeMonth = normalized;
+      checklistState._activeMonth = normalized;
+      try {
+        localStorage.setItem(ACTIVE_MONTH_KEY, String(normalized));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checklistState));
+      } catch (e) {}
       renderMonthWeeks();
+      pushProgressToCloud();
     }
 
     const COLLAPSED_WEEKS_KEY = "concurso_collapsed_weeks_v1";
@@ -4808,6 +4832,10 @@
     }
 
     function renderMonthWeeks() {
+      [1, 2, 3].forEach(idx => {
+        const tabBtn = document.getElementById("tab-m" + idx);
+        if (tabBtn) tabBtn.classList.toggle("active", idx === activeMonth);
+      });
       const mWeeks = weeksData.filter(w => w.monthNum === activeMonth);
       const banner = document.getElementById("monthBanner");
       const descriptions = {

@@ -85,6 +85,7 @@ describe("legacyQuizBridge", () => {
   it("mergeCloudAndLocalChecklist prioriza nuvem e mescla _axesProgress e _quizzes", () => {
     const local: ChecklistState = {
       _theme: "dark",
+      _activeMonth: 1,
       _axesProgress: {
         w4_port_doc0: { completedAxes: ["eixo-1"], lastStep: "eixo-1" },
       },
@@ -96,6 +97,7 @@ describe("legacyQuizBridge", () => {
     const cloud: ChecklistState = {
       w3_port: true,
       _theme: "light",
+      _activeMonth: 2,
       _axesProgress: {
         w4_port_doc0: { completedAxes: ["eixo-2"], lastStep: "eixo-2" },
       },
@@ -112,6 +114,7 @@ describe("legacyQuizBridge", () => {
 
     expect(merged.w3_port).toBe(true);
     expect(merged._theme).toBe("light");
+    expect(merged._activeMonth).toBe(2);
     expect(merged._axesProgress?.w4_port_doc0?.completedAxes).toEqual(["eixo-1", "eixo-2"]);
     expect(merged._quizStore?.w4_port_doc0?.mcAnswers?.rich_axis_1_q1).toBe("B");
     expect(merged._quizStore?.w4_esp_doc0?.mcAnswers?.final_q1).toBe("A");

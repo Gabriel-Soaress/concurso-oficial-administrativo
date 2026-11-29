@@ -56,6 +56,20 @@ export const storage = {
     safeSet(STORAGE_KEYS.COLLAPSED_WEEKS, state);
   },
 
+  getActiveMonth(): 1 | 2 | 3 {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.ACTIVE_MONTH);
+      if (raw === "2") return 2;
+      if (raw === "3") return 3;
+      return 1;
+    } catch {
+      return 1;
+    }
+  },
+  setActiveMonth(month: 1 | 2 | 3): void {
+    safeSet(STORAGE_KEYS.ACTIVE_MONTH, String(month));
+  },
+
   getTheme(): "light" | "dark" {
     try {
       return localStorage.getItem(STORAGE_KEYS.THEME) === "light" ? "light" : "dark";

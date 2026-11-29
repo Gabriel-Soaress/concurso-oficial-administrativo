@@ -29,17 +29,21 @@ const SUBJECT_ORDER: SubjectKey[] = ["port", "rlm", "esp", "ger"];
 
 export function CronogramaPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const rawMes = Number(searchParams.get("mes") || "1");
-  const activeMonth: 1 | 2 | 3 = rawMes === 2 ? 2 : rawMes === 3 ? 3 : 1;
+  const rawMesParam = searchParams.get("mes");
+  const urlMonth: 1 | 2 | 3 | null =
+    rawMesParam === "1" ? 1 : rawMesParam === "2" ? 2 : rawMesParam === "3" ? 3 : null;
 
   const {
     checklist,
     collapsedWeeks,
+    activeMonth: savedActiveMonth,
+    setActiveMonth: setSavedActiveMonth,
     toggleBlock,
     toggleWeekCollapse,
     setMonthWeeksCollapsed,
     getDocAxesProgress,
   } = useProgress();
+  const activeMonth: 1 | 2 | 3 = urlMonth ?? savedActiveMonth;
   const { showToast } = useToast();
 
   const [lessonsMap, setLessonsMap] = useState<WeekLessonsMap>({});
@@ -59,7 +63,8 @@ export function CronogramaPage() {
   }, []);
 
   const setMonth = (m: 1 | 2 | 3) => {
-    setSearchParams({ mes: String(m) });
+    setSavedActiveMonth(m);
+    setSearchParams({ mes: String(m) }, { replace: true });
   };
 
   const monthWeeks = WEEKS_DATA.filter((w) => w.monthNum === activeMonth);

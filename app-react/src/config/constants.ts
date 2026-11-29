@@ -5,6 +5,7 @@ export const STORAGE_KEYS = {
   EXAMS_DONE: "concurso_oficial_adm_exams_done_v1",
   USER: "concurso_oficial_adm_user_v1",
   COLLAPSED_WEEKS: "concurso_oficial_adm_collapsed_weeks_v1",
+  ACTIVE_MONTH: "concurso_oficial_adm_active_month_v1",
   THEME: "app_theme",
   SIDEBAR_COLLAPSED: "concurso_sidebar_collapsed_v1",
   SIMULADO_PREFIX: "concurso_simulado_state_",

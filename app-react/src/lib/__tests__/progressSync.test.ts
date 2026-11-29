@@ -47,6 +47,7 @@ describe("progressSync", () => {
 
     const checklist: ChecklistState = {
       w5_rlm: true,
+      _activeMonth: 2,
       _axesProgress: {
         w5_rlm_doc0: {
           completedAxes: ["eixo-1", "eixo-2", "eixo-3"],
@@ -100,6 +101,7 @@ describe("progressSync", () => {
     expect(patchedChecklist._quizStore).toBeUndefined();
     expect(patchedChecklist._quizzes).toBeUndefined();
     expect(patchedChecklist.w5_rlm).toBe(true);
+    expect(patchedChecklist._activeMonth).toBe(2);
     expect(patchedChecklist._axesProgress.w5_rlm_doc0.completedAxes).toEqual(["eixo-1", "eixo-2", "eixo-3"]);
     expect(patchedChecklist._studyTime.totalSeconds).toBe(1500);
     expect(patchedChecklist._simulados["simulado-sem-01-04"].answers.q1).toBe("B");

@@ -49,6 +49,7 @@ export interface StudyTimeStats {
 export interface ChecklistState {
   [key: string]: unknown;
   _collapsedWeeks?: Record<number, boolean>;
+  _activeMonth?: 1 | 2 | 3;
   _theme?: "light" | "dark";
   _simulados?: Record<string, SimuladoState>;
   _quizzes?: Record<string, LegacyQuizEntry>;

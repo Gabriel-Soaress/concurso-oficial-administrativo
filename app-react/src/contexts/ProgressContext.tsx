@@ -40,6 +40,7 @@ interface ProgressContextValue {
   checklist: ChecklistState;
   examsDone: ExamsDoneState;
   collapsedWeeks: Record<number, boolean>;
+  activeMonth: 1 | 2 | 3;
   difficultyNotes: string;
   currentWeek: number;
   syncError: string | null;
@@ -54,6 +55,7 @@ interface ProgressContextValue {
   setBlockDone: (blockId: string, done: boolean) => void;
   toggleWeekCollapse: (weekNum: number) => void;
   setMonthWeeksCollapsed: (month: 1 | 2 | 3, collapsed: boolean) => void;
+  setActiveMonth: (month: 1 | 2 | 3) => void;
   toggleExamDone: (examKey: string) => void;
   setDifficultyNotes: (notes: string) => void;
   setCurrentWeek: (weekNum: number) => void;
@@ -84,6 +86,11 @@ interface CloudProgressRow {
 
 const VISIBILITY_PULL_STALE_MS = 30_000;
 
+function normalizeActiveMonth(value: unknown): 1 | 2 | 3 | null {
+  const n = Number(value);
+  return n === 2 ? 2 : n === 3 ? 3 : n === 1 ? 1 : null;
+}
+
 function hydrateInitialChecklist(): ChecklistState {
   const base = hydrateChecklistWithLegacyQuizzes(storage.getChecklist());
   const localSims = storage.getAllSimuladoStates();
@@ -108,6 +115,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const [examsDone, setExamsDone] = useState<ExamsDoneState>(() => storage.getExamsDone());
   const [collapsedWeeks, setCollapsedWeeks] = useState<Record<number, boolean>>(() =>
     storage.getCollapsedWeeks()
+  );
+  const [activeMonth, setActiveMonthState] = useState<1 | 2 | 3>(
+    () => normalizeActiveMonth(checklist._activeMonth) ?? storage.getActiveMonth()
   );
   const [difficultyNotes, setDifficultyNotesState] = useState<string>("");
   const [currentWeek, setCurrentWeekState] = useState<number>(1);
@@ -247,6 +257,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         if (mergedChecklist._collapsedWeeks && typeof mergedChecklist._collapsedWeeks === "object") {
           setCollapsedWeeks(mergedChecklist._collapsedWeeks);
           storage.setCollapsedWeeks(mergedChecklist._collapsedWeeks);
+        }
+
+        const cloudMonth = normalizeActiveMonth(mergedChecklist._activeMonth);
+        if (cloudMonth) {
+          setActiveMonthState(cloudMonth);
+          storage.setActiveMonth(cloudMonth);
         }
 
         if (mergedChecklist._theme === "dark" || mergedChecklist._theme === "light") {
@@ -443,6 +459,15 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       storage.setCollapsedWeeks(next);
       setCollapsedWeeks(next);
       mutateChecklist((c) => ({ ...c, _collapsedWeeks: next }));
+    },
+    [mutateChecklist]
+  );
+
+  const setActiveMonth = useCallback(
+    (month: 1 | 2 | 3) => {
+      storage.setActiveMonth(month);
+      setActiveMonthState(month);
+      mutateChecklist((c) => (c._activeMonth === month ? c : { ...c, _activeMonth: month }));
     },
     [mutateChecklist]
   );
@@ -668,6 +693,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         checklist,
         examsDone,
         collapsedWeeks,
+        activeMonth,
         difficultyNotes,
         currentWeek,
         syncError,
@@ -682,6 +708,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         setBlockDone,
         toggleWeekCollapse,
         setMonthWeeksCollapsed,
+        setActiveMonth,
         toggleExamDone,
         setDifficultyNotes,
         setCurrentWeek,
