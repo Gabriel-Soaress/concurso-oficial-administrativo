@@ -327,7 +327,7 @@ export function SentenceClassifierLab({ docId, data }: SentenceClassifierLabProp
               {/* Frase Segmentada com Destaque Sublinhado + Fundo Colorido */}
               <div className="rounded-xl p-4 sm:p-5 surface-muted border border-tech">
                 <div className="text-[11px] font-mono uppercase tracking-wider font-bold text-mut mb-2.5">
-                  Frase para Análise (clique num trecho destacado para selecionar)
+                  Frase para Análise
                 </div>
                 <p className="text-base sm:text-[17px] leading-[2.05] font-medium text-pri">
                   {item.parts.map((seg, sIdx) => {
@@ -346,7 +346,6 @@ export function SentenceClassifierLab({ docId, data }: SentenceClassifierLabProp
 
                     const slotKey = makeClassifierSlotKey(item.id, slot.slotId);
                     const userVal = answers[slotKey];
-                    const isActive = !isItemChecked && activeSlotId === slot.slotId;
                     const isDragTarget = dragOverKey === `${slotKey}_pill`;
                     const isSlotRight = isItemChecked && isClassifierSlotCorrect(userVal, slot.answer);
                     const style = COLOR_STYLES[slot.color];
@@ -356,7 +355,7 @@ export function SentenceClassifierLab({ docId, data }: SentenceClassifierLabProp
                       highlightClasses = isSlotRight
                         ? "bg-emerald-500/15 text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-100 underline decoration-2 underline-offset-[3px] decoration-emerald-500 font-bold px-1.5 py-0.5 rounded-[5px]"
                         : "bg-rose-500/15 text-rose-900 dark:bg-rose-500/20 dark:text-rose-100 underline decoration-2 underline-offset-[3px] decoration-rose-500 font-bold px-1.5 py-0.5 rounded-[5px]";
-                    } else if (isDragTarget || isActive) {
+                    } else if (isDragTarget) {
                       highlightClasses = `hl-${slot.color} ${style.ring}`;
                     }
 
@@ -375,7 +374,7 @@ export function SentenceClassifierLab({ docId, data }: SentenceClassifierLabProp
                         }}
                         onDrop={(e) => handleDropOnSlot(e, item, slots, slot.slotId)}
                         className={`inline box-decoration-clone text-left transition-all ${
-                          isItemChecked ? "cursor-default" : "cursor-pointer hover:brightness-95 dark:hover:brightness-110"
+                          isItemChecked ? "cursor-default" : "cursor-pointer"
                         } ${highlightClasses}`}
                         title={
                           userVal
@@ -383,17 +382,6 @@ export function SentenceClassifierLab({ docId, data }: SentenceClassifierLabProp
                             : `Selecionar Bloco ${slot.badge} para classificar`
                         }
                       >
-                        <span
-                          className={`inline-flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-mono font-extrabold mr-1 align-middle -translate-y-px ${
-                            isItemChecked
-                              ? isSlotRight
-                                ? "bg-emerald-600 text-white"
-                                : "bg-rose-600 text-white"
-                              : style.badge
-                          }`}
-                        >
-                          {slot.badge}
-                        </span>
                         <span>{slot.text}</span>
                         {isItemChecked &&
                           (isSlotRight ? (
