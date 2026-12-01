@@ -245,4 +245,37 @@ describe("legacyQuizBridge", () => {
       mcChecked: { axis_1_q1: true },
     });
   });
+
+  it("preserva e mescla clsAnswers e clsChecked de laboratórios classifier na nuvem", () => {
+    const merged = mergeCloudAndLocalChecklist(
+      {
+        _quizStore: {
+          w5_port_doc1: {
+            clsAnswers: { f1__b1: "Sujeito Simples", f1__b2: "Verbo Transitivo Direto" },
+            clsChecked: { f1: true },
+          },
+        },
+      },
+      {
+        _quizStore: {
+          w5_port_doc1: {
+            clsAnswers: { f2__b1: "Oração Coordenada Assindética" },
+            clsChecked: { f2: true },
+          },
+        },
+      }
+    );
+
+    expect(merged._quizStore?.w5_port_doc1).toEqual({
+      clsAnswers: {
+        f1__b1: "Sujeito Simples",
+        f1__b2: "Verbo Transitivo Direto",
+        f2__b1: "Oração Coordenada Assindética",
+      },
+      clsChecked: {
+        f1: true,
+        f2: true,
+      },
+    });
+  });
 });

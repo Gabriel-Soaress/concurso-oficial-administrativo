@@ -112,6 +112,8 @@ function compactQuizDocState(doc: QuizDocState): QuizDocState {
     "mcOpenCommentary",
     "wsInputs",
     "wsChecked",
+    "clsAnswers",
+    "clsChecked",
     "innerChecks",
   ] as const;
 
@@ -139,6 +141,8 @@ function mergeQuizDocState(localDoc: QuizDocState = {}, cloudDoc: QuizDocState =
     mcOpenCommentary: { ...(localDoc.mcOpenCommentary || {}), ...(cloudDoc.mcOpenCommentary || {}) },
     wsInputs: { ...(localDoc.wsInputs || {}), ...(cloudDoc.wsInputs || {}) },
     wsChecked: { ...(localDoc.wsChecked || {}), ...(cloudDoc.wsChecked || {}) },
+    clsAnswers: { ...(localDoc.clsAnswers || {}), ...(cloudDoc.clsAnswers || {}) },
+    clsChecked: { ...(localDoc.clsChecked || {}), ...(cloudDoc.clsChecked || {}) },
     innerChecks: { ...(localDoc.innerChecks || {}), ...(cloudDoc.innerChecks || {}) },
   });
 }

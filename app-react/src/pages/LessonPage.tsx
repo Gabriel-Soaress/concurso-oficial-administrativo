@@ -9,6 +9,7 @@ import {
   Download,
   Layers,
   ListChecks,
+  Puzzle,
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { SUBJECT_META } from "@/config/constants";
@@ -16,6 +17,7 @@ import { WEEKS_DATA } from "@/data/weeks";
 import { loadWeekLessons } from "@/services/lessonsLoader";
 import { loadRichLesson } from "@/lessons/registry";
 import { parseLessonIntoAxes } from "@/lib/lessonStepperParser";
+import { parseClassifierMarkdown } from "@/lib/classifierParser";
 import { parseWorksheetMarkdown } from "@/lib/worksheetParser";
 import {
   buildAxisMarkdown,
@@ -34,6 +36,7 @@ import { LessonAxisView } from "@/components/lesson/LessonAxisView";
 import { RichLessonView } from "@/components/lesson/RichLessonView";
 import { MarkdownRenderer } from "@/components/lesson/MarkdownRenderer";
 import { MCQuestionList } from "@/components/lesson/MCQuestionList";
+import { SentenceClassifierLab } from "@/components/lesson/SentenceClassifierLab";
 import { WorksheetForm } from "@/components/lesson/WorksheetForm";
 import type { RichLessonModule, SubjectKey, WeekLessonsMap } from "@/types";
 
@@ -101,8 +104,13 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
     [doc]
   );
 
+  const classifierData = useMemo(
+    () => (doc && doc.kind === "classifier" ? parseClassifierMarkdown(doc.content) : null),
+    [doc]
+  );
+
   const parsedLesson = useMemo(
-    () => (doc && doc.kind !== "worksheet" ? parseLessonIntoAxes(doc.content) : null),
+    () => (doc && doc.kind === "lesson" ? parseLessonIntoAxes(doc.content) : null),
     [doc]
   );
 
@@ -301,6 +309,8 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
                 <span className="flex items-center gap-2 min-w-0">
                   {currentDoc?.isMain ? (
                     <Layers className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                  ) : currentDoc?.kind === "classifier" ? (
+                    <Puzzle className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
                   ) : (
                     <BookOpen className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
                   )}
@@ -339,6 +349,8 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
                         <span className="flex items-center gap-2 min-w-0">
                           {d.isMain ? (
                             <Layers className="w-3.5 h-3.5 shrink-0" />
+                          ) : d.kind === "classifier" ? (
+                            <Puzzle className="w-3.5 h-3.5 shrink-0" />
                           ) : (
                             <BookOpen className="w-3.5 h-3.5 shrink-0" />
                           )}
@@ -366,7 +378,13 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
                         : "surface text-sec hover:text-pri border-tech"
                     }`}
                   >
-                    {d.isMain ? <Layers className="w-3.5 h-3.5 shrink-0" /> : <BookOpen className="w-3.5 h-3.5 shrink-0" />}
+                    {d.isMain ? (
+                      <Layers className="w-3.5 h-3.5 shrink-0" />
+                    ) : d.kind === "classifier" ? (
+                      <Puzzle className="w-3.5 h-3.5 shrink-0" />
+                    ) : (
+                      <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                    )}
                     <span className="break-words text-left">{d.shortTitle}</span>
                   </Link>
                 );
@@ -418,6 +436,29 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
               <MarkdownRenderer content={worksheetData.outroMd} contextId={`${doc.id}_ws_outro`} docId={doc.id} />
             </div>
           )}
+        </div>
+      )}
+
+      {/* 1B. LABORATÓRIO INTERATIVO DE CLASSIFICAÇÃO EM BLOCOS */}
+      {classifierData && doc && (
+        <div className="max-w-4xl mx-auto space-y-6">
+          {classifierData.introMd && (
+            <div className="surface rounded-2xl p-5 sm:p-7 border border-tech">
+              <MarkdownRenderer content={classifierData.introMd} contextId={`${doc.id}_cls_intro`} docId={doc.id} />
+            </div>
+          )}
+          <SentenceClassifierLab docId={doc.id} data={classifierData} />
+          {classifierData.outroMd && (
+            <div className="surface rounded-2xl p-5 sm:p-7 border border-tech">
+              <MarkdownRenderer content={classifierData.outroMd} contextId={`${doc.id}_cls_outro`} docId={doc.id} />
+            </div>
+          )}
+          <div className="flex justify-end">
+            <button type="button" onClick={handleFinishBlock} className="btn-primary">
+              <ListChecks className="w-4 h-4" />
+              <span>Marcar Bloco Concluído</span>
+            </button>
+          </div>
         </div>
       )}
 

@@ -32,6 +32,8 @@ export interface QuizDocState {
   wsChecked?: Record<string, boolean>;
   wsSubmittedAll?: boolean;
   wsRevealedAll?: boolean;
+  clsAnswers?: Record<string, string>;
+  clsChecked?: Record<string, boolean>;
   innerChecks?: Record<string, boolean>;
 }
 
