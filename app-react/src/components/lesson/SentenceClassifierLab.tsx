@@ -324,12 +324,12 @@ export function SentenceClassifierLab({ docId, data }: SentenceClassifierLabProp
                 )}
               </div>
 
-              {/* Frase Segmentada em Blocos Coloridos */}
+              {/* Frase Segmentada com Destaque Sublinhado + Fundo Colorido */}
               <div className="rounded-xl p-4 sm:p-5 surface-muted border border-tech">
                 <div className="text-[11px] font-mono uppercase tracking-wider font-bold text-mut mb-2.5">
-                  Frase Dividida em Blocos
+                  Frase para Análise (clique num trecho destacado para selecionar)
                 </div>
-                <p className="text-base sm:text-lg leading-[2.35] font-medium text-pri">
+                <p className="text-base sm:text-[17px] leading-[2.05] font-medium text-pri">
                   {item.parts.map((seg, sIdx) => {
                     if (!seg.slotId) {
                       return (
@@ -351,13 +351,13 @@ export function SentenceClassifierLab({ docId, data }: SentenceClassifierLabProp
                     const isSlotRight = isItemChecked && isClassifierSlotCorrect(userVal, slot.answer);
                     const style = COLOR_STYLES[slot.color];
 
-                    let pillClasses = `${style.pill} border`;
+                    let highlightClasses = `hl-${slot.color}`;
                     if (isItemChecked) {
-                      pillClasses = isSlotRight
-                        ? "bg-emerald-500/15 border-2 border-emerald-500 text-emerald-950 dark:text-emerald-100"
-                        : "bg-rose-500/15 border-2 border-rose-500 text-rose-950 dark:text-rose-100";
+                      highlightClasses = isSlotRight
+                        ? "bg-emerald-500/15 text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-100 underline decoration-2 underline-offset-[3px] decoration-emerald-500 font-bold px-1.5 py-0.5 rounded-[5px]"
+                        : "bg-rose-500/15 text-rose-900 dark:bg-rose-500/20 dark:text-rose-100 underline decoration-2 underline-offset-[3px] decoration-rose-500 font-bold px-1.5 py-0.5 rounded-[5px]";
                     } else if (isDragTarget || isActive) {
-                      pillClasses = `${style.pill} border-2 ${style.ring}`;
+                      highlightClasses = `hl-${slot.color} ${style.ring}`;
                     }
 
                     return (
@@ -374,9 +374,9 @@ export function SentenceClassifierLab({ docId, data }: SentenceClassifierLabProp
                           if (dragOverKey === `${slotKey}_pill`) setDragOverKey(null);
                         }}
                         onDrop={(e) => handleDropOnSlot(e, item, slots, slot.slotId)}
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 mx-0.5 rounded-lg font-semibold align-baseline transition-all text-left ${
-                          isItemChecked ? "cursor-default" : "cursor-pointer hover:brightness-105"
-                        } ${pillClasses}`}
+                        className={`inline box-decoration-clone text-left transition-all ${
+                          isItemChecked ? "cursor-default" : "cursor-pointer hover:brightness-95 dark:hover:brightness-110"
+                        } ${highlightClasses}`}
                         title={
                           userVal
                             ? `Bloco ${slot.badge}: ${userVal}`
@@ -384,7 +384,7 @@ export function SentenceClassifierLab({ docId, data }: SentenceClassifierLabProp
                         }
                       >
                         <span
-                          className={`inline-flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-mono font-extrabold shrink-0 ${
+                          className={`inline-flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-mono font-extrabold mr-1 align-middle -translate-y-px ${
                             isItemChecked
                               ? isSlotRight
                                 ? "bg-emerald-600 text-white"
@@ -395,17 +395,11 @@ export function SentenceClassifierLab({ docId, data }: SentenceClassifierLabProp
                           {slot.badge}
                         </span>
                         <span>{slot.text}</span>
-                        {!isItemChecked && userVal && (
-                          <span
-                            className="inline-block w-2 h-2 rounded-full bg-current opacity-80 shrink-0"
-                            aria-hidden="true"
-                          />
-                        )}
                         {isItemChecked &&
                           (isSlotRight ? (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                            <CheckCircle2 className="inline w-3.5 h-3.5 ml-1 align-middle -translate-y-px text-emerald-600 dark:text-emerald-400" />
                           ) : (
-                            <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
+                            <XCircle className="inline w-3.5 h-3.5 ml-1 align-middle -translate-y-px text-rose-600 dark:text-rose-400" />
                           ))}
                       </button>
                     );
