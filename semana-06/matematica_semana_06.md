@@ -132,14 +132,19 @@ Você calcula a diferença entre cada par consecutivo e descobre que o intervalo
   </div>
   <div class="edu-ex-list">
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-indigo">7</mark> $\xrightarrow{\color{#059669}{+4}}$ <mark class="hl-indigo">11</mark> $\xrightarrow{\color{#059669}{+4}}$ <mark class="hl-indigo">15</mark> $\xrightarrow{\color{#059669}{+4}}$ <mark class="hl-indigo">19</mark> $\xrightarrow{\color{#059669}{+4}}$ <mark class="hl-emerald">23</mark></div>
+      <div class="edu-ex-sentence"><mark class="hl-indigo">7</mark> &rarr; <mark class="hl-emerald">+4</mark> &rarr; <mark class="hl-indigo">11</mark> &rarr; <mark class="hl-emerald">+4</mark> &rarr; <mark class="hl-indigo">15</mark> &rarr; <mark class="hl-emerald">+4</mark> &rarr; <mark class="hl-indigo">19</mark> &rarr; <mark class="hl-emerald">+4</mark> &rarr; <mark class="hl-emerald">23</mark></div>
       <div class="edu-ex-note">Diferenças constantes ($+4$) indicam uma Progressão Aritmética pura — que veremos em profundidade no Eixo 3.</div>
     </div>
   </div>
 </div>
 
+```text
+Termos :    7      11      15      19      [23]
+Saltos :      (+4)    (+4)    (+4)    (+4)   <-- 1º andar sempre igual!
+```
+
 #### Padrão B — Saltos que Mudam com Lógica (2ª Ordem ou Multiplicação dos Saltos)
-E se as primeiras diferenças não forem iguais? **Não entre em pânico!** Escreva os saltos embaixo dos termos e observe a **diferença entre os próprios saltos** (chamada de *sequência de segunda ordem*). Esse é um padrão queridinho da banca **Instituto ACCESS**!
+E se as primeiras diferenças não forem iguais? **Não entre em pânico!** Escreva os saltos exatamente embaixo dos espaços entre vizinhos e observe a **diferença entre os próprios saltos** (chamada de *sequência de segunda ordem*). Esse é um padrão queridinho da banca **Instituto ACCESS**!
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -155,18 +160,30 @@ E se as primeiras diferenças não forem iguais? **Não entre em pânico!** Escr
   </div>
   <div class="edu-ex-list">
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence">Sequência <mark class="hl-indigo">2, 4, 7, 11, 16, ...</mark> → Saltos: <mark class="hl-amber">+2, +3, +4, +5</mark> → Próximo salto: <mark class="hl-rose">+6</mark> → <mark class="hl-emerald">22</mark></div>
-      <div class="edu-ex-note">Aqui cada novo salto aumenta $+1$ em relação ao salto anterior ($2 \to 3 \to 4 \to 5 \to 6$).</div>
+      <div class="edu-ex-sentence">Sequência <mark class="hl-indigo">2, 4, 7, 11, 16, ...</mark> &rarr; Saltos: <mark class="hl-amber">+2, +3, +4, +5</mark> &rarr; Próximo salto: <mark class="hl-rose">+6</mark> &rarr; <mark class="hl-emerald">22</mark></div>
+      <div class="edu-ex-note">Cada novo salto aumenta $+1$ em relação ao salto anterior ($2 \to 3 \to 4 \to 5 \to 6$).</div>
     </div>
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence">Sequência <mark class="hl-indigo">3, 5, 8, 13, 22, ...</mark> (Rodeiro/MG 2025) → Saltos: <mark class="hl-amber">+2, +3, +5, +9</mark></div>
-      <div class="edu-ex-note">Olhe a diferença entre os saltos: $3-2 = \mathbf{+1}$, $5-3 = \mathbf{+2}$, $9-5 = \mathbf{+4}$ (<mark class="hl-rose">dobra a cada passo!</mark>). Então o salto seguinte cresce $+8$ ($9+8 = +17 \Rightarrow 22+17 = 39$).</div>
+      <div class="edu-ex-sentence">Sequência <mark class="hl-indigo">3, 5, 8, 13, 22, ...</mark> (Rodeiro/MG 2025) &rarr; Saltos: <mark class="hl-amber">+2, +3, +5, +9</mark> &rarr; <mark class="hl-emerald">39</mark></div>
+      <div class="edu-ex-note">Olhe a diferença entre os saltos: $3-2 = \mathbf{+1}$, $5-3 = \mathbf{+2}$, $9-5 = \mathbf{+4}$ (<mark class="hl-rose">dobra a cada passo!</mark>). Então o salto seguinte cresce $+8$, dando $9+8 = \mathbf{+17}$ e $22+17 = \mathbf{39}$.</div>
     </div>
   </div>
 </div>
 
+```text
+Exemplo 1 (saltos somando +1):
+  Termos   :   2     4     7     11     16     [22]
+  1º Andar :     +2    +3    +4     +5     +6
+  2º Andar :        +1    +1     +1     +1       <-- soma sempre +1 no salto
+
+Exemplo 2 (Rodeiro/MG 2025 — saltos dobrando a diferença):
+  Termos   :   3     5     8     13     22     [39]
+  1º Andar :     +2    +3    +5     +9     +17
+  2º Andar :        +1    +2    +4     +8        <-- dobra (+1, +2, +4, +8)
+```
+
 #### Padrão C — Alternância de Dois Comandos ou Sinais
-Às vezes a regra alterna duas ações diferentes (como $-1$, depois $-2$, depois $-1$, depois $-2$; ou $+3$, depois $\times 2$). Você percebe isso assim que anota os saltos entre vizinhos.
+Às vezes a regra alterna duas ações diferentes (como $-1$, depois $-2$, depois $-1$, depois $-2$; ou $\times 2$, depois $+3$). Você percebe isso assim que anota os saltos entre vizinhos.
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -175,14 +192,19 @@ E se as primeiras diferenças não forem iguais? **Não entre em pânico!** Escr
     </div>
     <span class="edu-comp-badge">Passo 1 / Passo 2</span>
   </div>
+  <div class="edu-ex-legend">
+    <span><mark class="hl-indigo">Termos</mark></span>
+    <span><mark class="hl-amber">Comando 1</mark></span>
+    <span><mark class="hl-sky">Comando 2</mark></span>
+  </div>
   <div class="edu-ex-list">
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-indigo">9</mark> $\xrightarrow{\color{#d97706}{-1}}$ <mark class="hl-indigo">8</mark> $\xrightarrow{\color{#0284c7}{-2}}$ <mark class="hl-indigo">6</mark> $\xrightarrow{\color{#d97706}{-1}}$ <mark class="hl-indigo">5</mark> $\xrightarrow{\color{#0284c7}{-2}}$ <mark class="hl-emerald">3</mark></div>
+      <div class="edu-ex-sentence"><mark class="hl-indigo">9</mark> &rarr; <mark class="hl-amber">−1</mark> &rarr; <mark class="hl-indigo">8</mark> &rarr; <mark class="hl-sky">−2</mark> &rarr; <mark class="hl-indigo">6</mark> &rarr; <mark class="hl-amber">−1</mark> &rarr; <mark class="hl-indigo">5</mark> &rarr; <mark class="hl-sky">−2</mark> &rarr; <mark class="hl-emerald">3</mark></div>
       <div class="edu-ex-note">Questão real de Estrela Dalva/MG (ACCESS 2025): basta observar o ritmo $-1, -2, -1, -2$ em cadeia.</div>
     </div>
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-indigo">2</mark> $\xrightarrow{\color{#d97706}{\times 2}}$ <mark class="hl-indigo">4</mark> $\xrightarrow{\color{#0284c7}{+3}}$ <mark class="hl-indigo">7</mark> $\xrightarrow{\color{#d97706}{\times 2}}$ <mark class="hl-indigo">14</mark> $\xrightarrow{\color{#0284c7}{+3}}$ <mark class="hl-indigo">17</mark> $\xrightarrow{\color{#d97706}{\times 2}}$ <mark class="hl-emerald">34</mark></div>
-      <div class="edu-ex-note">Sempre que os números derem um "pulo brusco" seguido de um "passinho curto", teste $\times$ alternado com $+$.</div>
+      <div class="edu-ex-sentence"><mark class="hl-indigo">2</mark> &rarr; <mark class="hl-amber">×2</mark> &rarr; <mark class="hl-indigo">4</mark> &rarr; <mark class="hl-sky">+3</mark> &rarr; <mark class="hl-indigo">7</mark> &rarr; <mark class="hl-amber">×2</mark> &rarr; <mark class="hl-indigo">14</mark> &rarr; <mark class="hl-sky">+3</mark> &rarr; <mark class="hl-indigo">17</mark> &rarr; <mark class="hl-amber">×2</mark> &rarr; <mark class="hl-emerald">34</mark></div>
+      <div class="edu-ex-note">Sempre que os números derem um "pulo brusco" seguido de um "passinho curto", teste multiplicar ($\times$) alternado com somar ($+$).</div>
     </div>
   </div>
 </div>
@@ -236,12 +258,12 @@ Muita gente trava quando a questão mostra letras em vez de números — como `D
   </div>
   <div class="edu-ex-list">
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-indigo">D</mark>(4), <mark class="hl-indigo">H</mark>(8), <mark class="hl-indigo">K</mark>(11), <mark class="hl-indigo">O</mark>(15), <mark class="hl-indigo">R</mark>(18), <mark class="hl-emerald">?</mark></div>
-      <div class="edu-ex-note">Converta para posições: $4 \xrightarrow{+4} 8 \xrightarrow{+3} 11 \xrightarrow{+4} 15 \xrightarrow{+3} 18$. O padrão alterna $+4, +3, +4, +3$. Próximo salto: $18 + 4 = \mathbf{22}$ (letra <mark class="hl-emerald">V</mark>).</div>
+      <div class="edu-ex-sentence"><mark class="hl-indigo">D</mark>(4) &rarr; <mark class="hl-amber">+4</mark> &rarr; <mark class="hl-indigo">H</mark>(8) &rarr; <mark class="hl-sky">+3</mark> &rarr; <mark class="hl-indigo">K</mark>(11) &rarr; <mark class="hl-amber">+4</mark> &rarr; <mark class="hl-indigo">O</mark>(15) &rarr; <mark class="hl-sky">+3</mark> &rarr; <mark class="hl-indigo">R</mark>(18) &rarr; <mark class="hl-amber">+4</mark> &rarr; <mark class="hl-emerald">V</mark>(22)</div>
+      <div class="edu-ex-note">Posições: $4 \to (+4) \to 8 \to (+3) \to 11 \to (+4) \to 15 \to (+3) \to 18$. O padrão alterna $+4$ e $+3$, levando à posição $\mathbf{22}$ (letra <mark class="hl-emerald">V</mark>).</div>
     </div>
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-indigo">B</mark>(2), <mark class="hl-indigo">D</mark>(4), <mark class="hl-indigo">G</mark>(7), <mark class="hl-indigo">K</mark>(11), <mark class="hl-indigo">P</mark>(16), <mark class="hl-emerald">?</mark></div>
-      <div class="edu-ex-note">Posições: $2 \xrightarrow{+2} 4 \xrightarrow{+3} 7 \xrightarrow{+4} 11 \xrightarrow{+5} 16$. O salto cresce $+1$ a cada passo, então o próximo é $16 + 6 = \mathbf{22}$ (letra <mark class="hl-emerald">V</mark>).</div>
+      <div class="edu-ex-sentence"><mark class="hl-indigo">B</mark>(2) &rarr; <mark class="hl-amber">+2</mark> &rarr; <mark class="hl-indigo">D</mark>(4) &rarr; <mark class="hl-amber">+3</mark> &rarr; <mark class="hl-indigo">G</mark>(7) &rarr; <mark class="hl-amber">+4</mark> &rarr; <mark class="hl-indigo">K</mark>(11) &rarr; <mark class="hl-amber">+5</mark> &rarr; <mark class="hl-indigo">P</mark>(16) &rarr; <mark class="hl-rose">+6</mark> &rarr; <mark class="hl-emerald">V</mark>(22)</div>
+      <div class="edu-ex-note">Posições: $2 \to (+2) \to 4 \to (+3) \to 7 \to (+4) \to 11 \to (+5) \to 16$. O salto cresce $+1$ por passo, dando $16 + 6 = \mathbf{22}$ (letra <mark class="hl-emerald">V</mark>).</div>
     </div>
   </div>
 </div>
@@ -297,53 +319,62 @@ Veja no diagrama abaixo como os dois conceitos — **rotação visual** e **cicl
     </div>
     <span class="edu-comp-badge">SVG Interativo</span>
   </div>
-  <svg viewBox="0 0 740 235" class="w-full h-auto" role="img" aria-label="Diagrama mostrando sequência de quatro figuras com seta girando 90 graus no sentido horário, círculo alternando cor e contagem de pontos, associando cada etapa ao resto da divisão por 4">
-    <rect x="0" y="0" width="740" height="235" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="370" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Analise 1 pista por vez: Rotação (+90° horário) + Cor (alternada) + Pontos (+1)</text>
+  <svg viewBox="0 0 760 295" class="w-full h-auto" role="img" aria-label="Diagrama mostrando sequência de quatro figuras com seta girando 90 graus no sentido horário, círculo alternando cor e contagem de pontos, associando cada etapa ao resto da divisão por 4">
+    <rect x="0" y="0" width="760" height="295" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="380" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Analise 1 pista por vez: Rotação (+90° horário) + Cor alternada + Pontos (+1)</text>
+
     <!-- Fig 1 -->
-    <rect x="28" y="46" width="142" height="122" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="2" />
-    <text x="99" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#4338ca">Figura 1 (Resto 1)</text>
-    <circle cx="99" cy="112" r="22" fill="#4f46e5" stroke="#312e81" stroke-width="2" />
-    <line x1="99" y1="88" x2="99" y2="70" stroke="#059669" stroke-width="3" />
-    <polygon points="99,66 93,76 105,76" fill="#059669" />
-    <circle cx="54" cy="148" r="4" fill="#d97706" />
-    <text x="99" y="156" text-anchor="middle" font-size="11" fill="#475569">Topo | Cheio | 1 pt</text>
+    <rect x="26" y="44" width="148" height="168" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="2" />
+    <text x="100" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#4338ca">Figura 1 (Resto 1)</text>
+    <circle cx="100" cy="122" r="18" fill="#4f46e5" stroke="#312e81" stroke-width="2" />
+    <line x1="100" y1="102" x2="100" y2="85" stroke="#059669" stroke-width="3" />
+    <polygon points="100,80 94,89 106,89" fill="#059669" />
+    <circle cx="100" cy="180" r="4" fill="#d97706" />
+    <text x="100" y="200" text-anchor="middle" font-size="11" fill="#475569">Topo | Cheio | 1 pt</text>
+
     <!-- Seta 1->2 -->
-    <path d="M 176 107 L 198 107" stroke="#64748b" stroke-width="2.5" />
-    <polygon points="203,107 195,102 195,112" fill="#64748b" />
+    <path d="M 179 122 L 201 122" stroke="#64748b" stroke-width="2.5" />
+    <polygon points="207,122 199,117 199,127" fill="#64748b" />
+
     <!-- Fig 2 -->
-    <rect x="208" y="46" width="142" height="122" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="2" />
-    <text x="279" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#4338ca">Figura 2 (Resto 2)</text>
-    <circle cx="279" cy="112" r="22" fill="#ffffff" stroke="#312e81" stroke-width="2" />
-    <line x1="303" y1="112" x2="321" y2="112" stroke="#059669" stroke-width="3" />
-    <polygon points="325,112 315,106 315,118" fill="#059669" />
-    <circle cx="232" cy="148" r="4" fill="#d97706" /><circle cx="244" cy="148" r="4" fill="#d97706" />
-    <text x="279" y="156" text-anchor="middle" font-size="11" fill="#475569">Dir. | Vazio | 2 pts</text>
+    <rect x="212" y="44" width="148" height="168" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="2" />
+    <text x="286" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#4338ca">Figura 2 (Resto 2)</text>
+    <circle cx="286" cy="122" r="18" fill="#ffffff" stroke="#312e81" stroke-width="2" />
+    <line x1="306" y1="122" x2="323" y2="122" stroke="#059669" stroke-width="3" />
+    <polygon points="328,122 319,116 319,128" fill="#059669" />
+    <circle cx="280" cy="180" r="4" fill="#d97706" /><circle cx="292" cy="180" r="4" fill="#d97706" />
+    <text x="286" y="200" text-anchor="middle" font-size="11" fill="#475569">Dir. | Vazio | 2 pts</text>
+
     <!-- Seta 2->3 -->
-    <path d="M 356 107 L 378 107" stroke="#64748b" stroke-width="2.5" />
-    <polygon points="383,107 375,102 375,112" fill="#64748b" />
+    <path d="M 365 122 L 387 122" stroke="#64748b" stroke-width="2.5" />
+    <polygon points="393,122 385,117 385,127" fill="#64748b" />
+
     <!-- Fig 3 -->
-    <rect x="388" y="46" width="142" height="122" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="2" />
-    <text x="459" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#4338ca">Figura 3 (Resto 3)</text>
-    <circle cx="459" cy="112" r="22" fill="#4f46e5" stroke="#312e81" stroke-width="2" />
-    <line x1="459" y1="136" x2="459" y2="146" stroke="#059669" stroke-width="3" />
-    <polygon points="459,150 453,142 465,142" fill="#059669" />
-    <circle cx="408" cy="148" r="4" fill="#d97706" /><circle cx="420" cy="148" r="4" fill="#d97706" /><circle cx="432" cy="148" r="4" fill="#d97706" />
-    <text x="459" y="156" text-anchor="middle" font-size="11" fill="#475569">Baixo | Cheio | 3 pts</text>
+    <rect x="398" y="44" width="148" height="168" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="2" />
+    <text x="472" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#4338ca">Figura 3 (Resto 3)</text>
+    <circle cx="472" cy="122" r="18" fill="#4f46e5" stroke="#312e81" stroke-width="2" />
+    <line x1="472" y1="142" x2="472" y2="159" stroke="#059669" stroke-width="3" />
+    <polygon points="472,164 466,155 478,155" fill="#059669" />
+    <circle cx="460" cy="180" r="4" fill="#d97706" /><circle cx="472" cy="180" r="4" fill="#d97706" /><circle cx="484" cy="180" r="4" fill="#d97706" />
+    <text x="472" y="200" text-anchor="middle" font-size="11" fill="#475569">Baixo | Cheio | 3 pts</text>
+
     <!-- Seta 3->4 -->
-    <path d="M 536 107 L 558 107" stroke="#64748b" stroke-width="2.5" />
-    <polygon points="563,107 555,102 555,112" fill="#64748b" />
+    <path d="M 551 122 L 573 122" stroke="#64748b" stroke-width="2.5" />
+    <polygon points="579,122 571,117 571,127" fill="#64748b" />
+
     <!-- Fig 4 -->
-    <rect x="568" y="46" width="142" height="122" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2.5" />
-    <text x="639" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">Figura 4 (Resto 0)</text>
-    <circle cx="639" cy="112" r="22" fill="#ffffff" stroke="#312e81" stroke-width="2" />
-    <line x1="615" y1="112" x2="597" y2="112" stroke="#059669" stroke-width="3" />
-    <polygon points="593,112 603,106 603,118" fill="#059669" />
-    <circle cx="584" cy="148" r="4" fill="#d97706" /><circle cx="596" cy="148" r="4" fill="#d97706" /><circle cx="608" cy="148" r="4" fill="#d97706" /><circle cx="620" cy="148" r="4" fill="#d97706" />
-    <text x="639" y="156" text-anchor="middle" font-size="11" fill="#475569">Esq. | Vazio | 4 pts</text>
-    <!-- Barra resumo inferior -->
-    <rect x="28" y="180" width="682" height="40" rx="8" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1" />
-    <text x="370" y="205" text-anchor="middle" font-size="12.5" font-weight="600" fill="#312e81">Para achar a Figura 100: 100 ÷ 4 = 25 (Resto 0 → Seta na Esquerda, igual à Fig. 4) | 100 é par → Círculo Vazio | Pontos = 100</text>
+    <rect x="584" y="44" width="148" height="168" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2.5" />
+    <text x="658" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">Figura 4 (Resto 0)</text>
+    <circle cx="658" cy="122" r="18" fill="#ffffff" stroke="#312e81" stroke-width="2" />
+    <line x1="638" y1="122" x2="621" y2="122" stroke="#059669" stroke-width="3" />
+    <polygon points="616,122 625,116 625,128" fill="#059669" />
+    <circle cx="640" cy="180" r="4" fill="#d97706" /><circle cx="652" cy="180" r="4" fill="#d97706" /><circle cx="664" cy="180" r="4" fill="#d97706" /><circle cx="676" cy="180" r="4" fill="#d97706" />
+    <text x="658" y="200" text-anchor="middle" font-size="11" fill="#475569">Esq. | Vazio | 4 pts</text>
+
+    <!-- Barra resumo inferior em 2 linhas -->
+    <rect x="26" y="226" width="706" height="54" rx="8" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1" />
+    <text x="380" y="247" text-anchor="middle" font-size="12" font-weight="700" fill="#312e81">Exemplo — Como achar a Figura 100 usando o Resto:</text>
+    <text x="380" y="267" text-anchor="middle" font-size="12" fill="#3730a3">100 ÷ 4 = 25 (Resto 0 → Seta à Esquerda, igual à Fig. 4)  |  100 é par → Círculo Vazio  |  100 pontos</text>
   </svg>
 </div>
 
@@ -470,58 +501,76 @@ Na matemática é idêntico: **a última coisa que o texto diz que aconteceu é 
     </div>
     <span class="edu-comp-badge">Ida × Volta</span>
   </div>
-  <svg viewBox="0 0 740 220" class="w-full h-auto" role="img" aria-label="Diagrama comparando a ida do problema da esquerda para a direita com a volta pelo principio da reversao da direita para a esquerda">
-    <rect x="0" y="0" width="740" height="220" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="370" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">Exemplo: "Tinha X → despachou metade (÷2) → depois tirou 4 (−4) → depois tirou metade (÷2) → tirou 3 (−3) → Sobrou 9"</text>
+  <svg viewBox="0 0 760 270" class="w-full h-auto" role="img" aria-label="Diagrama comparando a ida do problema da esquerda para a direita com a volta pelo principio da reversao da direita para a esquerda">
+    <rect x="0" y="0" width="760" height="270" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="380" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">Exemplo: "Metade + 4 de manhã" e "Metade do resto + 3 à tarde", sobrando 9</text>
+    <text x="380" y="43" text-anchor="middle" font-size="11.5" fill="#475569">Na volta, invertemos tanto as operações quanto a ordem em que aconteceram</text>
+
     <!-- Linha de IDA -->
-    <text x="45" y="60" font-size="12" font-weight="700" fill="#4338ca">IDA (Texto):</text>
-    <rect x="40" y="70" width="90" height="42" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="2" />
-    <text x="85" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#312e81">Início = ?</text>
-    <path d="M 134 91 L 176 91" stroke="#6366f1" stroke-width="2" /><polygon points="180,91 172,86 172,96" fill="#6366f1" />
-    <text x="155" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">÷ 2</text>
+    <text x="30" y="75" font-size="12" font-weight="700" fill="#4338ca">IDA (Texto):</text>
+    <rect x="28" y="88" width="96" height="44" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="2" />
+    <text x="76" y="115" text-anchor="middle" font-size="13.5" font-weight="700" fill="#312e81">Início = ?</text>
 
-    <rect x="184" y="70" width="90" height="42" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
-    <text x="229" y="95" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Passo 1</text>
-    <path d="M 278 91 L 320 91" stroke="#6366f1" stroke-width="2" /><polygon points="324,91 316,86 316,96" fill="#6366f1" />
-    <text x="299" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">− 4</text>
+    <path d="M 128 110 L 170 110" stroke="#6366f1" stroke-width="2" /><polygon points="175,110 167,105 167,115" fill="#6366f1" />
+    <rect x="136" y="84" width="30" height="17" rx="4" fill="#eef2ff" />
+    <text x="151" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">÷ 2</text>
 
-    <rect x="328" y="70" width="95" height="42" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
-    <text x="375" y="95" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Sobrou manhã</text>
-    <path d="M 427 91 L 469 91" stroke="#6366f1" stroke-width="2" /><polygon points="473,91 465,86 465,96" fill="#6366f1" />
-    <text x="448" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">÷ 2</text>
+    <rect x="179" y="88" width="96" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
+    <text x="227" y="115" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Metade</text>
 
-    <rect x="477" y="70" width="90" height="42" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
-    <text x="522" y="95" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Passo 3</text>
-    <path d="M 571 91 L 613 91" stroke="#6366f1" stroke-width="2" /><polygon points="617,91 609,86 609,96" fill="#6366f1" />
-    <text x="592" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">− 3</text>
+    <path d="M 279 110 L 321 110" stroke="#6366f1" stroke-width="2" /><polygon points="326,110 318,105 318,115" fill="#6366f1" />
+    <rect x="287" y="84" width="30" height="17" rx="4" fill="#eef2ff" />
+    <text x="302" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">− 4</text>
 
-    <rect x="621" y="70" width="88" height="42" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
-    <text x="665" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">Fim = 9</text>
+    <rect x="330" y="88" width="98" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
+    <text x="379" y="115" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Após manhã</text>
+
+    <path d="M 432 110 L 474 110" stroke="#6366f1" stroke-width="2" /><polygon points="479,110 471,105 471,115" fill="#6366f1" />
+    <rect x="440" y="84" width="30" height="17" rx="4" fill="#eef2ff" />
+    <text x="455" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">÷ 2</text>
+
+    <rect x="483" y="88" width="96" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
+    <text x="531" y="115" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Metade</text>
+
+    <path d="M 583 110 L 625 110" stroke="#6366f1" stroke-width="2" /><polygon points="630,110 622,105 622,115" fill="#6366f1" />
+    <rect x="591" y="84" width="30" height="17" rx="4" fill="#eef2ff" />
+    <text x="606" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">− 3</text>
+
+    <rect x="634" y="88" width="96" height="44" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+    <text x="682" y="115" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46">Fim = 9</text>
 
     <!-- Linha de VOLTA -->
-    <text x="45" y="146" font-size="12" font-weight="700" fill="#b45309">VOLTA (Reversão — inverta setas e sinais):</text>
-    <rect x="40" y="156" width="90" height="42" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
-    <text x="85" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">56!</text>
-    <path d="M 180 177 L 138 177" stroke="#d97706" stroke-width="2.5" /><polygon points="134,177 142,172 142,182" fill="#d97706" />
-    <text x="157" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">× 2</text>
+    <text x="30" y="177" font-size="12" font-weight="700" fill="#b45309">VOLTA (Reversão — de trás para frente):</text>
+    <rect x="28" y="192" width="96" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+    <text x="76" y="219" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">56!</text>
 
-    <rect x="184" y="156" width="90" height="42" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
-    <text x="229" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">28</text>
-    <path d="M 324 177 L 282 177" stroke="#d97706" stroke-width="2.5" /><polygon points="278,177 286,172 286,182" fill="#d97706" />
-    <text x="301" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">+ 4</text>
+    <path d="M 175 214 L 133 214" stroke="#d97706" stroke-width="2.5" /><polygon points="128,214 136,209 136,219" fill="#d97706" />
+    <rect x="137" y="188" width="30" height="17" rx="4" fill="#fef3c7" />
+    <text x="152" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">× 2</text>
 
-    <rect x="328" y="156" width="95" height="42" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
-    <text x="375" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">24</text>
-    <path d="M 473 177 L 431 177" stroke="#d97706" stroke-width="2.5" /><polygon points="427,177 435,172 435,182" fill="#d97706" />
-    <text x="450" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">× 2</text>
+    <rect x="179" y="192" width="96" height="44" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
+    <text x="227" y="219" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92400e">28</text>
 
-    <rect x="477" y="156" width="90" height="42" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
-    <text x="522" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">12</text>
-    <path d="M 617 177 L 575 177" stroke="#d97706" stroke-width="2.5" /><polygon points="571,177 579,172 579,182" fill="#d97706" />
-    <text x="594" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">+ 3</text>
+    <path d="M 326 214 L 284 214" stroke="#d97706" stroke-width="2.5" /><polygon points="279,214 287,209 287,219" fill="#d97706" />
+    <rect x="288" y="188" width="30" height="17" rx="4" fill="#fef3c7" />
+    <text x="303" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">+ 4</text>
 
-    <rect x="621" y="156" width="88" height="42" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
-    <text x="665" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">9</text>
+    <rect x="330" y="192" width="98" height="44" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
+    <text x="379" y="219" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92400e">24</text>
+
+    <path d="M 479 214 L 437 214" stroke="#d97706" stroke-width="2.5" /><polygon points="432,214 440,209 440,219" fill="#d97706" />
+    <rect x="441" y="188" width="30" height="17" rx="4" fill="#fef3c7" />
+    <text x="456" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">× 2</text>
+
+    <rect x="483" y="192" width="96" height="44" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
+    <text x="531" y="219" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92400e">12</text>
+
+    <path d="M 630 214 L 588 214" stroke="#d97706" stroke-width="2.5" /><polygon points="583,214 591,209 591,219" fill="#d97706" />
+    <rect x="592" y="188" width="30" height="17" rx="4" fill="#fef3c7" />
+    <text x="607" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">+ 3</text>
+
+    <rect x="634" y="192" width="96" height="44" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+    <text x="682" y="219" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46">Fim = 9</text>
   </svg>
 </div>
 
@@ -741,56 +790,59 @@ $$S_n = \frac{(a_1 + a_n) \cdot n}{2}$$
     </div>
     <span class="edu-comp-badge">SVG Interativo</span>
   </div>
-  <svg viewBox="0 0 740 245" class="w-full h-auto" role="img" aria-label="Diagrama ilustrando uma PA de 6 termos 4, 7, 10, 13, 16, 19 com arcos de Gauss conectando pares simétricos somando sempre 23">
-    <rect x="0" y="0" width="740" height="245" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="370" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">PA: 4, 7, 10, 13, 16, 19 (n = 6 termos, r = +3) → Pareamento de Gauss</text>
-    <!-- Arcos de Gauss no topo -->
-    <path d="M 85 112 Q 370 28 655 112" fill="none" stroke="#4f46e5" stroke-width="2.2" />
-    <rect x="318" y="42" width="104" height="22" rx="6" fill="#eef2ff" stroke="#6366f1" />
-    <text x="370" y="57" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312e81">4 + 19 = 23</text>
+  <svg viewBox="0 0 760 305" class="w-full h-auto" role="img" aria-label="Diagrama ilustrando uma PA de 6 termos 4, 7, 10, 13, 16, 19 com arcos de Gauss conectando pares simétricos somando sempre 23">
+    <rect x="0" y="0" width="760" height="305" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">PA: 4, 7, 10, 13, 16, 19 (n = 6 termos, r = +3) → Pareamento de Gauss</text>
 
-    <path d="M 199 112 Q 370 62 541 112" fill="none" stroke="#059669" stroke-width="2.2" />
-    <rect x="318" y="72" width="104" height="22" rx="6" fill="#ecfdf5" stroke="#10b981" />
-    <text x="370" y="87" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">7 + 16 = 23</text>
+    <!-- 3 Arcos de Gauss bem espaçados -->
+    <path d="M 80 162 C 80 42, 680 42, 680 162" fill="none" stroke="#4f46e5" stroke-width="2.2" />
+    <rect x="322" y="42" width="116" height="22" rx="6" fill="#eef2ff" stroke="#6366f1" />
+    <text x="380" y="57" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312e81">4 + 19 = 23</text>
 
-    <path d="M 313 112 Q 370 92 427 112" fill="none" stroke="#d97706" stroke-width="2.2" />
+    <path d="M 200 162 C 200 82, 560 82, 560 162" fill="none" stroke="#059669" stroke-width="2.2" />
+    <rect x="322" y="80" width="116" height="22" rx="6" fill="#ecfdf5" stroke="#10b981" />
+    <text x="380" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">7 + 16 = 23</text>
 
-    <!-- Caixas dos 6 termos -->
-    <rect x="45" y="116" width="80" height="44" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="2" />
-    <text x="85" y="135" text-anchor="middle" font-size="11" fill="#64748b">a₁</text>
-    <text x="85" y="153" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">4</text>
+    <path d="M 320 162 C 320 120, 440 120, 440 162" fill="none" stroke="#d97706" stroke-width="2.2" />
+    <rect x="322" y="118" width="116" height="22" rx="6" fill="#fffbeb" stroke="#f59e0b" />
+    <text x="380" y="133" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">10 + 13 = 23</text>
 
-    <rect x="159" y="116" width="80" height="44" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2" />
-    <text x="199" y="135" text-anchor="middle" font-size="11" fill="#64748b">a₂</text>
-    <text x="199" y="153" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">7</text>
+    <!-- Caixas dos 6 termos (centros: 80, 200, 320, 440, 560, 680; largura 80; vãos de 40px) -->
+    <rect x="40" y="166" width="80" height="44" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="2" />
+    <text x="80" y="184" text-anchor="middle" font-size="11" fill="#64748b">a₁</text>
+    <text x="80" y="202" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">4</text>
 
-    <rect x="273" y="116" width="80" height="44" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="2" />
-    <text x="313" y="135" text-anchor="middle" font-size="11" fill="#64748b">a₃</text>
-    <text x="313" y="153" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">10</text>
+    <rect x="160" y="166" width="80" height="44" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2" />
+    <text x="200" y="184" text-anchor="middle" font-size="11" fill="#64748b">a₂</text>
+    <text x="200" y="202" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">7</text>
 
-    <rect x="387" y="116" width="80" height="44" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="2" />
-    <text x="427" y="135" text-anchor="middle" font-size="11" fill="#64748b">a₄</text>
-    <text x="427" y="153" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">13</text>
+    <rect x="280" y="166" width="80" height="44" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+    <text x="320" y="184" text-anchor="middle" font-size="11" fill="#64748b">a₃</text>
+    <text x="320" y="202" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">10</text>
 
-    <rect x="501" y="116" width="80" height="44" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2" />
-    <text x="541" y="135" text-anchor="middle" font-size="11" fill="#64748b">a₅</text>
-    <text x="541" y="153" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">16</text>
+    <rect x="400" y="166" width="80" height="44" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+    <text x="440" y="184" text-anchor="middle" font-size="11" fill="#64748b">a₄</text>
+    <text x="440" y="202" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">13</text>
 
-    <rect x="615" y="116" width="80" height="44" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="2" />
-    <text x="655" y="135" text-anchor="middle" font-size="11" fill="#64748b">a₆</text>
-    <text x="655" y="153" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">19</text>
+    <rect x="520" y="166" width="80" height="44" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2" />
+    <text x="560" y="184" text-anchor="middle" font-size="11" fill="#64748b">a₅</text>
+    <text x="560" y="202" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">16</text>
 
-    <!-- Salto entre caixas -->
-    <text x="142" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">+3</text>
-    <text x="256" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">+3</text>
-    <text x="370" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706">10+13=23</text>
-    <text x="484" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">+3</text>
-    <text x="598" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">+3</text>
+    <rect x="640" y="166" width="80" height="44" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="2" />
+    <text x="680" y="184" text-anchor="middle" font-size="11" fill="#64748b">a₆</text>
+    <text x="680" y="202" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">19</text>
 
-    <!-- Resultado inferior -->
-    <rect x="45" y="178" width="650" height="48" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
-    <text x="370" y="200" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">3 pares iguais somando 23 cada → S₆ = (4 + 19) × 6 / 2 = 23 × 3 = 69</text>
-    <text x="370" y="217" text-anchor="middle" font-size="11.5" fill="#047857">A fórmula (a₁ + aₙ)·n / 2 funciona para qualquer n (par ou ímpar) — quando n é ímpar, a média (a₁ + aₙ)/2 é o termo central multiplicado por n!</text>
+    <!-- Salto limpo +3 em todos os 5 vãos -->
+    <text x="140" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">+3</text>
+    <text x="260" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">+3</text>
+    <text x="380" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">+3</text>
+    <text x="500" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">+3</text>
+    <text x="620" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">+3</text>
+
+    <!-- Resultado inferior em 2 linhas curtas -->
+    <rect x="40" y="228" width="680" height="58" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="380" y="250" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">3 pares iguais somando 23 cada → S₆ = (4 + 19) × 6 / 2 = 23 × 3 = 69</text>
+    <text x="380" y="271" text-anchor="middle" font-size="11.5" fill="#047857">Funciona para n par ou ímpar: a média (a₁ + aₙ)/2 vezes n dá sempre o total exato!</text>
   </svg>
 </div>
 
@@ -975,41 +1027,69 @@ $$S_\infty = \frac{a_1}{1 - q} \quad (\text{válida apenas para } -1 < q < 1)$$
     </div>
     <span class="edu-comp-badge">SVG Interativo</span>
   </div>
-  <svg viewBox="0 0 740 250" class="w-full h-auto" role="img" aria-label="Gráfico comparando o crescimento em linha reta de uma PA começando em 10 com razão +10 versus uma PG começando em 10 com razão 2 ao longo de 5 passos">
-    <rect x="0" y="0" width="740" height="250" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="370" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">Mesmo ponto de partida (a₁ = 10): PA (+10 por passo) vs. PG (×2 por passo)</text>
-    <!-- Eixos -->
-    <line x1="80" y1="200" x2="660" y2="200" stroke="#64748b" stroke-width="2" />
-    <line x1="80" y1="45" x2="80" y2="200" stroke="#64748b" stroke-width="2" />
-    <!-- Labels eixo X -->
-    <text x="120" y="218" text-anchor="middle" font-size="11.5" fill="#475569">Passo 1</text>
-    <text x="250" y="218" text-anchor="middle" font-size="11.5" fill="#475569">Passo 2</text>
-    <text x="380" y="218" text-anchor="middle" font-size="11.5" fill="#475569">Passo 3</text>
-    <text x="510" y="218" text-anchor="middle" font-size="11.5" fill="#475569">Passo 4</text>
-    <text x="640" y="218" text-anchor="middle" font-size="11.5" fill="#475569">Passo 5</text>
-    <!-- Linha PA: (120,191) (250,182) (380,173) (510,164) (640,155) -->
-    <polyline points="120,191 250,182 380,173 510,164 640,155" fill="none" stroke="#059669" stroke-width="3" />
-    <circle cx="120" cy="191" r="5" fill="#059669" />
-    <circle cx="250" cy="182" r="5" fill="#059669" />
-    <circle cx="380" cy="173" r="5" fill="#059669" />
-    <circle cx="510" cy="164" r="5" fill="#059669" />
-    <circle cx="640" cy="155" r="5" fill="#059669" />
-    <text x="652" y="159" font-size="11.5" font-weight="700" fill="#065f46">PA: 50</text>
-    <text x="380" y="191" font-size="11" fill="#047857">PA (10, 20, 30, 40, 50) — Reta</text>
-    <!-- Linha PG: (120,191) (250,182) (380,164) (510,128) (640,56) -->
-    <polyline points="120,191 250,182 380,164 510,128 640,56" fill="none" stroke="#e11d48" stroke-width="3" />
-    <circle cx="120" cy="191" r="5" fill="#e11d48" />
-    <circle cx="250" cy="182" r="5" fill="#e11d48" />
-    <circle cx="380" cy="164" r="5" fill="#e11d48" />
-    <circle cx="510" cy="128" r="5" fill="#e11d48" />
-    <circle cx="640" cy="56" r="5" fill="#e11d48" />
-    <text x="115" y="180" font-size="11" font-weight="700" fill="#334155">10</text>
-    <text x="242" y="170" font-size="11" font-weight="700" fill="#334155">20</text>
-    <text x="372" y="153" font-size="11" font-weight="700" fill="#be123c">40</text>
-    <text x="502" y="117" font-size="11" font-weight="700" fill="#be123c">80</text>
-    <text x="646" y="60" font-size="12" font-weight="700" fill="#be123c">PG: 160</text>
-    <rect x="108" y="48" width="290" height="32" rx="8" fill="#fff1f2" stroke="#fda4af" />
-    <text x="253" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">PG dispara rapidamente em curva!</text>
+  <svg viewBox="0 0 760 295" class="w-full h-auto" role="img" aria-label="Gráfico comparando o crescimento em linha reta de uma PA começando em 10 com razão +10 versus uma PG começando em 10 com razão 2 ao longo de 5 passos">
+    <rect x="0" y="0" width="760" height="295" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="380" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Mesmo ponto de partida (a₁ = 10): PA (+10 por passo) vs. PG (×2 por passo)</text>
+
+    <!-- Grades horizontais (y=225 é base 0; y=65 é 160 -> 1px por unidade!) -->
+    <line x1="75" y1="225" x2="635" y2="225" stroke="#64748b" stroke-width="2" />
+    <line x1="75" y1="55" x2="75" y2="225" stroke="#64748b" stroke-width="2" />
+    <line x1="75" y1="185" x2="635" y2="185" stroke="#e2e8f0" stroke-dasharray="4 4" />
+    <line x1="75" y1="145" x2="635" y2="145" stroke="#e2e8f0" stroke-dasharray="4 4" />
+    <line x1="75" y1="105" x2="635" y2="105" stroke="#e2e8f0" stroke-dasharray="4 4" />
+    <line x1="75" y1="65" x2="635" y2="65" stroke="#e2e8f0" stroke-dasharray="4 4" />
+
+    <!-- Eixo Y -->
+    <text x="64" y="229" text-anchor="end" font-size="11" fill="#64748b">0</text>
+    <text x="64" y="189" text-anchor="end" font-size="11" fill="#64748b">40</text>
+    <text x="64" y="149" text-anchor="end" font-size="11" fill="#64748b">80</text>
+    <text x="64" y="109" text-anchor="end" font-size="11" fill="#64748b">120</text>
+    <text x="64" y="69" text-anchor="end" font-size="11" fill="#64748b">160</text>
+
+    <!-- Eixo X (110, 235, 360, 485, 610) -->
+    <text x="110" y="246" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">Passo 1</text>
+    <text x="235" y="246" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">Passo 2</text>
+    <text x="360" y="246" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">Passo 3</text>
+    <text x="485" y="246" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">Passo 4</text>
+    <text x="610" y="246" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">Passo 5</text>
+
+    <!-- Legenda limpa no canto superior esquerdo -->
+    <rect x="92" y="54" width="295" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+    <line x1="106" y1="73" x2="132" y2="73" stroke="#e11d48" stroke-width="3" />
+    <circle cx="119" cy="73" r="4" fill="#e11d48" />
+    <text x="142" y="77" font-size="11.5" font-weight="700" fill="#9f1239">PG (×2): dispara em curva exponencial</text>
+    <line x1="106" y1="96" x2="132" y2="96" stroke="#059669" stroke-width="3" />
+    <circle cx="119" cy="96" r="4" fill="#059669" />
+    <text x="142" y="100" font-size="11.5" font-weight="700" fill="#065f46">PA (+10): sobe devagar em linha reta</text>
+
+    <!-- Linha PA: (110,215) (235,205) (360,195) (485,185) (610,175) -->
+    <polyline points="110,215 235,205 360,195 485,185 610,175" fill="none" stroke="#059669" stroke-width="3" />
+    <circle cx="110" cy="215" r="5" fill="#059669" />
+    <circle cx="235" cy="205" r="5" fill="#059669" />
+    <circle cx="360" cy="195" r="5" fill="#059669" />
+    <circle cx="485" cy="185" r="5" fill="#059669" />
+    <circle cx="610" cy="175" r="5" fill="#059669" />
+    <!-- Valores PA sempre ABAIXO da reta verde -->
+    <text x="235" y="221" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">20</text>
+    <text x="360" y="213" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">30</text>
+    <text x="485" y="203" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">40</text>
+    <text x="626" y="179" font-size="12" font-weight="700" fill="#065f46">PA = 50</text>
+
+    <!-- Linha PG: (110,215) (235,205) (360,185) (485,145) (610,65) -->
+    <polyline points="110,215 235,205 360,185 485,145 610,65" fill="none" stroke="#e11d48" stroke-width="3" />
+    <circle cx="110" cy="215" r="5" fill="#e11d48" />
+    <circle cx="235" cy="205" r="5" fill="#e11d48" />
+    <circle cx="360" cy="185" r="5" fill="#e11d48" />
+    <circle cx="485" cy="145" r="5" fill="#e11d48" />
+    <circle cx="610" cy="65" r="5" fill="#e11d48" />
+    <!-- Valores PG sempre ACIMA da curva vermelha -->
+    <text x="110" y="202" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">10 (igual)</text>
+    <text x="235" y="191" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">20 (igual)</text>
+    <text x="360" y="171" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">40</text>
+    <text x="485" y="131" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">80</text>
+    <text x="626" y="69" font-size="12.5" font-weight="700" fill="#be123c">PG = 160</text>
+
+    <text x="380" y="274" text-anchor="middle" font-size="11.5" fill="#475569">No Passo 5, a PG já superou o triplo do valor da PA (160 contra 50) partindo do mesmo a₁ = 10.</text>
   </svg>
 </div>
 
@@ -1158,38 +1238,38 @@ Um sistema automático de controle de fluxo em uma linha de produção, registra
 Um software municipal gera ícones de protocolo seguindo exatamente a sequência visual dos quatro primeiros quadros ilustrados abaixo:
 
 <div class="edu-component my-4">
-  <svg viewBox="0 0 680 145" class="w-full h-auto" role="img" aria-label="Quatro quadros em sequência: Q1 seta para cima círculo cheio 1 barra; Q2 seta para direita círculo vazio 2 barras; Q3 seta para baixo círculo cheio 3 barras; Q4 seta para esquerda círculo vazio 4 barras">
-    <rect x="0" y="0" width="680" height="145" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+  <svg viewBox="0 0 720 190" class="w-full h-auto" role="img" aria-label="Quatro quadros em sequência: Q1 seta para cima círculo cheio 1 barra; Q2 seta para direita círculo vazio 2 barras; Q3 seta para baixo círculo cheio 3 barras; Q4 seta para esquerda círculo vazio 4 barras">
+    <rect x="0" y="0" width="720" height="190" rx="10" fill="#ffffff" stroke="#cbd5e1" />
     <!-- Q1 -->
-    <rect x="20" y="15" width="135" height="115" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
-    <text x="87" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1º Quadro</text>
-    <circle cx="87" cy="76" r="16" fill="#1e293b" />
-    <line x1="87" y1="56" x2="87" y2="41" stroke="#4f46e5" stroke-width="3" /><polygon points="87,37 82,45 92,45" fill="#4f46e5" />
-    <line x1="40" y1="114" x2="40" y2="122" stroke="#d97706" stroke-width="3" />
+    <rect x="20" y="15" width="145" height="160" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+    <text x="92" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">1º Quadro</text>
+    <circle cx="92" cy="96" r="16" fill="#1e293b" />
+    <line x1="92" y1="76" x2="92" y2="59" stroke="#4f46e5" stroke-width="3" /><polygon points="92,54 87,62 97,62" fill="#4f46e5" />
+    <line x1="92" y1="150" x2="92" y2="162" stroke="#d97706" stroke-width="3" />
     <!-- Q2 -->
-    <rect x="188" y="15" width="135" height="115" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
-    <text x="255" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">2º Quadro</text>
-    <circle cx="255" cy="76" r="16" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
-    <line x1="275" y1="76" x2="290" y2="76" stroke="#4f46e5" stroke-width="3" /><polygon points="294,76 286,71 286,81" fill="#4f46e5" />
-    <line x1="208" y1="114" x2="208" y2="122" stroke="#d97706" stroke-width="3" />
-    <line x1="217" y1="114" x2="217" y2="122" stroke="#d97706" stroke-width="3" />
+    <rect x="198" y="15" width="145" height="160" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+    <text x="270" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">2º Quadro</text>
+    <circle cx="270" cy="96" r="16" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+    <line x1="290" y1="96" x2="307" y2="96" stroke="#4f46e5" stroke-width="3" /><polygon points="312,96 304,91 304,101" fill="#4f46e5" />
+    <line x1="265" y1="150" x2="265" y2="162" stroke="#d97706" stroke-width="3" />
+    <line x1="275" y1="150" x2="275" y2="162" stroke="#d97706" stroke-width="3" />
     <!-- Q3 -->
-    <rect x="356" y="15" width="135" height="115" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
-    <text x="423" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">3º Quadro</text>
-    <circle cx="423" cy="76" r="16" fill="#1e293b" />
-    <line x1="423" y1="96" x2="423" y2="111" stroke="#4f46e5" stroke-width="3" /><polygon points="423,115 418,107 428,107" fill="#4f46e5" />
-    <line x1="376" y1="114" x2="376" y2="122" stroke="#d97706" stroke-width="3" />
-    <line x1="385" y1="114" x2="385" y2="122" stroke="#d97706" stroke-width="3" />
-    <line x1="394" y1="114" x2="394" y2="122" stroke="#d97706" stroke-width="3" />
+    <rect x="376" y="15" width="145" height="160" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+    <text x="448" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">3º Quadro</text>
+    <circle cx="448" cy="96" r="16" fill="#1e293b" />
+    <line x1="448" y1="116" x2="448" y2="133" stroke="#4f46e5" stroke-width="3" /><polygon points="448,138 443,130 453,130" fill="#4f46e5" />
+    <line x1="438" y1="150" x2="438" y2="162" stroke="#d97706" stroke-width="3" />
+    <line x1="448" y1="150" x2="448" y2="162" stroke="#d97706" stroke-width="3" />
+    <line x1="458" y1="150" x2="458" y2="162" stroke="#d97706" stroke-width="3" />
     <!-- Q4 -->
-    <rect x="524" y="15" width="135" height="115" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
-    <text x="591" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">4º Quadro</text>
-    <circle cx="591" cy="76" r="16" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
-    <line x1="571" y1="76" x2="556" y2="76" stroke="#4f46e5" stroke-width="3" /><polygon points="552,76 560,71 560,81" fill="#4f46e5" />
-    <line x1="544" y1="114" x2="544" y2="122" stroke="#d97706" stroke-width="3" />
-    <line x1="553" y1="114" x2="553" y2="122" stroke="#d97706" stroke-width="3" />
-    <line x1="562" y1="114" x2="562" y2="122" stroke="#d97706" stroke-width="3" />
-    <line x1="571" y1="114" x2="571" y2="122" stroke="#d97706" stroke-width="3" />
+    <rect x="554" y="15" width="145" height="160" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+    <text x="626" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">4º Quadro</text>
+    <circle cx="626" cy="96" r="16" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+    <line x1="606" y1="96" x2="589" y2="96" stroke="#4f46e5" stroke-width="3" /><polygon points="584,96 592,91 592,101" fill="#4f46e5" />
+    <line x1="611" y1="150" x2="611" y2="162" stroke="#d97706" stroke-width="3" />
+    <line x1="621" y1="150" x2="621" y2="162" stroke="#d97706" stroke-width="3" />
+    <line x1="631" y1="150" x2="631" y2="162" stroke="#d97706" stroke-width="3" />
+    <line x1="641" y1="150" x2="641" y2="162" stroke="#d97706" stroke-width="3" />
   </svg>
 </div>
 
@@ -1249,10 +1329,10 @@ A sequência CORRETA, de cima para baixo, é:
 <details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
 
 **Gabarito Oficial: B**
-- **(B) CORRETA (V, V, V, F):** Rebobinando do fim ($R\$\; 50{,}00$):
-  - **Item 1 (V):** Na 3ª parada gastou metade $\rightarrow$ antes da farmácia tinha $50 \times 2 = \mathbf{R\$\; 100{,}00}$.
-  - **Item 2 (V):** Antes da 2ª parada (R$ 20,00): $100 + 20 = R\$\; 120{,}00$. Como havia gastado $\frac{1}{3}$ na 1ª parada, os R$ 120,00 equivalem aos $\frac{2}{3}$ restantes.
-  - **Item 3 (V):** Se $\frac{2}{3} = 120$, então $\frac{1}{3} = 60$ e o total inicial ($\frac{3}{3}$) é $3 \times 60 = \mathbf{R\$\; 180{,}00}$.
+- **(B) CORRETA (V, V, V, F):** Rebobinando do fim (R$ 50,00):
+  - **Item 1 (V):** Na 3ª parada gastou metade $\rightarrow$ antes da farmácia tinha $50 \times 2 = \mathbf{100}$ (**R$ 100,00**).
+  - **Item 2 (V):** Antes da 2ª parada (R$ 20,00): $100 + 20 = 120$ (R$ 120,00). Como havia gastado $\frac{1}{3}$ na 1ª parada, os R$ 120,00 equivalem aos $\frac{2}{3}$ restantes.
+  - **Item 3 (V):** Se $\frac{2}{3} = 120$, então $\frac{1}{3} = 60$ e o total inicial ($\frac{3}{3}$) é $3 \times 60 = \mathbf{180}$ (**R$ 180,00**).
   - **Item 4 (F):** O gasto da 1ª parada ($\frac{1}{3}$ de R$ 180,00) foi de **R$ 60,00**, e não R$ 90,00.
 - **(A), (C) e (D) ERRADAS:** Apresentam erro na avaliação do complemento $\frac{2}{3}$ ou no valor gasto na 1ª etapa.
 </details>
