@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   convertLegacyQuizToDocState,
   hydrateChecklistWithLegacyQuizzes,
+  mergeChecklistForPush,
   mergeCloudAndLocalChecklist,
+  mergeSimuladoState,
 } from "../legacyQuizBridge";
 import type { ChecklistState } from "@/types";
 
@@ -277,5 +279,165 @@ describe("legacyQuizBridge", () => {
         f2: true,
       },
     });
+  });
+
+  it("mergeSimuladoState preserva correctedMaterias true e resolve conflitos de resposta por updatedAt", () => {
+    const staleDevice = {
+      answers: { pt_q01: "A", matematica_q1: "B" },
+      eliminated: {},
+      corrected: false,
+      correctedMaterias: {},
+      elapsedSeconds: 300,
+      updatedAt: 1000,
+    };
+    const newerDevice = {
+      answers: { pt_q01: "C", matematica_q1: "D" },
+      eliminated: {},
+      corrected: false,
+      correctedMaterias: { portugues: true },
+      subjectCorrectedAt: { portugues: 2000 },
+      elapsedSeconds: 450,
+      updatedAt: 2000,
+    };
+
+    const merged = mergeSimuladoState(staleDevice, newerDevice);
+    expect(merged?.answers).toEqual({ pt_q01: "C", matematica_q1: "D" });
+    expect(merged?.correctedMaterias).toEqual({ portugues: true });
+    expect(merged?.elapsedSeconds).toBe(450);
+
+    // Mesmo quando quem tem correctedMaterias está com menos respostas, true jamais é apagado por false
+    const withFalseFlag = {
+      answers: { pt_q01: "A", matematica_q1: "B", matematica_q2: "C", matematica_q3: "D" },
+      eliminated: {},
+      corrected: false,
+      correctedMaterias: { portugues: false },
+      elapsedSeconds: 100,
+      updatedAt: 2500,
+    };
+    const mergedPreservingTrue = mergeSimuladoState(withFalseFlag, newerDevice);
+    expect(mergedPreservingTrue?.correctedMaterias).toEqual({ portugues: true });
+  });
+
+  it("mergeSimuladoState respeita resetAt contra abas antigas mas preserva edições mais novas", () => {
+    const preResetStale = {
+      answers: { pt_q01: "A", pt_q02: "B", pt_q03: "C" },
+      eliminated: { pt_q01_D: true },
+      corrected: true,
+      correctedMaterias: { portugues: true },
+      elapsedSeconds: 900,
+      updatedAt: 1000,
+    };
+    const resetDone = {
+      answers: {},
+      eliminated: {},
+      corrected: false,
+      correctedMaterias: {},
+      elapsedSeconds: 0,
+      updatedAt: 2000,
+      resetAt: 2000,
+    };
+
+    const afterReset = mergeSimuladoState(preResetStale, resetDone);
+    expect(afterReset?.answers).toEqual({});
+    expect(afterReset?.corrected).toBe(false);
+    expect(afterReset?.elapsedSeconds).toBe(0);
+
+    // Após o reset, usuário responde uma nova questão em T=3000; aba pré-reset (T=1000) não restaura dados antigos
+    const postResetWork = {
+      answers: { pt_q01: "D" },
+      eliminated: {},
+      corrected: false,
+      correctedMaterias: {},
+      elapsedSeconds: 20,
+      updatedAt: 3000,
+      resetAt: 2000,
+    };
+    const mergedPost = mergeSimuladoState(preResetStale, postResetWork);
+    expect(mergedPost?.answers).toEqual({ pt_q01: "D" });
+    expect(mergedPost?.elapsedSeconds).toBe(20);
+  });
+
+  it("mergeSimuladoState respeita subjectResets e permite re-correção posterior", () => {
+    const staleBeforeSubjectReset = {
+      answers: { pt_q01: "A", matematica_q1: "B" },
+      eliminated: { pt_q01_C: true },
+      corrected: true,
+      correctedMaterias: { portugues: true, matematica: true },
+      elapsedSeconds: 600,
+      updatedAt: 1000,
+    };
+    const subjectReset = {
+      answers: { matematica_q1: "B" },
+      eliminated: {},
+      corrected: false,
+      correctedMaterias: { matematica: true },
+      subjectResets: { portugues: { at: 2000, qids: ["pt_q01", "q1"] } },
+      elapsedSeconds: 610,
+      updatedAt: 2000,
+    };
+
+    const mergedAfterSubjReset = mergeSimuladoState(staleBeforeSubjectReset, subjectReset);
+    expect(mergedAfterSubjReset?.answers).toEqual({ matematica_q1: "B" });
+    expect(mergedAfterSubjReset?.eliminated).toEqual({});
+    expect(mergedAfterSubjReset?.correctedMaterias).toEqual({ matematica: true });
+    expect(mergedAfterSubjReset?.corrected).toBe(false);
+
+    // Depois usuário refaz português e corrige novamente em T=3000
+    const reCorrected = {
+      answers: { pt_q01: "E", matematica_q1: "B" },
+      eliminated: {},
+      corrected: true,
+      correctedMaterias: { portugues: true, matematica: true },
+      subjectResets: { portugues: { at: 2000, qids: ["pt_q01", "q1"] } },
+      subjectCorrectedAt: { portugues: 3000 },
+      elapsedSeconds: 700,
+      updatedAt: 3000,
+    };
+    const mergedAfterReCorr = mergeSimuladoState(staleBeforeSubjectReset, reCorrected);
+    expect(mergedAfterReCorr?.answers).toEqual({ pt_q01: "E", matematica_q1: "B" });
+    expect(mergedAfterReCorr?.correctedMaterias).toEqual({ portugues: true, matematica: true });
+    expect(mergedAfterReCorr?.corrected).toBe(true);
+  });
+
+  it("reconcilia simulado-sem-01-02 com revisao_simulado_v1 e protege blocos remotos em mergeChecklistForPush", () => {
+    const localTab: ChecklistState = {
+      w5_port: false,
+      _simulados: {
+        "simulado-sem-01-02": {
+          answers: { pt_q01: "A" },
+          eliminated: {},
+          corrected: false,
+          correctedMaterias: { portugues: true },
+          elapsedSeconds: 200,
+          updatedAt: 3000,
+        },
+      },
+    };
+    const cloudRow: ChecklistState = {
+      w5_port: true,
+      _simulados: {
+        revisao_simulado_v1: {
+          answers: { q19: "C" },
+          eliminated: {},
+          corrected: false,
+          correctedMaterias: { matematica: true },
+          elapsedSeconds: 350,
+          updatedAt: 2000,
+        },
+      },
+    };
+
+    const merged = mergeChecklistForPush(localTab, cloudRow, {
+      preferLocalTopLevel: false,
+      preferLocalQuizStore: false,
+    });
+
+    expect(merged.w5_port).toBe(true);
+    expect(merged._simulados?.["simulado-sem-01-02"]?.answers).toEqual({ pt_q01: "A", q19: "C" });
+    expect(merged._simulados?.["simulado-sem-01-02"]?.correctedMaterias).toEqual({
+      portugues: true,
+      matematica: true,
+    });
+    expect(merged._simulados?.revisao_simulado_v1?.answers).toEqual({ pt_q01: "A", q19: "C" });
   });
 });

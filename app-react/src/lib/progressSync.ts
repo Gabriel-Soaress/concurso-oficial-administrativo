@@ -1,4 +1,4 @@
-import type { ChecklistState, ExamsDoneState } from "@/types";
+import type { ChecklistState, ExamsDoneState, StudyTimeStats } from "@/types";
 
 export const UPSERT_PROGRESS_SQL = `INSERT INTO concurso_progresso (usuario_id, checklist, provas_feitas, notas_dificuldade, semana_atual, updated_at)
          VALUES ($1, $2::jsonb, $3::jsonb, $4, $5, NOW())
@@ -22,6 +22,17 @@ export const PATCH_PROGRESS_SQL = `INSERT INTO concurso_progresso (usuario_id, c
            provas_feitas = EXCLUDED.provas_feitas,
            notas_dificuldade = EXCLUDED.notas_dificuldade,
            semana_atual = EXCLUDED.semana_atual,
+           updated_at = NOW();`;
+
+/**
+ * Atualiza exclusivamente `checklist._studyTime` sem tocar em `_simulados`,
+ * `_quizStore`, `_axesProgress` ou blocos da trilha. Evita que uma aba obsoleta
+ * em outro aparelho sobrescreva progresso de simulado ao ser fechada.
+ */
+export const PATCH_STUDY_TIME_ONLY_SQL = `INSERT INTO concurso_progresso (usuario_id, checklist, provas_feitas, notas_dificuldade, semana_atual, updated_at)
+         VALUES ($1, jsonb_build_object('_studyTime', $2::jsonb), '{}'::jsonb, '', 1, NOW())
+         ON CONFLICT (usuario_id) DO UPDATE SET
+           checklist = jsonb_set(COALESCE(concurso_progresso.checklist, '{}'::jsonb), '{_studyTime}', $2::jsonb, true),
            updated_at = NOW();`;
 
 /**
@@ -104,6 +115,17 @@ export function buildKeepaliveExitRequestBody(
   });
 
   return { body: compactBody, isCompactPatch: true };
+}
+
+/**
+ * Monta corpo POST com `keepalive: true` para gravar apenas `_studyTime` sem tocar em
+ * `_simulados`, `_quizStore`, `_axesProgress` ou blocos da trilha.
+ */
+export function buildStudyTimeOnlyKeepaliveBody(userId: number, studyTime: StudyTimeStats): string {
+  return JSON.stringify({
+    query: PATCH_STUDY_TIME_ONLY_SQL,
+    params: [userId, JSON.stringify(studyTime)],
+  });
 }
 
 export function isPlainRecordEqual(a: unknown, b: unknown): boolean {

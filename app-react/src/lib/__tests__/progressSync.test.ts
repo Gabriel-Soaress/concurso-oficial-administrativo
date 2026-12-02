@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   MAX_KEEPALIVE_BODY_BYTES,
   PATCH_PROGRESS_SQL,
+  PATCH_STUDY_TIME_ONLY_SQL,
   UPSERT_PROGRESS_SQL,
   buildKeepaliveExitRequestBody,
+  buildStudyTimeOnlyKeepaliveBody,
   extractCompactPatchChecklist,
   isPlainRecordEqual,
 } from "../progressSync";
@@ -130,5 +132,24 @@ describe("progressSync", () => {
 
     expect(isPlainRecordEqual(a, b)).toBe(true);
     expect(isPlainRecordEqual(a, c)).toBe(false);
+  });
+
+  it("buildStudyTimeOnlyKeepaliveBody gera patch isolado apenas em _studyTime sem sobrescrever _simulados", () => {
+    const bodyStr = buildStudyTimeOnlyKeepaliveBody(4, {
+      totalSeconds: 1800,
+      sessionCount: 2,
+      byDay: { "2026-12-02": 1800 },
+      byCategory: { simulado: 1800 },
+      byTarget: { "simulado-sem-01-02": 1800 },
+    });
+
+    const parsed = JSON.parse(bodyStr);
+    expect(parsed.query).toBe(PATCH_STUDY_TIME_ONLY_SQL);
+    expect(parsed.query).toContain("jsonb_set");
+    expect(parsed.query).toContain("'{_studyTime}'");
+    expect(parsed.params[0]).toBe(4);
+    expect(JSON.parse(parsed.params[1]).totalSeconds).toBe(1800);
+    expect(bodyStr).not.toContain("_simulados");
+    expect(bodyStr).not.toContain("_quizStore");
   });
 });

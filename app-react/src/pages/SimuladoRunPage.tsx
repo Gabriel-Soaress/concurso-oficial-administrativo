@@ -6,16 +6,29 @@ import {
   ArrowUp,
   BookOpen,
   CheckCircle2,
+  Cloud,
+  CloudOff,
   ListChecks,
+  Loader2,
+  RefreshCw,
   RotateCcw,
   Scissors,
   XCircle,
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { loadSimuladosRegistry } from "@/services/simuladosLoader";
+import { useAuth } from "@/contexts/AuthContext";
 import { useProgress } from "@/contexts/ProgressContext";
 import { useToast } from "@/contexts/ToastContext";
 import { renderInlineMarkdown, renderRichMarkdown } from "@/lib/markdown";
+import {
+  buildSimuladoQuestionIdMap,
+  countAnsweredForPayload,
+  getMateriaAllQuestionIds,
+  getQuestionCanonicalId,
+  getSimuladoAnswer,
+  isSimuladoOptionEliminated,
+} from "@/lib/simuladoIds";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SimuladoTimer } from "@/components/simulado/SimuladoTimer";
 import { SimuladoResultBox } from "@/components/simulado/SimuladoResultBox";
@@ -23,10 +36,6 @@ import { MarkdownRenderer } from "@/components/lesson/MarkdownRenderer";
 import type { SimuladoQuestion, SimuladoRegistryEntry, SimuladoState, SimuladoTextoBase } from "@/types";
 
 const LETTERS = ["A", "B", "C", "D", "E"];
-
-function getQuestionId(q: SimuladoQuestion, matKey: string, idx: number): string {
-  return q.id || q.qid || `${matKey}_q${idx + 1}`;
-}
 
 function getQuestionNum(q: SimuladoQuestion, idx: number): number {
   return q.num || q.numero || idx + 1;
@@ -51,10 +60,20 @@ function getShortSubjectTitle(key: string, fallback: string): string {
 export function SimuladoRunPage() {
   const { simId = "" } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { getSimuladoState, saveSimuladoState } = useProgress();
+  const { user, openLogin } = useAuth();
+  const {
+    getSimuladoState,
+    saveSimuladoState,
+    refreshFromCloud,
+    retrySync,
+    isSyncing,
+    syncError,
+  } = useProgress();
   const { showToast } = useToast();
 
   const [entry, setEntry] = useState<SimuladoRegistryEntry | null | undefined>(undefined);
+  const [savingAction, setSavingAction] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -67,6 +86,12 @@ export function SimuladoRunPage() {
     };
   }, [simId]);
 
+  useEffect(() => {
+    if (user) {
+      void refreshFromCloud();
+    }
+  }, [simId, user?.id, refreshFromCloud]);
+
   const activeTab = searchParams.get("aba") === "resumo" ? "resumo" : "questoes";
   const activeMat = searchParams.get("mat") || "all";
 
@@ -77,16 +102,31 @@ export function SimuladoRunPage() {
   const state = getSimuladoState(simId);
   const data = useMemo(() => (entry ? entry.getData() : null), [entry]);
   const resumos = useMemo(() => (entry ? entry.getResumos() : null), [entry]);
+  const questionIdMap = useMemo(() => buildSimuladoQuestionIdMap(data), [data]);
 
   const handleSyncSeconds = useCallback(
     (elapsedSeconds: number) => {
       if (!simId) return;
       const latest = getSimuladoState(simId);
       if (latest.elapsedSeconds === elapsedSeconds) return;
-      saveSimuladoState(simId, { ...latest, elapsedSeconds });
+      void saveSimuladoState(simId, { ...latest, elapsedSeconds, updatedAt: Date.now() });
     },
     [simId, getSimuladoState, saveSimuladoState]
   );
+
+  const handleManualRefresh = async () => {
+    if (!user || refreshing) return;
+    setRefreshing(true);
+    try {
+      const ok = await refreshFromCloud();
+      showToast(
+        ok ? "Progresso atualizado da nuvem!" : "Não foi possível atualizar da nuvem.",
+        ok ? "success" : "error"
+      );
+    } finally {
+      setRefreshing(false);
+    }
+  };
 
   if (entry === undefined) {
     return (
@@ -109,74 +149,235 @@ export function SimuladoRunPage() {
     );
   }
 
-  const pickAnswer = (qid: string, matKey: string, letter: string) => {
-    if (isMateriaCorrected(state, matKey)) return;
-    const nextAnswers = { ...state.answers };
-    nextAnswers[qid] = nextAnswers[qid] === letter ? undefined : letter;
-    saveSimuladoState(simId, { ...state, answers: nextAnswers });
+  const resolveIds = (matKey: string, q: SimuladoQuestion, idx: number) => {
+    const mapped = questionIdMap.get(`${matKey}:${idx}`);
+    if (mapped) return mapped;
+    const canonicalId = getQuestionCanonicalId(q, matKey, idx);
+    return { canonicalId, legacyId: canonicalId, globalNum: idx + 1 };
   };
 
-  const toggleEliminate = (qid: string, matKey: string, letter: string) => {
-    if (isMateriaCorrected(state, matKey)) return;
-    const eKey = `${qid}_${letter}`;
-    const nextElim = { ...state.eliminated, [eKey]: !state.eliminated[eKey] };
-    const nextAns = { ...state.answers };
-    if (nextElim[eKey] && nextAns[qid] === letter) {
-      nextAns[qid] = undefined;
+  const pickAnswer = (canonicalId: string, legacyId: string, matKey: string, letter: string) => {
+    const currentState = getSimuladoState(simId);
+    if (isMateriaCorrected(currentState, matKey)) return;
+    const currentAns = getSimuladoAnswer(currentState, canonicalId, legacyId);
+    const nextAnswers: Record<string, string | undefined> = { ...currentState.answers };
+    if (legacyId !== canonicalId) {
+      delete nextAnswers[legacyId];
     }
-    saveSimuladoState(simId, { ...state, eliminated: nextElim, answers: nextAns });
+    if (currentAns === letter) {
+      delete nextAnswers[canonicalId];
+    } else {
+      nextAnswers[canonicalId] = letter;
+    }
+    void saveSimuladoState(simId, {
+      ...currentState,
+      answers: nextAnswers,
+      updatedAt: Date.now(),
+    });
   };
 
-  const correctSubject = (matKey: string) => {
-    const nextCorr = { ...(state.correctedMaterias || {}), [matKey]: true };
-    const allDone = data.materias.every((m) => !!nextCorr[m.key]);
-    saveSimuladoState(simId, { ...state, correctedMaterias: nextCorr, corrected: allDone });
-    confetti({ particleCount: 55, spread: 55, origin: { y: 0.7 } });
-    showToast("Matéria corrigida! Confira os comentários.", "success");
+  const toggleEliminate = (canonicalId: string, legacyId: string, matKey: string, letter: string) => {
+    const currentState = getSimuladoState(simId);
+    if (isMateriaCorrected(currentState, matKey)) return;
+    const wasElim = isSimuladoOptionEliminated(currentState, canonicalId, legacyId, letter);
+    const nextElim: Record<string, boolean> = { ...currentState.eliminated };
+    const canonicalElimKey = `${canonicalId}_${letter}`;
+    if (legacyId !== canonicalId) {
+      delete nextElim[`${legacyId}_${letter}`];
+    }
+    if (wasElim) {
+      delete nextElim[canonicalElimKey];
+    } else {
+      nextElim[canonicalElimKey] = true;
+    }
+    const nextAns: Record<string, string | undefined> = { ...currentState.answers };
+    if (!wasElim && getSimuladoAnswer(currentState, canonicalId, legacyId) === letter) {
+      delete nextAns[canonicalId];
+      if (legacyId !== canonicalId) {
+        delete nextAns[legacyId];
+      }
+    }
+    void saveSimuladoState(simId, {
+      ...currentState,
+      eliminated: nextElim,
+      answers: nextAns,
+      updatedAt: Date.now(),
+    });
   };
 
-  const resetSubject = (matKey: string) => {
+  const correctSubject = async (matKey: string) => {
+    if (savingAction) return;
+    setSavingAction(true);
+    try {
+      const currentState = getSimuladoState(simId);
+      const now = Date.now();
+      const nextCorr = { ...(currentState.correctedMaterias || {}), [matKey]: true };
+      const allDone = data.materias.every((m) => !!nextCorr[m.key]);
+      const nextSubjCorrAt = { ...(currentState.subjectCorrectedAt || {}), [matKey]: now };
+
+      const res = await saveSimuladoState(
+        simId,
+        {
+          ...currentState,
+          correctedMaterias: nextCorr,
+          corrected: allDone,
+          subjectCorrectedAt: nextSubjCorrAt,
+          updatedAt: now,
+        },
+        { syncNow: true }
+      );
+      confetti({ particleCount: 55, spread: 55, origin: { y: 0.7 } });
+      if (res.syncedCloud) {
+        showToast("Matéria corrigida e salva na nuvem!", "success");
+      } else if (res.reason === "unauthenticated") {
+        showToast(
+          "Matéria corrigida localmente. Entre na sua conta para sincronizar entre aparelhos.",
+          "info"
+        );
+      } else {
+        showToast(
+          "Matéria corrigida localmente, mas houve erro ao salvar na nuvem. Tente sincronizar novamente.",
+          "error"
+        );
+      }
+    } finally {
+      setSavingAction(false);
+    }
+  };
+
+  const resetSubject = async (matKey: string) => {
     const mat = data.materias.find((m) => m.key === matKey);
     if (!mat) return;
     if (!window.confirm(`Refazer todas as questões de ${mat.titulo}?`)) return;
-    const nextAns = { ...state.answers };
-    const nextElim = { ...state.eliminated };
-    mat.questoes.forEach((q, idx) => {
-      const qid = getQuestionId(q, mat.key, idx);
-      delete nextAns[qid];
-      LETTERS.forEach((L) => delete nextElim[`${qid}_${L}`]);
-    });
-    const nextCorr = { ...(state.correctedMaterias || {}) };
-    delete nextCorr[matKey];
-    saveSimuladoState(simId, {
-      ...state,
-      answers: nextAns,
-      eliminated: nextElim,
-      corrected: false,
-      correctedMaterias: nextCorr,
-    });
+    if (savingAction) return;
+    setSavingAction(true);
+    try {
+      const currentState = getSimuladoState(simId);
+      const now = Date.now();
+      const matQids = getMateriaAllQuestionIds(data, matKey);
+      const nextAns = { ...currentState.answers };
+      const nextElim = { ...currentState.eliminated };
+      for (const qid of matQids) {
+        delete nextAns[qid];
+        const prefix = `${qid}_`;
+        for (const eKey of Object.keys(nextElim)) {
+          if (eKey.startsWith(prefix)) delete nextElim[eKey];
+        }
+      }
+      const nextCorr = { ...(currentState.correctedMaterias || {}) };
+      delete nextCorr[matKey];
+      const nextSubjResets = {
+        ...(currentState.subjectResets || {}),
+        [matKey]: { at: now, qids: matQids },
+      };
+      const nextSubjCorrAt = { ...(currentState.subjectCorrectedAt || {}) };
+      delete nextSubjCorrAt[matKey];
+
+      const res = await saveSimuladoState(
+        simId,
+        {
+          ...currentState,
+          answers: nextAns,
+          eliminated: nextElim,
+          corrected: false,
+          correctedMaterias: nextCorr,
+          subjectResets: nextSubjResets,
+          subjectCorrectedAt: nextSubjCorrAt,
+          updatedAt: now,
+        },
+        { syncNow: true }
+      );
+      if (res.syncedCloud) {
+        showToast("Matéria reiniciada e sincronizada na nuvem!", "info");
+      } else if (res.reason === "unauthenticated") {
+        showToast("Matéria reiniciada localmente.", "info");
+      } else {
+        showToast(
+          "Matéria reiniciada localmente, mas houve erro ao salvar na nuvem.",
+          "error"
+        );
+      }
+    } finally {
+      setSavingAction(false);
+    }
   };
 
-  const correctAll = () => {
-    const nextCorr: Record<string, boolean> = {};
-    data.materias.forEach((m) => {
-      nextCorr[m.key] = true;
-    });
-    saveSimuladoState(simId, { ...state, corrected: true, correctedMaterias: nextCorr });
-    confetti({ particleCount: 90, spread: 70, origin: { y: 0.65 } });
-    showToast("Simulado inteiro corrigido!", "success");
+  const correctAll = async () => {
+    if (savingAction) return;
+    setSavingAction(true);
+    try {
+      const currentState = getSimuladoState(simId);
+      const now = Date.now();
+      const nextCorr: Record<string, boolean> = {};
+      const nextSubjCorrAt: Record<string, number> = {
+        ...(currentState.subjectCorrectedAt || {}),
+      };
+      data.materias.forEach((m) => {
+        nextCorr[m.key] = true;
+        nextSubjCorrAt[m.key] = now;
+      });
+      const res = await saveSimuladoState(
+        simId,
+        {
+          ...currentState,
+          corrected: true,
+          correctedMaterias: nextCorr,
+          subjectCorrectedAt: nextSubjCorrAt,
+          updatedAt: now,
+        },
+        { syncNow: true }
+      );
+      confetti({ particleCount: 90, spread: 70, origin: { y: 0.65 } });
+      if (res.syncedCloud) {
+        showToast("Simulado inteiro corrigido e salvo na nuvem!", "success");
+      } else if (res.reason === "unauthenticated") {
+        showToast(
+          "Simulado corrigido localmente. Entre na sua conta para sincronizar entre aparelhos.",
+          "info"
+        );
+      } else {
+        showToast(
+          "Simulado corrigido localmente, mas houve erro ao salvar na nuvem. Tente sincronizar novamente.",
+          "error"
+        );
+      }
+    } finally {
+      setSavingAction(false);
+    }
   };
 
-  const resetAll = () => {
+  const resetAll = async () => {
     if (!window.confirm("Zerar todas as respostas e reiniciar o simulado?")) return;
-    saveSimuladoState(simId, {
-      answers: {},
-      eliminated: {},
-      corrected: false,
-      correctedMaterias: {},
-      elapsedSeconds: 0,
-    });
-    showToast("Simulado reiniciado.", "info");
+    if (savingAction) return;
+    setSavingAction(true);
+    try {
+      const now = Date.now();
+      const res = await saveSimuladoState(
+        simId,
+        {
+          answers: {},
+          eliminated: {},
+          corrected: false,
+          correctedMaterias: {},
+          elapsedSeconds: 0,
+          updatedAt: now,
+          resetAt: now,
+        },
+        { syncNow: true }
+      );
+      if (res.syncedCloud) {
+        showToast("Simulado reiniciado e sincronizado na nuvem!", "info");
+      } else if (res.reason === "unauthenticated") {
+        showToast("Simulado reiniciado localmente.", "info");
+      } else {
+        showToast(
+          "Simulado reiniciado localmente, mas houve erro ao salvar na nuvem.",
+          "error"
+        );
+      }
+    } finally {
+      setSavingAction(false);
+    }
   };
 
   const visibleMaterias =
@@ -187,12 +388,7 @@ export function SimuladoRunPage() {
   const activeResume = activeResumeKey && resumos ? resumos[activeResumeKey] : null;
 
   const totalQuestions = data.materias.reduce((acc, m) => acc + m.questoes.length, 0);
-  const answeredTotal = data.materias.reduce(
-    (acc, m) =>
-      acc +
-      m.questoes.filter((q, idx) => Boolean(state.answers[getQuestionId(q, m.key, idx)])).length,
-    0
-  );
+  const answeredTotal = countAnsweredForPayload(state, data);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -210,13 +406,60 @@ export function SimuladoRunPage() {
         </div>
       </div>
 
-      {/* Top Bar com Título e Cronômetro */}
+      {/* Top Bar com Título, Status de Nuvem e Cronômetro */}
       <div className="surface rounded-2xl p-4 sm:p-5 border border-tech flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="min-w-0 space-y-0.5">
+        <div className="min-w-0 space-y-1">
           <h1 className="text-base sm:text-xl font-extrabold text-pri leading-snug">{entry.titulo}</h1>
           <p className="text-xs font-mono text-mut leading-relaxed">{entry.subtitulo}</p>
         </div>
-        <SimuladoTimer initialSeconds={state.elapsedSeconds} onSyncSeconds={handleSyncSeconds} />
+
+        <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+          {!user ? (
+            <button
+              type="button"
+              onClick={openLogin}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 cursor-pointer transition-colors"
+              title="Faça login para salvar seu simulado na nuvem"
+            >
+              <CloudOff className="w-3.5 h-3.5 shrink-0" />
+              <span>Apenas local · Entrar</span>
+            </button>
+          ) : savingAction || isSyncing ? (
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">
+              <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
+              <span>Salvando na nuvem...</span>
+            </span>
+          ) : syncError ? (
+            <button
+              type="button"
+              onClick={() => void retrySync()}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 cursor-pointer transition-colors"
+              title={syncError}
+            >
+              <CloudOff className="w-3.5 h-3.5 shrink-0" />
+              <span>Erro na nuvem · Tentar novamente</span>
+            </button>
+          ) : (
+            <div className="inline-flex items-center gap-1">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                <Cloud className="w-3.5 h-3.5 shrink-0" />
+                <span>Salvo na nuvem</span>
+              </span>
+              <button
+                type="button"
+                disabled={refreshing}
+                onClick={() => void handleManualRefresh()}
+                className="p-1.5 rounded-xl surface text-mut hover:text-indigo-500 border border-tech cursor-pointer disabled:opacity-50"
+                title="Atualizar progresso da nuvem"
+                aria-label="Atualizar progresso da nuvem"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`} />
+              </button>
+            </div>
+          )}
+
+          <SimuladoTimer initialSeconds={state.elapsedSeconds} onSyncSeconds={handleSyncSeconds} />
+        </div>
       </div>
 
       {/* Abas em 2 níveis: Switch Questões/Resumos + Seletor de Resumo por Matéria */}
@@ -383,15 +626,17 @@ export function SimuladoRunPage() {
             <div className="grid grid-cols-2 sm:flex sm:items-center sm:justify-end gap-2 pt-2.5 border-t border-tech">
               <button
                 type="button"
-                onClick={correctAll}
-                className="btn-primary !py-2 !px-3.5 !text-xs justify-center"
+                disabled={savingAction}
+                onClick={() => void correctAll()}
+                className="btn-primary !py-2 !px-3.5 !text-xs justify-center disabled:opacity-60"
               >
                 Corrigir Simulado
               </button>
               <button
                 type="button"
-                onClick={resetAll}
-                className="btn-secondary !py-2 !px-3 !text-xs justify-center"
+                disabled={savingAction}
+                onClick={() => void resetAll()}
+                className="btn-secondary !py-2 !px-3 !text-xs justify-center disabled:opacity-60"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reiniciar</span>
@@ -402,13 +647,15 @@ export function SimuladoRunPage() {
           {/* Seções por Matéria */}
           {visibleMaterias.map((mat) => {
             const isMatCorr = isMateriaCorrected(state, mat.key);
-            const matAnswered = mat.questoes.filter(
-              (q, idx) => Boolean(state.answers[getQuestionId(q, mat.key, idx)])
-            ).length;
+            const matAnswered = mat.questoes.filter((q, idx) => {
+              const { canonicalId, legacyId } = resolveIds(mat.key, q, idx);
+              return Boolean(getSimuladoAnswer(state, canonicalId, legacyId));
+            }).length;
             const matRight = isMatCorr
-              ? mat.questoes.filter(
-                  (q, idx) => state.answers[getQuestionId(q, mat.key, idx)] === q.gabarito
-                ).length
+              ? mat.questoes.filter((q, idx) => {
+                  const { canonicalId, legacyId } = resolveIds(mat.key, q, idx);
+                  return getSimuladoAnswer(state, canonicalId, legacyId) === q.gabarito;
+                }).length
               : 0;
             const matPct =
               mat.questoes.length > 0 ? Math.round((matRight / mat.questoes.length) * 100) : 0;
@@ -445,16 +692,18 @@ export function SimuladoRunPage() {
                     {!isMatCorr ? (
                       <button
                         type="button"
-                        onClick={() => correctSubject(mat.key)}
-                        className="btn-primary !py-1.5 !px-3.5 !text-xs"
+                        disabled={savingAction}
+                        onClick={() => void correctSubject(mat.key)}
+                        className="btn-primary !py-1.5 !px-3.5 !text-xs disabled:opacity-60"
                       >
                         Corrigir {mat.titulo}
                       </button>
                     ) : (
                       <button
                         type="button"
-                        onClick={() => resetSubject(mat.key)}
-                        className="btn-secondary !py-1.5 !px-3 !text-xs"
+                        disabled={savingAction}
+                        onClick={() => void resetSubject(mat.key)}
+                        className="btn-secondary !py-1.5 !px-3 !text-xs disabled:opacity-60"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
                         <span>Refazer Matéria</span>
@@ -464,9 +713,9 @@ export function SimuladoRunPage() {
                 </div>
 
                 {mat.questoes.map((q, idx) => {
-                  const qid = getQuestionId(q, mat.key, idx);
+                  const { canonicalId, legacyId } = resolveIds(mat.key, q, idx);
                   const qNum = getQuestionNum(q, idx);
-                  const mine = state.answers[qid];
+                  const mine = getSimuladoAnswer(state, canonicalId, legacyId);
                   const isRight = isMatCorr && mine === q.gabarito;
                   const optKeys = LETTERS.filter(
                     (L) => q.alternativas?.[L] != null && String(q.alternativas[L]).trim() !== ""
@@ -482,7 +731,7 @@ export function SimuladoRunPage() {
                   }
 
                   return (
-                    <div key={qid} className="space-y-4">
+                    <div key={canonicalId} className="space-y-4">
                       {shouldRenderTextCard && linkedText && (
                         <article
                           id={`sim-txt-${linkedText.id}`}
@@ -584,7 +833,7 @@ export function SimuladoRunPage() {
                           <div
                             className="p-4 rounded-xl surface-muted border border-tech text-xs sm:text-sm leading-relaxed text-sec space-y-2 mc-question-scope"
                             dangerouslySetInnerHTML={{
-                              __html: renderRichMarkdown(q.textoApoio, `${qid}_apoio`),
+                              __html: renderRichMarkdown(q.textoApoio, `${canonicalId}_apoio`),
                             }}
                           />
                         )}
@@ -592,14 +841,14 @@ export function SimuladoRunPage() {
                         <div
                           className="text-sm sm:text-[15px] leading-relaxed text-pri space-y-2 mc-question-scope"
                           dangerouslySetInnerHTML={{
-                            __html: renderRichMarkdown(q.enunciado, `${qid}_enunc`),
+                            __html: renderRichMarkdown(q.enunciado, `${canonicalId}_enunc`),
                           }}
                         />
 
                         <div className="space-y-2 mc-question-scope">
                           {optKeys.map((L) => {
                             const isSelected = mine === L;
-                            const isElim = !!state.eliminated[`${qid}_${L}`];
+                            const isElim = isSimuladoOptionEliminated(state, canonicalId, legacyId, L);
                             const isCorrectOpt = isMatCorr && L === q.gabarito;
                             const isWrongSel = isMatCorr && isSelected && L !== q.gabarito;
 
@@ -615,7 +864,7 @@ export function SimuladoRunPage() {
                                 <button
                                   type="button"
                                   disabled={isMatCorr}
-                                  onClick={() => pickAnswer(qid, mat.key, L)}
+                                  onClick={() => pickAnswer(canonicalId, legacyId, mat.key, L)}
                                   className={`flex-1 text-left flex items-start gap-3 p-3 rounded-xl border transition-all cursor-pointer disabled:cursor-default ${cls}`}
                                 >
                                   <span
@@ -640,7 +889,7 @@ export function SimuladoRunPage() {
                                         : "text-pri"
                                     }`}
                                     dangerouslySetInnerHTML={{
-                                      __html: renderInlineMarkdown(q.alternativas[L], `${qid}_opt_${L}`),
+                                      __html: renderInlineMarkdown(q.alternativas[L], `${canonicalId}_opt_${L}`),
                                     }}
                                   />
                                   {isElimActive && (
@@ -653,7 +902,7 @@ export function SimuladoRunPage() {
                                 {!isMatCorr && (
                                   <button
                                     type="button"
-                                    onClick={() => toggleEliminate(qid, mat.key, L)}
+                                    onClick={() => toggleEliminate(canonicalId, legacyId, mat.key, L)}
                                     aria-pressed={isElim}
                                     className={`px-2.5 rounded-xl border transition-colors cursor-pointer ${
                                       isElim
@@ -678,7 +927,7 @@ export function SimuladoRunPage() {
                             <div
                               className="text-xs sm:text-sm leading-relaxed text-pri space-y-2"
                               dangerouslySetInnerHTML={{
-                                __html: renderRichMarkdown(q.comentario, `${qid}_comm`),
+                                __html: renderRichMarkdown(q.comentario, `${canonicalId}_comm`),
                               }}
                             />
                           </div>
@@ -705,8 +954,9 @@ export function SimuladoRunPage() {
                     {!isMatCorr ? (
                       <button
                         type="button"
-                        onClick={() => correctSubject(mat.key)}
-                        className="btn-primary !py-2 !px-4 !text-xs justify-center"
+                        disabled={savingAction}
+                        onClick={() => void correctSubject(mat.key)}
+                        className="btn-primary !py-2 !px-4 !text-xs justify-center disabled:opacity-60"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Corrigir {mat.titulo}</span>
@@ -715,8 +965,9 @@ export function SimuladoRunPage() {
                       <>
                         <button
                           type="button"
-                          onClick={() => resetSubject(mat.key)}
-                          className="btn-secondary !py-2 !px-3.5 !text-xs justify-center"
+                          disabled={savingAction}
+                          onClick={() => void resetSubject(mat.key)}
+                          className="btn-secondary !py-2 !px-3.5 !text-xs justify-center disabled:opacity-60"
                         >
                           <RotateCcw className="w-3.5 h-3.5" />
                           <span>Refazer Matéria</span>

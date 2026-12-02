@@ -1,4 +1,5 @@
 import { Award } from "lucide-react";
+import { buildSimuladoQuestionIdMap, getSimuladoAnswer } from "@/lib/simuladoIds";
 import type { SimuladoPayload, SimuladoState } from "@/types";
 
 interface SimuladoResultBoxProps {
@@ -11,6 +12,7 @@ export function SimuladoResultBox({ data, state }: SimuladoResultBoxProps) {
     state.corrected || Object.values(state.correctedMaterias || {}).some(Boolean);
   if (!anyCorrected) return null;
 
+  const idMap = buildSimuladoQuestionIdMap(data);
   let totalRight = 0;
   let totalCorrectedQ = 0;
 
@@ -21,8 +23,11 @@ export function SimuladoResultBox({ data, state }: SimuladoResultBoxProps) {
     let right = 0;
     if (isCorr) {
       m.questoes.forEach((q, idx) => {
-        const qid = q.id || q.qid || `${m.key}_q${idx + 1}`;
-        if (state.answers[qid] === q.gabarito) right++;
+        const ids = idMap.get(`${m.key}:${idx}`);
+        const ans = ids
+          ? getSimuladoAnswer(state, ids.canonicalId, ids.legacyId)
+          : getSimuladoAnswer(state, q.id || q.qid || `${m.key}_q${idx + 1}`);
+        if (ans === q.gabarito) right++;
       });
       totalRight += right;
       totalCorrectedQ += total;
@@ -58,7 +63,11 @@ export function SimuladoResultBox({ data, state }: SimuladoResultBoxProps) {
                 : "bg-rose-500/15 text-rose-600 dark:text-rose-400"
           }`}
         >
-          {overallPct >= 80 ? "Excelente nível de prova!" : overallPct >= 60 ? "Bom progresso — revise os erros" : "Reforçar a base dos erros"}
+          {overallPct >= 80
+            ? "Excelente nível de prova!"
+            : overallPct >= 60
+              ? "Bom progresso — revise os erros"
+              : "Reforçar a base dos erros"}
         </span>
       </div>
 

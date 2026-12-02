@@ -20,10 +20,17 @@ import type {
 import { storage } from "@/services/storage";
 import { dbQuery } from "@/services/db";
 import { API_ENDPOINT } from "@/config/constants";
-import { hydrateChecklistWithLegacyQuizzes, mergeCloudAndLocalChecklist } from "@/lib/legacyQuizBridge";
+import {
+  hydrateChecklistWithLegacyQuizzes,
+  mergeChecklistForPush,
+  mergeCloudAndLocalChecklist,
+  mergeSimuladoState,
+  sanitizeSimuladoState,
+} from "@/lib/legacyQuizBridge";
 import {
   UPSERT_PROGRESS_SQL,
   buildKeepaliveExitRequestBody,
+  buildStudyTimeOnlyKeepaliveBody,
   isPlainRecordEqual,
   type ProgressSnapshot,
 } from "@/lib/progressSync";
@@ -34,6 +41,16 @@ import { WEEKS_DATA } from "@/data/weeks";
 
 interface RecordStudyTimeOptions {
   flushKeepalive?: boolean;
+}
+
+export interface SaveSimuladoOptions {
+  syncNow?: boolean;
+}
+
+export interface SaveSimuladoResult {
+  savedLocal: boolean;
+  syncedCloud: boolean;
+  reason?: "ok" | "unauthenticated" | "error";
 }
 
 interface ProgressContextValue {
@@ -51,6 +68,7 @@ interface ProgressContextValue {
   completedExamsCount: number;
   clearSyncError: () => void;
   retrySync: () => Promise<void>;
+  refreshFromCloud: () => Promise<boolean>;
   toggleBlock: (blockId: string) => void;
   setBlockDone: (blockId: string, done: boolean) => void;
   toggleWeekCollapse: (weekNum: number) => void;
@@ -65,7 +83,11 @@ interface ProgressContextValue {
   markAxisCompleted: (docId: string, axisId: string, nextStep?: string) => void;
   setLastAxisStep: (docId: string, step: string) => void;
   getSimuladoState: (simId: string) => SimuladoState;
-  saveSimuladoState: (simId: string, next: SimuladoState) => void;
+  saveSimuladoState: (
+    simId: string,
+    next: SimuladoState,
+    options?: SaveSimuladoOptions
+  ) => Promise<SaveSimuladoResult>;
   recordStudyTime: (
     deltaSeconds: number,
     kind: StudyActivityKind,
@@ -84,7 +106,8 @@ interface CloudProgressRow {
   semana_atual: number | null;
 }
 
-const VISIBILITY_PULL_STALE_MS = 30_000;
+const VISIBILITY_PULL_STALE_MS = 5_000;
+const STALE_PUSH_MERGE_MS = 15_000;
 
 function normalizeActiveMonth(value: unknown): 1 | 2 | 3 | null {
   const n = Number(value);
@@ -127,12 +150,26 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const syncErrorRef = useRef<string | null>(null);
   syncErrorRef.current = syncError;
 
+  const activeUserIdRef = useRef<number | null>(user?.id ?? null);
+  activeUserIdRef.current = user?.id ?? null;
+  const prevUserIdRef = useRef<number | null>(user?.id ?? null);
+
   const hydratedUserIdRef = useRef<number | null>(null);
   const pullInFlightUserRef = useRef<number | null>(null);
+  const pullInFlightPromiseRef = useRef<Promise<boolean> | null>(null);
   const lastPullAtRef = useRef<number>(0);
   const pushInFlightRef = useRef(false);
+  const pushInFlightPromiseRef = useRef<Promise<boolean> | null>(null);
+  const pendingForceRemoteMergeRef = useRef(false);
   const mutationVersionRef = useRef(0);
   const exitFlushedVersionRef = useRef(-1);
+
+  const hasNonStudyTimePendingRef = useRef(false);
+  const hasTopLevelPendingRef = useRef(false);
+  const hasQuizStorePendingRef = useRef(false);
+  const hasExamsPendingRef = useRef(false);
+  const hasDifficultyNotesPendingRef = useRef(false);
+  const hasCurrentWeekPendingRef = useRef(false);
 
   const latestRef = useRef<ProgressSnapshot>({
     checklist,
@@ -145,44 +182,198 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const hasPendingPushRef = useRef(false);
   const pullSeqRef = useRef(0);
 
-  const pushProgressNow = useCallback(async () => {
-    if (!user || hydratedUserIdRef.current !== user.id) return;
+  const clearPendingDirtyFlags = useCallback(() => {
+    hasPendingPushRef.current = false;
+    hasNonStudyTimePendingRef.current = false;
+    hasTopLevelPendingRef.current = false;
+    hasQuizStorePendingRef.current = false;
+    hasExamsPendingRef.current = false;
+    hasDifficultyNotesPendingRef.current = false;
+    hasCurrentWeekPendingRef.current = false;
+  }, []);
+
+  const resetInMemoryProgressState = useCallback(() => {
     if (pushTimerRef.current) {
       window.clearTimeout(pushTimerRef.current);
       pushTimerRef.current = null;
     }
-    if (pushInFlightRef.current) {
-      hasPendingPushRef.current = true;
-      return;
-    }
+    const emptySnapshot: ProgressSnapshot = {
+      checklist: {},
+      examsDone: {},
+      difficultyNotes: "",
+      currentWeek: 1,
+    };
+    mutationVersionRef.current++;
+    exitFlushedVersionRef.current = -1;
+    latestRef.current = emptySnapshot;
+    setChecklist({});
+    setExamsDone({});
+    setCollapsedWeeks({});
+    setActiveMonthState(1);
+    setDifficultyNotesState("");
+    setCurrentWeekState(1);
+    setSyncError(null);
+    pendingForceRemoteMergeRef.current = false;
+    lastPullAtRef.current = 0;
+    clearPendingDirtyFlags();
+  }, [clearPendingDirtyFlags]);
 
-    pushInFlightRef.current = true;
-    setIsSyncing(true);
-    try {
-      while (user && hydratedUserIdRef.current === user.id) {
-        const targetVersion = mutationVersionRef.current;
-        const snap = { ...latestRef.current };
-        await dbQuery(UPSERT_PROGRESS_SQL, [
-          user.id,
-          JSON.stringify(snap.checklist),
-          JSON.stringify(snap.examsDone),
-          snap.difficultyNotes.trim(),
-          snap.currentWeek,
-        ]);
-        setSyncError(null);
-        if (mutationVersionRef.current === targetVersion) {
-          hasPendingPushRef.current = false;
-          break;
+  const pushProgressNow = useCallback(
+    async (options?: { forceRemoteMerge?: boolean }): Promise<boolean> => {
+      if (!user) return false;
+      const targetUserId = user.id;
+
+      if (!options?.forceRemoteMerge && hydratedUserIdRef.current !== targetUserId) {
+        return false;
+      }
+
+      if (pushTimerRef.current) {
+        window.clearTimeout(pushTimerRef.current);
+        pushTimerRef.current = null;
+      }
+
+      if (pushInFlightPromiseRef.current) {
+        hasPendingPushRef.current = true;
+        if (options?.forceRemoteMerge) {
+          pendingForceRemoteMergeRef.current = true;
+        }
+        const prevOk = await pushInFlightPromiseRef.current;
+        if (activeUserIdRef.current !== targetUserId) return false;
+        if (!hasPendingPushRef.current && !pendingForceRemoteMergeRef.current) {
+          return prevOk;
+        }
+        if (pushInFlightPromiseRef.current) {
+          return pushInFlightPromiseRef.current;
         }
       }
-    } catch {
-      hasPendingPushRef.current = true;
-      setSyncError("Sem conexão com o servidor. Suas alterações foram salvas localmente.");
-    } finally {
-      pushInFlightRef.current = false;
-      setIsSyncing(false);
-    }
-  }, [user]);
+
+      const run = (async (): Promise<boolean> => {
+        pushInFlightRef.current = true;
+        setIsSyncing(true);
+        try {
+          while (activeUserIdRef.current === targetUserId) {
+            const targetVersion = mutationVersionRef.current;
+            const shouldMergeRemote = Boolean(
+              options?.forceRemoteMerge ||
+                pendingForceRemoteMergeRef.current ||
+                hydratedUserIdRef.current !== targetUserId ||
+                Date.now() - lastPullAtRef.current > STALE_PUSH_MERGE_MS
+            );
+
+            if (shouldMergeRemote) {
+              pendingForceRemoteMergeRef.current = false;
+              const res = await dbQuery<CloudProgressRow>(
+                "SELECT checklist, provas_feitas, notas_dificuldade, semana_atual FROM concurso_progresso WHERE usuario_id = $1;",
+                [targetUserId]
+              );
+              if (activeUserIdRef.current !== targetUserId) return false;
+
+              const localIndividualSims = storage.getAllSimuladoStates();
+              const localChecklistBase =
+                Object.keys(localIndividualSims).length > 0
+                  ? mergeChecklistForPush(
+                      { _simulados: localIndividualSims },
+                      latestRef.current.checklist,
+                      { preferLocalTopLevel: true, preferLocalQuizStore: true }
+                    )
+                  : latestRef.current.checklist;
+
+              if (res.rows && res.rows.length > 0) {
+                const row = res.rows[0];
+                const dbChecklist: ChecklistState =
+                  typeof row.checklist === "string"
+                    ? JSON.parse(row.checklist)
+                    : row.checklist || {};
+                const dbProvas: ExamsDoneState =
+                  typeof row.provas_feitas === "string"
+                    ? JSON.parse(row.provas_feitas)
+                    : row.provas_feitas || {};
+
+                const mergedChecklist = mergeChecklistForPush(localChecklistBase, dbChecklist, {
+                  preferLocalTopLevel: hasTopLevelPendingRef.current,
+                  preferLocalQuizStore: hasQuizStorePendingRef.current,
+                });
+                const mergedExams: ExamsDoneState = hasExamsPendingRef.current
+                  ? { ...dbProvas, ...latestRef.current.examsDone }
+                  : { ...latestRef.current.examsDone, ...dbProvas };
+
+                const nextNotes = hasDifficultyNotesPendingRef.current
+                  ? latestRef.current.difficultyNotes
+                  : (row.notas_dificuldade ?? latestRef.current.difficultyNotes ?? "");
+                const nextWeek = hasCurrentWeekPendingRef.current
+                  ? latestRef.current.currentWeek
+                  : typeof row.semana_atual === "number" &&
+                      row.semana_atual >= 1 &&
+                      row.semana_atual <= 12
+                    ? row.semana_atual
+                    : latestRef.current.currentWeek;
+
+                latestRef.current.checklist = mergedChecklist;
+                latestRef.current.examsDone = mergedExams;
+                latestRef.current.difficultyNotes = nextNotes;
+                latestRef.current.currentWeek = nextWeek;
+
+                setChecklist(mergedChecklist);
+                setExamsDone(mergedExams);
+                setDifficultyNotesState(nextNotes);
+                setCurrentWeekState(nextWeek);
+                storage.setChecklist(mergedChecklist);
+                storage.setExamsDone(mergedExams);
+
+                if (mergedChecklist._simulados && typeof mergedChecklist._simulados === "object") {
+                  for (const [simKey, simState] of Object.entries(mergedChecklist._simulados)) {
+                    if (simState) storage.setSimuladoState(simKey, simState);
+                  }
+                }
+              } else if (localChecklistBase !== latestRef.current.checklist) {
+                latestRef.current.checklist = localChecklistBase;
+                setChecklist(localChecklistBase);
+                storage.setChecklist(localChecklistBase);
+              }
+
+              hydratedUserIdRef.current = targetUserId;
+              lastPullAtRef.current = Date.now();
+            }
+
+            const snap = { ...latestRef.current };
+            await dbQuery(UPSERT_PROGRESS_SQL, [
+              targetUserId,
+              JSON.stringify(snap.checklist),
+              JSON.stringify(snap.examsDone),
+              snap.difficultyNotes.trim(),
+              snap.currentWeek,
+            ]);
+            if (activeUserIdRef.current !== targetUserId) return false;
+
+            lastPullAtRef.current = Date.now();
+            setSyncError(null);
+            if (
+              mutationVersionRef.current === targetVersion &&
+              !pendingForceRemoteMergeRef.current
+            ) {
+              clearPendingDirtyFlags();
+              return true;
+            }
+          }
+          return false;
+        } catch {
+          if (activeUserIdRef.current === targetUserId) {
+            hasPendingPushRef.current = true;
+            setSyncError("Sem conexão com o servidor. Suas alterações foram salvas localmente.");
+          }
+          return false;
+        } finally {
+          pushInFlightPromiseRef.current = null;
+          pushInFlightRef.current = false;
+          setIsSyncing(false);
+        }
+      })();
+
+      pushInFlightPromiseRef.current = run;
+      return run;
+    },
+    [user, clearPendingDirtyFlags]
+  );
 
   const flushExitKeepalive = useCallback(() => {
     if (!user || hydratedUserIdRef.current !== user.id) return;
@@ -195,7 +386,15 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       pushTimerRef.current = null;
     }
 
-    const { body } = buildKeepaliveExitRequestBody(user.id, latestRef.current);
+    let body: string | null = null;
+    if (!hasNonStudyTimePendingRef.current) {
+      const studyTime = latestRef.current.checklist._studyTime;
+      if (!studyTime) return;
+      body = buildStudyTimeOnlyKeepaliveBody(user.id, studyTime);
+    } else {
+      body = buildKeepaliveExitRequestBody(user.id, latestRef.current).body;
+    }
+
     void fetch(API_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -206,107 +405,137 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     });
   }, [user]);
 
-  const pullAndSync = useCallback(async () => {
-    if (!user) return;
-    if (pullInFlightUserRef.current === user.id) return;
+  const pullAndSync = useCallback(async (): Promise<boolean> => {
+    if (!user) return false;
+    const targetUserId = user.id;
+
+    if (pullInFlightUserRef.current === targetUserId && pullInFlightPromiseRef.current) {
+      return pullInFlightPromiseRef.current;
+    }
 
     const reqId = ++pullSeqRef.current;
-    pullInFlightUserRef.current = user.id;
-    setIsSyncing(true);
-    try {
-      const res = await dbQuery<CloudProgressRow>(
-        "SELECT checklist, provas_feitas, notas_dificuldade, semana_atual FROM concurso_progresso WHERE usuario_id = $1;",
-        [user.id]
-      );
-      if (pullSeqRef.current !== reqId) return;
-      setSyncError(null);
+    pullInFlightUserRef.current = targetUserId;
 
-      // Garante que alterações locais recentes e chaves individuais de simulado entrem na mescla
-      const localBase = latestRef.current.checklist;
-      const localIndividualSims = storage.getAllSimuladoStates();
-      const hydratedLocal =
-        Object.keys(localIndividualSims).length > 0
-          ? mergeCloudAndLocalChecklist({ _simulados: localIndividualSims }, localBase)
-          : localBase;
+    const run = (async (): Promise<boolean> => {
+      if (pushInFlightPromiseRef.current) {
+        await pushInFlightPromiseRef.current.catch(() => false);
+      }
+      if (pullSeqRef.current !== reqId || activeUserIdRef.current !== targetUserId) {
+        return false;
+      }
 
-      let hasLocalDiff = false;
-
-      if (res.rows && res.rows.length > 0) {
-        const row = res.rows[0];
-        const dbChecklist: ChecklistState =
-          typeof row.checklist === "string" ? JSON.parse(row.checklist) : row.checklist || {};
-        const dbProvas: ExamsDoneState =
-          typeof row.provas_feitas === "string"
-            ? JSON.parse(row.provas_feitas)
-            : row.provas_feitas || {};
-
-        const mergedChecklist = mergeCloudAndLocalChecklist(hydratedLocal, dbChecklist);
-        const mergedExams: ExamsDoneState = { ...latestRef.current.examsDone, ...dbProvas };
-
-        hasLocalDiff =
-          !isPlainRecordEqual(mergedChecklist, dbChecklist) ||
-          !isPlainRecordEqual(mergedExams, dbProvas);
-
-        latestRef.current.checklist = mergedChecklist;
-        latestRef.current.examsDone = mergedExams;
-        setChecklist(mergedChecklist);
-        setExamsDone(mergedExams);
-        storage.setChecklist(mergedChecklist);
-        storage.setExamsDone(mergedExams);
-
-        if (mergedChecklist._collapsedWeeks && typeof mergedChecklist._collapsedWeeks === "object") {
-          setCollapsedWeeks(mergedChecklist._collapsedWeeks);
-          storage.setCollapsedWeeks(mergedChecklist._collapsedWeeks);
+      setIsSyncing(true);
+      try {
+        const res = await dbQuery<CloudProgressRow>(
+          "SELECT checklist, provas_feitas, notas_dificuldade, semana_atual FROM concurso_progresso WHERE usuario_id = $1;",
+          [targetUserId]
+        );
+        if (pullSeqRef.current !== reqId || activeUserIdRef.current !== targetUserId) {
+          return false;
         }
+        setSyncError(null);
 
-        const cloudMonth = normalizeActiveMonth(mergedChecklist._activeMonth);
-        if (cloudMonth) {
-          setActiveMonthState(cloudMonth);
-          storage.setActiveMonth(cloudMonth);
-        }
+        const localBase = latestRef.current.checklist;
+        const localIndividualSims = storage.getAllSimuladoStates();
+        const hydratedLocal =
+          Object.keys(localIndividualSims).length > 0
+            ? mergeCloudAndLocalChecklist({ _simulados: localIndividualSims }, localBase)
+            : localBase;
 
-        if (mergedChecklist._theme === "dark" || mergedChecklist._theme === "light") {
-          setThemeRef.current(mergedChecklist._theme);
-        }
+        let hasLocalDiff = false;
 
-        if (mergedChecklist._simulados && typeof mergedChecklist._simulados === "object") {
-          for (const [simKey, simState] of Object.entries(mergedChecklist._simulados)) {
-            if (simState) storage.setSimuladoState(simKey, simState);
+        if (res.rows && res.rows.length > 0) {
+          const row = res.rows[0];
+          const dbChecklist: ChecklistState =
+            typeof row.checklist === "string" ? JSON.parse(row.checklist) : row.checklist || {};
+          const dbProvas: ExamsDoneState =
+            typeof row.provas_feitas === "string"
+              ? JSON.parse(row.provas_feitas)
+              : row.provas_feitas || {};
+
+          const mergedChecklist = mergeChecklistForPush(hydratedLocal, dbChecklist, {
+            preferLocalTopLevel: hasTopLevelPendingRef.current,
+            preferLocalQuizStore: hasQuizStorePendingRef.current,
+          });
+          const mergedExams: ExamsDoneState = hasExamsPendingRef.current
+            ? { ...dbProvas, ...latestRef.current.examsDone }
+            : { ...latestRef.current.examsDone, ...dbProvas };
+
+          hasLocalDiff =
+            !isPlainRecordEqual(mergedChecklist, dbChecklist) ||
+            !isPlainRecordEqual(mergedExams, dbProvas);
+
+          latestRef.current.checklist = mergedChecklist;
+          latestRef.current.examsDone = mergedExams;
+          setChecklist(mergedChecklist);
+          setExamsDone(mergedExams);
+          storage.setChecklist(mergedChecklist);
+          storage.setExamsDone(mergedExams);
+
+          if (mergedChecklist._collapsedWeeks && typeof mergedChecklist._collapsedWeeks === "object") {
+            setCollapsedWeeks(mergedChecklist._collapsedWeeks);
+            storage.setCollapsedWeeks(mergedChecklist._collapsedWeeks);
           }
+
+          const cloudMonth = normalizeActiveMonth(mergedChecklist._activeMonth);
+          if (cloudMonth) {
+            setActiveMonthState(cloudMonth);
+            storage.setActiveMonth(cloudMonth);
+          }
+
+          if (mergedChecklist._theme === "dark" || mergedChecklist._theme === "light") {
+            setThemeRef.current(mergedChecklist._theme);
+          }
+
+          if (mergedChecklist._simulados && typeof mergedChecklist._simulados === "object") {
+            for (const [simKey, simState] of Object.entries(mergedChecklist._simulados)) {
+              if (simState) storage.setSimuladoState(simKey, simState);
+            }
+          }
+
+          if (row.notas_dificuldade != null && !hasDifficultyNotesPendingRef.current) {
+            const nextNotes = row.notas_dificuldade || "";
+            latestRef.current.difficultyNotes = nextNotes;
+            setDifficultyNotesState(nextNotes);
+          }
+          if (
+            typeof row.semana_atual === "number" &&
+            row.semana_atual >= 1 &&
+            row.semana_atual <= 12 &&
+            !hasCurrentWeekPendingRef.current
+          ) {
+            latestRef.current.currentWeek = row.semana_atual;
+            setCurrentWeekState(row.semana_atual);
+          }
+        } else {
+          latestRef.current.checklist = hydratedLocal;
+          setChecklist(hydratedLocal);
+          storage.setChecklist(hydratedLocal);
+          hasLocalDiff = true;
         }
 
-        if (row.notas_dificuldade) {
-          const nextNotes = latestRef.current.difficultyNotes || row.notas_dificuldade || "";
-          latestRef.current.difficultyNotes = nextNotes;
-          setDifficultyNotesState(nextNotes);
+        hydratedUserIdRef.current = targetUserId;
+        lastPullAtRef.current = Date.now();
+        if (hasLocalDiff || hasPendingPushRef.current) {
+          return await pushProgressNow();
         }
-        if (typeof row.semana_atual === "number" && row.semana_atual >= 1 && row.semana_atual <= 12) {
-          latestRef.current.currentWeek = row.semana_atual;
-          setCurrentWeekState(row.semana_atual);
+        return true;
+      } catch {
+        if (pullSeqRef.current === reqId && activeUserIdRef.current === targetUserId) {
+          setSyncError("Não foi possível carregar dados da nuvem. Usando progresso local.");
         }
-      } else {
-        latestRef.current.checklist = hydratedLocal;
-        setChecklist(hydratedLocal);
-        storage.setChecklist(hydratedLocal);
-        hasLocalDiff = true;
+        return false;
+      } finally {
+        if (pullSeqRef.current === reqId) {
+          pullInFlightUserRef.current = null;
+          pullInFlightPromiseRef.current = null;
+          setIsSyncing(false);
+        }
       }
+    })();
 
-      hydratedUserIdRef.current = user.id;
-      lastPullAtRef.current = Date.now();
-      // Envia de volta se houve diferença na mescla OU mutação local durante o pull
-      if (hasLocalDiff || hasPendingPushRef.current) {
-        await pushProgressNow();
-      }
-    } catch {
-      if (pullSeqRef.current === reqId) {
-        setSyncError("Não foi possível carregar dados da nuvem. Usando progresso local.");
-      }
-    } finally {
-      if (pullSeqRef.current === reqId) {
-        pullInFlightUserRef.current = null;
-        setIsSyncing(false);
-      }
-    }
+    pullInFlightPromiseRef.current = run;
+    return run;
   }, [user, pushProgressNow]);
 
   const retrySync = useCallback(async () => {
@@ -314,9 +543,14 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     if (hydratedUserIdRef.current !== user.id) {
       await pullAndSync();
     } else {
-      await pushProgressNow();
+      await pushProgressNow({ forceRemoteMerge: true });
     }
   }, [user, pullAndSync, pushProgressNow]);
+
+  const refreshFromCloud = useCallback(async (): Promise<boolean> => {
+    if (!user) return false;
+    return pullAndSync();
+  }, [user, pullAndSync]);
 
   const scheduleCloudPush = useCallback(
     (immediate = false) => {
@@ -344,41 +578,67 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     [user, pushProgressNow, pullAndSync]
   );
 
-  // Puxar progresso da nuvem ao logar (bloqueando pushes até concluir a hidratação)
+  // Puxar progresso da nuvem ao logar e limpar estado em memória no logout / troca de usuário
   useEffect(() => {
+    const prevUserId = prevUserIdRef.current;
+
     if (!user) {
+      if (prevUserId !== null) {
+        resetInMemoryProgressState();
+      }
+      prevUserIdRef.current = null;
       hydratedUserIdRef.current = null;
       pullInFlightUserRef.current = null;
+      pullInFlightPromiseRef.current = null;
       return;
     }
+
+    if (prevUserId !== null && prevUserId !== user.id) {
+      resetInMemoryProgressState();
+    }
+    prevUserIdRef.current = user.id;
     hydratedUserIdRef.current = null;
     pullInFlightUserRef.current = null;
+    pullInFlightPromiseRef.current = null;
     void pullAndSync();
     return () => {
       pullSeqRef.current++;
       pullInFlightUserRef.current = null;
+      pullInFlightPromiseRef.current = null;
     };
-  }, [user, pullAndSync]);
+  }, [user, pullAndSync, resetInMemoryProgressState]);
 
-  // Descarrega alterações pendentes na nuvem ao fechar/recarregar, trocar aba ou voltar online
+  // Descarrega alterações pendentes e puxa novidades da nuvem ao trocar aba, focar janela ou voltar online
   useEffect(() => {
+    const maybePullOnResume = () => {
+      if (!user) return;
+      exitFlushedVersionRef.current = -1;
+      if (
+        hydratedUserIdRef.current === user.id &&
+        !pushInFlightRef.current &&
+        Date.now() - lastPullAtRef.current > VISIBILITY_PULL_STALE_MS
+      ) {
+        void pullAndSync();
+      }
+    };
+
     const handleVisibilityChange = () => {
       if (!user) return;
       if (document.hidden) {
-        if (hydratedUserIdRef.current === user.id && (hasPendingPushRef.current || pushTimerRef.current)) {
+        if (
+          hydratedUserIdRef.current === user.id &&
+          (hasPendingPushRef.current || pushTimerRef.current)
+        ) {
           void pushProgressNow();
         }
       } else {
-        exitFlushedVersionRef.current = -1;
-        if (
-          hydratedUserIdRef.current === user.id &&
-          !pushInFlightRef.current &&
-          !hasPendingPushRef.current &&
-          Date.now() - lastPullAtRef.current > VISIBILITY_PULL_STALE_MS
-        ) {
-          void pullAndSync();
-        }
+        maybePullOnResume();
       }
+    };
+
+    const handleFocus = () => {
+      if (typeof document !== "undefined" && document.hidden) return;
+      maybePullOnResume();
     };
 
     const handlePageShow = () => {
@@ -393,19 +653,24 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
     window.addEventListener("pagehide", flushExitKeepalive);
     window.addEventListener("pageshow", handlePageShow);
+    window.addEventListener("focus", handleFocus);
     document.addEventListener("visibilitychange", handleVisibilityChange);
     window.addEventListener("online", handleOnline);
 
     return () => {
       window.removeEventListener("pagehide", flushExitKeepalive);
       window.removeEventListener("pageshow", handlePageShow);
+      window.removeEventListener("focus", handleFocus);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("online", handleOnline);
     };
   }, [user, flushExitKeepalive, pushProgressNow, pullAndSync, retrySync]);
 
   const mutateChecklist = useCallback(
-    (updater: (prev: ChecklistState) => ChecklistState, options?: { immediate?: boolean }) => {
+    (
+      updater: (prev: ChecklistState) => ChecklistState,
+      options?: { immediate?: boolean; scope?: "top" | "quiz" | "simulado" | "axis" }
+    ) => {
       const prev = latestRef.current.checklist;
       const next = updater(prev);
       if (next === prev) return;
@@ -413,27 +678,45 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       latestRef.current.checklist = next;
       storage.setChecklist(next);
       setChecklist(next);
+      if (user) {
+        const scope = options?.scope ?? "top";
+        hasNonStudyTimePendingRef.current = true;
+        if (scope === "top") {
+          hasTopLevelPendingRef.current = true;
+        } else if (scope === "quiz") {
+          hasQuizStorePendingRef.current = true;
+        }
+      }
       scheduleCloudPush(Boolean(options?.immediate));
     },
-    [scheduleCloudPush]
+    [user, scheduleCloudPush]
   );
 
-  // Sincronizar tema quando o usuário trocar (somente após estado convergir)
+  // Sincronizar tema quando o usuário trocar (somente após hidratação na conta)
   useEffect(() => {
+    if (!user || hydratedUserIdRef.current !== user.id) return;
     if (latestRef.current.checklist._theme === theme) return;
-    mutateChecklist((prev) => (prev._theme === theme ? prev : { ...prev, _theme: theme }));
-  }, [theme, mutateChecklist]);
+    mutateChecklist((prev) => (prev._theme === theme ? prev : { ...prev, _theme: theme }), {
+      scope: "top",
+    });
+  }, [user, theme, mutateChecklist]);
 
   const toggleBlock = useCallback(
     (blockId: string) => {
-      mutateChecklist((prev) => ({ ...prev, [blockId]: !prev[blockId] }), { immediate: true });
+      mutateChecklist((prev) => ({ ...prev, [blockId]: !prev[blockId] }), {
+        immediate: true,
+        scope: "top",
+      });
     },
     [mutateChecklist]
   );
 
   const setBlockDone = useCallback(
     (blockId: string, done: boolean) => {
-      mutateChecklist((prev) => ({ ...prev, [blockId]: done }), { immediate: true });
+      mutateChecklist((prev) => ({ ...prev, [blockId]: done }), {
+        immediate: true,
+        scope: "top",
+      });
     },
     [mutateChecklist]
   );
@@ -444,7 +727,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       const next = { ...base, [weekNum]: !base[weekNum] };
       storage.setCollapsedWeeks(next);
       setCollapsedWeeks(next);
-      mutateChecklist((c) => ({ ...c, _collapsedWeeks: next }));
+      mutateChecklist((c) => ({ ...c, _collapsedWeeks: next }), { scope: "top" });
     },
     [mutateChecklist]
   );
@@ -458,7 +741,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       });
       storage.setCollapsedWeeks(next);
       setCollapsedWeeks(next);
-      mutateChecklist((c) => ({ ...c, _collapsedWeeks: next }));
+      mutateChecklist((c) => ({ ...c, _collapsedWeeks: next }), { scope: "top" });
     },
     [mutateChecklist]
   );
@@ -467,7 +750,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     (month: 1 | 2 | 3) => {
       storage.setActiveMonth(month);
       setActiveMonthState(month);
-      mutateChecklist((c) => (c._activeMonth === month ? c : { ...c, _activeMonth: month }));
+      mutateChecklist((c) => (c._activeMonth === month ? c : { ...c, _activeMonth: month }), {
+        scope: "top",
+      });
     },
     [mutateChecklist]
   );
@@ -480,9 +765,13 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       latestRef.current.examsDone = next;
       storage.setExamsDone(next);
       setExamsDone(next);
+      if (user) {
+        hasNonStudyTimePendingRef.current = true;
+        hasExamsPendingRef.current = true;
+      }
       scheduleCloudPush(true);
     },
-    [scheduleCloudPush]
+    [user, scheduleCloudPush]
   );
 
   const setDifficultyNotes = useCallback(
@@ -490,9 +779,13 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       mutationVersionRef.current++;
       latestRef.current.difficultyNotes = notes;
       setDifficultyNotesState(notes);
+      if (user) {
+        hasNonStudyTimePendingRef.current = true;
+        hasDifficultyNotesPendingRef.current = true;
+      }
       scheduleCloudPush();
     },
-    [scheduleCloudPush]
+    [user, scheduleCloudPush]
   );
 
   const setCurrentWeek = useCallback(
@@ -500,9 +793,13 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       mutationVersionRef.current++;
       latestRef.current.currentWeek = weekNum;
       setCurrentWeekState(weekNum);
+      if (user) {
+        hasNonStudyTimePendingRef.current = true;
+        hasCurrentWeekPendingRef.current = true;
+      }
       scheduleCloudPush();
     },
-    [scheduleCloudPush]
+    [user, scheduleCloudPush]
   );
 
   const getQuizDoc = useCallback(
@@ -526,7 +823,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
             },
           };
         },
-        { immediate: true }
+        { immediate: true, scope: "quiz" }
       );
     },
     [mutateChecklist]
@@ -560,7 +857,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
             },
           };
         },
-        { immediate: true }
+        { immediate: true, scope: "axis" }
       );
     },
     [mutateChecklist]
@@ -568,64 +865,97 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   const setLastAxisStep = useCallback(
     (docId: string, step: string) => {
-      mutateChecklist((prev) => {
-        const map = prev._axesProgress || {};
-        const current = map[docId] || { completedAxes: [] };
-        if (current.lastStep === step) return prev;
-        return {
-          ...prev,
-          _axesProgress: {
-            ...map,
-            [docId]: {
-              ...current,
-              lastStep: step,
+      mutateChecklist(
+        (prev) => {
+          const map = prev._axesProgress || {};
+          const current = map[docId] || { completedAxes: [] };
+          if (current.lastStep === step) return prev;
+          return {
+            ...prev,
+            _axesProgress: {
+              ...map,
+              [docId]: {
+                ...current,
+                lastStep: step,
+              },
             },
-          },
-        };
-      });
+          };
+        },
+        { scope: "axis" }
+      );
     },
     [mutateChecklist]
   );
 
   const getSimuladoState = useCallback(
     (simId: string): SimuladoState => {
-      const fromCloud = checklist._simulados?.[simId];
+      const primaryCloud = checklist._simulados?.[simId];
+      const legacyCloud =
+        simId === "simulado-sem-01-02" ? checklist._simulados?.["revisao_simulado_v1"] : undefined;
+      const fromCloud =
+        primaryCloud && legacyCloud
+          ? mergeSimuladoState(legacyCloud, primaryCloud)
+          : primaryCloud || legacyCloud;
       const fromLocal = storage.getSimuladoState(simId);
-      if (fromCloud && Object.keys(fromCloud.answers || {}).length >= Object.keys(fromLocal.answers || {}).length) {
-        return {
-          answers: fromCloud.answers || {},
-          eliminated: fromCloud.eliminated || {},
-          corrected: Boolean(fromCloud.corrected),
-          correctedMaterias: fromCloud.correctedMaterias || {},
-          elapsedSeconds: typeof fromCloud.elapsedSeconds === "number" ? fromCloud.elapsedSeconds : 0,
-        };
-      }
-      return fromLocal;
+      return (
+        mergeSimuladoState(fromLocal, fromCloud) ?? {
+          answers: {},
+          eliminated: {},
+          corrected: false,
+          correctedMaterias: {},
+          elapsedSeconds: 0,
+        }
+      );
     },
     [checklist._simulados]
   );
 
   const saveSimuladoState = useCallback(
-    (simId: string, next: SimuladoState) => {
-      storage.setSimuladoState(simId, next);
-      mutateChecklist(
-        (prev) => {
-          const nextSimulados: Record<string, SimuladoState> = {
-            ...(prev._simulados || {}),
-            [simId]: next,
-          };
-          if (simId === "simulado-sem-01-02") {
-            nextSimulados["revisao_simulado_v1"] = next;
-          }
-          return {
-            ...prev,
-            _simulados: nextSimulados,
-          };
-        },
-        { immediate: true }
-      );
+    async (
+      simId: string,
+      next: SimuladoState,
+      options?: SaveSimuladoOptions
+    ): Promise<SaveSimuladoResult> => {
+      const stamped = sanitizeSimuladoState({
+        ...next,
+        updatedAt: next.updatedAt ?? Date.now(),
+      });
+      storage.setSimuladoState(simId, stamped);
+
+      const prev = latestRef.current.checklist;
+      const nextSimulados: Record<string, SimuladoState> = {
+        ...(prev._simulados || {}),
+        [simId]: stamped,
+      };
+      if (simId === "simulado-sem-01-02") {
+        nextSimulados["revisao_simulado_v1"] = stamped;
+      }
+      const nextChecklist: ChecklistState = {
+        ...prev,
+        _simulados: nextSimulados,
+      };
+
+      mutationVersionRef.current++;
+      latestRef.current.checklist = nextChecklist;
+      storage.setChecklist(nextChecklist);
+      setChecklist(nextChecklist);
+
+      if (!user) {
+        return { savedLocal: true, syncedCloud: false, reason: "unauthenticated" };
+      }
+
+      hasPendingPushRef.current = true;
+      hasNonStudyTimePendingRef.current = true;
+
+      if (options?.syncNow) {
+        const ok = await pushProgressNow({ forceRemoteMerge: true });
+        return { savedLocal: true, syncedCloud: ok, reason: ok ? "ok" : "error" };
+      }
+
+      scheduleCloudPush(true);
+      return { savedLocal: true, syncedCloud: true, reason: "ok" };
     },
-    [mutateChecklist]
+    [user, pushProgressNow, scheduleCloudPush]
   );
 
   const recordStudyTime = useCallback(
@@ -704,6 +1034,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         completedExamsCount,
         clearSyncError,
         retrySync,
+        refreshFromCloud,
         toggleBlock,
         setBlockDone,
         toggleWeekCollapse,
