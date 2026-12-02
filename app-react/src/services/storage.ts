@@ -1,4 +1,5 @@
 import { STORAGE_KEYS } from "@/config/constants";
+import { mergeSimuladoState, sanitizeSimuladoState } from "@/lib/legacyQuizBridge";
 import type { ChecklistState, ExamsDoneState, SimuladoState, UserAccount } from "@/types";
 
 function safeParse<T>(raw: string | null, fallback: T): T {
@@ -17,6 +18,41 @@ function safeSet(key: string, value: unknown): void {
   } catch {
     // Ignora quota exceeded ou modo privado restrito
   }
+}
+
+function safeRemove(key: string): void {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // noop
+  }
+}
+
+function normalizeStoredSimulado(parsed: Partial<SimuladoState> | null): SimuladoState | null {
+  if (!parsed || typeof parsed !== "object") return null;
+  return sanitizeSimuladoState({
+    answers: parsed.answers || {},
+    eliminated: parsed.eliminated || {},
+    corrected: Boolean(parsed.corrected),
+    correctedMaterias: parsed.correctedMaterias || {},
+    elapsedSeconds: typeof parsed.elapsedSeconds === "number" ? parsed.elapsedSeconds : 0,
+    updatedAt: parsed.updatedAt,
+    resetAt: parsed.resetAt,
+    subjectResets: parsed.subjectResets,
+    subjectCorrectedAt: parsed.subjectCorrectedAt,
+  });
+}
+
+function hasMeaningfulSimuladoData(state: SimuladoState): boolean {
+  return (
+    Object.keys(state.answers).length > 0 ||
+    Object.keys(state.eliminated).length > 0 ||
+    Object.keys(state.correctedMaterias).length > 0 ||
+    state.corrected ||
+    state.elapsedSeconds > 0 ||
+    Boolean(state.resetAt) ||
+    Object.keys(state.subjectResets || {}).length > 0
+  );
 }
 
 export const storage = {
@@ -95,6 +131,47 @@ export const storage = {
     safeSet(STORAGE_KEYS.SIDEBAR_COLLAPSED, collapsed ? "true" : "false");
   },
 
+  getLastUserId(): number | null {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.LAST_USER_ID);
+      if (!raw) return null;
+      const n = Number(raw);
+      return Number.isFinite(n) && n > 0 ? n : null;
+    } catch {
+      return null;
+    }
+  },
+  setLastUserId(userId: number | null): void {
+    if (userId === null) {
+      safeRemove(STORAGE_KEYS.LAST_USER_ID);
+      return;
+    }
+    safeSet(STORAGE_KEYS.LAST_USER_ID, String(userId));
+  },
+
+  clearUserProgress(): void {
+    const keysToRemove: string[] = [
+      STORAGE_KEYS.CHECKLIST,
+      STORAGE_KEYS.EXAMS_DONE,
+      STORAGE_KEYS.COLLAPSED_WEEKS,
+      STORAGE_KEYS.ACTIVE_MONTH,
+      STORAGE_KEYS.LEGACY_SIM_01,
+    ];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith(STORAGE_KEYS.SIMULADO_PREFIX)) {
+          keysToRemove.push(key);
+        }
+      }
+    } catch {
+      // Ignora erro de acesso ao localStorage
+    }
+    for (const key of keysToRemove) {
+      safeRemove(key);
+    }
+  },
+
   getSimuladoState(simId: string): SimuladoState {
     const empty: SimuladoState = {
       answers: {},
@@ -104,44 +181,36 @@ export const storage = {
       elapsedSeconds: 0,
     };
 
-    const primary = safeParse<Partial<SimuladoState> | null>(
-      localStorage.getItem(STORAGE_KEYS.SIMULADO_PREFIX + simId),
-      null
+    const primary = normalizeStoredSimulado(
+      safeParse<Partial<SimuladoState> | null>(
+        localStorage.getItem(STORAGE_KEYS.SIMULADO_PREFIX + simId),
+        null
+      )
     );
 
-    if (primary && typeof primary === "object") {
-      return {
-        answers: primary.answers || {},
-        eliminated: primary.eliminated || {},
-        corrected: Boolean(primary.corrected),
-        correctedMaterias: primary.correctedMaterias || {},
-        elapsedSeconds: typeof primary.elapsedSeconds === "number" ? primary.elapsedSeconds : 0,
-      };
-    }
-
     if (simId === "simulado-sem-01-02") {
-      const legacy = safeParse<Partial<SimuladoState> | null>(
-        localStorage.getItem(STORAGE_KEYS.LEGACY_SIM_01),
-        null
+      const legacy = normalizeStoredSimulado(
+        safeParse<Partial<SimuladoState> | null>(
+          localStorage.getItem(STORAGE_KEYS.LEGACY_SIM_01),
+          null
+        )
       );
-      if (legacy && typeof legacy === "object") {
-        return {
-          answers: legacy.answers || {},
-          eliminated: legacy.eliminated || {},
-          corrected: Boolean(legacy.corrected),
-          correctedMaterias: legacy.correctedMaterias || {},
-          elapsedSeconds: typeof legacy.elapsedSeconds === "number" ? legacy.elapsedSeconds : 0,
-        };
+      if (primary && legacy) {
+        return mergeSimuladoState(legacy, primary) || primary;
       }
+      if (primary) return primary;
+      if (legacy) return legacy;
+      return empty;
     }
 
-    return empty;
+    return primary || empty;
   },
 
   setSimuladoState(simId: string, state: SimuladoState): void {
-    safeSet(STORAGE_KEYS.SIMULADO_PREFIX + simId, state);
+    const clean = sanitizeSimuladoState(state);
+    safeSet(STORAGE_KEYS.SIMULADO_PREFIX + simId, clean);
     if (simId === "simulado-sem-01-02") {
-      safeSet(STORAGE_KEYS.LEGACY_SIM_01, state);
+      safeSet(STORAGE_KEYS.LEGACY_SIM_01, clean);
     }
   },
 
@@ -153,22 +222,22 @@ export const storage = {
         if (!key || !key.startsWith(STORAGE_KEYS.SIMULADO_PREFIX)) continue;
         const simId = key.slice(STORAGE_KEYS.SIMULADO_PREFIX.length);
         if (!simId) continue;
-        const parsed = safeParse<Partial<SimuladoState> | null>(localStorage.getItem(key), null);
-        if (!parsed || typeof parsed !== "object") continue;
-        const hasData =
-          Object.keys(parsed.answers || {}).length > 0 ||
-          Object.keys(parsed.eliminated || {}).length > 0 ||
-          Object.keys(parsed.correctedMaterias || {}).length > 0 ||
-          Boolean(parsed.corrected) ||
-          (typeof parsed.elapsedSeconds === "number" && parsed.elapsedSeconds > 0);
-        if (!hasData) continue;
-        result[simId] = {
-          answers: parsed.answers || {},
-          eliminated: parsed.eliminated || {},
-          corrected: Boolean(parsed.corrected),
-          correctedMaterias: parsed.correctedMaterias || {},
-          elapsedSeconds: typeof parsed.elapsedSeconds === "number" ? parsed.elapsedSeconds : 0,
-        };
+        const normalized = normalizeStoredSimulado(
+          safeParse<Partial<SimuladoState> | null>(localStorage.getItem(key), null)
+        );
+        if (!normalized || !hasMeaningfulSimuladoData(normalized)) continue;
+        result[simId] = normalized;
+      }
+
+      const legacy = normalizeStoredSimulado(
+        safeParse<Partial<SimuladoState> | null>(
+          localStorage.getItem(STORAGE_KEYS.LEGACY_SIM_01),
+          null
+        )
+      );
+      if (legacy && hasMeaningfulSimuladoData(legacy)) {
+        result["simulado-sem-01-02"] =
+          mergeSimuladoState(legacy, result["simulado-sem-01-02"]) || legacy;
       }
     } catch {
       // Ignora erro de acesso ao localStorage

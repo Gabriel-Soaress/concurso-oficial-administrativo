@@ -2,12 +2,19 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Clock, RotateCcw } from "lucide-react";
 import { loadSimuladosRegistry } from "@/services/simuladosLoader";
+import { useAuth } from "@/contexts/AuthContext";
 import { useProgress } from "@/contexts/ProgressContext";
 import { useToast } from "@/contexts/ToastContext";
+import {
+  buildSimuladoQuestionIdMap,
+  countAnsweredForPayload,
+  getSimuladoAnswer,
+} from "@/lib/simuladoIds";
 import type { SimuladoRegistryEntry } from "@/types";
 
 export function SimuladosHubPage() {
-  const { getSimuladoState, saveSimuladoState } = useProgress();
+  const { user } = useAuth();
+  const { getSimuladoState, saveSimuladoState, refreshFromCloud } = useProgress();
   const { showToast } = useToast();
   const [registry, setRegistry] = useState<SimuladoRegistryEntry[] | null>(null);
 
@@ -25,16 +32,35 @@ export function SimuladosHubPage() {
     };
   }, []);
 
-  const handleReset = (sim: SimuladoRegistryEntry) => {
+  useEffect(() => {
+    if (user) {
+      void refreshFromCloud();
+    }
+  }, [user?.id, refreshFromCloud]);
+
+  const handleReset = async (sim: SimuladoRegistryEntry) => {
     if (!window.confirm(`Zerar todas as respostas e o cronômetro de "${sim.titulo}"?`)) return;
-    saveSimuladoState(sim.id, {
-      answers: {},
-      eliminated: {},
-      corrected: false,
-      correctedMaterias: {},
-      elapsedSeconds: 0,
-    });
-    showToast("Simulado zerado com sucesso.", "info");
+    const now = Date.now();
+    const res = await saveSimuladoState(
+      sim.id,
+      {
+        answers: {},
+        eliminated: {},
+        corrected: false,
+        correctedMaterias: {},
+        elapsedSeconds: 0,
+        updatedAt: now,
+        resetAt: now,
+      },
+      { syncNow: true }
+    );
+    if (res.syncedCloud) {
+      showToast("Simulado zerado e atualizado na nuvem!", "success");
+    } else if (res.reason === "unauthenticated") {
+      showToast("Simulado zerado localmente.", "info");
+    } else {
+      showToast("Simulado zerado localmente, mas falhou ao sincronizar na nuvem.", "error");
+    }
   };
 
   if (!registry) {
@@ -64,11 +90,12 @@ export function SimuladosHubPage() {
         {registry.map((sim) => {
           const state = getSimuladoState(sim.id);
           const data = sim.getData();
-          const answeredCount = Object.values(state.answers || {}).filter(Boolean).length;
+          const answeredCount = countAnsweredForPayload(state, data);
           let totalQ = sim.totalQuestoes;
           let rightCount = 0;
 
           if (data?.materias) {
+            const idMap = buildSimuladoQuestionIdMap(data);
             totalQ = data.materias.reduce((acc, m) => acc + m.questoes.length, 0);
             const corrMap = state.correctedMaterias || {};
             const hasCorrMap = Object.keys(corrMap).length > 0;
@@ -76,13 +103,17 @@ export function SimuladosHubPage() {
               const isCorr = hasCorrMap ? !!corrMap[m.key] : !!state.corrected;
               if (!isCorr) return;
               m.questoes.forEach((q, idx) => {
-                const qid = q.id || q.qid || `${m.key}_q${idx + 1}`;
-                if (state.answers[qid] === q.gabarito) rightCount++;
+                const ids = idMap.get(`${m.key}:${idx}`);
+                const ans = ids
+                  ? getSimuladoAnswer(state, ids.canonicalId, ids.legacyId)
+                  : getSimuladoAnswer(state, q.id || q.qid || `${m.key}_q${idx + 1}`);
+                if (ans === q.gabarito) rightCount++;
               });
             });
           }
 
-          const anyCorr = state.corrected || Object.values(state.correctedMaterias || {}).some(Boolean);
+          const anyCorr =
+            state.corrected || Object.values(state.correctedMaterias || {}).some(Boolean);
           const progressPct = totalQ > 0 ? Math.round((answeredCount / totalQ) * 100) : 0;
 
           return (
@@ -98,7 +129,9 @@ export function SimuladosHubPage() {
                       <span className="inline-block px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-[10px] font-mono font-bold uppercase">
                         {sim.badge} · {sim.semanas}
                       </span>
-                      <h2 className="text-lg font-extrabold text-pri mt-1 leading-snug">{sim.titulo}</h2>
+                      <h2 className="text-lg font-extrabold text-pri mt-1 leading-snug">
+                        {sim.titulo}
+                      </h2>
                     </div>
                   </div>
                 </div>
@@ -138,9 +171,7 @@ export function SimuladosHubPage() {
                   {anyCorr && (
                     <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 pt-1">
                       <CheckCircle2 className="w-4 h-4" />
-                      <span>
-                        {rightCount} acertos registrados até o momento
-                      </span>
+                      <span>{rightCount} acertos registrados até o momento</span>
                     </div>
                   )}
                 </div>
@@ -148,13 +179,13 @@ export function SimuladosHubPage() {
 
               <div className="flex items-center gap-2 pt-3 border-t border-tech">
                 <Link to={`/simulados/${sim.id}`} className="btn-primary flex-1 !py-2.5">
-                  <span>{answeredCount > 0 ? "Continuar Simulado" : "Iniciar Simulado"}</span>
+                  <span>{answeredCount > 0 || anyCorr ? "Continuar Simulado" : "Iniciar Simulado"}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                {answeredCount > 0 && (
+                {(answeredCount > 0 || anyCorr || state.elapsedSeconds > 0) && (
                   <button
                     type="button"
-                    onClick={() => handleReset(sim)}
+                    onClick={() => void handleReset(sim)}
                     className="btn-secondary !py-2.5 !px-3"
                     title="Zerar simulado"
                   >

@@ -20,6 +20,8 @@ export function SimuladoTimer({ initialSeconds, onSyncSeconds }: SimuladoTimerPr
   const [running, setRunning] = useState(false);
   const secondsRef = useRef(seconds);
   secondsRef.current = seconds;
+  const onSyncSecondsRef = useRef(onSyncSeconds);
+  onSyncSecondsRef.current = onSyncSeconds;
 
   useEffect(() => {
     setSeconds(initialSeconds);
@@ -32,15 +34,15 @@ export function SimuladoTimer({ initialSeconds, onSyncSeconds }: SimuladoTimerPr
     }, 1000);
     return () => {
       window.clearInterval(id);
-      onSyncSeconds(secondsRef.current);
+      onSyncSecondsRef.current(secondsRef.current);
     };
-  }, [running, onSyncSeconds]);
+  }, [running]);
 
   useEffect(() => {
     if (running && seconds > 0 && seconds % 10 === 0) {
-      onSyncSeconds(seconds);
+      onSyncSecondsRef.current(seconds);
     }
-  }, [running, seconds, onSyncSeconds]);
+  }, [running, seconds]);
 
   const handlePause = () => {
     setRunning(false);

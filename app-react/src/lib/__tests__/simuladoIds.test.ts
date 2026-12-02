@@ -1,0 +1,176 @@
+import { describe, expect, it } from "vitest";
+import {
+  buildSimuladoQuestionIdMap,
+  countAnsweredForPayload,
+  countRealSimuladoAnswers,
+  getMateriaAllQuestionIds,
+  getSimuladoAnswer,
+  isSimuladoOptionEliminated,
+  sanitizeSimuladoAnswers,
+} from "../simuladoIds";
+import type { SimuladoPayload, SimuladoQuestion, SimuladoState } from "@/types";
+
+function makeQuestions(
+  count: number,
+  options: { idPrefix?: string; qidPrefix?: string; gab?: string } = {}
+): SimuladoQuestion[] {
+  return Array.from({ length: count }, (_, idx) => {
+    const numStr = String(idx + 1).padStart(2, "0");
+    return {
+      ...(options.idPrefix ? { id: `${options.idPrefix}${numStr}` } : {}),
+      ...(options.qidPrefix ? { qid: `${options.qidPrefix}${numStr}` } : {}),
+      enunciado: `Questão ${idx + 1}`,
+      alternativas: { A: "Alt A", B: "Alt B", C: "Alt C", D: "Alt D" },
+      gabarito: options.gab || "A",
+    };
+  });
+}
+
+function emptyState(partial: Partial<SimuladoState> = {}): SimuladoState {
+  return {
+    answers: {},
+    eliminated: {},
+    corrected: false,
+    correctedMaterias: {},
+    elapsedSeconds: 0,
+    ...partial,
+  };
+}
+
+const MOCK_SIM_01_PAYLOAD: SimuladoPayload = {
+  titulo: "Simulado 01",
+  materias: [
+    { key: "portugues", titulo: "Língua Portuguesa", questoes: makeQuestions(18, { idPrefix: "pt_q" }) },
+    { key: "matematica", titulo: "Matemática", questoes: makeQuestions(18) },
+    { key: "gerais", titulo: "Conhecimentos Gerais", questoes: makeQuestions(18) },
+    { key: "especificos", titulo: "Conhecimentos Específicos", questoes: makeQuestions(20) },
+  ],
+};
+
+const MOCK_SIM_02_PAYLOAD: SimuladoPayload = {
+  titulo: "Simulado 02",
+  materias: [
+    { key: "portugues", titulo: "Língua Portuguesa", questoes: makeQuestions(20, { qidPrefix: "pt2_q" }) },
+    { key: "gerais", titulo: "Conhecimentos Gerais", questoes: makeQuestions(20, { qidPrefix: "ger_q" }) },
+    { key: "matematica", titulo: "Matemática", questoes: makeQuestions(20, { qidPrefix: "mat_q" }) },
+    { key: "especificos", titulo: "Conhecimentos Específicos", questoes: makeQuestions(20, { qidPrefix: "esp_q" }) },
+  ],
+};
+
+const MOCK_SIM_03_PAYLOAD: SimuladoPayload = {
+  titulo: "Simulado 03",
+  materias: [
+    {
+      key: "portugues",
+      titulo: "Língua Portuguesa",
+      questoes: makeQuestions(20, { idPrefix: "pt3_q", qidPrefix: "pt3_q" }),
+    },
+  ],
+};
+
+describe("simuladoIds", () => {
+  it("mapeia IDs canônicos e legados globais corretamente no Simulado 01 (74 questões)", () => {
+    const idMap = buildSimuladoQuestionIdMap(MOCK_SIM_01_PAYLOAD);
+
+    expect(idMap.get("portugues:0")).toEqual({
+      canonicalId: "pt_q01",
+      legacyId: "q1",
+      globalNum: 1,
+    });
+    expect(idMap.get("portugues:17")).toEqual({
+      canonicalId: "pt_q18",
+      legacyId: "q18",
+      globalNum: 18,
+    });
+    expect(idMap.get("matematica:0")).toEqual({
+      canonicalId: "matematica_q1",
+      legacyId: "q19",
+      globalNum: 19,
+    });
+    expect(idMap.get("gerais:0")).toEqual({
+      canonicalId: "gerais_q1",
+      legacyId: "q37",
+      globalNum: 37,
+    });
+    expect(idMap.get("especificos:19")).toEqual({
+      canonicalId: "especificos_q20",
+      legacyId: "q74",
+      globalNum: 74,
+    });
+  });
+
+  it("mantém canonicalId === legacyId nos Simulados 02 e 03 que possuem qid", () => {
+    const map2 = buildSimuladoQuestionIdMap(MOCK_SIM_02_PAYLOAD);
+    expect(map2.get("gerais:0")).toEqual({
+      canonicalId: "ger_q01",
+      legacyId: "ger_q01",
+      globalNum: 21,
+    });
+
+    const map3 = buildSimuladoQuestionIdMap(MOCK_SIM_03_PAYLOAD);
+    expect(map3.get("portugues:0")).toEqual({
+      canonicalId: "pt3_q01",
+      legacyId: "pt3_q01",
+      globalNum: 1,
+    });
+  });
+
+  it("lê corretamente respostas legadas q1..q74 (soares/fernanda), mistas (clara08) e sem contagem dupla", () => {
+    // Cenário tipo `fernanda`: q19..q74 respondidas no legado
+    const fernandaAnswers: Record<string, string> = {};
+    for (let i = 19; i <= 74; i++) fernandaAnswers[`q${i}`] = "A";
+    const fernandaState = emptyState({ answers: fernandaAnswers });
+
+    expect(getSimuladoAnswer(fernandaState, "matematica_q1", "q19")).toBe("A");
+    expect(getSimuladoAnswer(fernandaState, "especificos_q20", "q74")).toBe("A");
+    expect(countAnsweredForPayload(fernandaState, MOCK_SIM_01_PAYLOAD)).toBe(56);
+
+    // Cenário tipo `soares`: q1..q74 respondidas no legado (incluindo q1..q18 em português)
+    const soaresAnswers: Record<string, string> = {};
+    for (let i = 1; i <= 74; i++) soaresAnswers[`q${i}`] = "B";
+    const soaresState = emptyState({ answers: soaresAnswers });
+
+    expect(getSimuladoAnswer(soaresState, "pt_q01", "q1")).toBe("B");
+    expect(countAnsweredForPayload(soaresState, MOCK_SIM_01_PAYLOAD)).toBe(74);
+
+    // Cenário tipo `clara08`: pt_q01..pt_q18 + matematica_q1..13
+    const claraAnswers: Record<string, string> = {};
+    for (let i = 1; i <= 18; i++) claraAnswers[`pt_q${String(i).padStart(2, "0")}`] = "C";
+    for (let i = 1; i <= 13; i++) claraAnswers[`matematica_q${i}`] = "D";
+    const claraState = emptyState({ answers: claraAnswers });
+    expect(countAnsweredForPayload(claraState, MOCK_SIM_01_PAYLOAD)).toBe(31);
+
+    // Cenário misto: ambas as chaves existem para a mesma questão (canônica vence e conta uma vez)
+    const mixedState = emptyState({
+      answers: {
+        q19: "A",
+        matematica_q1: "D",
+        matematica_q2: undefined,
+      },
+    });
+    expect(getSimuladoAnswer(mixedState, "matematica_q1", "q19")).toBe("D");
+    expect(countAnsweredForPayload(mixedState, MOCK_SIM_01_PAYLOAD)).toBe(1);
+    expect(countRealSimuladoAnswers(mixedState.answers)).toBe(2);
+    expect(sanitizeSimuladoAnswers({ a: "A", b: undefined, c: "" })).toEqual({ a: "A" });
+  });
+
+  it("reconhece alternativas riscadas em formato legado ou canônico e lista todos os IDs da matéria", () => {
+    const state = emptyState({
+      eliminated: {
+        q19_B: true,
+        gerais_q1_C: true,
+      },
+    });
+
+    expect(isSimuladoOptionEliminated(state, "matematica_q1", "q19", "B")).toBe(true);
+    expect(isSimuladoOptionEliminated(state, "gerais_q1", "q37", "C")).toBe(true);
+    expect(isSimuladoOptionEliminated(state, "matematica_q1", "q19", "A")).toBe(false);
+
+    const matIds = getMateriaAllQuestionIds(MOCK_SIM_01_PAYLOAD, "matematica");
+    expect(matIds).toContain("matematica_q1");
+    expect(matIds).toContain("q19");
+    expect(matIds).toContain("matematica_q18");
+    expect(matIds).toContain("q36");
+    expect(matIds).toHaveLength(36);
+  });
+});

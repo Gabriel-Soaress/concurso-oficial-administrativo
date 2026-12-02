@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import type { UserAccount } from "@/types";
 import { storage } from "@/services/storage";
 import { dbQuery } from "@/services/db";
@@ -18,6 +18,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserAccount | null>(() => storage.getUser());
   const [isLoginOpen, setIsLoginOpen] = useState(false);
 
+  useEffect(() => {
+    if (user && storage.getLastUserId() === null) {
+      storage.setLastUserId(user.id);
+    }
+  }, [user]);
+
   const openLogin = useCallback(() => setIsLoginOpen(true), []);
   const closeLogin = useCallback(() => setIsLoginOpen(false), []);
 
@@ -31,8 +37,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { ok: false, error: "Usuário/e-mail ou senha incorretos." };
       }
       const account = res.rows[0];
-      setUser(account);
+      const prevUserId = storage.getLastUserId();
+      if (prevUserId !== null && prevUserId !== account.id) {
+        storage.clearUserProgress();
+      }
+      storage.setLastUserId(account.id);
       storage.setUser(account);
+      setUser(account);
       setIsLoginOpen(false);
       return { ok: true };
     } catch {
@@ -41,8 +52,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const logout = useCallback(() => {
-    setUser(null);
+    storage.clearUserProgress();
+    storage.setLastUserId(null);
     storage.setUser(null);
+    setUser(null);
   }, []);
 
   return (

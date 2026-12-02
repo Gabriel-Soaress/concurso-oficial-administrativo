@@ -78,10 +78,19 @@ export interface SimuladoRegistryEntry {
   getResumos: () => SimuladoResumeData | null;
 }
 
+export interface SimuladoSubjectResetInfo {
+  at: number;
+  qids: string[];
+}
+
 export interface SimuladoState {
   answers: Record<string, string | undefined>;
   eliminated: Record<string, boolean>;
   corrected: boolean;
   correctedMaterias: Record<string, boolean>;
   elapsedSeconds: number;
+  updatedAt?: number;
+  resetAt?: number;
+  subjectResets?: Record<string, SimuladoSubjectResetInfo>;
+  subjectCorrectedAt?: Record<string, number>;
 }
