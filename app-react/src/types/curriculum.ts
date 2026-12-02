@@ -18,7 +18,43 @@ export interface WeekCurriculum {
   simNum: number;
 }
 
-export type LessonDocKind = "lesson" | "worksheet";
+export type LessonDocKind = "lesson" | "worksheet" | "classifier";
+
+export type ClassifierColor = "indigo" | "emerald" | "sky" | "amber" | "rose" | "purple";
+
+export interface ClassifierSegment {
+  text: string;
+  slotId?: string;
+  badge?: string;
+  color?: ClassifierColor;
+  answer?: string;
+  explanation?: string;
+}
+
+export interface ClassifierSlot {
+  text: string;
+  slotId: string;
+  badge: string;
+  color: ClassifierColor;
+  answer: string;
+  explanation: string;
+}
+
+export interface ClassifierItem {
+  id: string;
+  title: string;
+  eixo?: string;
+  prompt?: string;
+  parts: ClassifierSegment[];
+  options: string[];
+  tip?: string;
+}
+
+export interface ParsedClassifierData {
+  introMd: string;
+  items: ClassifierItem[];
+  outroMd: string;
+}
 
 export interface LessonDocument {
   id: string;

@@ -45,6 +45,10 @@ def classify_subject(filename, h1_text):
 
 def detect_kind_and_counts(filename, text):
     fname = filename.lower()
+    classifier_blocks = re.findall(r'^```classifier-item\s*$', text, flags=re.M)
+    if classifier_blocks:
+        return "classifier", len(classifier_blocks)
+
     mc_questions = re.findall(r'^###\s+Questão\s+\d+', text, flags=re.M)
     if mc_questions:
         return "lesson", len(mc_questions)
@@ -60,6 +64,8 @@ def detect_kind_and_counts(filename, text):
 
 def build_short_title(filename, h1_text, kind, q_count):
     fname_low = filename.lower()
+    if kind == "classifier":
+        return f"Lab Interativo: Classificação em Blocos ({q_count} Frases)"
     if kind == "worksheet":
         if "fracoes" in fname_low or "frações" in h1_text.lower():
             return f"Lista Prática: {q_count} Exercícios (Frações, Decimais e Dízimas)"
