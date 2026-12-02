@@ -74,6 +74,29 @@
       getResumos: function () {
         return root.REVISAO_03_DATA || null;
       }
+    },
+    {
+      id: "simulado-04-sem-01-04",
+      titulo: "Simulado 04 · Consolidação Mês 1 (Semanas 01 a 04)",
+      subtitulo: "Caderno de Prova Padrão Instituto ACCESS — Nível Médio",
+      descricao: "Simulado de consolidação do Mês 1 (Semanas 01 a 04) com 80 questões inéditas e autênticas no padrão do Instituto ACCESS (provas municipais 2024–2026 + adaptações simétricas): 20 de Língua Portuguesa (até Oração Simples), 20 de Conhecimentos Específicos (LIMPE, FASE, PODC, PDCA, Rotinas), 20 de Conhecimentos Gerais (Brasil, SP e Birigui) e 20 de Matemática/RLM (até Equações e Sistemas 2×2).",
+      semanas: "Mês 1 (Sem. 01 a 04)",
+      badge: "Consolidação Instituto ACCESS",
+      icone: "🎯",
+      totalQuestoes: 80,
+      tempoSugeridoMinutos: 240, // 4h00
+      materias: [
+        { key: "portugues", titulo: "Língua Portuguesa", icone: "📚", count: 20 },
+        { key: "especificos", titulo: "Conhecimentos Específicos", icone: "⚖️", count: 20 },
+        { key: "gerais", titulo: "Conhecimentos Gerais", icone: "🌍", count: 20 },
+        { key: "matematica", titulo: "Raciocínio Lógico e Mat.", icone: "🧮", count: 20 }
+      ],
+      getData: function () {
+        return root.SIMULADO_04_DATA || null;
+      },
+      getResumos: function () {
+        return root.REVISAO_04_DATA || null;
+      }
     }
   ];
 })(typeof window !== "undefined" ? window : globalThis);
