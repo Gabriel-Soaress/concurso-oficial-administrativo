@@ -65,6 +65,9 @@ def detect_kind_and_counts(filename, text):
 def build_short_title(filename, h1_text, kind, q_count):
     fname_low = filename.lower()
     if kind == "classifier":
+        m_part = re.search(r'parte_0?(\d+)', fname_low)
+        if m_part:
+            return f"Lab Interativo {m_part.group(1)}: Duelos e Casos de Prova ({q_count} Frases)"
         return f"Lab Interativo: Classificação em Blocos ({q_count} Frases)"
     if kind == "worksheet":
         if "fracoes" in fname_low or "frações" in h1_text.lower():

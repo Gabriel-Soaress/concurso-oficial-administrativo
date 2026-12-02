@@ -77,4 +77,49 @@ describe("classifierParser", () => {
     expect(score.correctSlots).toBe(2);
     expect(score.pct).toBe(50);
   });
+
+  it("interpreta corretamente o Lab Interativo 2 de LP Semana 05 com 12 frases válidas e IDs únicos", () => {
+    const filePath = path.resolve(
+      __dirname,
+      "../../../../semana-05/laboratorio_classificacao_portugues_semana_05_parte_02.md"
+    );
+    const md = fs.readFileSync(filePath, "utf8");
+    const parsed = parseClassifierMarkdown(md);
+
+    expect(parsed).not.toBeNull();
+    expect(parsed!.introMd).toContain("Lab Interativo 2");
+    expect(parsed!.outroMd).toContain("Tabela-Resumo dos Duelos Clássicos de Prova");
+    expect(parsed!.items).toHaveLength(12);
+
+    const validColors = new Set(["indigo", "emerald", "sky", "amber", "rose", "purple"]);
+    const ids = new Set<string>();
+
+    for (const item of parsed!.items) {
+      ids.add(item.id);
+      const slots = getClassifiableSlots(item);
+      expect(slots.length).toBeGreaterThanOrEqual(4);
+      expect(item.options.length).toBeGreaterThanOrEqual(slots.length);
+
+      for (const slot of slots) {
+        expect(validColors.has(slot.color)).toBe(true);
+        expect(slot.explanation.length).toBeGreaterThan(10);
+        expect(item.options).toContain(slot.answer);
+      }
+    }
+
+    expect(Array.from(ids)).toEqual([
+      "p2_f1",
+      "p2_f2",
+      "p2_f3",
+      "p2_f4",
+      "p2_f5",
+      "p2_f6",
+      "p2_f7",
+      "p2_f8",
+      "p2_f9",
+      "p2_f10",
+      "p2_f11",
+      "p2_f12",
+    ]);
+  });
 });
