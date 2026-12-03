@@ -88,12 +88,12 @@
       }
     },
     {
-      id: "simulado-04-sem-01-04",
-      titulo: "Simulado 04 · Consolidação Mês 1 (Semanas 01 a 04)",
+      id: "simulado-04-sem-01-05",
+      titulo: "Simulado 04 · Semanas 01 a 05",
       subtitulo: "Caderno de Prova Padrão Instituto ACCESS — Nível Médio",
-      descricao: "Simulado de consolidação do Mês 1 (Semanas 01 a 04) com 80 questões inéditas e autênticas no padrão do Instituto ACCESS (provas municipais 2024–2026 + adaptações simétricas): 20 de Língua Portuguesa (até Oração Simples), 20 de Conhecimentos Específicos (LIMPE, FASE, PODC, PDCA, Rotinas), 20 de Conhecimentos Gerais (Brasil, SP e Birigui) e 20 de Matemática/RLM (até Equações e Sistemas 2×2).",
-      semanas: "Mês 1 (Sem. 01 a 04)",
-      badge: "Consolidação Instituto ACCESS",
+      descricao: "Simulado acumulativo completo das Semanas 01 a 05 com 80 questões autênticas e adaptadas no padrão do Instituto ACCESS (provas municipais e federais 2024–2026): 20 de Língua Portuguesa (até Período Composto), 20 de Conhecimentos Específicos (incluindo Redação Oficial / MRPR e Decreto nº 9.758/2019), 20 de Conhecimentos Gerais (Brasil, SP, Birigui, Economia, Reforma Tributária e Energia) e 20 de Matemática/RLM (até Equações/Inequações de 2º Grau e Funções de 1º e 2º Grau).",
+      semanas: "Semanas 01 a 05",
+      badge: "Padrão Instituto ACCESS",
       icone: "🎯",
       totalQuestoes: 80,
       tempoSugeridoMinutos: 240, // 4h00
