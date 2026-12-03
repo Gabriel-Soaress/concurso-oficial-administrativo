@@ -5,6 +5,18 @@
 (function (root) {
   "use strict";
 
+  function normalizeSimuladoData(data) {
+    if (!data || !data.materias) return data || null;
+    if (!Array.isArray(data.materias) && typeof data.materias === "object") {
+      data.materias = Object.keys(data.materias).map(function (k) {
+        var m = data.materias[k];
+        if (m && !m.key) m.key = k;
+        return m;
+      }).filter(Boolean);
+    }
+    return data;
+  }
+
   root.SIMULADOS_REGISTRY = [
     {
       id: "simulado-sem-01-02",
@@ -92,7 +104,7 @@
         { key: "matematica", titulo: "Raciocínio Lógico e Mat.", icone: "🧮", count: 20 }
       ],
       getData: function () {
-        return root.SIMULADO_04_DATA || null;
+        return normalizeSimuladoData(root.SIMULADO_04_DATA);
       },
       getResumos: function () {
         return root.REVISAO_04_DATA || null;

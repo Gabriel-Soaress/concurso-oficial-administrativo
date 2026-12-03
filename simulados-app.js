@@ -37,6 +37,21 @@
     return defaultTitle || key;
   }
 
+  function getMateriasList(data) {
+    if (!data || !data.materias) return [];
+    if (Array.isArray(data.materias)) return data.materias;
+    if (typeof data.materias === "object") {
+      return Object.keys(data.materias).map(function (k) {
+        var m = data.materias[k];
+        if (m && !m.key) {
+          m.key = k;
+        }
+        return m;
+      }).filter(Boolean);
+    }
+    return [];
+  }
+
   function md(text, ctx) {
     var t = String(text == null ? "" : text);
     if (typeof root.renderRichMarkdown === "function") {
@@ -152,6 +167,14 @@
     if (!hubEl) return;
 
     var reg = root.SIMULADOS_REGISTRY || [];
+    var statsCountEl = root.document.getElementById("hubStatsCount");
+    if (statsCountEl) {
+      statsCountEl.textContent = String(reg.length);
+      var statsLabelEl = statsCountEl.nextElementSibling;
+      if (statsLabelEl) {
+        statsLabelEl.textContent = reg.length === 1 ? "Simulado Pronto" : "Simulados Prontos";
+      }
+    }
     if (!reg.length) {
       hubEl.innerHTML = '<div class="surface p-8 rounded-2xl text-center text-sec">Nenhum simulado cadastrado no momento.</div>';
       return;
@@ -167,10 +190,11 @@
 
       // Cálculo de acertos se houver correções
       var data = sim.getData ? sim.getData() : null;
+      var materiasList = getMateriasList(data);
       var correctCount = 0;
       var correctedTotal = 0;
-      if (data && data.materias) {
-        data.materias.forEach(function (m) {
+      if (materiasList.length) {
+        materiasList.forEach(function (m) {
           var isMatCorr = state.corrected || (state.correctedMaterias && state.correctedMaterias[m.key]);
           if (isMatCorr) {
             (m.questoes || []).forEach(function (q, idx) {
@@ -484,7 +508,8 @@
     if (!qArea) return;
 
     var data = entry.getData ? entry.getData() : null;
-    if (!data || !data.materias) {
+    var materiasList = getMateriasList(data);
+    if (!materiasList.length) {
       qArea.innerHTML = '<div class="surface p-8 rounded-2xl text-center text-sec">Banco de questões não localizado para este simulado.</div>';
       return;
     }
@@ -511,7 +536,7 @@
     );
 
     // 2. Loop de matérias e questões
-    data.materias.forEach(function (mat) {
+    materiasList.forEach(function (mat) {
       var qs = mat.questoes || [];
       if (!qs.length) return;
       var first = num + 1, last = num + qs.length;
@@ -542,7 +567,7 @@
       qs.forEach(function (q) {
         num++;
         var qid = q.qid || ("q" + num);
-        var origemAccess = String(q.origem || "").toUpperCase() === "ACCESS";
+        var origemAccess = String(q.origem || "").toUpperCase().indexOf("ACCESS") === 0;
         var alts = q.alternativas || {};
         var keys = LETTERS.filter(function (L) { return alts[L] != null && String(alts[L]).trim() !== ""; });
         var rInfo = q.texto_id && textRange[q.texto_id] ? textRange[q.texto_id] : null;
@@ -662,6 +687,7 @@
     var state = getSimState(simId);
     var entry = getSimEntry(simId);
     var data = entry ? entry.getData() : null;
+    var materiasList = getMateriasList(data);
     if (!data) return;
 
     var el = root.document.getElementById("simQuestionsArea");
@@ -672,7 +698,7 @@
     var totalAnswered = 0;
 
     var matStats = {};
-    (data.materias || []).forEach(function (m) {
+    materiasList.forEach(function (m) {
       matStats[m.key] = { total: 0, answered: 0, ok: 0, okAccess: 0, totAccess: 0, okAdapt: 0, totAdapt: 0 };
     });
 
@@ -730,7 +756,7 @@
     }
 
     // Seções por matéria
-    (data.materias || []).forEach(function (m) {
+    materiasList.forEach(function (m) {
       var mKey = m.key;
       var secEl = el.querySelector('#sim-sec-' + mKey);
       var mCorr = !!state.corrected || !!(state.correctedMaterias && state.correctedMaterias[mKey]);
@@ -838,7 +864,7 @@
 
     var el = root.document.getElementById("simQuestionsArea");
     var rows = [], tot = 0, totOk = 0;
-    (data.materias || []).forEach(function (m) {
+    getMateriasList(data).forEach(function (m) {
       var qEls = el.querySelectorAll('.sim-q[data-mat="' + m.key + '"]');
       var ok = 0;
       for (var i = 0; i < qEls.length; i++) {
@@ -960,7 +986,8 @@
       var state = getSimState(simId);
       var entry = getSimEntry(simId);
       var data = entry ? entry.getData() : null;
-      var mat = (data && data.materias || []).filter(function (m) { return m.key === matKey; })[0];
+      var materiasList = getMateriasList(data);
+      var mat = materiasList.filter(function (m) { return m.key === matKey; })[0];
       if (!mat) return;
 
       var qEls = root.document.querySelectorAll('#simQuestionsArea .sim-q[data-mat="' + matKey + '"]');
@@ -981,7 +1008,7 @@
 
       // Verifica se todas foram feitas
       var allDone = true;
-      (data.materias || []).forEach(function (m) {
+      materiasList.forEach(function (m) {
         if (!state.correctedMaterias[m.key]) allDone = false;
       });
       if (allDone) {
@@ -1013,7 +1040,7 @@
       var state = getSimState(simId);
       var entry = getSimEntry(simId);
       var data = entry ? entry.getData() : null;
-      var mat = (data && data.materias || []).filter(function (m) { return m.key === matKey; })[0];
+      var mat = getMateriasList(data).filter(function (m) { return m.key === matKey; })[0];
       var matTitle = mat ? mat.titulo : matKey;
 
       if (root.confirm && !root.confirm("Limpar respostas e refazer as questões de " + matTitle + "?")) return;
@@ -1068,11 +1095,9 @@
 
       var data = entry ? entry.getData() : null;
       if (!state.correctedMaterias) state.correctedMaterias = {};
-      if (data && data.materias) {
-        data.materias.forEach(function (m) {
-          state.correctedMaterias[m.key] = true;
-        });
-      }
+      getMateriasList(data).forEach(function (m) {
+        state.correctedMaterias[m.key] = true;
+      });
 
       saveSimState(simId, state);
       applyCurrentState();
