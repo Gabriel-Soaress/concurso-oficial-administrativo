@@ -1,6 +1,6 @@
-# Lista de Fixação Direta: 40 Questões — Equações, Inequações e Funções de 1º e 2º Grau (Semana 05)
+# Lista de Fixação Direta: 50 Questões — Equações, Inequações, Funções e Variação (Semana 05)
 
-> **Objetivo deste Caderno:** Treino direto e sem rodeios para fixar na mão o cálculo e a leitura gráfica de **Equações de 2º Grau (Questões 01 a 10)**, **Inequações de 2º Grau pelo Estudo do Sinal (Questões 11 a 20)**, **Função de 1º Grau e Gráficos (Questões 21 a 30)** e **Função de 2º Grau, Parábola e Vértice (Questões 31 a 40)**, antes de enfrentar problemas contextualizados longos.  
+> **Objetivo deste Caderno:** Treino direto e sem rodeios para fixar na mão o cálculo e a leitura gráfica de **Equações de 2º Grau (Questões 01 a 10)**, **Inequações de 2º Grau pelo Estudo do Sinal (Questões 11 a 20)**, **Função de 1º Grau e Gráficos (Questões 21 a 30)**, **Função de 2º Grau, Parábola e Vértice (Questões 31 a 40)** e **Taxa de Variação, Comportamento e Variação de Parâmetros (Questões 41 a 50)**, antes de enfrentar problemas contextualizados longos.  
 > **Pré-requisito recomendado:** [Aula Completa — Semana 05 (Matemática e RLM)](matematica_semana_05.md) (Eixos 1, 2, 3 e 4).  
 > **Como usar:** Resolva cada conta no caderno sem pular sinais, amplie qualquer gráfico clicando em **"🔍 Expandir em tela cheia"** se precisar, marque sua alternativa no formulário interativo e confira o gabarito desmontado passo a passo com **Prova Real** logo abaixo de cada questão.
 
@@ -1680,5 +1680,312 @@ Está(ão) CORRETA(S):
 * **Por que as outras estão erradas?**
   - (A) ignorou a veracidade da leitura visual direta do sinal positivo na afirmativa II.
   - (C) e (D) aceitaram a afirmativa III, caindo na inversão entre as coordenadas $(3, 9)$ do vértice.
+
+</details>
+
+
+---
+
+## BLOCO 5: Taxa de Variação, Comportamento e Variação de Parâmetros — 10 Questões Diretas de Fixação
+
+> [!IMPORTANT]
+> **📌 Cola Rápida de Bolso (Variação, Comportamento e Parâmetros — Antes de Começar):**
+> 1. **Taxa de variação na Função de 1º Grau ($f(x) = ax + b$):**
+>    $$a = \frac{\Delta y}{\Delta x} = \frac{y_2 - y_1}{x_2 - x_1}$$
+>    * Se $a > 0$: função **crescente** ($y$ sobe quando $x$ avança). Se $a < 0$: função **decrescente** ($y$ cai quando $x$ avança). Se $a = 0$: função **constante** ($f(x) = b$).
+>    * **Atalho de ouro sem achar o $b$:** em qualquer função de 1º grau, a mudança na saída vale sempre **$\Delta y = a \cdot \Delta x$**!
+>    * **Função Linear estrita vs. Afim:** toda $f(x) = ax + b$ ($a \neq 0$) é afim; só é **linear estrita** quando passa pela origem ($b = 0$).
+> 2. **Taxa Média de Variação na Parábola ($f(x) = ax^2 + bx + c$) entre $x_1$ e $x_2$:**
+>    $$\text{TMV} = \frac{f(x_2) - f(x_1)}{x_2 - x_1}$$
+> 3. **Intervalos de Crescimento e Decrescimento da Parábola (em torno de $x_V = -\dfrac{b}{2a}$):**
+>    * Se **$a > 0$** (boca para cima $\cup$): a curva **decresce** antes do fundo ($x < x_V$) e **cresce** depois do fundo ($x > x_V$).
+>    * Se **$a < 0$** (boca para baixo $\cap$): a curva **cresce** antes do topo ($x < x_V$) e **decresce** depois do topo ($x > x_V$).
+> 4. **Variação de Parâmetro $k$ pelo Discriminante ($\Delta = b^2 - 4ac$):**
+>    * $2$ raízes reais distintas $\implies \Delta > 0$ | $1$ raiz dupla (tangencia) $\implies \Delta = 0$ | Nenhuma raiz real $\implies \Delta < 0$.
+
+### Questão 41
+**Bloco:** 05 — Variação e Parâmetros | **Foco:** Taxa de Variação $a > 0$ por Dois Pontos Fora do Eixo $y$
+
+Sabe-se que $f(x) = ax + b$ é uma função polinomial do 1º grau tal que $f(2) = 11$ e $f(6) = 27$. Qual é o valor da taxa de variação ($a$) dessa função?
+(A) $a = 3$
+(B) $a = 4$
+(C) $a = 5$
+(D) $a = 16$
+
+<details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
+
+**Gabarito Oficial: B**
+
+**Resolução Passo a Passo:**
+1. **Aplicar a definição de taxa de variação ($a = \frac{\Delta y}{\Delta x}$):**
+   * Quando $x$ variou de $2$ para $6$: $\Delta x = 6 - 2 = 4$.
+   * Enquanto isso, $y = f(x)$ variou de $11$ para $27$: $\Delta y = 27 - 11 = 16$.
+2. **Dividir a variação de $y$ pela variação de $x$:**
+   $$a = \frac{27 - 11}{6 - 2} = \frac{16}{4} = \mathbf{4}$$
+3. **Prova Real (achando $b$ para conferir):** se $a = 4$, então $f(2) = 4(2) + b = 11 \implies b = 3$. Testando $f(6) = 4(6) + 3 = 24 + 3 = 27$ ✓.
+* **Por que as outras estão erradas?**
+  - (A) errou a subtração de $27 - 11$ ou dividiu errado por $4$.
+  - (C) fez erro aritmético na razão $\frac{\Delta y}{\Delta x}$.
+  - (D) calculou apenas a variação total $\Delta y = 16$, esquecendo de dividir por $\Delta x = 4$.
+
+</details>
+
+### Questão 42
+**Bloco:** 05 — Variação e Parâmetros | **Foco:** Taxa de Variação Negativa ($a < 0$) por Dois Pontos
+
+Uma função afim $g(x) = ax + b$ passa pelos pontos $(3,\; 40)$ e $(8,\; 15)$. Assinale a alternativa que apresenta CORRETAMENTE a taxa de variação de $g$ e seu comportamento:
+(A) $a = +5$; função crescente (sobe $5$ unidades em $y$ a cada $1$ unidade em $x$).
+(B) $a = -5$; função decrescente (cai $5$ unidades em $y$ a cada $1$ unidade em $x$).
+(C) $a = -25$; função decrescente (cai $25$ unidades em $y$ a cada $1$ unidade em $x$).
+(D) $a = -\dfrac{1}{5}$; função decrescente.
+
+<details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
+
+**Gabarito Oficial: B**
+
+**Resolução Passo a Passo:**
+1. **Manter a mesma ordem nos dois lados da fração:**
+   $$a = \frac{g(8) - g(3)}{8 - 3} = \frac{15 - 40}{8 - 3} = \frac{-25}{5} = \mathbf{-5}$$
+2. **Interpretar o sinal negativo:** como $a = -5 < 0$, cada avanço de $+1$ unidade em $x$ faz $y$ **diminuir $5$ unidades** — logo a função é **decrescente**.
+3. **Prova Real:** achando $b$: $g(3) = -5(3) + b = 40 \implies -15 + b = 40 \implies b = 55$. Testando em $x = 8$: $g(8) = -5(8) + 55 = -40 + 55 = 15$ ✓.
+* **Por que as outras estão erradas?**
+  - (A) inverteu os sinais na subtração do numerador ou do denominador ($40 - 15$ sobre $8 - 3$).
+  - (C) calculou $\Delta y = -25$ e esqueceu de dividir por $\Delta x = 5$.
+  - (D) inverteu a fração, calculando $\frac{\Delta x}{\Delta y}$ em vez de $\frac{\Delta y}{\Delta x}$.
+
+</details>
+
+### Questão 43
+**Bloco:** 05 — Variação e Parâmetros | **Foco:** Atalho $\Delta y = a \cdot \Delta x$ Sem Calcular $b$
+
+Considere a função de 1º grau $f(x) = -3x + b$, cujo termo independente $b$ é desconhecido. Quando o valor da entrada $x$ aumenta em $7$ unidades (isto é, passa de $x_0$ para $x_0 + 7$), o que acontece com o valor de $f(x)$?
+(A) Aumenta em $21$ unidades.
+(B) Diminui em $21$ unidades.
+(C) Diminui em $3$ unidades.
+(D) Não é possível determinar sem conhecer o valor de $b$.
+
+<details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
+
+**Gabarito Oficial: B**
+
+**Resolução Passo a Passo:**
+1. **Entender o que $a$ e $b$ fazem quando $x$ muda:** o valor fixo $b$ desloca a reta para cima ou para baixo, mas **não altera a inclinação**. Quem controla o quanto $f(x)$ varia é exclusivamente a taxa de variação **$a = -3$**!
+2. **Calcular a variação diretamente pela fórmula $\Delta y = a \cdot \Delta x$:**
+   $$\Delta y = (-3) \cdot (+7) = \mathbf{-21}$$
+   Ou algebricamente:
+   $$f(x_0 + 7) - f(x_0) = \bigl[-3(x_0 + 7) + b\bigr] - \bigl[-3x_0 + b\bigr] = -3x_0 - 21 + b + 3x_0 - b = \mathbf{-21}$$
+3. **Prova Real (testando um $b$ qualquer, ex.: $b = 10$ e $x_0 = 2$):** $f(2) = -3(2)+10 = 4$; $f(9) = -3(9)+10 = -17$. Diferença: $-17 - 4 = -21$ (diminuiu $21$) ✓!
+* **Por que as outras estão erradas?**
+  - (A) errou o sinal da taxa $a = -3$.
+  - (C) deu a variação para apenas $\Delta x = 1$, ignorando $\Delta x = 7$.
+  - (D) caiu na pegadinha de achar que o valor fixo $b$ interfere na variação $\Delta y$.
+
+</details>
+
+### Questão 44
+**Bloco:** 05 — Variação e Parâmetros | **Foco:** Determinar a Lei Completa $f(x) = ax + b$ por Dois Pontos
+
+Uma função polinomial do 1º grau $f(x) = ax + b$ satisfaz $f(2) = 13$ e $f(5) = 25$. Qual é a lei de formação dessa função?
+(A) $f(x) = 4x + 5$
+(B) $f(x) = 4x + 13$
+(C) $f(x) = 3x + 7$
+(D) $f(x) = 5x + 3$
+
+<details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
+
+**Gabarito Oficial: A**
+
+**Resolução Passo a Passo:**
+1. **Passo 1 — Descobrir a taxa de variação $a$:**
+   $$a = \frac{f(5) - f(2)}{5 - 2} = \frac{25 - 13}{5 - 2} = \frac{12}{3} = \mathbf{4}$$
+2. **Passo 2 — Substituir $a = 4$ e o ponto $(2, 13)$ em $f(x) = ax + b$ para achar $b$:**
+   $$13 = 4 \cdot (2) + b \implies 13 = 8 + b \implies b = 13 - 8 = \mathbf{5}$$
+3. **Montar a fórmula:** $f(x) = 4x + 5$.
+4. **Prova Real nos dois pontos:**
+   * $f(2) = 4(2) + 5 = 8 + 5 = 13$ ✓
+   * $f(5) = 4(5) + 5 = 20 + 5 = 25$ ✓
+* **Por que as outras estão erradas?**
+  - (B) confundiu $f(2) = 13$ com o intercepto $f(0) = b$.
+  - (C) só acerta $(2, 13)$ ($3(2)+7=13$), mas falha em $(5, 25)$ ($3(5)+7=22 \neq 25$).
+  - (D) só acerta $(2, 13)$ ($5(2)+3=13$), mas falha em $(5, 25)$ ($5(5)+3=28 \neq 25$).
+
+</details>
+
+### Questão 45
+**Bloco:** 05 — Variação e Parâmetros | **Foco:** Função Constante ($a = 0$) vs. Função Linear ($b = 0$) vs. Função Afim
+
+Analise as afirmações sobre variação e classificação das funções reais abaixo:
+
+I. A função $f(x) = 7$ tem taxa de variação $a = 0$, é uma função **constante** e seu gráfico é uma reta horizontal que passa por $(0,\; 7)$.  
+II. A função $g(x) = -4x$ é uma função **linear** ($b = 0$), decrescente, e passa pela origem $(0,\; 0)$.  
+III. Na função $h(x) = 2x - 6$, a taxa de variação é constante e igual a $2$, mas $h(x)$ não é estritamente linear porque $b = -6 \neq 0$.
+
+Está(ão) CORRETA(S):
+(A) apenas a afirmativa I.
+(B) apenas as afirmativas I e II.
+(C) apenas as afirmativas II e III.
+(D) todas as afirmativas.
+
+<details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
+
+**Gabarito Oficial: D**
+
+**Resolução Passo a Passo:**
+* **Afirmativa I — VERDADEIRA:** $f(x) = 0 \cdot x + 7 = 7$. Para qualquer $x$ escolhido ($x=-2$, $x=0$, $x=100$), a saída é sempre $7$. Sua taxa de variação é $a = 0$ e a reta é paralela ao eixo $x$ na altura $7$.
+* **Afirmativa II — VERDADEIRA:** quando $b = 0$ e $a \neq 0$, a função recebe o nome técnico de **função linear** (proporcionalidade direta passando por $(0, 0)$). Como $a = -4 < 0$, é decrescente.
+* **Afirmativa III — VERDADEIRA:** toda função polinomial de 1º grau $ax + b$ tem taxa de variação constante igual a $a$ ($a = 2$). Como $b = -6 \neq 0$, o nome rigoroso é **função afim** (não passa pela origem).
+* **Prova Real:** $f(0) = 7$ ✓; $g(0) = -4(0) = 0$ ✓; $h(0) = 2(0)-6 = -6 \neq 0$ ✓.
+
+</details>
+
+### Questão 46
+**Bloco:** 05 — Variação e Parâmetros | **Foco:** Taxa Média de Variação (TMV) na Função de 2º Grau
+
+Considere a função quadrática $f(x) = x^2 - 2x + 3$. Qual é a **taxa média de variação** de $f(x)$ quando $x$ varia de $x_1 = 1$ até $x_2 = 5$?
+(A) $2$
+(B) $4$
+(C) $6$
+(D) $16$
+
+<details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
+
+**Gabarito Oficial: B**
+
+**Resolução Passo a Passo:**
+1. **Diferente da reta, na parábola a taxa de variação muda a cada trecho; por isso calculamos a Taxa Média de Variação no intervalo $[1, 5]$:**
+   $$\text{TMV} = \frac{f(5) - f(1)}{5 - 1}$$
+2. **Calcular $f(1)$ e $f(5)$ com calma:**
+   * $f(1) = 1^2 - 2(1) + 3 = 1 - 2 + 3 = \mathbf{2}$
+   * $f(5) = 5^2 - 2(5) + 3 = 25 - 10 + 3 = \mathbf{18}$
+3. **Aplicar a razão $\frac{\Delta y}{\Delta x}$:**
+   $$\text{TMV} = \frac{18 - 2}{5 - 1} = \frac{16}{4} = \mathbf{4}$$
+   *(Significado: entre $x = 1$ e $x = 5$, $f(x)$ subiu em média $4$ unidades por cada unidade que $x$ avançou.)*
+* **Por que as outras estão erradas?**
+  - (A) e (C) erraram os valores de $f(1)$ ou $f(5)$ ou o denominador.
+  - (D) parou na variação total $\Delta y = 16$ e esqueceu de dividir pelo tamanho do intervalo $\Delta x = 4$.
+
+</details>
+
+### Questão 47
+**Bloco:** 05 — Variação e Parâmetros | **Foco:** Intervalos de Crescimento e Decrescimento da Parábola ($a > 0$)
+
+Considere a função de 2º grau $f(x) = x^2 - 8x + 12$. Em qual intervalo real a função $f(x)$ é **estritamente crescente** e em qual é **estritamente decrescente**?
+(A) Decrescente para $x < 4$ e crescente para $x > 4$.
+(B) Crescente para $x < 4$ e decrescente para $x > 4$.
+(C) Decrescente para $x < 2$ e crescente para $x > 6$.
+(D) Sempre crescente em todo o domínio $\mathbb{R}$, pois $a = 1 > 0$.
+
+<details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
+
+**Gabarito Oficial: A**
+
+**Resolução Passo a Passo:**
+1. **Identificar a virada da curva (o eixo de simetria $x_V$):**
+   $$x_V = -\frac{b}{2a} = -\frac{-8}{2 \cdot 1} = \frac{8}{2} = \mathbf{4}$$
+2. **Olhar a abertura da parábola ($a = +1 > 0 \to$ vale $\cup$):**
+   * À esquerda do fundo ($x < 4$), a curva vem **descendo** (**decrescente**) até bater no ponto mínimo em $x = 4$.
+   * À direita do fundo ($x > 4$), a curva passa a **subir** (**crescente**) para sempre.
+3. **Prova Real (testando valores numéricos):**
+   * Antes de $4$: $f(2) = 4 - 16 + 12 = 0$; $f(3) = 9 - 24 + 12 = -3$; $f(4) = 16 - 32 + 12 = -4$ *(está caindo: $0 \to -3 \to -4$ ✓)*.
+   * Depois de $4$: $f(5) = 25 - 40 + 12 = -3$; $f(6) = 36 - 48 + 12 = 0$ *(está subindo: $-4 \to -3 \to 0$ ✓)*.
+* **Por que as outras estão erradas?**
+  - (B) inverteu o comportamento como se fosse $a < 0$.
+  - (C) confundiu crescimento/decrescimento (mudança em torno de $x_V = 4$) com estudo do sinal $f(x) > 0$ (que usa as raízes $2$ e $6$).
+  - (D) confundiu função quadrática ($a > 0$ desce e sobe) com função de 1º grau ($a > 0$ sempre sobe).
+
+</details>
+
+### Questão 48
+**Bloco:** 05 — Variação e Parâmetros | **Foco:** Intervalos de Crescimento e Decrescimento da Parábola ($a < 0$)
+
+Dada a função quadrática $f(x) = -2x^2 + 12x - 10$, assinale a alternativa CORRETA sobre o comportamento de crescimento e o ponto de máximo:
+(A) A função é crescente para $x > 3$ e decrescente para $x < 3$, com valor máximo igual a $8$.
+(B) A função é crescente para $x < 3$ e decrescente para $x > 3$, atingindo valor máximo igual a $8$ em $x = 3$.
+(C) A função é crescente para $x < 6$ e decrescente para $x > 6$, atingindo valor máximo igual a $-10$.
+(D) A função é crescente para $x < 3$ e decrescente para $x > 3$, atingindo valor máximo igual a $3$ em $x = 8$.
+
+<details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
+
+**Gabarito Oficial: B**
+
+**Resolução Passo a Passo:**
+1. **Calcular a abscissa do vértice ($x_V$):** com $a = -2$, $b = 12$ e $c = -10$:
+   $$x_V = -\frac{b}{2a} = -\frac{12}{2 \cdot (-2)} = -\frac{12}{-4} = \mathbf{3}$$
+2. **Analisar a concavidade ($a = -2 < 0 \to$ montanha $\cap$):**
+   * Antes do pico ($x < 3$): a curva **sobe** (**crescente**).
+   * Depois do pico ($x > 3$): a curva **desce** (**decrescente**).
+3. **Calcular o valor máximo ($y_V = f(3)$):**
+   $$y_V = -2(3)^2 + 12(3) - 10 = -2(9) + 36 - 10 = -18 + 36 - 10 = \mathbf{8}$$
+4. **Prova Real:** $f(2) = -8 + 24 - 10 = 6$ (subindo para $8$) e $f(4) = -32 + 48 - 10 = 6$ (descendo após $8$) ✓.
+* **Por que as outras estão erradas?**
+  - (A) inverteu os intervalos de crescimento e decrescimento.
+  - (C) esqueceu o $2$ no denominador de $x_V = -\frac{b}{2a}$.
+  - (D) trocou $x_V = 3$ por $y_V = 8$ na leitura do ponto máximo $V(3, 8)$.
+
+</details>
+
+### Questão 49
+**Bloco:** 05 — Variação e Parâmetros | **Foco:** Variação de Parâmetro $k$ pelo Discriminante ($\Delta$)
+
+Para quais valores reais do parâmetro $k$ a equação $x^2 - 6x + k = 0$ possui **duas raízes reais e distintas**?
+(A) $k > 9$
+(B) $k \le 9$
+(C) $k < 9$
+(D) $k = 9$
+
+<details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
+
+**Gabarito Oficial: C**
+
+**Resolução Passo a Passo:**
+1. **Traduzir a exigência do enunciado para o discriminante $\Delta$:**
+   $$\text{Duas raízes reais e distintas} \iff \Delta > 0$$
+2. **Montar $\Delta = b^2 - 4ac$ com $a = 1$, $b = -6$ e $c = k$:**
+   $$\Delta = (-6)^2 - 4 \cdot (1) \cdot k = 36 - 4k$$
+3. **Resolver a inequação $\Delta > 0$:**
+   $$36 - 4k > 0 \implies -4k > -36$$
+   *(Atenção: multiplicando por $-1$, o sinal $>$ **vira** $<$!)*
+   $$4k < 36 \implies k < \frac{36}{4} \implies \mathbf{k < 9}$$
+4. **Prova Real:**
+   * Se $k = 8$ ($< 9$): $x^2 - 6x + 8 = 0$ tem raízes $2$ e $4$ (duas distintas!) ✓.
+   * Se $k = 9$: $x^2 - 6x + 9 = 0$ tem $\Delta = 0$ (uma raiz dupla $x = 3$, não distintas).
+   * Se $k = 10$ ($> 9$): $\Delta = -4 < 0$ (nenhuma raiz real).
+* **Por que as outras estão erradas?**
+  - (A) esqueceu de inverter o sinal da desigualdade ao multiplicar por $-1$.
+  - (B) incluiu $k = 9$ (que dá $\Delta = 0$, raízes iguais e não distintas) e inverteu o sentido.
+  - (D) encontrou o caso de raiz única ($\Delta = 0$).
+
+</details>
+
+### Questão 50
+**Bloco:** 05 — Variação e Parâmetros | **Foco:** Ponto de Encontro (Interseção) Entre Função de 1º e 2º Grau
+
+No plano cartesiano, considere a parábola $f(x) = x^2 - 4x + 5$ e a reta $g(x) = x + 1$. Em quais pontos os dois gráficos se cruzam?
+(A) Apenas em $(1,\; 2)$.
+(B) $(1,\; 2)$ e $(4,\; 5)$.
+(C) $(-1,\; 0)$ e $(4,\; 5)$.
+(D) $(1,\; 5)$ e $(4,\; 2)$.
+
+<details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
+
+**Gabarito Oficial: B**
+
+**Resolução Passo a Passo:**
+1. **Igualar as duas funções ($f(x) = g(x)$) para achar os valores de $x$ em que as alturas coincidem:**
+   $$x^2 - 4x + 5 = x + 1$$
+2. **Passar tudo para o lado esquerdo e reduzir:**
+   $$x^2 - 4x - x + 5 - 1 = 0 \implies x^2 - 5x + 4 = 0$$
+3. **Resolver a equação de 2º grau (Soma $= 5$, Produto $= 4$):**
+   $$x_1 = 1 \quad \text{e} \quad x_2 = 4$$
+4. **Calcular o $y$ correspondente em qualquer uma das duas fórmulas (mais rápido na reta $g(x) = x + 1$):**
+   * Para $x_1 = 1$: $y_1 = 1 + 1 = 2 \implies \mathbf{(1,\; 2)}$
+   * Para $x_2 = 4$: $y_2 = 4 + 1 = 5 \implies \mathbf{(4,\; 5)}$
+5. **Prova Real na parábola $f(x) = x^2 - 4x + 5$:**
+   * $f(1) = 1 - 4 + 5 = 2$ ✓
+   * $f(4) = 16 - 16 + 5 = 5$ ✓
+* **Por que as outras estão erradas?**
+  - (A) descartou sem motivo o segundo ponto de interseção $(4, 5)$.
+  - (C) errou o sinal da raiz $x_1 = 1$.
+  - (D) trocou as ordenadas dos dois pontos.
 
 </details>

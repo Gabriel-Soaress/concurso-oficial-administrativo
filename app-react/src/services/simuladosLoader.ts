@@ -7,7 +7,7 @@ declare global {
   }
 }
 
-const SIMULADO_ASSETS_VERSION = "20261202_02";
+const SIMULADO_ASSETS_VERSION = "20261202_03";
 
 const SIMULADO_SCRIPTS = [
   "/revisao/data.js",

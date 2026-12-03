@@ -91,14 +91,14 @@
       id: "simulado-04-sem-01-05",
       titulo: "Simulado 04 · Semanas 01 a 05",
       subtitulo: "Caderno de Prova Padrão Instituto ACCESS — Nível Médio",
-      descricao: "Simulado acumulativo completo das Semanas 01 a 05 com 80 questões autênticas e adaptadas no padrão do Instituto ACCESS (provas municipais e federais 2024–2026): 20 de Língua Portuguesa (até Período Composto), 20 de Conhecimentos Específicos (incluindo Redação Oficial / MRPR e Decreto nº 9.758/2019), 20 de Conhecimentos Gerais (Brasil, SP, Birigui, Economia, Reforma Tributária e Energia) e 20 de Matemática/RLM (até Equações/Inequações de 2º Grau e Funções de 1º e 2º Grau).",
+      descricao: "Simulado acumulativo completo das Semanas 01 a 05 com 85 questões autênticas e adaptadas no padrão do Instituto ACCESS (provas municipais e federais 2024–2026): 25 de Língua Portuguesa (até Período Composto), 20 de Conhecimentos Específicos (incluindo Redação Oficial / MRPR e Decreto nº 9.758/2019), 20 de Conhecimentos Gerais (Brasil, SP, Birigui, Economia, Reforma Tributária e Energia) e 20 de Matemática/RLM (até Equações/Inequações de 2º Grau e Funções de 1º e 2º Grau).",
       semanas: "Semanas 01 a 05",
       badge: "Padrão Instituto ACCESS",
       icone: "🎯",
-      totalQuestoes: 80,
+      totalQuestoes: 85,
       tempoSugeridoMinutos: 240, // 4h00
       materias: [
-        { key: "portugues", titulo: "Língua Portuguesa", icone: "📚", count: 20 },
+        { key: "portugues", titulo: "Língua Portuguesa", icone: "📚", count: 25 },
         { key: "especificos", titulo: "Conhecimentos Específicos", icone: "⚖️", count: 20 },
         { key: "gerais", titulo: "Conhecimentos Gerais", icone: "🌍", count: 20 },
         { key: "matematica", titulo: "Raciocínio Lógico e Mat.", icone: "🧮", count: 20 }

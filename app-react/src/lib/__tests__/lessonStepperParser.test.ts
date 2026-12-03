@@ -99,7 +99,7 @@ Explicação final.
     expect(parsed.checklistMd).toContain("Checklist");
   });
 
-  it("divide corretamente a lista de fixação da Semana 05 em 4 blocos com 40 questões e gráficos SVG zoomáveis", () => {
+  it("divide corretamente a lista de fixação da Semana 05 em 5 blocos com 50 questões e gráficos SVG zoomáveis", () => {
     const filePath = path.resolve(
       __dirname,
       "../../../../semana-05/exercicios_fixacao_equacoes_inequacoes_semana_05.md"
@@ -108,7 +108,7 @@ Explicação final.
     const parsed = parseLessonIntoAxes(md);
 
     expect(parsed.hasAxes).toBe(true);
-    expect(parsed.axes).toHaveLength(4);
+    expect(parsed.axes).toHaveLength(5);
     expect(parsed.finalQuestions).toHaveLength(0);
 
     for (const axis of parsed.axes) {
