@@ -24,7 +24,7 @@
    - Síntese Feynman de 3 Linhas + 🛑 Checkpoints 04 a 06
 4. [EIXO 3: Progressão Aritmética (PA) — Crescimento em Degraus Iguais](#eixo-3-progressão-aritmética-pa--crescimento-em-degraus-iguais)
    - A ligação direta com a Função de 1º Grau e os 3 tipos de PA ($r > 0$, $r < 0$ e $r = 0$)
-   - De onde vem $a_n = a_1 + (n - 1)\cdot r$ (o mistério dos $n - 1$ intervalos) e a fórmula entre dois termos quaisquer
+   - De onde vem $a_n = a_1 + (n - 1)\cdot r$ (o mistério dos $n - 1$ intervalos), a fórmula entre dois termos quaisquer e o **Caminho Inverso** ($n = \frac{a_n - a_1}{r} + 1$ + teste de pertencimento)
    - Propriedade do Termo Médio e a notação simétrica $(x - r,\; x,\; x + r)$
    - A Soma de Gauss $S_n = \frac{(a_1 + a_n)\cdot n}{2}$ demonstrada visualmente + Diagrama SVG
    - Síntese Feynman de 3 Linhas + 🛑 Checkpoints 07 a 09
@@ -34,7 +34,7 @@
    - De onde vêm $a_n = a_1 \cdot q^{n - 1}$, Termo Médio ($b^2 = a\cdot c$) e Soma Finita $S_n$ (cancelamento em cascata)
    - Soma Infinita ($|q| < 1$) + Quadro Comparativo PA $\times$ PG + Diagrama SVG Comparativo
    - Síntese Feynman de 3 Linhas + 🛑 Checkpoints 10 a 12
-6. [Bateria de 10 Questões Reais e Adaptadas no Padrão Instituto ACCESS](#bateria-de-10-questões-reais-e-adaptadas-no-padrão-instituto-access)
+6. [Bateria de 11 Questões Reais e Adaptadas no Padrão Instituto ACCESS](#bateria-de-11-questões-reais-e-adaptadas-no-padrão-instituto-access)
 7. [Checklist de Fixação Ativa para o Caderno](#checklist-de-fixação-ativa-para-o-caderno)
 
 ---
@@ -759,6 +759,59 @@ Quer ir de a10 até a20? Dê mais 10 passos para frente (+10r):
   a20 = a10 + 10r = 56 + 10(6) = 56 + 60 = 116!
 ```
 
+#### 2.1. O Caminho Inverso: Como Descobrir a Posição ($n$) ou Quantidade de Termos a Partir do Valor ($a_n$)
+
+Até aqui, a prova dava a posição $n$ e pedia o valor $a_n$. Mas é muito comum o Instituto ACCESS fazer a **pergunta invertida**: entregar o primeiro termo $a_1$, a razão $r$ e um valor final $a_n$, e perguntar **"qual posição esse número ocupa?"** ou **"quantos termos existem nessa sequência?"**.
+
+Para nunca errar isso, olhe o que acontece quando isolamos o **$n$** na fórmula $a_n = a_1 + (n - 1)\cdot r$:
+
+1. Tire o ponto de partida $a_1$ do valor final ($a_n - a_1$) para descobrir a **distância total percorrida**.
+2. Divida essa distância pelo tamanho de cada degrau ($r$) para saber **quantos saltos** foram dados: $\frac{a_n - a_1}{r} = n - 1$.
+3. Some **$+1$** para incluir o poste inicial $a_1$ na contagem!
+
+$$n = \frac{a_n - a_1}{r} + 1 \qquad \text{(ou seja: } \text{posição} = \text{número de saltos} + 1\text{)}$$
+
+##### Exemplo 1 — Caso Clássico na Prática (PA Crescente)
+> *"Em uma PA, o primeiro termo é $12$ e a razão é $3$. Qual posição ocupa o número $48$ nessa sequência?"*
+
+```text
+Dados: a1 = 12,  r = +3,  an = 48.  Queremos descobrir n!
+
+MÉTODO 1 — Montando a equação passo a passo (sem decorar nada):
+  an = a1 + (n - 1)·r
+  48 = 12 + (n - 1)·3
+  48 - 12 = (n - 1)·3        (distância total percorrida = 36)
+  36 = (n - 1)·3
+  n - 1 = 36 ÷ 3 = 12        (foram dados 12 saltos de tamanho 3!)
+  n = 12 + 1 = 13            (12 saltos + o poste inicial a1 = 13ª posição!)
+
+MÉTODO 2 — Fórmula direta do Caminho Inverso:
+  n = (48 - 12) / 3 + 1 = 36 / 3 + 1 = 12 + 1 = 13ª posição!
+
+PROVA REAL:
+  a13 = 12 + (13 - 1)·3 = 12 + 12·3 = 12 + 36 = 48  ✓
+```
+
+##### Exemplo 2 — Cuidado na PA Decrescente ($r < 0$) + Teste de Pertencimento
+E se a PA estiver **descendo**? Por exemplo: $a_1 = 100$, $r = -4$, qual posição ocupa o número $32$? Basta manter os sinais na mesma fórmula:
+
+$$n = \frac{a_n - a_1}{r} + 1 = \frac{32 - 100}{-4} + 1 = \frac{-68}{-4} + 1 = 17 + 1 = \mathbf{18\text{ª posição}}$$
+
+*(Prova Real: $a_{18} = 100 + 17 \cdot (-4) = 100 - 68 = 32$ ✓ — menos dividido por menos dá sempre positivo, porque posição $n$ é número natural $\ge 1$!)*
+
+> [!NOTE]
+> **Teste de Pertencimento (Como saber se um número faz parte da PA?):**
+> Um número $X$ só pertence à PA se a divisão **$\dfrac{X - a_1}{r}$** der um **número inteiro não negativo** ($0, 1, 2, 3\dots$).
+> - *Exemplo:* O número **$50$** pertence à PA $12, 15, 18, \dots$ ($a_1 = 12, r = 3$)?
+> - Calculando os saltos: $\dfrac{50 - 12}{3} = \dfrac{38}{3} = 12{,}666\dots$ Como **não deu divisão exata**, não existe posição inteira para $50$ — logo, **$50$ não pertence a essa PA** (os termos pulam de $48$ para $51$)!
+
+| Comparação Rápida | O que fazer | Armadilha Clássica da Banca |
+| :--- | :--- | :--- |
+| **Certo** | Descontar $a_1$, dividir por $r$ e **somar $+1$**: $\frac{48 - 12}{3} + 1 = \mathbf{13}$ | — |
+| **Erro 1 (Esquecer o $+1$)** | Responder apenas os $12$ saltos ($\frac{48 - 12}{3} = 12$) | A banca quase sempre coloca $12$ na alternativa (A) ou (B)! |
+| **Erro 2 (Dividir direto por $r$)** | Fazer $48 \div 3 = 16$ sem descontar $a_1 = 12$ | Só funciona se $a_1 = r$; se $a_1 \neq r$, gera erro fatal |
+| **Erro 3 (Sinal na PA decrescente)** | Usar $r = +4$ em vez de $r = -4$ quando a sequência cai | Resulta em salto negativo impossível |
+
 ---
 
 ### 3. Propriedade do Termo Médio e a Notação Esperta de 3 Termos
@@ -849,7 +902,7 @@ $$S_n = \frac{(a_1 + a_n) \cdot n}{2}$$
 > [!TIP]
 > **Síntese Feynman de 3 Linhas — Eixo 3**
 > 1. Uma PA avança em degraus iguais somando sempre a mesma razão $r = a_{\text{frente}} - a_{\text{trás}}$ ($r > 0$ sobe, $r < 0$ desce, $r = 0$ fica parada).
-> 2. Para ir do termo $a_k$ ao termo $a_n$, você dá exatamente $(n - k)$ saltos: $a_n = a_k + (n - k)\cdot r$ (e, partindo de $a_1$, dá $n - 1$ saltos).
+> 2. Para ir do termo $a_k$ ao termo $a_n$, você dá $(n - k)$ saltos: $a_n = a_k + (n - k)\cdot r$. No caminho inverso, para achar a **posição $n$** de um valor $a_n$, conte os saltos e some o poste inicial: $n = \frac{a_n - a_1}{r} + 1$.
 > 3. A soma dos $n$ primeiros termos agrupa pontas que têm o mesmo resultado: $S_n = \frac{(a_1 + a_n)\cdot n}{2}$ (o valor do par vezes a quantidade de pares).
 
 ---
@@ -1164,10 +1217,10 @@ Se esse modelo continuasse indefinidamente pelos meses seguintes, a soma total a
 
 ---
 
-## Bateria de 10 Questões Reais e Adaptadas no Padrão Instituto ACCESS
+## Bateria de 11 Questões Reais e Adaptadas no Padrão Instituto ACCESS
 
 > [!NOTE]
-> As questões **13, 14, 15, 19, 20 e 21** são **100% autênticas de provas oficiais do Instituto ACCESS (2024–2026)** com gabaritos definitivos conferidos. As questões **16, 17, 18 e 22** foram elaboradas/adaptadas no padrão municipal de 4 alternativas da banca para fechar 100% do edital da Semana 06.
+> As questões **13, 14, 15, 19, 20 e 21** são **100% autênticas de provas oficiais do Instituto ACCESS (2024–2026)** com gabaritos definitivos conferidos. As questões **16, 17, 18, 22 e 23** foram elaboradas/adaptadas no padrão municipal de 4 alternativas da banca para fechar 100% do edital da Semana 06.
 
 ### Questão 13
 **Banca:** Instituto ACCESS — Prefeitura de Promissão/SP (2026 — Escriturário, Q14)
@@ -1444,11 +1497,31 @@ Assinale a alternativa que apresenta a sequência numérica CORRETA da Coluna II
 - **(A), (B) e (C) ERRADAS:** Trocam a ordem entre PA decrescente ($1$), PG percentual ($2$) e PA constante ($4$).
 </details>
 
+### Questão 23
+**Banca:** Adaptada Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo | **Foco:** Descobrir a Posição ($n$) a partir do Valor ($a_n$) na PA
+No setor de protocolo da Prefeitura, a quantidade diária de processos digitalizados durante um mutirão seguiu uma Progressão Aritmética crescente. No 1º dia foram digitalizados $14$ processos e, a cada novo dia, a equipe aumentou exatamente $4$ processos em relação ao dia imediatamente anterior.
+
+Mantido esse ritmo constante, em qual dia do mutirão a equipe alcançará exatamente **$78$ processos** digitalizados em um único dia?
+
+(A) No 16º dia.
+(B) No 17º dia.
+(C) No 18º dia.
+(D) No 19º dia.
+<details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
+
+**Gabarito Oficial: B**
+- **(B) CORRETA:** Temos $a_1 = 14$, $r = +4$ e $a_n = 78$. Aplicando o caminho inverso (ou isolando $n$ na fórmula do termo geral):
+  $$n = \frac{a_n - a_1}{r} + 1 = \frac{78 - 14}{4} + 1 = \frac{64}{4} + 1 = 16 + 1 = \mathbf{17\text{º dia}}$$
+  **Prova Real:** $a_{17} = 14 + (17 - 1) \cdot 4 = 14 + 16 \cdot 4 = 14 + 64 = \mathbf{78}$ processos ✓.
+- **(A) ERRADA:** Esqueceu de somar $+1$ após dividir a distância pelos saltos ($\frac{64}{4} = 16$ é o número de saltos, não a posição do dia).
+- **(C) e (D) ERRADAS:** Decorrem de errar a subtração $78 - 14$ ou tentar dividir $78$ por $4$ sem descontar o valor inicial $a_1 = 14$.
+</details>
+
 ---
 
 ## Checklist de Fixação Ativa para o Caderno
 - [ ] Consigo diferenciar em qualquer sequência o **índice da posição ($n$)** do **valor guardado nela ($a_n$)** e testar saltos de 1ª e 2ª ordem?
 - [ ] Sei montar rapidamente o **alfabeto completo de 26 letras** com âncoras `E=5, J=10, O=15, T=20, Y=25` e aplicar a regra do **resto zero = último elemento do ciclo**?
 - [ ] Resolvo problemas de **"metade mais tanto"** e **"fração do restante"** usando o Princípio da Regressão de trás para frente, invertendo ordem e convertendo fração gasta em **fração que sobrou**?
-- [ ] Entendo de onde vêm $a_n = a_k + (n - k)r$ e a **Soma de Gauss** $S_n = \frac{(a_1 + a_n)\cdot n}{2}$ na PA sem confundir $r < 0$?
+- [ ] Entendo de onde vêm $a_n = a_k + (n - k)r$, o caminho inverso $n = \frac{a_n - a_1}{r} + 1$ (com $+1$ e teste de pertencimento) e a **Soma de Gauss** $S_n = \frac{(a_1 + a_n)\cdot n}{2}$ na PA sem confundir $r < 0$?
 - [ ] Consigo reconhecer variações percentuais repetidas como **PG de razão $q = 1 \pm i$** e calcular termo geral, soma finita $S_n$ e soma infinita $S_\infty$?
