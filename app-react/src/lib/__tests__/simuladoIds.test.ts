@@ -6,6 +6,7 @@ import {
   getMateriaAllQuestionIds,
   getSimuladoAnswer,
   isSimuladoOptionEliminated,
+  normalizeSimuladoPayload,
   sanitizeSimuladoAnswers,
 } from "../simuladoIds";
 import type { SimuladoPayload, SimuladoQuestion, SimuladoState } from "@/types";
@@ -172,5 +173,42 @@ describe("simuladoIds", () => {
     expect(matIds).toContain("matematica_q18");
     expect(matIds).toContain("q36");
     expect(matIds).toHaveLength(36);
+  });
+
+  it("normaliza materias em formato objeto (legado Simulado 04) para array sem quebrar mapeamento e contagem", () => {
+    const objectPayload = {
+      titulo: "Simulado 04",
+      materias: {
+        portugues: {
+          titulo: "Língua Portuguesa",
+          questoes: makeQuestions(2, { idPrefix: "pt4_q", qidPrefix: "PT-0" }),
+        },
+        matematica: {
+          titulo: "Matemática",
+          questoes: makeQuestions(2, { idPrefix: "mat4_q", qidPrefix: "MAT-0" }),
+        },
+      },
+    } as unknown as SimuladoPayload;
+
+    const normalized = normalizeSimuladoPayload(objectPayload);
+    expect(normalized).not.toBeNull();
+    expect(Array.isArray(normalized!.materias)).toBe(true);
+    expect(normalized!.materias.map((m) => m.key)).toEqual(["portugues", "matematica"]);
+
+    const idMap = buildSimuladoQuestionIdMap(objectPayload);
+    expect(idMap.size).toBe(4);
+    expect(idMap.get("matematica:1")).toEqual({
+      canonicalId: "mat4_q02",
+      legacyId: "MAT-002",
+      globalNum: 4,
+    });
+
+    const state = emptyState({
+      answers: {
+        pt4_q01: "A",
+        "MAT-002": "C",
+      },
+    });
+    expect(countAnsweredForPayload(state, objectPayload)).toBe(2);
   });
 });

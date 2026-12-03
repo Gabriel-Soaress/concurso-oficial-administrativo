@@ -1,10 +1,13 @@
 import type { SimuladoRegistryEntry } from "@/types";
+import { normalizeSimuladoPayload } from "@/lib/simuladoIds";
 
 declare global {
   interface Window {
     SIMULADOS_REGISTRY?: SimuladoRegistryEntry[];
   }
 }
+
+const SIMULADO_ASSETS_VERSION = "20261202_01";
 
 const SIMULADO_SCRIPTS = [
   "/revisao/data.js",
@@ -28,7 +31,7 @@ function loadScriptSequential(src: string): Promise<void> {
       return;
     }
     const script = document.createElement("script");
-    script.src = src;
+    script.src = `${src}?v=${SIMULADO_ASSETS_VERSION}`;
     script.async = false;
     script.dataset.simSrc = src;
     script.onload = () => {
@@ -40,16 +43,23 @@ function loadScriptSequential(src: string): Promise<void> {
   });
 }
 
+function wrapRegistryEntries(entries: SimuladoRegistryEntry[]): SimuladoRegistryEntry[] {
+  return entries.map((entry) => ({
+    ...entry,
+    getData: () => normalizeSimuladoPayload(entry.getData()),
+  }));
+}
+
 export async function loadSimuladosRegistry(): Promise<SimuladoRegistryEntry[]> {
   if (window.SIMULADOS_REGISTRY && window.SIMULADOS_REGISTRY.length > 0) {
-    return window.SIMULADOS_REGISTRY;
+    return wrapRegistryEntries(window.SIMULADOS_REGISTRY);
   }
   if (!simuladosPromise) {
     simuladosPromise = (async () => {
       for (const src of SIMULADO_SCRIPTS) {
         await loadScriptSequential(src);
       }
-      return window.SIMULADOS_REGISTRY || [];
+      return wrapRegistryEntries(window.SIMULADOS_REGISTRY || []);
     })();
   }
   return simuladosPromise;

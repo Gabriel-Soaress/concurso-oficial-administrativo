@@ -2,8 +2,10 @@ window.SIMULADO_04_DATA = {
   id: "simulado-04-sem-01-04",
   titulo: "Simulado 04 · Consolidação Mês 1 (Semanas 01 a 04)",
   subtitulo: "Caderno de Prova Padrão Instituto ACCESS — Nível Médio",
-  materias: {
-    portugues: {
+  total: 80,
+  materias: [
+    {
+      key: "portugues",
       titulo: "Língua Portuguesa",
       icone: "📚",
       textos: [
@@ -541,7 +543,8 @@ window.SIMULADO_04_DATA = {
         }
       ]
     },
-    especificos: {
+    {
+      key: "especificos",
       titulo: "Conhecimentos Específicos",
       icone: "⚖️",
       questoes: [
@@ -1020,7 +1023,8 @@ window.SIMULADO_04_DATA = {
         }
       ]
     },
-    gerais: {
+    {
+      key: "gerais",
       titulo: "Conhecimentos Gerais",
       icone: "🌍",
       questoes: [
@@ -1519,7 +1523,8 @@ window.SIMULADO_04_DATA = {
         }
       ]
     },
-    matematica: {
+    {
+      key: "matematica",
       titulo: "Raciocínio Lógico e Mat.",
       icone: "🧮",
       questoes: [
@@ -1985,5 +1990,5 @@ window.SIMULADO_04_DATA = {
         }
       ]
     }
-  }
+  ]
 };

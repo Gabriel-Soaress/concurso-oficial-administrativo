@@ -1,9 +1,51 @@
-import type { SimuladoPayload, SimuladoQuestion, SimuladoState } from "@/types";
+import type {
+  SimuladoMateriaData,
+  SimuladoPayload,
+  SimuladoQuestion,
+  SimuladoState,
+} from "@/types";
 
 export interface SimuladoQuestionIds {
   canonicalId: string;
   legacyId: string;
   globalNum: number;
+}
+
+/**
+ * Normaliza `materias` garantindo retorno sempre em formato de array,
+ * mesmo que o payload original use um objeto indexado por chave de matéria.
+ */
+export function normalizeSimuladoMaterias(materias: unknown): SimuladoMateriaData[] {
+  if (!materias) return [];
+  if (Array.isArray(materias)) {
+    return materias as SimuladoMateriaData[];
+  }
+  if (typeof materias === "object") {
+    return Object.entries(materias as Record<string, Partial<SimuladoMateriaData> | null>)
+      .filter(([, m]) => !!m && typeof m === "object")
+      .map(([key, m]) => ({
+        key: m?.key || key,
+        titulo: m?.titulo || key,
+        icone: m?.icone,
+        subtitulo: m?.subtitulo,
+        textos: m?.textos,
+        questoes: Array.isArray(m?.questoes) ? m.questoes : [],
+      }));
+  }
+  return [];
+}
+
+/**
+ * Normaliza um `SimuladoPayload`, garantindo `materias` em array.
+ */
+export function normalizeSimuladoPayload(data: SimuladoPayload | null): SimuladoPayload | null {
+  if (!data) return null;
+  const normalized = normalizeSimuladoMaterias((data as { materias?: unknown }).materias);
+  if (data.materias === normalized) return data;
+  return {
+    ...data,
+    materias: normalized,
+  };
 }
 
 /**
@@ -29,10 +71,11 @@ export function buildSimuladoQuestionIdMap(
   data: SimuladoPayload | null
 ): Map<string, SimuladoQuestionIds> {
   const map = new Map<string, SimuladoQuestionIds>();
-  if (!data?.materias) return map;
+  const materias = normalizeSimuladoMaterias((data as { materias?: unknown } | null)?.materias);
+  if (!materias.length) return map;
 
   let globalNum = 0;
-  for (const mat of data.materias) {
+  for (const mat of materias) {
     const questoes = mat.questoes || [];
     questoes.forEach((q, idx) => {
       globalNum++;
@@ -134,7 +177,8 @@ export function countRealSimuladoAnswers(answers?: Record<string, string | undef
  * evitando contagem dupla quando ambos os formatos existem para a mesma questão.
  */
 export function countAnsweredForPayload(state: SimuladoState, data: SimuladoPayload | null): number {
-  if (!data?.materias) {
+  const materias = normalizeSimuladoMaterias((data as { materias?: unknown } | null)?.materias);
+  if (!materias.length) {
     return countRealSimuladoAnswers(state.answers);
   }
   const idMap = buildSimuladoQuestionIdMap(data);
@@ -152,7 +196,9 @@ export function countAnsweredForPayload(state: SimuladoState, data: SimuladoPayl
  */
 export function getMateriaAllQuestionIds(data: SimuladoPayload, matKey: string): string[] {
   const idMap = buildSimuladoQuestionIdMap(data);
-  const mat = (data.materias || []).find((m) => m.key === matKey);
+  const mat = normalizeSimuladoMaterias((data as { materias?: unknown })?.materias).find(
+    (m) => m.key === matKey
+  );
   if (!mat) return [];
 
   const qids = new Set<string>();
