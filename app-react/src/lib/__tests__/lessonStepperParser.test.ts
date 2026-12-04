@@ -138,4 +138,29 @@ Explicação final.
       }
     }
   });
+
+  it("divide corretamente a revisão geral da Semana 06 em 4 blocos com 40 questões e resumos de fórmulas", () => {
+    const filePath = path.resolve(
+      __dirname,
+      "../../../../semana-06/revisao_geral_matematica_semana_06.md"
+    );
+    const md = fs.readFileSync(filePath, "utf8");
+    const parsed = parseLessonIntoAxes(md);
+
+    expect(parsed.hasAxes).toBe(true);
+    expect(parsed.axes).toHaveLength(4);
+    expect(parsed.finalQuestions).toHaveLength(0);
+
+    for (const axis of parsed.axes) {
+      expect(axis.theoryMd).toContain("Resumo Rápido");
+      const theoryHtml = renderRichMarkdown(axis.theoryMd, `test_${axis.id}_theory`);
+      expect(theoryHtml).toContain("katex");
+
+      expect(axis.checkpointQuestions).toHaveLength(10);
+      for (const q of axis.checkpointQuestions) {
+        expect(Object.keys(q.options).sort()).toEqual(["A", "B", "C", "D"]);
+        expect(["A", "B", "C", "D"]).toContain(q.answer);
+      }
+    }
+  });
 });
