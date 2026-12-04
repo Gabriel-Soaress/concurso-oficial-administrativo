@@ -67,7 +67,14 @@ def build_short_title(filename, h1_text, kind, q_count):
     if kind == "classifier":
         m_part = re.search(r'parte_0?(\d+)', fname_low)
         if m_part:
-            return f"Lab Interativo {m_part.group(1)}: Duelos e Casos de Prova ({q_count} Frases)"
+            part_num = int(m_part.group(1))
+            if part_num == 2:
+                return f"Lab Interativo 2: Duelos e Casos de Prova ({q_count} Frases)"
+            if part_num == 3:
+                return f"Lab Interativo 3: Desafio Avançado — Pegadinhas e Distratores ({q_count} Frases)"
+            clean_h1 = re.sub(r'^#+\s*', '', h1_text).strip()
+            clean_h1 = re.sub(r'\s*\([^)]*\)\s*$', '', clean_h1).strip()
+            return f"{clean_h1} ({q_count} Frases)"
         return f"Lab Interativo: Classificação em Blocos ({q_count} Frases)"
     if kind == "worksheet":
         if "fracoes" in fname_low or "frações" in h1_text.lower():

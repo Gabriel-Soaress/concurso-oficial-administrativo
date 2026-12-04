@@ -122,4 +122,55 @@ describe("classifierParser", () => {
       "p2_f12",
     ]);
   });
+
+  it("interpreta corretamente o Lab Interativo 3 (Desafio Avançado) com 12 frases e distratores variados", () => {
+    const filePath = path.resolve(
+      __dirname,
+      "../../../../semana-05/laboratorio_classificacao_portugues_semana_05_parte_03.md"
+    );
+    const md = fs.readFileSync(filePath, "utf8");
+    const parsed = parseClassifierMarkdown(md);
+
+    expect(parsed).not.toBeNull();
+    expect(parsed!.introMd).toContain("Lab Interativo 3");
+    expect(parsed!.outroMd).toContain("Tabela-Resumo");
+    expect(parsed!.items).toHaveLength(12);
+
+    const validColors = new Set(["indigo", "emerald", "sky", "amber", "rose", "purple"]);
+    const ids: string[] = [];
+
+    for (const item of parsed!.items) {
+      ids.push(item.id);
+      const slots = getClassifiableSlots(item);
+      expect(slots.length).toBeGreaterThanOrEqual(5);
+      expect(item.options).toHaveLength(12);
+      expect(new Set(item.options).size).toBe(12);
+
+      const verbOptions = item.options.filter(
+        (opt) => opt.includes("Verbo") || opt.includes("Locução Verbal")
+      );
+      expect(verbOptions.length).toBeGreaterThanOrEqual(3);
+
+      for (const slot of slots) {
+        expect(validColors.has(slot.color)).toBe(true);
+        expect(slot.explanation.length).toBeGreaterThan(20);
+        expect(item.options).toContain(slot.answer);
+      }
+    }
+
+    expect(ids).toEqual([
+      "p3_f1",
+      "p3_f2",
+      "p3_f3",
+      "p3_f4",
+      "p3_f5",
+      "p3_f6",
+      "p3_f7",
+      "p3_f8",
+      "p3_f9",
+      "p3_f10",
+      "p3_f11",
+      "p3_f12",
+    ]);
+  });
 });
