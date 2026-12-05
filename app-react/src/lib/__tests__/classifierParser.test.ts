@@ -173,4 +173,50 @@ describe("classifierParser", () => {
       "p3_f12",
     ]);
   });
+
+  it("interpreta corretamente o Lab Interativo de LP Semana 06 com 12 frases e IDs únicos", () => {
+    const filePath = path.resolve(
+      __dirname,
+      "../../../../semana-06/laboratorio_classificacao_portugues_semana_06.md"
+    );
+    const md = fs.readFileSync(filePath, "utf8");
+    const parsed = parseClassifierMarkdown(md);
+
+    expect(parsed).not.toBeNull();
+    expect(parsed!.introMd).toContain("Concordância Verbal e Nominal");
+    expect(parsed!.outroMd).toContain("Tabela-Resumo");
+    expect(parsed!.items).toHaveLength(12);
+
+    const validColors = new Set(["indigo", "emerald", "sky", "amber", "rose", "purple"]);
+    const ids: string[] = [];
+
+    for (const item of parsed!.items) {
+      ids.push(item.id);
+      const slots = getClassifiableSlots(item);
+      expect(slots.length).toBeGreaterThanOrEqual(4);
+      expect(item.options.length).toBeGreaterThanOrEqual(10);
+      expect(new Set(item.options).size).toBe(item.options.length);
+
+      for (const slot of slots) {
+        expect(validColors.has(slot.color)).toBe(true);
+        expect(slot.explanation.length).toBeGreaterThan(20);
+        expect(item.options).toContain(slot.answer);
+      }
+    }
+
+    expect(ids).toEqual([
+      "s6_f1",
+      "s6_f2",
+      "s6_f3",
+      "s6_f4",
+      "s6_f5",
+      "s6_f6",
+      "s6_f7",
+      "s6_f8",
+      "s6_f9",
+      "s6_f10",
+      "s6_f11",
+      "s6_f12",
+    ]);
+  });
 });
