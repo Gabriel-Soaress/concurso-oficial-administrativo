@@ -191,9 +191,44 @@ Agora veja em blocos visuais os **6 padrões que NÃO são proposições** (barr
 
 ---
 
-### 2. Os 3 Princípios Clássicos e o Interruptor da Negação (`~`)
+### 2. O Código da Lógica: O que Significam `p`, `q`, `r`, `~` e `≡`?
 
-Toda questão da banca ACCESS (como AMARP/MG) apoia-se em **três regras de ferro** para evitar contradições:
+Antes de ler qualquer regra ou fórmula, pense numa pergunta simples: **por que a Lógica usa letras como `p` e `q` no meio das frases?**
+
+É exatamente o mesmo truque da Matemática quando você usa `x` e `y` para abreviar um número desconhecido. Na Lógica, escrever *"O servidor protocolou o ofício na segunda-feira e enviou a cópia ao gabinete"* dez vezes seguidas cansaria e atrapalharia a visão. Por isso, damos um **apelido de uma letra só** para cada frase simples inteira — começando pela letra **`p`** (de **p**roposição) e seguindo o alfabeto: **`q`**, **`r`**, **`s`**...
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title">
+      <span>DICIONÁRIO ZERO — TRADUZINDO OS PRIMEIROS SÍMBOLOS</span>
+    </div>
+    <span class="edu-comp-badge">Leia Antes de Avançar</span>
+  </div>
+  <div class="edu-ex-list">
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><strong>Letras minúsculas (<code>p</code>, <code>q</code>, <code>r</code>, <code>s</code>):</strong> São os <em>apelidos</em> das frases declarativas simples (chamadas de <mark class="hl-indigo">proposições simples ou atômicas</mark>).</div>
+      <div class="edu-ex-note">Exemplo: <code>p</code> = <em>"Marcos chegou no horário"</em> | <code>q</code> = <em>"Marcos atendeu o cidadão"</em>. Em vez de repetir a frase inteira, escrevemos só <code>p</code> ou <code>q</code>.</div>
+    </div>
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><strong>Proposição Composta (Molecular):</strong> É quando juntamos duas ou mais letras usando palavras de ligação (os conectivos, como <em>"e"</em>, <em>"ou"</em>, <em>"se... então"</em>).</div>
+      <div class="edu-ex-note">Exemplo: <em>"Marcos chegou no horário <strong>e</strong> atendeu o cidadão"</em> junta <code>p</code> + conectivo <strong>e</strong> + <code>q</code>.</div>
+    </div>
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><strong>Símbolo <code>~</code> (til) ou <code>¬</code> (cantoneira):</strong> Significa simplesmente <mark class="hl-rose">NEGAÇÃO ("NÃO" / "não é verdade que")</mark>.</div>
+      <div class="edu-ex-note">Funciona como um interruptor de luz: coloca <code>~</code> na frente de <code>p</code> e você vira <code>~p</code> ("não p" = <em>"Marcos <strong>não</strong> chegou no horário"</em>). Se <code>p</code> era Verdadeiro (<code>V</code>), <code>~p</code> vira Falso (<code>F</code>); se era <code>F</code>, vira <code>V</code>.</div>
+    </div>
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><strong>Símbolo <code>≡</code> (três traços horizontais):</strong> Significa <mark class="hl-emerald">EQUIVALÊNCIA LÓGICA ("tem exatamente o mesmo valor lógico / o mesmo sentido que")</mark>.</div>
+      <div class="edu-ex-note">Na aritmética usamos dois traços (<code>2 + 3 = 5</code>) para números; na Lógica usamos três traços (<code>≡</code>) para frases. Se apertar o interruptor duas vezes — <code>~(~p) ≡ p</code> — a negação da negação volta à frase original: <em>"Não é verdade que o balcão não abriu"</em> <code>≡</code> <em>"O balcão abriu"</em>.</div>
+    </div>
+  </div>
+</div>
+
+---
+
+### 3. Os 3 Princípios Clássicos da Lógica
+
+Agora que você já lê `p`, `~p` e `≡` em português claro, fica fácil entender as **três regras de ferro** em que toda questão da banca ACCESS (como AMARP/MG) se apoia para evitar contradições:
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -206,24 +241,20 @@ Toda questão da banca ACCESS (como AMARP/MG) apoia-se em **três regras de ferr
     <div class="edu-card card-indigo">
       <div class="edu-card-top"><span class="card-badge">1º Princípio</span></div>
       <h4 class="card-title">Identidade (p ≡ p)</h4>
-      <p class="card-text">Uma proposição é sempre idêntica a si mesma — o sentido definido para <code>p</code> não muda no meio da questão.</p>
+      <p class="card-text">Uma proposição é sempre equivalente a si mesma — o significado definido para a frase <code>p</code> não muda no meio da questão.</p>
     </div>
     <div class="edu-card card-rose">
       <div class="edu-card-top"><span class="card-badge">2º Princípio</span></div>
       <h4 class="card-title">Não Contradição</h4>
-      <p class="card-text">Nada pode ser <code>V</code> e <code>F</code> ao mesmo tempo sob o mesmo critério (<code>p ∧ ~p</code> é impossível).</p>
+      <p class="card-text">Nada pode ser <code>V</code> e <code>F</code> ao mesmo tempo: a afirmação <code>p</code> e sua negação <code>~p</code> jamais são verdadeiras juntas sob o mesmo critério.</p>
     </div>
     <div class="edu-card card-emerald">
       <div class="edu-card-top"><span class="card-badge">3º Princípio</span></div>
       <h4 class="card-title">Terceiro Excluído</h4>
-      <p class="card-text">Só há dois valores possíveis (<code>V</code> ou <code>F</code> — bivalência): ou <code>p</code> vence, ou <code>~p</code> vence, sem "talvez".</p>
+      <p class="card-text">Só há dois valores possíveis (<code>V</code> ou <code>F</code> — bivalência): ou a frase <code>p</code> é verdadeira, ou sua negação <code>~p</code> é verdadeira, sem "meio-termo".</p>
     </div>
   </div>
 </div>
-
-- **Proposição Simples (Atômica — `p`, `q`, `r`):** Traz **uma única afirmação** sem conectivo ligando duas ideias (*"Marcos chegou no horário"*).
-- **Proposição Composta (Molecular):** Combina **duas ou mais proposições** com conectivos lógicos (*"Marcos chegou no horário **e** atendeu o cidadão"*).
-- **Negação (`~p` ou `¬p`) e Dupla Negação:** Funciona como um **interruptor de luz**: aperta uma vez e inverte (`~V = F` e `~F = V`). Aperta duas vezes (**Dupla Negação**: `~(~p) ≡ p`) e volta ao estado original (*"Não é verdade que o balcão não abriu"* = *"O balcão abriu"*).
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -323,9 +354,10 @@ Sobre os princípios fundamentais da Lógica Clássica e a operação de negaç�
 
 ## EIXO 2: Os 5 Conectivos como "Interruptores de Padrão" e Disfarces do Condicional
 
-Os conectivos lógicos funcionam como **regras de portão**: cada um tem **UM padrão decisivo** fácil de reconhecer pelo olho. Vamos estudar **um conectivo por vez** com sua mini-tabela colorida e exemplo imediato:
+Os conectivos lógicos funcionam como **regras de portão** que ligam duas proposições simples (`p` e `q`) no formato `p [símbolo] q`. Cada um tem **UM padrão decisivo** fácil de reconhecer pelo olho. Vamos estudar **um conectivo por vez**, explicando o símbolo do zero, sua mini-tabela e um exemplo imediato:
 
-### 1. Conjunção (`E` — símbolo $\land$): o Cofre de 2 Chaves
+### 1. Conjunção (`E` — símbolo `∧`): o Cofre de 2 Chaves
+- **Como ler o símbolo (`∧`):** Pense num **"A" sem o tracinho do meio** (ou um chapeuzinho apontando para cima). Sempre que vir `p ∧ q`, leia em voz alta: **"`p` E `q`"**.
 - **Padrão mental:** Só abre (`V`) se **AS DUAS chaves** forem `V` juntas. Faltou uma? Tudo `F`!
 - **Disfarces em prova:** além de **`e`**, a banca usa **`mas`**, **`porém`**, **`contudo`**, **`todavia`**, **`entretanto`** e **`nem`** (*"não estuda nem trabalha"* = *"não estuda **e** não trabalha"*). Na Lógica, `"mas"` vale exatamente como **`e`**!
 
@@ -346,7 +378,8 @@ Os conectivos lógicos funcionam como **regras de portão**: cada um tem **UM pa
 
 ---
 
-### 2. Disjunção Inclusiva (`OU` — símbolo $\lor$): Pelo Menos Uma
+### 2. Disjunção Inclusiva (`OU` — símbolo `∨`): Pelo Menos Uma
+- **Como ler o símbolo (`∨`):** É o inverso do anterior: uma letra **"V" aberta para cima**. Sempre que vir `p ∨ q`, leia em voz alta: **"`p` OU `q`"**.
 - **Padrão mental:** Pense na vaga que pede *"inglês **ou** espanhol"*: basta **pelo menos uma** ser `V` (inclusive se o candidato souber os dois idiomas!). Só reprova (`F`) se **AS DUAS falharem juntas (`F, F`)**.
 
 | $p$ | $q$ | $p \lor q$ (`ou`) | Leitura do Padrão |
@@ -366,7 +399,8 @@ Os conectivos lógicos funcionam como **regras de portão**: cada um tem **UM pa
 
 ---
 
-### 3. Disjunção Exclusiva (`OU... OU...` — símbolo $\underline{\lor}$ ou $\veebar$): Escolha Única
+### 3. Disjunção Exclusiva (`OU... OU...` — símbolo `⊻` ou `∨̲`): Escolha Única
+- **Como ler o símbolo (`⊻` ou `∨̲`):** É o mesmo **"V" do OU**, mas com **um traço embaixo** para avisar que existe uma barreira de exclusividade. Sempre que vir `p ⊻ q`, leia: **"OU `p`, OU `q` (mas nunca os dois juntos)"**.
 - **Padrão mental:** O edital manda escolher um turno: *"**Ou** faz a prova de manhã, **ou** faz à tarde (não os dois)."* Só é `V` quando as entradas são **DIFERENTES** (`V, F` ou `F, V`). Se der empate (`V, V` ou `F, F`), dá `F`!
 
 | $p$ | $q$ | $p \veebar q$ (`ou... ou...`) | Leitura do Padrão |
@@ -386,7 +420,9 @@ Os conectivos lógicos funcionam como **regras de portão**: cada um tem **UM pa
 
 ---
 
-### 4. Condicional (`SE..., ENTÃO...` — símbolo $\to$): A Promessa do Chefe (`Vera Fischer`)
+### 4. Condicional (`SE..., ENTÃO...` — símbolo `→`): A Promessa do Chefe (`Vera Fischer`)
+
+- **Como ler o símbolo (`→`):** É uma **seta simples apontando da causa para a consequência**. Sempre que vir `p → q`, leia em voz alta: **"SE `p`, ENTÃO `q`"**.
 
 Imagine seu chefe prometendo: *"**Se** entregar os ofícios até 16h ($p$), **então** libero você 1h mais cedo ($q$)."*
 Em qual único cenário o chefe **mentiu (quebrou a promessa = `F`)**? Apenas se você **entregou tudo (`V`)** e ele **não liberou (`F`)** — o famoso caso **`V → F = F` ("Vera Fischer")**! Se você não entregou ($p = F$), a promessa nem foi ativada: ele pode liberar (`F → V = V`) ou não (`F → F = V`) sem mentir!
@@ -457,7 +493,8 @@ Não procure apenas `"Se... então"`; sempre pergunte **o que dispara o quê** (
 
 ---
 
-### 5. Bicondicional (`SE E SOMENTE SE` — símbolo $\leftrightarrow$): Irmãos Gêmeos
+### 5. Bicondicional (`SE E SOMENTE SE` — símbolo `↔`): Irmãos Gêmeos
+- **Como ler o símbolo (`↔`):** É uma **seta dupla apontando para os dois lados** (vai e volta). Sempre que vir `p ↔ q`, leia: **"`p` SE E SOMENTE SE `q`"**.
 - **Padrão mental:** Via de mão dupla (`p → q` e `q → p`). Só é **`V`** quando os dois lados são **IGUAIS** (`V ↔ V = V` e `F ↔ F = V`). Lados opostos dão `F`!
 
 <div class="edu-component my-6">
@@ -1148,7 +1185,7 @@ Um **argumento** reúne <mark class="hl-sky">Premissas</mark> (regras/pistas ace
 
 ### 2. Os 4 Moldes Válidos × As 2 Falácias Clássicas da ACCESS
 
-Bata o olho e memorize os **4 moldes válidos** de prova:
+Bata o olho e memorize os **4 moldes válidos** de prova. **Antes, traduza o símbolo `⊢`:** ele parece uma parede com um braço ("catraca") e lê-se **"logo, conclui-se obrigatoriamente que"** (à esquerda de `⊢` ficam as pistas aceitas; à direita vem a conclusão garantida):
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -1322,7 +1359,7 @@ Avaliando rigorosamente a estrutura lógica desse raciocínio, assinale a altern
 
 ### 1. Diagramas Lógicos (`TODO`, `NENHUM`, `ALGUM`) — Conectando com a Semana 02
 
-Quando as premissas usarem **quantificadores**, não chute pelo ouvido — **desenhe os círculos**:
+Quando as premissas usarem **quantificadores**, não chute pelo ouvido — **desenhe os círculos** *(lembrando os 3 símbolos de conjuntos da Semana 02: **`⊂`** = "está inteiro dentro de", **`∩`** = "parte em comum / interseção", e **`∅`** = "conjunto vazio / nada em comum")*:
 - **`Todo A é B`:** círculo $A$ inteiro **dentro** de $B$ ($A \subset B$). *(Mas nem todo $B$ precisa ser $A$!)*
 - **`Nenhum A é B`:** círculos **100% separados** ($A \cap B = \emptyset$). *(Simétrico: nenhum $B$ é $A$).*
 - **`Algum A é B`:** círculos cruzando com um ponto sólido **`•`** bem na interseção. *("Algum" significa apenas **"pelo menos um"** — nunca presuma que os outros não são!)*
