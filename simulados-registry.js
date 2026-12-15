@@ -109,6 +109,29 @@
       getResumos: function () {
         return root.REVISAO_04_DATA || null;
       }
+    },
+    {
+      id: "simulado-05-sem-01-06",
+      titulo: "Simulado 05 · Semanas 01 a 06",
+      subtitulo: "Caderno de Prova Padrão Instituto ACCESS — Nível Médio",
+      descricao: "Simulado acumulativo completo das Semanas 01 a 06 com 80 questões autênticas e adaptadas no padrão do Instituto ACCESS (provas municipais e autárquicas 2023–2026): 20 de Língua Portuguesa (até Concordância Verbal e Nominal), 20 de Conhecimentos Específicos (incluindo Protocolo Documental e SEI/e-Gov), 20 de Conhecimentos Gerais (Brasil, SP, Birigui, Economia, Política e Segurança Pública / Muralha Connect) e 20 de Matemática/RLM (até Sequências Lógicas, Reversão, PA e PG).",
+      semanas: "Semanas 01 a 06",
+      badge: "Padrão Instituto ACCESS",
+      icone: "🚀",
+      totalQuestoes: 80,
+      tempoSugeridoMinutos: 240, // 4h00
+      materias: [
+        { key: "portugues", titulo: "Língua Portuguesa", icone: "📚", count: 20 },
+        { key: "especificos", titulo: "Conhecimentos Específicos", icone: "⚖️", count: 20 },
+        { key: "gerais", titulo: "Conhecimentos Gerais", icone: "🌍", count: 20 },
+        { key: "matematica", titulo: "Raciocínio Lógico e Mat.", icone: "🧮", count: 20 }
+      ],
+      getData: function () {
+        return normalizeSimuladoData(root.SIMULADO_05_DATA);
+      },
+      getResumos: function () {
+        return root.REVISAO_05_DATA || null;
+      }
     }
   ];
 })(typeof window !== "undefined" ? window : globalThis);
