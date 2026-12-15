@@ -1,421 +1,280 @@
-# Semana 07: Matemática e Raciocínio Lógico-Matemático (RLM) — Lógica Proposicional, Equivalências, De Morgan e Argumentação Dedutiva
+# Semana 07: Matemática e Raciocínio Lógico-Matemático (RLM) — Padrões da Lógica Proposicional, Tabelas, Negações e Dedução
 
 > **Cargo-Alvo:** Oficial Administrativo — Concurso Municipal (Prefeitura de Birigui/SP)  
 > **Banca Referência:** Instituto ACCESS  
-> **Pré-Requisitos na Trilha:** Requer **Semana 02** (Diagramas de Venn — base direta para *Todo / Algum / Nenhum*), **Semana 03** (Conjunções coordenativas e subordinadas condicionais — *e, ou, se... então*), **Semana 04** (Estrutura da oração com sujeito e verbo definidos) e **Semana 06** (Raciocínio reverso passo a passo). Prepara diretamente para interpretação rigorosa de normas (LAI/LGPD nas Semanas 10–11) e análise combinatória condicional (Semana 09).  
-> **Material de Treino:** 4 Eixos em linguagem acessível desmontando cada tabela e dedução nos bastidores + 4 diagramas visuais SVG + 12 Checkpoints diretos + Bateria Final de 10 Questões no Padrão Instituto ACCESS (7 oficiais autênticas + 3 adaptadas em múltiplos formatos).
+> **Pré-Requisitos na Trilha:** Requer **Semana 02** (Diagramas de Venn — base direta para *Todo / Algum / Nenhum*), **Semana 03** (Conjunções coordenativas e subordinadas — *e, ou, se... então*), **Semana 04** (Estrutura da oração com sujeito e verbo definidos) e **Semana 06** (Raciocínio reverso passo a passo). Prepara diretamente para interpretação rigorosa de normas (LAI/LGPD nas Semanas 10–11) e análise combinatória condicional (Semana 09).  
+> **Material de Treino:** 6 Eixos enxutos e visuais focados em **reconhecimento imediato de padrões** + **10 diagramas SVG interativos** + **15 Checkpoints diretos** + Bateria Final de 10 Questões no Padrão Instituto ACCESS (7 oficiais autênticas + 3 adaptadas).
 
 ---
 
 ## Sumário da Aula
-1. [Prólogo: A Lógica como "Matemática das Frases" no Serviço Público](#prólogo-a-lógica-como-matemática-das-frases-no-serviço-público)
-2. [EIXO 1: Proposições, Princípios Lógicos e os 5 Conectivos — A "Matemática das Frases"](#eixo-1-proposições-princípios-lógicos-e-os-5-conectivos--a-matemática-das-frases)
-   - O que é Proposição (Teste do Juiz `V` ou `F`) × O que NÃO é Proposição (com exemplos)
-   - Os 3 Princípios Fundamentais da Lógica Clássica (Identidade, Não Contradição e Terceiro Excluído)
-   - Proposição Simples × Composta + Negação (`~`) e Dupla Negação (`~~p ≡ p`)
-   - Os 5 Conectivos Lógicos (um por vez: `E`, `OU`, `OU... OU`, `SE... ENTÃO` e `SE E SOMENTE SE`) + Condição Suficiente × Necessária
-   - Diagrama Visual (SVG) + Síntese Feynman de 3 Linhas + 🛑 Checkpoints 01 a 03
-3. [EIXO 2: Tabela-Verdade nos Bastidores — Construção Passo a Passo, Precedência e Classificação](#eixo-2-tabela-verdade-nos-bastidores--construção-passo-a-passo-precedência-e-classificação)
-   - O que a Tabela-Verdade faz na realidade e de onde vem a fórmula das $2^n$ linhas
-   - Ordem de Precedência dos Conectivos (a "ordem das operações" das frases)
-   - Desmontando 2 Tabelas-Verdade completas coluna por coluna
-   - Classificação da Coluna Final: Tautologia, Contradição e Contingência (um por vez)
-   - Engenharia Reversa na Tabela-Verdade (atalho de prova quando falta tempo)
-   - Diagrama Visual (SVG) + Síntese Feynman de 3 Linhas + 🛑 Checkpoints 04 a 06
-4. [EIXO 3: Negações (Leis de De Morgan) e Equivalências Lógicas — Reescrever sem Mudar a Verdade](#eixo-3-negações-leis-de-morgan-e-equivalências-lógicas--reescrever-sem-mudar-a-verdade)
-   - Negação × Equivalência (inverter o resultado vs. trocar apenas a roupa da frase)
-   - Negações passo a passo: 1ª e 2ª Leis de De Morgan, Negação da Condicional (Regra do `MANÉ`), Bicondicional e Disjunção Exclusiva
-   - Negação dos Quantificadores (`TODO`, `ALGUM`, `NENHUM`)
-   - As 2 Equivalências Campeãs da Condicional (`Contrapositiva` e Disjunção Equivalente `NEYMAR`) + falsas equivalências
-   - Diagrama Visual (SVG) + Síntese Feynman de 3 Linhas + 🛑 Checkpoints 07 a 09
-5. [EIXO 4: Lógica de Argumentação, Diagramas Lógicos e Dedução na Prática](#eixo-4-lógica-de-argumentação-diagramas-lógicos-e-dedução-na-prática)
-   - Argumento, Premissas, Conclusão, Dedução × Indução e Verdade × Validade
-   - Regras Válidas (`Modus Ponens`, `Modus Tollens`, Silogismos) × As 2 Falácias Clássicas da Banca
-   - Método Prático Universal de Validação em Cascata (desmontado linha a linha)
-   - Diagramas Lógicos (`Todo / Nenhum / Algum`) conectados aos Diagramas de Venn
-   - Dedução de Ordem, Tabela de Associação Lógica (`[V]` / `[X]`) e Verdades & Mentiras
-   - Diagrama Visual (SVG) + Síntese Feynman de 3 Linhas + 🛑 Checkpoints 10 a 12
-6. [Bateria Final: 10 Questões no Padrão Instituto ACCESS (Reais + Adaptadas)](#bateria-final-10-questões-no-padrão-instituto-access-reais--adaptadas)
-7. [Checklist de Fixação Ativa para o Caderno](#checklist-de-fixação-ativa-para-o-caderno)
+1. [Prólogo: Lógica não é Conta Longa — É Leitura de Padrões](#prólogo-lógica-não-é-conta-longa--é-leitura-de-padrões)
+2. [EIXO 1: A Porta de Entrada — Proposições, Princípios e Negação (`~`)](#eixo-1-a-porta-de-entrada--proposições-princípios-e-negação-)
+3. [EIXO 2: Os 5 Conectivos como "Interruptores de Padrão" e Disfarces do Condicional](#eixo-2-os-5-conectivos-como-interruptores-de-padrão-e-disfarces-do-condicional)
+4. [EIXO 3: Tabela-Verdade Sem Sofrer — Contagem $2^n$, Precedência e Engenharia Reversa Visual](#eixo-3-tabela-verdade-sem-sofrer--contagem-2n-precedência-e-engenharia-reversa-visual)
+5. [EIXO 4: Padrões de Reescrita — Negações (`De Morgan`, `MANÉ`, Quantificadores) × Equivalências (`Contrapositiva`, `NEYMAR`)](#eixo-4-padrões-de-reescrita--negações-de-morgan-mané-quantificadores--equivalências-contrapositiva-neymar)
+6. [EIXO 5: Argumentação Dedutiva — Regras Válidas, Falácias Clássicas e Efeito Dominó](#eixo-5-argumentação-dedutiva--regras-válidas-falácias-clássicas-e-efeito-dominó)
+7. [EIXO 6: Quebra-Cabeças Visuais da ACCESS — Diagramas de Venn, Ordem, Grade `[V]/[X]` e Verdades & Mentiras](#eixo-6-quebra-cabeças-visuais-da-access--diagramas-de-venn-ordem-grade-vx-e-verdades--mentiras)
+8. [Bateria Final: 10 Questões no Padrão Instituto ACCESS (Reais + Adaptadas)](#bateria-final-10-questões-no-padrão-instituto-access-reais--adaptadas)
+9. [Checklist de Fixação Ativa para o Caderno](#checklist-de-fixação-ativa-para-o-caderno)
 
 ---
 
-## Prólogo: A Lógica como "Matemática das Frases" no Serviço Público
+## Prólogo: Lógica não é Conta Longa — É Leitura de Padrões
 
-Na aritmética e na álgebra que você viu nas Semanas 01 a 06, operamos **números** ($2, 5, x$) usando **sinais de operação** ($+, -, \times, \div$). Na **Lógica Proposicional** (Semana 07), fazemos exatamente a mesma coisa — só que em vez de somar e multiplicar quantidades, nós **combinamos afirmações completas** usando conectivos de ligação (`e`, `ou`, `se... então`) para descobrir duas coisas vitais em editais, portarias e provas da banca **Instituto ACCESS**:
+Na aritmética e na álgebra que você viu nas Semanas 01 a 06, operamos **números** ($2, 5, x$) com sinais ($+, -, \times, \div$). Na **Lógica Proposicional** (Semana 07), quase não fazemos conta: treinamos os olhos para **bater o olho em uma frase e enxergar o padrão estrutural dela em 5 segundos**, descobrindo:
 
-1. **Essa regra composta dá Verdadeiro ou Falso** em um caso concreto do balcão?
-2. **Qual conclusão é obrigatoriamente verdadeira** (ou qual é uma armadilha falsa) quando juntamos várias regras ao mesmo tempo?
+1. **Essa regra composta dá Verdadeiro ou Falso** num caso concreto do balcão da Prefeitura?
+2. **Qual é a forma exata de negar ou reescrever** essa regra sem cair em pegadinha verbal?
+3. **Qual conclusão é obrigatória** (ou qual é uma falácia disfarçada) quando juntamos várias pistas?
 
-Para não cair no vício de "achar bonito pelo som das palavras", trataremos toda frase lógica como um circuito elétrico exato: **ou a energia passa (`V`), ou a energia está cortada (`F`)**.
+Para deixar a leitura limpa e sem paredes de texto, dividimos a matéria em **6 Eixos visuais bem separados**:
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
     <div class="edu-comp-title">
-      <span>MAPA DA SEMANA 07: OS 4 EIXOS NA ORDEM NATURAL</span>
+      <span>MAPA DA SEMANA 07: 6 EIXOS ENXUTOS ORIENTADOS A PADRÕES</span>
     </div>
-    <span class="edu-comp-badge">Do Conceito à Dedução</span>
+    <span class="edu-comp-badge">Leitura Visual</span>
   </div>
-  <div class="edu-cards-grid grid-4">
+  <div class="edu-cards-grid grid-3">
     <div class="edu-card card-indigo">
       <div class="edu-card-top">
-        <span class="card-icon">🔌</span>
+        <span class="card-icon">🚪</span>
         <span class="card-badge">Eixo 1</span>
       </div>
-      <h4 class="card-title">Proposições & Conectivos</h4>
-      <p class="card-text">O que entra no jogo (`V` ou `F`), os 3 princípios básicos e o funcionamento exato dos 5 conectivos lógicos.</p>
+      <h4 class="card-title">Filtro da Lógica</h4>
+      <p class="card-text">Quem entra (<code>V</code> ou <code>F</code>) vs. quem fica barrado, os 3 princípios e o inversor da negação (<code>~</code>).</p>
     </div>
     <div class="edu-card card-amber">
       <div class="edu-card-top">
-        <span class="card-icon">🧮</span>
+        <span class="card-icon">🔌</span>
         <span class="card-badge">Eixo 2</span>
       </div>
-      <h4 class="card-title">Tabela-Verdade Real</h4>
-      <p class="card-text">Por que existem $2^n$ linhas, ordem de precedência, tautologia/contradição e engenharia reversa sem chute.</p>
+      <h4 class="card-title">Os 5 Conectivos</h4>
+      <p class="card-text">Gatilho único de cada conector, a promessa do <code>Se... então</code>, disfarces e condição suficiente/necessária.</p>
     </div>
     <div class="edu-card card-emerald">
       <div class="edu-card-top">
-        <span class="card-icon">🔄</span>
+        <span class="card-icon">🧮</span>
         <span class="card-badge">Eixo 3</span>
       </div>
-      <h4 class="card-title">De Morgan & Equivalências</h4>
-      <p class="card-text">Como negar qualquer conectivo ou quantificador (`Todo/Algum/Nenhum`) e reescrever frases sem perder o valor lógico.</p>
+      <h4 class="card-title">Tabela &amp; Reversão</h4>
+      <p class="card-text">Linhas (<code>2ⁿ</code>), precedência, Tautologia/Contradição/Contingência e Árvore de Engenharia Reversa.</p>
+    </div>
+    <div class="edu-card card-rose">
+      <div class="edu-card-top">
+        <span class="card-icon">🔄</span>
+        <span class="card-badge">Eixo 4</span>
+      </div>
+      <h4 class="card-title">Negar × Reescrever</h4>
+      <p class="card-text">Leis de De Morgan, regra do <code>MANÉ</code>, quantificadores, Contrapositiva e <code>NEYMAR</code>.</p>
+    </div>
+    <div class="edu-card card-purple">
+      <div class="edu-card-top">
+        <span class="card-icon">🎯</span>
+        <span class="card-badge">Eixo 5</span>
+      </div>
+      <h4 class="card-title">Argumentação &amp; Dominó</h4>
+      <p class="card-text"><i>Modus Ponens/Tollens</i>, as 2 falácias clássicas da ACCESS e validação em cascata visual.</p>
     </div>
     <div class="edu-card card-sky">
       <div class="edu-card-top">
-        <span class="card-icon">🕵️</span>
-        <span class="card-badge">Eixo 4</span>
+        <span class="card-icon">🧩</span>
+        <span class="card-badge">Eixo 6</span>
       </div>
-      <h4 class="card-title">Argumentação & Dedução</h4>
-      <p class="card-text">`Modus Ponens/Tollens`, falácias formais, diagramas de conjuntos, grades de associação e verdades e mentiras.</p>
+      <h4 class="card-title">Quebra-Cabeças Visuais</h4>
+      <p class="card-text">Diagramas desenhados (Todo/Algum/Nenhum), linha de ordem, grade <code>[V]/[X]</code> e Verdades &amp; Mentiras.</p>
     </div>
   </div>
 </div>
 
 ---
 
-## EIXO 1: Proposições, Princípios Lógicos e os 5 Conectivos — A "Matemática das Frases"
+## EIXO 1: A Porta de Entrada — Proposições, Princípios e Negação (`~`)
 
-### 1. O que é uma Proposição (e por que nem toda frase entra na Lógica)
+### 1. O Teste do Juiz (`V` ou `F`): o que ENTRA vs. o que FICA BARRADO
 
-Antes de qualquer conta, precisamos saber **que tipo de frase serve como peça de trabalho** para a Lógica.
-
-Imagine um **juiz em um tribunal lógico**: ele só possui dois carimbos na mesa — um carimbo **VERDADEIRO (`V`)** e um carimbo **FALSO (`F`)**. Se você entregar uma frase ao juiz e ele conseguir declarar com segurança *"essa afirmação é verdadeira"* ou *"essa afirmação é falsa"* (sem precisar perguntar "quem?", "qual número?" ou "como assim?"), então você tem uma <mark class="hl-indigo">proposição lógica</mark>.
-
-Em português simples, toda proposição precisa de **3 ingredientes obrigatórios** (conectando direto com a Semana 04!):
-1. Ser uma frase **declarativa** (que afirma ou nega um fato sobre o mundo).
-2. Ter **verbo** (para expressar uma ação, estado ou relação clara).
-3. Ter **sentido completo e fechado**, permitindo julgar `V` ou `F` sem depender de uma incógnita solta.
-
-Agora, vamos conhecer **um por vez** os **6 grupos de frases que NÃO são proposições** (porque travam os dois carimbos do juiz):
-
-1. **Frases Interrogativas (Perguntas):** Uma pergunta não afirma nada — ela *pede* uma informação. Não faz sentido dizer *"Verdadeiro"* ou *"Falso"* para uma pergunta.
-2. **Frases Imperativas (Ordens, pedidos ou recomendações):** Uma ordem manda alguém fazer algo, mas não descreve um fato verificável como certo ou errado.
-3. **Frases Exclamativas ou Optativas (Desejos/Surpresas):** Expressam emoção ou torcida (*"Que ótimo!"*, *"Tomara que dê certo!"*), sem valor objetivo de verdade.
-4. **Frases Nominais (Sem Verbo):** Títulos de placa ou expressões soltas não estabelecem nenhuma ligação declarativa com um predicado.
-5. **Sentenças Abertas (O grande alvo de prova!):** São frases que até têm verbo, mas contêm uma **variável desconhecida** — um $x$, um $y$ ou um pronome solto sem dono (*"ele"*, *"aquilo"*, *"este servidor"*). Como o juiz não sabe quem é o sujeito ou qual é o valor de $x$, a frase fica no limbo: para $x = 7$ ela seria verdadeira, para $x = 1$ seria falsa! **Logo, não é proposição.**
-6. **Paradoxos (Frases autocontraditórias):** Se você tentar carimbar *"Esta frase é falsa"* como `V`, ela mesma diz que é `F`; se tentar carimbar como `F`, então o que ela disse seria mentira, tornando-a `V`! Ela entra em loop infinito e não aceita nenhum dos dois carimbos.
+Imagine um **juiz lógico** na porta da matéria com apenas dois carimbos na mão: **VERDADEIRO (`V`)** e **FALSO (`F`)**. Uma frase só passa pela porta como <mark class="hl-indigo">proposição lógica</mark> quando o juiz consegue bater um dos dois carimbos sem precisar perguntar *"quem?"* ou *"qual valor?"*.
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
     <div class="edu-comp-title">
-      <span>TESTE DO JUIZ NA PRÁTICA: O QUE É E O QUE NÃO É PROPOSIÇÃO</span>
+      <span>OS 3 INGREDIENTES OBRIGATÓRIOS DA PROPOSIÇÃO</span>
     </div>
-    <span class="edu-comp-badge">Critério V ou F</span>
+    <span class="edu-comp-badge">Porta de Entrada</span>
+  </div>
+  <div class="edu-cards-grid grid-3">
+    <div class="edu-card card-emerald">
+      <div class="edu-card-top"><span class="card-badge">Ingrediente 1</span></div>
+      <h4 class="card-title">Frase Declarativa</h4>
+      <p class="card-text">Afirma ou nega um fato sobre a realidade (nunca pergunta, ordem ou desejo).</p>
+    </div>
+    <div class="edu-card card-indigo">
+      <div class="edu-card-top"><span class="card-badge">Ingrediente 2</span></div>
+      <h4 class="card-title">Tem Verbo</h4>
+      <p class="card-text">Contém um verbo ligando um sujeito a uma informação verificável.</p>
+    </div>
+    <div class="edu-card card-sky">
+      <div class="edu-card-top"><span class="card-badge">Ingrediente 3</span></div>
+      <h4 class="card-title">Sentido Fechado</h4>
+      <p class="card-text">Sujeito e valores definidos, sem incógnitas soltas nem paradoxo em loop.</p>
+    </div>
+  </div>
+</div>
+
+Agora veja em blocos visuais os **6 padrões que NÃO são proposições** (barram os dois carimbos do juiz):
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title">
+      <span>OS 6 BLOQUEIOS DA LÓGICA (NÃO ACEITAM V NEM F)</span>
+    </div>
+    <span class="edu-comp-badge">Bateu o Olho, Cortou</span>
+  </div>
+  <div class="edu-cards-grid grid-3">
+    <div class="edu-card card-rose">
+      <div class="edu-card-top"><span class="card-badge">1. Pergunta</span></div>
+      <h4 class="card-title">Interrogativa</h4>
+      <p class="card-text">Ex.: <i>"Qual é o prazo do protocolo?"</i> Pede dado, não afirma nada.</p>
+    </div>
+    <div class="edu-card card-rose">
+      <div class="edu-card-top"><span class="card-badge">2. Ordem / Pedido</span></div>
+      <h4 class="card-title">Imperativa</h4>
+      <p class="card-text">Ex.: <i>"Assine o ofício agora!"</i> Manda agir; não é verdadeira nem falsa.</p>
+    </div>
+    <div class="edu-card card-rose">
+      <div class="edu-card-top"><span class="card-badge">3. Emoção / Desejo</span></div>
+      <h4 class="card-title">Exclamativa / Optativa</h4>
+      <p class="card-text">Ex.: <i>"Que ótimo!"</i> ou <i>"Tomara que chova!"</i> Expressa sentimento.</p>
+    </div>
+    <div class="edu-card card-rose">
+      <div class="edu-card-top"><span class="card-badge">4. Sem Verbo</span></div>
+      <h4 class="card-title">Frase Nominal</h4>
+      <p class="card-text">Ex.: <i>"Protocolo Geral — Piso 1."</i> Etiqueta ou título sem declaração.</p>
+    </div>
+    <div class="edu-card card-amber">
+      <div class="edu-card-top"><span class="card-badge">5. Alvo de Prova!</span></div>
+      <h4 class="card-title">Sentença Aberta</h4>
+      <p class="card-text">Ex.: <code>x + 5 = 12</code> ou <i>"<u>Ele</u> passou."</i> Falta definir <code>x</code> ou <i>Ele</i>.</p>
+    </div>
+    <div class="edu-card card-rose">
+      <div class="edu-card-top"><span class="card-badge">6. Loop Infinito</span></div>
+      <h4 class="card-title">Paradoxo</h4>
+      <p class="card-text">Ex.: <i>"Esta frase é falsa."</i> Se for <code>V</code>, vira <code>F</code>; se for <code>F</code>, vira <code>V</code>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title">
+      <span>EXEMPLOS NA PRÁTICA: O CARIMBO DO JUIZ</span>
+    </div>
+    <span class="edu-comp-badge">Certo × Errado</span>
   </div>
   <div class="edu-ex-legend">
     <span><mark class="hl-emerald">É Proposição (aceita V ou F)</mark></span>
-    <span><mark class="hl-rose">NÃO é Proposição (trava o carimbo)</mark></span>
+    <span><mark class="hl-rose">NÃO é Proposição (trava)</mark></span>
   </div>
   <div class="edu-ex-list">
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-emerald">Birigui fica no interior de São Paulo.</mark></div>
-      <div class="edu-ex-note">É declarativa, tem verbo (<em>fica</em>) e sentido fechado → <strong>É proposição</strong> (e é <code>V</code>).</div>
-    </div>
     <div class="edu-ex-item">
       <div class="edu-ex-sentence"><mark class="hl-emerald">A capital do Brasil é Buenos Aires.</mark></div>
-      <div class="edu-ex-note">Atenção! Ser <code>F</code> <strong>não impede</strong> de ser proposição: tem sujeito, verbo e podemos carimbar <code>F</code> com certeza → <strong>É proposição</strong> (<code>F</code>).</div>
+      <div class="edu-ex-note">Ser falsa (<code>F</code>) <strong>não impede</strong> de ser proposição! Tem verbo e sentido fechado → <strong>É proposição (<code>F</code>)</strong>.</div>
     </div>
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-rose">Qual é o prazo do protocolo?</mark> / <mark class="hl-rose">Assine o ofício agora!</mark></div>
-      <div class="edu-ex-note">Pergunta e ordem imperativa não afirmam fatos verificáveis → <strong>Não são proposições</strong>.</div>
-    </div>
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-rose">x + 5 = 12</mark> / <mark class="hl-rose">Ele foi aprovado no concurso.</mark></div>
-      <div class="edu-ex-note"><strong>Sentenças abertas:</strong> falta definir quem é <code>x</code> e quem é <code>Ele</code>. Sem saber isso, o juiz não pode carimbar <code>V</code> nem <code>F</code> → <strong>Não são proposições</strong>.</div>
-    </div>
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-rose">Esta afirmação é falsa.</mark></div>
-      <div class="edu-ex-note"><strong>Paradoxo:</strong> se for <code>V</code>, passa a ser <code>F</code>; se for <code>F</code>, passa a ser <code>V</code>. Loop infinito → <strong>Não é proposição</strong>.</div>
-    </div>
-  </div>
-</div>
-
-> [!WARNING]
-> **Pegadinha clássica de prova sobre Quantificadores:**
-> A frase `$x + 5 = 12$` sozinha é uma **sentença aberta** (não é proposição). Porém, se você colocar um quantificador fechando o universo — *"Existe um número natural $x$ tal que $x + 5 = 12$"* ou *"Para todo número real $x$, $x + 1 > x$"* — ela deixa de ficar aberta e passa a ser uma **proposição completa** (`V`)!
-
----
-
-### 2. Os 3 Princípios Fundamentais da Lógica Clássica (Por que as Regras Funcionam)
-
-Toda a Lógica cobrada pela banca Instituto ACCESS (como vimos na prova oficial de AMARP/MG) apoia-se em **três regras de ferro** que impedem qualquer contradição de raciocínio:
-
-1. **Princípio da Identidade:** Uma proposição é sempre idêntica a si mesma (`p ≡ p`). Se você definiu na questão que a letra $p$ representa *"O documento foi protocolado"*, esse significado não pode mudar no meio da conta.
-2. **Princípio da Não Contradição:** Uma mesma proposição **jamais pode ser Verdadeira e Falsa ao mesmo tempo** ($p$ e $\sim p$ não podem ser verdadeiras juntas). É impossível o balcão estar *aberto* e *não aberto* no mesmo instante sob o mesmo critério.
-3. **Princípio do Terceiro Excluído (ligado ao Princípio da Bivalência):** Para toda proposição, **só existem dois valores possíveis** (`V` ou `F` — *bivalência*), sem uma terceira opção ("meio-verdade" ou "indefinido"). Ou a proposição $p$ é verdadeira, ou a sua negação $\sim p$ é verdadeira — **uma das duas vence, e a terceira via está excluída**.
-
----
-
-### 3. Proposição Simples × Proposição Composta e a Negação (`~`)
-
-Agora que sabemos o que é proposição, precisamos separar um tijolo individual de uma parede montada com vários tijolos:
-
-- **Proposição Simples (ou Atômica):** Traz **uma única afirmação** indivisível e nenhum conectivo ligando duas orações. Representamos por letras minúsculas: $p$, $q$, $r$, $s$. Exemplo: $p:$ *"Marcos chegou no horário."*
-- **Proposição Composta (ou Molecular):** Junta **duas ou mais proposições simples** usando <mark class="hl-purple">conectivos lógicos</mark> (ou modifica uma delas). Exemplo: *"Marcos chegou no horário **e** atendeu o cidadão."*
-
-Antes dos conectivos de ligação, conheça o **modificador mais básico da lógica**: a **Negação** (símbolos $\sim p$ ou $\neg p$, lidos como *"não $p$"*).
-A negação funciona exatamente como um **inversor de interruptor**:
-- Se $p$ é **`V`**, então $\sim p$ vira **`F`**.
-- Se $p$ é **`F`**, então $\sim p$ vira **`V`**.
-
-E o que acontece se você apertar o interruptor duas vezes seguidas — isto é, negar uma proposição já negada? Pelo **Princípio da Dupla Negação**, **$\sim(\sim p) \equiv p$**: inverter duas vezes devolve a lâmpada ao estado original! Dizer *"Não é verdade que a porta não fechou"* equivale exatamente a dizer *"A porta fechou"*.
-
----
-
-### 4. Os 5 Conectivos Lógicos — Um por Vez, com Analogia e Regra de Ouro
-
-Os conectivos lógicos funcionam como **portões eletrônicos** que recebem duas afirmações de entrada ($p$ e $q$) e decidem o resultado final (`V` ou `F`). Vamos desmontar cada um isoladamente — **nunca decorando tabelas cegas**, mas entendendo o porquê de cada resultado.
-
-#### Conectivo 1: Conjunção ("E" — símbolo $\land$)
-- **Intuição prática:** Pense em um **cofre bancário de 2 chaves** (a chave $p$ do gerente e a chave $q$ do tesoureiro). Para o cofre abrir (**resultado `V`**), você precisa das **duas chaves giradas ao mesmo tempo**. Se apenas uma faltar (ou as duas faltarem), o cofre continua fechado (`F`).
-- **Disfarces em português na prova:** além de **`e`**, a banca também usa **`mas`**, **`porém`**, **`contudo`**, **`todavia`**, **`entretanto`** e **`nem`** (*"...não estuda nem trabalha"* = *"não estuda **e** não trabalha"*!). Cuidado: em Língua Portuguesa, *"mas"* marca oposição argumentativa (Semana 05), mas **na Lógica Proposicional, `"mas"` exige as duas partes verdadeiras — vale exatamente como `"e"`**!
-
-<div class="edu-component my-6">
-  <div class="edu-comp-header">
-    <div class="edu-comp-title">
-      <span>CONJUNÇÃO (`p ∧ q`): SÓ É VERDADEIRA QUANDO TUDO É VERDADEIRO</span>
-    </div>
-    <span class="edu-comp-badge">Cadeado Duplo</span>
-  </div>
-  <div class="edu-ex-legend">
-    <span><mark class="hl-indigo">Proposição p</mark></span>
-    <span><mark class="hl-purple">Conectivo (∧)</mark></span>
-    <span><mark class="hl-sky">Proposição q</mark></span>
-  </div>
-  <div class="edu-ex-list">
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-indigo">2 + 2 = 4</mark> (`V`) <mark class="hl-purple">e</mark> <mark class="hl-sky">Brasília é a capital do Brasil</mark> (`V`).</div>
-      <div class="edu-ex-note">As duas são verdadeiras → resultado <code>V</code>.</div>
-    </div>
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-indigo">2 + 2 = 4</mark> (`V`), <mark class="hl-purple">mas</mark> <mark class="hl-sky">3 × 3 = 10</mark> (`F`).</div>
-      <div class="edu-ex-note">`"mas"` opera logicamente como conjunção (`∧`). Como uma das partes falhou (`F`), o conjunto todo vira <code>F</code>.</div>
+      <div class="edu-ex-sentence"><mark class="hl-rose">x + 5 = 12</mark> &nbsp;vs.&nbsp; <mark class="hl-emerald">Existe um número natural x tal que x + 5 = 12.</mark></div>
+      <div class="edu-ex-note">Sozinha, <code>x + 5 = 12</code> é <strong>sentença aberta</strong> (não é proposição). Com o quantificador ("Existe..."), ela fecha o universo e passa a ser <strong>proposição completa (<code>V</code>)</strong>!</div>
     </div>
   </div>
 </div>
 
 ---
 
-#### Conectivo 2: Disjunção Inclusiva ("OU" — símbolo $\lor$)
-- **Intuição prática:** Imagine a exigência de uma vaga de balcão: *"Precisa saber falar **inglês OU espanhol**."* Para o candidato ser aprovado (**resultado `V`**), basta cumprir **pelo menos um** requisito — pode saber só inglês (`V, F`), só espanhol (`F, V`) ou **os dois idiomas (`V, V`)**! A única maneira de o candidato ser reprovado (**resultado `F`**) é não saber **nenhum dos dois** (`F, F`).
-- **Por que se chama "inclusiva"?** Porque ela **inclui** a possibilidade de ambas acontecerem juntas (`V` com `V` dá `V`!).
+### 2. Os 3 Princípios Clássicos e o Interruptor da Negação (`~`)
+
+Toda questão da banca ACCESS (como AMARP/MG) apoia-se em **três regras de ferro** para evitar contradições:
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
     <div class="edu-comp-title">
-      <span>DISJUNÇÃO INCLUSIVA (`p ∨ q`): SÓ É FALSA QUANDO AMBAS SÃO FALSAS</span>
+      <span>OS 3 PILARES DA LÓGICA CLÁSSICA</span>
     </div>
-    <span class="edu-comp-badge">Pelo Menos Uma</span>
+    <span class="edu-comp-badge">Regras de Ferro</span>
   </div>
-  <div class="edu-ex-list">
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-indigo">O sol é uma estrela</mark> (`V`) <mark class="hl-purple">ou</mark> <mark class="hl-sky">a Lua é feita de queijo</mark> (`F`).</div>
-      <div class="edu-ex-note">Basta <strong>uma</strong> das partes ser verdadeira para a frase toda ser <code>V</code>.</div>
+  <div class="edu-cards-grid grid-3">
+    <div class="edu-card card-indigo">
+      <div class="edu-card-top"><span class="card-badge">1º Princípio</span></div>
+      <h4 class="card-title">Identidade (p ≡ p)</h4>
+      <p class="card-text">Uma proposição é sempre idêntica a si mesma — o sentido definido para <code>p</code> não muda no meio da questão.</p>
     </div>
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-indigo">10 é ímpar</mark> (`F`) <mark class="hl-purple">ou</mark> <mark class="hl-sky">fevereiro sempre tem 35 dias</mark> (`F`).</div>
-      <div class="edu-ex-note">Unicamente quando <strong>as duas</strong> são falsas ao mesmo tempo é que a disjunção inclusiva falha → <code>F</code>.</div>
+    <div class="edu-card card-rose">
+      <div class="edu-card-top"><span class="card-badge">2º Princípio</span></div>
+      <h4 class="card-title">Não Contradição</h4>
+      <p class="card-text">Nada pode ser <code>V</code> e <code>F</code> ao mesmo tempo sob o mesmo critério (<code>p ∧ ~p</code> é impossível).</p>
+    </div>
+    <div class="edu-card card-emerald">
+      <div class="edu-card-top"><span class="card-badge">3º Princípio</span></div>
+      <h4 class="card-title">Terceiro Excluído</h4>
+      <p class="card-text">Só há dois valores possíveis (<code>V</code> ou <code>F</code> — bivalência): ou <code>p</code> vence, ou <code>~p</code> vence, sem "talvez".</p>
     </div>
   </div>
 </div>
 
----
-
-#### Conectivo 3: Disjunção Exclusiva ("OU... OU..." — símbolo $\underline{\lor}$ ou $\veebar$)
-- **Intuição prática:** Pense em um edital onde cada candidato escolhe **apenas uma** opção de turno no formulário: *"**Ou** a prova será pela manhã, **ou** a prova será à tarde."* Também é o exemplo clássico do cardápio: *"**Ou** você pede sorvete, **ou** você pede bolo (mas não os dois)."*
-- **Como funciona:** Ela **exclui** o empate! Se as duas acontecerem juntas (`V` e `V`), a exclusividade foi quebrada (`F`). Se nenhuma acontecer (`F` e `F`), também falhou (`F`). Portanto, ela **só é Verdadeira quando as entradas são DIFERENTES** (`V` com `F`, ou `F` com `V`).
+- **Proposição Simples (Atômica — `p`, `q`, `r`):** Traz **uma única afirmação** sem conectivo ligando duas ideias (*"Marcos chegou no horário"*).
+- **Proposição Composta (Molecular):** Combina **duas ou mais proposições** com conectivos lógicos (*"Marcos chegou no horário **e** atendeu o cidadão"*).
+- **Negação (`~p` ou `¬p`) e Dupla Negação:** Funciona como um **interruptor de luz**: aperta uma vez e inverte (`~V = F` e `~F = V`). Aperta duas vezes (**Dupla Negação**: `~(~p) ≡ p`) e volta ao estado original (*"Não é verdade que o balcão não abriu"* = *"O balcão abriu"*).
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
     <div class="edu-comp-title">
-      <span>DISJUNÇÃO EXCLUSIVA (`p ⊻ q`): SÓ É VERDADEIRA COM VALORES DIFERENTES</span>
-    </div>
-    <span class="edu-comp-badge">Escolha Única</span>
-  </div>
-  <div class="edu-ex-list">
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-purple">Ou</mark> <mark class="hl-indigo">o número 7 é primo</mark> (`V`), <mark class="hl-purple">ou</mark> <mark class="hl-sky">o número 7 é par</mark> (`F`).</div>
-      <div class="edu-ex-note">Entradas opostas (`V` e `F`): exatamente uma ocorreu → resultado <code>V</code>.</div>
-    </div>
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-purple">Ou</mark> <mark class="hl-indigo">2 é par</mark> (`V`), <mark class="hl-purple">ou</mark> <mark class="hl-sky">3 é ímpar</mark> (`V`).</div>
-      <div class="edu-ex-note">Armadilha clássica! Como ambas são `V` ao mesmo tempo, a regra de exclusividade ("um ou outro, nunca ambos") foi violada → resultado <code>F</code>.</div>
-    </div>
-  </div>
-</div>
-
----
-
-#### Conectivo 4: Condicional ("SE..., ENTÃO..." — símbolo $\to$) — O Campeão das Provas!
-
-Esse é o conectivo em que 70% dos iniciantes travam se tentarem decorar sem entender. Vamos desvendar a **lógica real** por trás da tabela do condicional usando a **Analogia da Promessa do Pai (ou do Chefe)**.
-
-Imagine que seu chefe prometa formalmente:
-> *"**Se** você entregar todos os ofícios até 16h ($p$), **então** eu libero você 1 hora mais cedo ($q$)."*
-
-No final da tarde, em **quatro cenários possíveis**, quando podemos dizer que o chefe **mentiu (quebrou a promessa = `F`)**?
-
-1. **Você entregou tudo (`p = V`) e ele liberou você (`q = V`):** Promessa cumprida! $\rightarrow$ **`V`**.
-2. **Você entregou tudo (`p = V`), mas ele NÃO liberou (`q = F`):** Aqui sim você tem todo o direito de reclamar: **a condição aconteceu (`V`) e o prometido não foi entregue (`F`)**! Promessa quebrada! $\rightarrow$ **`F`**.
-3. **Você NÃO entregou tudo (`p = F`), mas ele ficou de bom humor e liberou mesmo assim (`q = V`):** Ele mentiu? **Não!** Ele nunca prometeu o que aconteceria se você não entregasse — a promessa só ativava se $p$ fosse verdadeiro! Sem mentira $\rightarrow$ **`V`**.
-4. **Você NÃO entregou (`p = F`) e ele NÃO liberou (`q = F`):** Nada foi prometido para esse caso, e nada aconteceu. Promessa não violada $\rightarrow$ **`V`**.
-
-Olhe que clareza absoluta: o condicional $p \to q$ **SÓ É FALSO** em um único caso famoso — a famosa combinação **"Vera Fischer" (`V → F = F`)**, quando o **antecedente** ($p$, quem vem depois do *"se"*) é Verdadeiro e o **consequente** ($q$, quem vem depois do *"então"*) é Falso!
-
-##### Os Disfarces do Condicional e Condição Suficiente × Necessária
-
-A banca Instituto ACCESS adora escrever o condicional $p \to q$ **sem usar a forma explícita `Se p, então q`**. Fique atento à direção exata da seta (`Antecedente → Consequente`):
-
-| Forma escrita na frase | Tradução em $p \to q$ | Quem é quem na frase |
-| :--- | :--- | :--- |
-| **Se** estuda, **então** passa. | $E \to P$ | Direto: `Se [antecedente], então [consequente]`. |
-| Estuda, **logo / portanto** passa. | $E \to P$ | A conclusão depois de `logo` é o consequente. |
-| **Quando / Como / Toda vez que** chove, fico em casa. | $C \to F$ | A condição/causa vem depois de `quando`/`como`. |
-| **Todo** servidor **é** concursado. | $S \to C$ | **Todo A é B** traduz exatamente como $A \to B$! |
-| Fico em casa **se** chover. *(Ordem invertida!)* | $C \to F$ | **CUIDADO:** a palavra `se` gruda sempre no **antecedente** ($C$), mesmo no meio da frase! |
-| Chover **é condição suficiente** para ficar em casa. | $C \to F$ | **Suficiente** = basta isso para disparar a seta = **antecedente** (lado esquerdo da seta). |
-| Ficar em casa **é condição necessária** para que chova? *(ou: "Só passo se eu estudar")* | $C \to F$ *(ou $P \to E$)* | **Necessária / "Somente se"** = precisa acontecer obrigatoriamente quando o outro ocorre = **consequente** (ponta da seta)! |
-
-> [!IMPORTANT]
-> **Por que "Condição Suficiente" fica à esquerda e "Condição Necessária" fica à direita?**
-> Em *"Se chover ($p$), então o chão molha ($q$)"*:
-> - **Chover ($p$) é suficiente** para molhar o chão: basta chover que você já garante que o chão vai molhar (mesmo que haja outras formas, como um caminhão-pipa). Logo, quem vem **antes** da seta é **condição suficiente**.
-> - **O chão molhar ($q$) é necessário** caso tenha chovido: é impossível ter chovido e o chão continuar seco (porque daria `V → F = F`!). Logo, quem fica **na ponta** da seta é **condição necessária**.
-> - Na expressão **"somente se"**: *"Você entra na sala **somente se** tiver crachá"* $\Rightarrow$ ter crachá é **obrigatório/necessário** para entrar $\Rightarrow$ `Entra → Tem crachá`!
-
----
-
-#### Conectivo 5: Bicondicional ("SE E SOMENTE SE" — símbolo $\leftrightarrow$)
-- **Intuição prática:** Diferente da via de mão única (`p → q`), o bicondicional é uma **via de mão dupla** (`p → q` e ao mesmo tempo `q → p`): *"Você entra no prédio **se e somente se** apresentar a credencial."* Significa que credencial garante entrada (`p → q`) **e** entrada só ocorre com credencial (`q → p`).
-- **Regra de ouro:** Os dois lados funcionam como **irmãos gêmeos (espelho)**. O bicondicional só é **Verdadeiro quando as duas partes têm o MESMO valor lógico** (`V ↔ V = V` e `F ↔ F = V`). Se um lado for `V` e o outro `F`, dá **`F`**!
-
-<div class="edu-component my-6">
-  <div class="edu-comp-header">
-    <div class="edu-comp-title">
-      <span>DUELO CONDICIONAL (`→`) × BICONDICIONAL (`↔`) NA PRÁTICA</span>
-    </div>
-    <span class="edu-comp-badge">Mão Única vs. Mão Dupla</span>
-  </div>
-  <div class="edu-ex-list">
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-amber">Se 2 + 2 = 5 (`F`), então Brasília é a capital do Brasil (`V`).</mark></div>
-      <div class="edu-ex-note">No condicional (`→`), antecedente `F` com consequente `V` é <strong>VERDADEIRO</strong> (`V`) — não houve `V → F`.</div>
-    </div>
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-rose">2 + 2 = 5 (`F`) se e somente se Brasília é a capital do Brasil (`V`).</mark></div>
-      <div class="edu-ex-note">No bicondicional (`↔`), os valores são diferentes (`F` e `V`), então a proposição composta é <strong>FALSA</strong> (`F`)!</div>
-    </div>
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-emerald">10 é ímpar (`F`) se e somente se a Lua é um planeta (`F`).</mark></div>
-      <div class="edu-ex-note">Mesmo valor lógico dos dois lados (`F` com `F`): irmãos iguais no bicondicional → resultado <strong>VERDADEIRO</strong> (`V`)!</div>
-    </div>
-  </div>
-</div>
-
-Veja os 5 conectivos reunidos em um único mapa de consulta rápida:
-
-<div class="edu-component my-6">
-  <div class="edu-comp-header">
-    <div class="edu-comp-title">
-      <span>DIAGRAMA VISUAL 1: OS 5 CONECTIVOS E SUAS REGRAS DE OURO</span>
+      <span>DIAGRAMA VISUAL 1: FILTRO DO JUIZ + INTERRUPTOR DA NEGAÇÃO</span>
     </div>
     <span class="edu-comp-badge">SVG Interativo</span>
   </div>
-  <svg viewBox="0 0 760 320" class="w-full h-auto" role="img" aria-label="Mapa comparativo dos cinco conectivos lógicos: conjunção, disjunção inclusiva, disjunção exclusiva, condicional e bicondicional com símbolo, conectivo e caso crítico">
-    <rect x="0" y="0" width="760" height="320" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Resumo Visual: Qual Combinação Decide Cada Conectivo?</text>
+  <svg viewBox="0 0 760 220" class="w-full h-auto" role="img" aria-label="Filtro separando frases bloqueadas das proposições V ou F e interruptor da negação e dupla negação">
+    <rect x="0" y="0" width="760" height="220" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Eixo 1: Quem Passa pelo Filtro Lógico e Como Funciona o Inversor (~)</text>
 
-    <!-- Card 1: E -->
-    <rect x="20" y="46" width="136" height="218" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="2" />
-    <text x="88" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">Conjunção</text>
-    <text x="88" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#4f46e5">p ∧ q</text>
-    <text x="88" y="118" text-anchor="middle" font-size="12" fill="#4338ca">"e" / "mas"</text>
-    <line x1="34" y1="132" x2="142" y2="132" stroke="#c7d2fe" stroke-width="1.5" />
-    <text x="88" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Só é V em:</text>
-    <rect x="40" y="166" width="96" height="28" rx="6" fill="#10b981" />
-    <text x="88" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">V ∧ V = V</text>
-    <text x="88" y="218" text-anchor="middle" font-size="10.5" fill="#475569">Faltou uma chave?</text>
-    <text x="88" y="234" text-anchor="middle" font-size="10.5" fill="#475569">Cofre fecha (F)</text>
+    <!-- Bloco Esquerdo: Filtro -->
+    <rect x="20" y="42" width="445" height="160" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="242" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">1. FILTRO DO JUIZ (CARIMBO V OU F)</text>
 
-    <!-- Card 2: OU -->
-    <rect x="166" y="46" width="136" height="218" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
-    <text x="234" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Disj. Inclusiva</text>
-    <text x="234" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#059669">p ∨ q</text>
-    <text x="234" y="118" text-anchor="middle" font-size="12" fill="#047857">"ou"</text>
-    <line x1="180" y1="132" x2="288" y2="132" stroke="#a7f3d0" stroke-width="1.5" />
-    <text x="234" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">Só é F em:</text>
-    <rect x="186" y="166" width="96" height="28" rx="6" fill="#e11d48" />
-    <text x="234" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">F ∨ F = F</text>
-    <text x="234" y="218" text-anchor="middle" font-size="10.5" fill="#475569">Basta 1 verdadeira</text>
-    <text x="234" y="234" text-anchor="middle" font-size="10.5" fill="#475569">(V ∨ V também é V)</text>
+    <rect x="34" y="78" width="198" height="110" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.6" />
+    <text x="133" y="98" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">BARRADAS (Não julga V/F)</text>
+    <text x="46" y="117" font-size="10" fill="#881337">• Perguntas (?) e Ordens (!)</text>
+    <text x="46" y="134" font-size="10" fill="#881337">• Exclamações e Sem Verbo</text>
+    <text x="46" y="151" font-size="10" font-weight="700" fill="#b45309">• Sentença Aberta (x, "Ele")</text>
+    <text x="46" y="168" font-size="10" fill="#881337">• Paradoxos em loop infinito</text>
 
-    <!-- Card 3: OU...OU -->
-    <rect x="312" y="46" width="136" height="218" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" />
-    <text x="380" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Disj. Exclusiva</text>
-    <text x="380" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#d97706">p ⊻ q</text>
-    <text x="380" y="118" text-anchor="middle" font-size="12" fill="#b45309">"ou p, ou q"</text>
-    <line x1="326" y1="132" x2="434" y2="132" stroke="#fde68a" stroke-width="1.5" />
-    <text x="380" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Só é V quando:</text>
-    <rect x="328" y="166" width="104" height="28" rx="6" fill="#d97706" />
-    <text x="380" y="185" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">DIFERENTES</text>
-    <text x="380" y="218" text-anchor="middle" font-size="10.5" fill="#475569">V ⊻ F = V | F ⊻ V = V</text>
-    <text x="380" y="234" text-anchor="middle" font-size="10.5" fill="#475569">Iguais (VV/FF) → F</text>
+    <rect x="248" y="78" width="202" height="110" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+    <text x="349" y="98" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">APROVADAS (Proposições)</text>
+    <text x="260" y="117" font-size="10" fill="#065f46">• Declarativa + Verbo + Fechada</text>
+    <text x="260" y="136" font-size="10.5" font-weight="700" fill="#047857">• Aceita V ("2+2=4")</text>
+    <text x="260" y="154" font-size="10.5" font-weight="700" fill="#be123c">• Aceita F ("2+2=9")</text>
+    <text x="260" y="172" font-size="9.5" fill="#475569">Obs.: Quantificador fecha a aberta!</text>
 
-    <!-- Card 4: SE...ENTÃO -->
-    <rect x="458" y="46" width="136" height="218" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="2" />
-    <text x="526" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">Condicional</text>
-    <text x="526" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#e11d48">p → q</text>
-    <text x="526" y="118" text-anchor="middle" font-size="12" fill="#be123c">"se p, então q"</text>
-    <line x1="472" y1="132" x2="580" y2="132" stroke="#fecdd3" stroke-width="1.5" />
-    <text x="526" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">Só é F em:</text>
-    <rect x="478" y="166" width="96" height="28" rx="6" fill="#e11d48" />
-    <text x="526" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">V → F = F</text>
-    <text x="526" y="218" text-anchor="middle" font-size="10.5" fill="#475569">"Vera Fischer"</text>
-    <text x="526" y="234" text-anchor="middle" font-size="10.5" fill="#475569">p=Sufic. | q=Necess.</text>
+    <!-- Bloco Direito: Negação e Dupla Negação -->
+    <rect x="480" y="42" width="260" height="160" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2" />
+    <text x="610" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#312e81">2. INVERSOR (~) E DUPLA NEGAÇÃO</text>
+    <rect x="504" y="80" width="56" height="36" rx="8" fill="#10b981" />
+    <text x="532" y="103" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">p = V</text>
+    <path d="M 564 98 L 642 98" stroke="#4f46e5" stroke-width="2.2" /><polygon points="648,98 639,92 639,104" fill="#4f46e5" />
+    <text x="606" y="90" text-anchor="middle" font-size="10" font-weight="700" fill="#4338ca">aplica ~</text>
+    <rect x="652" y="80" width="68" height="36" rx="8" fill="#e11d48" />
+    <text x="686" y="103" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">~p = F</text>
 
-    <!-- Card 5: SE E SOMENTE SE -->
-    <rect x="604" y="46" width="136" height="218" rx="10" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="2" />
-    <text x="672" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#075985">Bicondicional</text>
-    <text x="672" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#0284c7">p ↔ q</text>
-    <text x="672" y="118" text-anchor="middle" font-size="11.5" fill="#0369a1">"se e somente se"</text>
-    <line x1="618" y1="132" x2="726" y2="132" stroke="#bae6fd" stroke-width="1.5" />
-    <text x="672" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">Só é V quando:</text>
-    <rect x="622" y="166" width="100" height="28" rx="6" fill="#0284c7" />
-    <text x="672" y="185" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">IGUAIS</text>
-    <text x="672" y="218" text-anchor="middle" font-size="10.5" fill="#475569">V ↔ V = V | F ↔ F = V</text>
-    <text x="672" y="234" text-anchor="middle" font-size="10.5" fill="#475569">Opostos → F</text>
-
-    <rect x="20" y="274" width="720" height="32" rx="8" fill="#e2e8f0" />
-    <text x="380" y="294" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Negação (~p) apenas vira o valor: ~V = F e ~F = V  |  Dupla negação: ~(~p) ≡ p</text>
+    <rect x="498" y="132" width="224" height="54" rx="8" fill="#ffffff" stroke="#6366f1" />
+    <text x="610" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312e81">Dupla Negação: ~(~p) ≡ p</text>
+    <text x="610" y="172" text-anchor="middle" font-size="10" fill="#475569">"Não é verdade que não choveu" = Choveu!</text>
   </svg>
 </div>
 
 > [!TIP]
 > **Síntese Feynman de 3 Linhas — Eixo 1**
-> 1. Só é **proposição lógica** a frase declarativa com verbo e sujeito fechado que aceita julgamento `V` ou `F` — perguntas, ordens, exclamações, frases sem verbo, **sentenças abertas** (com $x$ ou *"ele"* solto) e paradoxos ficam de fora.
-> 2. A Lógica Clássica repousa em Identidade, Não Contradição (`p` e `~p` não coexistem) e Terceiro Excluído/Bivalência (`V` ou `F`, sem meio-termo).
-> 3. Cada conectivo tem um gatilho único: **E (`∧`)** só é `V` em `VV`; **OU (`∨`)** só é `F` em `FF`; **OU...OU (`⊻`)** só é `V` quando diferentes; **SE...ENTÃO (`→`)** só é `F` em `V → F` (*Vera Fischer*); **SE E SOMENTE SE (`↔`)** só é `V` quando iguais.
+> 1. Só entra como **proposição lógica** a frase declarativa com verbo e sujeito fechado que aceita `V` ou `F` (perguntas, ordens, exclamações, frases sem verbo, **sentenças abertas** com $x$/"ele" e paradoxos ficam fora).
+> 2. Os 3 princípios blindam o sistema: **Identidade** (`p ≡ p`), **Não Contradição** (`p` e `~p` não coexistem) e **Terceiro Excluído** (só existe `V` ou `F`, sem meio-termo).
+> 3. A **negação (`~`)** apenas inverte o valor lógico, e a **dupla negação (`~(~p) ≡ p`)** devolve a afirmação original.
 
 ---
 
@@ -439,17 +298,253 @@ Considerando os princípios lógicos que delimitam uma proposição fechada, ass
 <details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
 
 **Gabarito Oficial: B**
-- **(B) CORRETA:**
-  - **Item I (É proposição):** Frase declarativa, com verbo e sentido fechado; pode ser julgada `V` ou `F`.
-  - **Item II (NÃO é proposição):** Frase imperativa/ordem (*"Arquive..."*); ordens não possuem valor lógico.
-  - **Item III (NÃO é proposição):** Sentença aberta; como $y$ é uma variável não especificada (sem quantificador nem valor atribuído), a frase não pode ser carimbada como `V` ou `F`.
-  - **Item IV (É proposição):** Frase declarativa fechada cujo valor lógico pode ser julgado com precisão — mesmo sendo **falsa** (`F`), continua sendo perfeitamente uma proposição lógica!
-- **(A), (C) e (D) ERRADAS:** Misturam frases imperativas (II) ou sentenças abertas com variável indefinida (III) entre as proposições válidas.
+- **(B) CORRETA:** I (*declarativa fechada*) e IV (*declarativa falsa, `F`, perfeitamente fechada*) aceitam julgamento lógico. Já II é ordem imperativa (não julga `V/F`) e III é sentença aberta (falta definir o valor de $y$).
+- **(A), (C) e (D) ERRADAS:** Misturam frase imperativa (II) ou sentença aberta (III) entre as proposições válidas.
 </details>
 
 ### Questão 02
 **Banca:** Adaptada Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
-Sejam as proposições simples $p$: *"Brasília é a capital do Brasil"* (valor lógico Verdadeiro) e $q$: *"O mês de abril possui 31 dias"* (valor lógico Falso). A partir dessas duas proposições, um analista formulou quatro proposições compostas em um exercício de triagem:
+Sobre os princípios fundamentais da Lógica Clássica e a operação de negação, avalie as afirmações abaixo e assinale a alternativa CORRETA:
+
+(A) Uma proposição composta falsa não pode ser considerada proposição lógica porque viola o Princípio da Identidade.
+(B) Pelo Princípio do Terceiro Excluído, uma afirmação pode ser considerada parcialmente verdadeira quando faltam provas.
+(C) A frase "Não é verdade que o arquivo não foi conferido" equivale exatamente à proposição "O arquivo foi conferido".
+(D) Pelo Princípio da Não Contradição, toda proposição simples e sua respectiva negação podem ser verdadeiras juntas.
+<details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
+
+**Gabarito Oficial: C**
+- **(C) CORRETA:** Aplica a **Dupla Negação** ($\sim(\sim p) \equiv p$): negar duas vezes seguidas devolve o valor lógico inicial da proposição.
+- **(A) ERRADA:** Proposições falsas (`F`) são perfeitamente proposições válidas.
+- **(B) ERRADA:** O Terceiro Excluído garante exatamente o contrário: ou é `V` ou é `F`, sem terceira opção "parcial".
+- **(D) ERRADA:** A Não Contradição proíbe que $p$ e $\sim p$ sejam verdadeiras simultaneamente.
+</details>
+
+---
+
+## EIXO 2: Os 5 Conectivos como "Interruptores de Padrão" e Disfarces do Condicional
+
+Os conectivos lógicos funcionam como **regras de portão**: cada um tem **UM padrão decisivo** fácil de reconhecer pelo olho. Vamos estudar **um conectivo por vez** com sua mini-tabela colorida e exemplo imediato:
+
+### 1. Conjunção (`E` — símbolo $\land$): o Cofre de 2 Chaves
+- **Padrão mental:** Só abre (`V`) se **AS DUAS chaves** forem `V` juntas. Faltou uma? Tudo `F`!
+- **Disfarces em prova:** além de **`e`**, a banca usa **`mas`**, **`porém`**, **`contudo`**, **`todavia`**, **`entretanto`** e **`nem`** (*"não estuda nem trabalha"* = *"não estuda **e** não trabalha"*). Na Lógica, `"mas"` vale exatamente como **`e`**!
+
+| $p$ | $q$ | $p \land q$ (`e` / `mas`) | Leitura do Padrão |
+| :---: | :---: | :---: | :--- |
+| `V` | `V` | <mark class="hl-emerald">**`V`**</mark> | **Único caso `V`: tudo `V`!** |
+| `V` | `F` | `F` | Falhou uma chave → `F` |
+| `F` | `V` | `F` | Falhou uma chave → `F` |
+| `F` | `F` | `F` | Falharam as duas → `F` |
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header"><div class="edu-comp-title"><span>CONJUNÇÃO NA PRÁTICA: CUIDADO COM O "MAS"</span></div><span class="edu-comp-badge">Gatilho V ∧ V</span></div>
+  <div class="edu-ex-list"><div class="edu-ex-item">
+    <div class="edu-ex-sentence"><mark class="hl-indigo">2 + 2 = 4</mark> (<code>V</code>), <mark class="hl-purple">mas</mark> <mark class="hl-sky">3 × 3 = 10</mark> (<code>F</code>).</div>
+    <div class="edu-ex-note">Na Lógica, <code>mas</code> opera como conjunção (<code>∧</code>). Como a segunda parte é <code>F</code>, a frase inteira dá <code>F</code>!</div>
+  </div></div>
+</div>
+
+---
+
+### 2. Disjunção Inclusiva (`OU` — símbolo $\lor$): Pelo Menos Uma
+- **Padrão mental:** Pense na vaga que pede *"inglês **ou** espanhol"*: basta **pelo menos uma** ser `V` (inclusive se o candidato souber os dois idiomas!). Só reprova (`F`) se **AS DUAS falharem juntas (`F, F`)**.
+
+| $p$ | $q$ | $p \lor q$ (`ou`) | Leitura do Padrão |
+| :---: | :---: | :---: | :--- |
+| `V` | `V` | `V` | Inclusiva aceita as duas (`V`) |
+| `V` | `F` | `V` | Bastou uma `V` |
+| `F` | `V` | `V` | Bastou uma `V` |
+| `F` | `F` | <mark class="hl-rose">**`F`**</mark> | **Único caso `F`: tudo `F`!** |
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header"><div class="edu-comp-title"><span>DISJUNÇÃO INCLUSIVA NA PRÁTICA</span></div><span class="edu-comp-badge">Gatilho F ∨ F</span></div>
+  <div class="edu-ex-list"><div class="edu-ex-item">
+    <div class="edu-ex-sentence"><mark class="hl-indigo">O sol é uma estrela</mark> (<code>V</code>) <mark class="hl-purple">ou</mark> <mark class="hl-sky">a Lua é de queijo</mark> (<code>F</code>). &nbsp;|&nbsp; <mark class="hl-indigo">10 é ímpar</mark> (<code>F</code>) <mark class="hl-purple">ou</mark> <mark class="hl-sky">fevereiro tem 35 dias</mark> (<code>F</code>).</div>
+    <div class="edu-ex-note">A 1ª frase é <code>V</code> (bastou uma certa). A 2ª é <code>F</code> (unicamente porque as duas são falsas juntas).</div>
+  </div></div>
+</div>
+
+---
+
+### 3. Disjunção Exclusiva (`OU... OU...` — símbolo $\underline{\lor}$ ou $\veebar$): Escolha Única
+- **Padrão mental:** O edital manda escolher um turno: *"**Ou** faz a prova de manhã, **ou** faz à tarde (não os dois)."* Só é `V` quando as entradas são **DIFERENTES** (`V, F` ou `F, V`). Se der empate (`V, V` ou `F, F`), dá `F`!
+
+| $p$ | $q$ | $p \veebar q$ (`ou... ou...`) | Leitura do Padrão |
+| :---: | :---: | :---: | :--- |
+| `V` | `V` | `F` | Empate `VV` quebra exclusividade → `F` |
+| `V` | `F` | <mark class="hl-emerald">**`V`**</mark> | **Valores diferentes → `V`!** |
+| `F` | `V` | <mark class="hl-emerald">**`V`**</mark> | **Valores diferentes → `V`!** |
+| `F` | `F` | `F` | Nenhuma ocorreu → `F` |
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header"><div class="edu-comp-title"><span>PEGADINHA DA DISJUNÇÃO EXCLUSIVA: O EMPATE "V com V"</span></div><span class="edu-comp-badge">Diferentes = V</span></div>
+  <div class="edu-ex-list"><div class="edu-ex-item">
+    <div class="edu-ex-sentence"><mark class="hl-purple">Ou</mark> <mark class="hl-indigo">2 é par</mark> (<code>V</code>), <mark class="hl-purple">ou</mark> <mark class="hl-sky">3 é ímpar</mark> (<code>V</code>).</div>
+    <div class="edu-ex-note">Cuidado clássico! Como ambas são verdadeiras ao mesmo tempo, violou a exclusividade ("apenas uma") → resultado <code>F</code>!</div>
+  </div></div>
+</div>
+
+---
+
+### 4. Condicional (`SE..., ENTÃO...` — símbolo $\to$): A Promessa do Chefe (`Vera Fischer`)
+
+Imagine seu chefe prometendo: *"**Se** entregar os ofícios até 16h ($p$), **então** libero você 1h mais cedo ($q$)."*
+Em qual único cenário o chefe **mentiu (quebrou a promessa = `F`)**? Apenas se você **entregou tudo (`V`)** e ele **não liberou (`F`)** — o famoso caso **`V → F = F` ("Vera Fischer")**! Se você não entregou ($p = F$), a promessa nem foi ativada: ele pode liberar (`F → V = V`) ou não (`F → F = V`) sem mentir!
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title">
+      <span>DIAGRAMA VISUAL 2: OS 4 CENÁRIOS DO CONDICIONAL E SINTAXE DA SETA</span>
+    </div>
+    <span class="edu-comp-badge">SVG Interativo</span>
+  </div>
+  <svg viewBox="0 0 760 245" class="w-full h-auto" role="img" aria-label="Quatro cenários da promessa no condicional mostrando que somente V implica F resulta em Falso, mais esquema de condição suficiente à esquerda e necessária à direita">
+    <rect x="0" y="0" width="760" height="245" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="380" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Por que p → q só é Falso em "Vera Fischer" (V → F = F)</text>
+
+    <!-- 4 cenários -->
+    <rect x="20" y="42" width="170" height="106" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+    <text x="105" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">V → V = V</text>
+    <text x="105" y="84" text-anchor="middle" font-size="10.5" fill="#1e293b">Entregou os ofícios (V)</text>
+    <text x="105" y="100" text-anchor="middle" font-size="10.5" fill="#1e293b">e saiu mais cedo (V).</text>
+    <text x="105" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">Promessa cumprida!</text>
+
+    <rect x="202" y="42" width="174" height="106" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.6" />
+    <text x="289" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9f1239">V → F = F (ÚNICO F!)</text>
+    <text x="289" y="84" text-anchor="middle" font-size="10.5" fill="#881337">Entregou os ofícios (V),</text>
+    <text x="289" y="100" text-anchor="middle" font-size="10.5" fill="#881337">mas chefe segurou (F).</text>
+    <text x="289" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#be123c">Promessa QUEBRADA!</text>
+
+    <rect x="388" y="42" width="170" height="106" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" />
+    <text x="473" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">F → V = V</text>
+    <text x="473" y="84" text-anchor="middle" font-size="10.5" fill="#1e293b">Não entregou tudo (F),</text>
+    <text x="473" y="100" text-anchor="middle" font-size="10.5" fill="#1e293b">chefe liberou por bônus (V).</text>
+    <text x="473" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">Sem mentira!</text>
+
+    <rect x="570" y="42" width="170" height="106" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" />
+    <text x="655" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">F → F = V</text>
+    <text x="655" y="84" text-anchor="middle" font-size="10.5" fill="#1e293b">Não entregou tudo (F)</text>
+    <text x="655" y="100" text-anchor="middle" font-size="10.5" fill="#1e293b">e não saiu cedo (F).</text>
+    <text x="655" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">Sem mentira!</text>
+
+    <!-- Barra inferior: Suficiente -> Necessária -->
+    <rect x="20" y="164" width="720" height="66" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8" />
+    <rect x="44" y="177" width="236" height="40" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8" />
+    <text x="162" y="195" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312e81">p = Condição SUFICIENTE</text>
+    <text x="162" y="210" text-anchor="middle" font-size="9.5" fill="#475569">Basta ocorrer para garantir q (vem após "Se")</text>
+
+    <path d="M 288 197 L 434 197" stroke="#4f46e5" stroke-width="2.6" /><polygon points="442,197 432,191 432,203" fill="#4f46e5" />
+    <text x="365" y="189" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">p → q</text>
+
+    <rect x="448" y="177" width="268" height="40" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8" />
+    <text x="582" y="195" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">q = Condição NECESSÁRIA</text>
+    <text x="582" y="210" text-anchor="middle" font-size="9.5" fill="#475569">Obrigatória se p ocorrer ("somente se")</text>
+  </svg>
+</div>
+
+##### Disfarces do Condicional (`p → q`) que a ACCESS Cobra
+Não procure apenas `"Se... então"`; sempre pergunte **o que dispara o quê** (`Antecedente → Consequente`):
+
+| Frase na Prova | Seta ($p \to q$) | Dica de Reconhecimento |
+| :--- | :--- | :--- |
+| **Se** estuda, **então** passa. | $E \to P$ | Forma explícita padrão. |
+| Estuda, **logo / portanto** passa. | $E \to P$ | A conclusão após `logo` vai para a ponta direita. |
+| **Quando / Como / Toda vez que** chove, fico em casa. | $C \to F$ | Causa/condição fica à esquerda. |
+| **Todo** servidor **é** concursado. | $S \to C$ | **Todo A é B** vira sempre `A → B`. |
+| Fico em casa **se** chover. *(Invertida!)* | $C \to F$ | O **`se`** gruda no antecedente ($C$), mesmo no meio da frase! |
+| Chover **é condição suficiente** para molhar o chão. | $C \to M$ | **Suficiente** = lado esquerdo da seta. |
+| Entra na sala **somente se** tiver crachá *(ou crachá é **necessário**)*. | $E \to C$ | **Somente se / Necessária** = lado direito (ponta da seta)! |
+
+---
+
+### 5. Bicondicional (`SE E SOMENTE SE` — símbolo $\leftrightarrow$): Irmãos Gêmeos
+- **Padrão mental:** Via de mão dupla (`p → q` e `q → p`). Só é **`V`** quando os dois lados são **IGUAIS** (`V ↔ V = V` e `F ↔ F = V`). Lados opostos dão `F`!
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header"><div class="edu-comp-title"><span>DUELO CONDICIONAL (→) × BICONDICIONAL (↔)</span></div><span class="edu-comp-badge">F com V vs. F com F</span></div>
+  <div class="edu-ex-list">
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><mark class="hl-amber">Se 2 + 2 = 5 (<code>F</code>), então Brasília é a capital (<code>V</code>).</mark> &nbsp;vs.&nbsp; <mark class="hl-rose">2 + 2 = 5 (<code>F</code>) se e somente se Brasília é a capital (<code>V</code>).</mark></div>
+      <div class="edu-ex-note">No <code>→</code>, <code>F → V</code> dá <strong><code>V</code></strong>. Já no <code>↔</code>, lados diferentes (<code>F</code> e <code>V</code>) dão <strong><code>F</code></strong>!</div>
+    </div>
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><mark class="hl-emerald">10 é ímpar (<code>F</code>) se e somente se a Lua é um planeta (<code>F</code>).</mark></div>
+      <div class="edu-ex-note">Valores <strong>iguais</strong> (ambos <code>F</code>) no bicondicional → resultado <strong><code>V</code></strong>!</div>
+    </div>
+  </div>
+</div>
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title">
+      <span>DIAGRAMA VISUAL 3: PAINEL DOS 5 CONECTIVOS PARA CONSULTA RÁPIDA</span>
+    </div>
+    <span class="edu-comp-badge">SVG Interativo</span>
+  </div>
+  <svg viewBox="0 0 760 250" class="w-full h-auto" role="img" aria-label="Mapa comparativo dos cinco conectivos com símbolo e gatilho crítico de decisão">
+    <rect x="0" y="0" width="760" height="250" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="380" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Mapa de Reconhecimento Rápido: Qual Linha Decide Cada Conectivo?</text>
+
+    <rect x="20" y="42" width="136" height="190" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="2" />
+    <text x="88" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">Conjunção</text>
+    <text x="88" y="90" text-anchor="middle" font-size="22" font-weight="700" fill="#4f46e5">p ∧ q</text>
+    <text x="88" y="110" text-anchor="middle" font-size="11" fill="#4338ca">"e" / "mas" / "nem"</text>
+    <rect x="38" y="126" width="100" height="28" rx="6" fill="#10b981" />
+    <text x="88" y="145" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Só V em: V ∧ V</text>
+    <text x="88" y="182" text-anchor="middle" font-size="10" fill="#475569">Faltou 1 chave?</text>
+    <text x="88" y="198" text-anchor="middle" font-size="10" fill="#475569">Resultado F</text>
+
+    <rect x="166" y="42" width="136" height="190" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+    <text x="234" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Disj. Inclusiva</text>
+    <text x="234" y="90" text-anchor="middle" font-size="22" font-weight="700" fill="#059669">p ∨ q</text>
+    <text x="234" y="110" text-anchor="middle" font-size="11" fill="#047857">"ou"</text>
+    <rect x="184" y="126" width="100" height="28" rx="6" fill="#e11d48" />
+    <text x="234" y="145" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Só F em: F ∨ F</text>
+    <text x="234" y="182" text-anchor="middle" font-size="10" fill="#475569">Basta 1 V (inclusive</text>
+    <text x="234" y="198" text-anchor="middle" font-size="10" fill="#475569">ambas V → V)</text>
+
+    <rect x="312" y="42" width="136" height="190" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" />
+    <text x="380" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Disj. Exclusiva</text>
+    <text x="380" y="90" text-anchor="middle" font-size="22" font-weight="700" fill="#d97706">p ⊻ q</text>
+    <text x="380" y="110" text-anchor="middle" font-size="11" fill="#b45309">"ou p, ou q"</text>
+    <rect x="328" y="126" width="104" height="28" rx="6" fill="#d97706" />
+    <text x="380" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">V em: OPOSTOS</text>
+    <text x="380" y="182" text-anchor="middle" font-size="10" fill="#475569">V⊻F = V | F⊻V = V</text>
+    <text x="380" y="198" text-anchor="middle" font-size="10" fill="#475569">VV ou FF → F</text>
+
+    <rect x="458" y="42" width="136" height="190" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="2" />
+    <text x="526" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">Condicional</text>
+    <text x="526" y="90" text-anchor="middle" font-size="22" font-weight="700" fill="#e11d48">p → q</text>
+    <text x="526" y="110" text-anchor="middle" font-size="11" fill="#be123c">"se p, então q"</text>
+    <rect x="476" y="126" width="100" height="28" rx="6" fill="#e11d48" />
+    <text x="526" y="145" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Só F em: V → F</text>
+    <text x="526" y="182" text-anchor="middle" font-size="10" fill="#475569">"Vera Fischer"</text>
+    <text x="526" y="198" text-anchor="middle" font-size="10" fill="#475569">p=Sufic. | q=Necess.</text>
+
+    <rect x="604" y="42" width="136" height="190" rx="10" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="2" />
+    <text x="672" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#075985">Bicondicional</text>
+    <text x="672" y="90" text-anchor="middle" font-size="22" font-weight="700" fill="#0284c7">p ↔ q</text>
+    <text x="672" y="110" text-anchor="middle" font-size="11" fill="#0369a1">"se e somente se"</text>
+    <rect x="622" y="126" width="100" height="28" rx="6" fill="#0284c7" />
+    <text x="672" y="145" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">V em: IGUAIS</text>
+    <text x="672" y="182" text-anchor="middle" font-size="10" fill="#475569">V↔V = V | F↔F = V</text>
+    <text x="672" y="198" text-anchor="middle" font-size="10" fill="#475569">Opostos → F</text>
+  </svg>
+</div>
+
+> [!TIP]
+> **Síntese Feynman de 3 Linhas — Eixo 2**
+> 1. **E (`∧`, inclusive "mas")** só é `V` em `VV`; **OU (`∨`)** só é `F` em `FF`; **OU...OU (`⊻`)** só é `V` quando as partes são diferentes (`VF`/`FV`).
+> 2. **SE... ENTÃO (`→`)** só é `F` no caso único **`V → F` ("Vera Fischer")**; já **SE E SOMENTE SE (`↔`)** só é `V` quando ambos os lados têm o **mesmo valor** (`VV` ou `FF`).
+> 3. Na seta $p \to q$, quem vem após **`se`** (ou após *"suficiente"*) fica à **esquerda** ($p$); quem vem após **`somente se`** (ou *"necessária"*) fica na **ponta direita** ($q$).
+
+---
+
+### 🛑 Checkpoints do Eixo 2 (Fixação Imediata)
+
+### Questão 03
+**Banca:** Adaptada Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
+Sejam as proposições simples $p$: *"Brasília é a capital do Brasil"* (Verdadeira) e $q$: *"O mês de abril possui 31 dias"* (Falsa). Um analista formulou quatro proposições compostas em um exercício de triagem:
 
 1. $p \land q$
 2. $p \lor q$
@@ -465,19 +560,15 @@ A sequência dos valores lógicos dessas quatro proposições compostas, de 1 a 
 <details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
 
 **Gabarito Oficial: D**
-- **(D) CORRETA (F – V – F – V):** Substituindo $p = V$, $q = F$ e $\sim p = F$:
-  1. $p \land q \implies V \land F = \mathbf{F}$ (na conjunção `E`, basta uma falsa para tudo ser `F`).
-  2. $p \lor q \implies V \lor F = \mathbf{V}$ (na disjunção inclusiva `OU`, basta uma verdadeira para dar `V`).
-  3. $p \to q \implies V \to F = \mathbf{F}$ (caso clássico da "Vera Fischer": antecedente `V` com consequente `F` torna o condicional `F`).
-  4. $q \leftrightarrow \sim p \implies F \leftrightarrow F = \mathbf{V}$ (no bicondicional, valores lógicos **iguais** — ambos falsos — resultam em `V`).
-- **(A), (B) e (C) ERRADAS:** Erram a combinação da condicional `V → F = F` ou do bicondicional com dois lados falsos (`F ↔ F = V`).
+- **(D) CORRETA (F – V – F – V):** Com $p = V$, $q = F$ e $\sim p = F$: (1) $V \land F = \mathbf{F}$; (2) $V \lor F = \mathbf{V}$; (3) $V \to F = \mathbf{F}$ (*Vera Fischer*); (4) $F \leftrightarrow F = \mathbf{V}$ (iguais no bicondicional).
+- **(A), (B) e (C) ERRADAS:** Erram a linha única `V → F = F` ou o resultado verdadeiro do bicondicional com dois valores falsos (`F ↔ F`).
 </details>
 
-### Questão 03
+### Questão 04
 **Banca:** Adaptada Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
-Considere verdadeira a regra interna da Secretaria de Administração: *"O servidor recebe a gratificação de atendimento **somente se** concluir o curso de Protocolo Digital"*. Seja $G$ a proposição *"O servidor recebe a gratificação de atendimento"* e $C$ a proposição *"O servidor conclui o curso de Protocolo Digital"*.
+Considere verdadeira a regra interna da Secretaria de Administração: *"O servidor recebe a gratificação de atendimento **somente se** concluir o curso de Protocolo Digital"*. Seja $G$ a proposição *"O servidor recebe a gratificação de atendimento"* e $C$ *"O servidor conclui o curso de Protocolo Digital"*.
 
-Traduzindo corretamente essa exigência normativa para a linguagem da lógica proposicional, assinale a alternativa CORRETA:
+Traduzindo corretamente essa exigência normativa para a linguagem lógica, assinale a alternativa CORRETA:
 
 (A) A expressão equivale a $G \to C$, sendo concluir o curso condição necessária para receber a gratificação.
 (B) A expressão equivale a $C \to G$, sendo concluir o curso condição necessária para receber a gratificação.
@@ -486,200 +577,222 @@ Traduzindo corretamente essa exigência normativa para a linguagem da lógica pr
 <details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
 
 **Gabarito Oficial: A**
-- **(A) CORRETA:** Em *"P **somente se** Q"*, o termo após *"somente se"* é um pré-requisito obrigatório (**condição necessária**): você não consegue $G$ sem que $C$ tenha acontecido. Portanto, toda vez que $G$ ocorre, $C$ obrigatoriamente ocorreu ($G \to C$). Nessa seta, quem está à esquerda ($G$) é condição suficiente e quem está na ponta ($C$) é **condição necessária**.
-- **(B) e (D) ERRADAS:** Invertem o sentido para $C \to G$ (*"Se concluir o curso, então recebe"*), o que não está garantido — concluir o curso é obrigatório, mas não garante sozinho a gratificação.
-- **(C) ERRADA:** A escrita simbólica $G \to C$ está certa, mas chama $C$ (consequente) de condição suficiente quando o consequente é sempre **condição necessária**.
+- **(A) CORRETA:** Em *"G somente se C"*, $C$ é pré-requisito obrigatório (**condição necessária**), ficando sempre na ponta direita da seta: $G \to C$.
+- **(B) e (D) ERRADAS:** Invertem a seta para $C \to G$.
+- **(C) ERRADA:** A seta $G \to C$ está certa, mas chama o lado direito ($C$) de condição suficiente em vez de necessária.
+</details>
+
+### Questão 05
+**Banca:** Adaptada Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
+Avaliando os conectivos disfarçados na língua portuguesa, o escrevente leu as duas proposições abaixo envolvendo matemática básica:
+- Proposição I: *"Sete é um número ímpar, mas o número dez é primo."*
+- Proposição II: *"Ou o número oito é par, ou o número nove é múltiplo de três."*
+
+Os valores lógicos das Proposições I e II são, respectivamente:
+
+(A) Verdadeiro e Verdadeiro.
+(B) Verdadeiro e Falso.
+(C) Falso e Falso.
+(D) Falso e Verdadeiro.
+<details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
+
+**Gabarito Oficial: C**
+- **(C) CORRETA (Falso e Falso):**
+  - **I:** Na Lógica, **`mas`** funciona como conjunção (`E`). Como `10 é primo` é `F`, temos `V ∧ F = F`.
+  - **II:** Em `"Ou... ou..."` (disjunção exclusiva), ambas as afirmações são verdadeiras (`8 é par = V` e `9 é múltiplo de 3 = V`); como `V ⊻ V` quebra a exclusividade, resulta em **`F`**!
+- **(A), (B) e (D) ERRADAS:** Ignoram que `mas` exige ambas verdadeiras ou tratam `"ou... ou..."` como disjunção inclusiva.
 </details>
 
 ---
 
-## EIXO 2: Tabela-Verdade nos Bastidores — Construção Passo a Passo, Precedência e Classificação
+## EIXO 3: Tabela-Verdade Sem Sofrer — Contagem $2^n$, Precedência e Engenharia Reversa Visual
 
-### 1. O que é a Tabela-Verdade e de onde vem a fórmula $2^n$ linhas?
+### 1. Contagem de Linhas ($2^n$) e Ordem de Precedência
 
-Muita gente olha uma Tabela-Verdade pronta cheia de letras `V` e `F` e pensa que precisa decorar o padrão de preenchimento. Não precisa! A Tabela-Verdade faz apenas uma coisa no mundo real: **testa todos os cenários possíveis ao mesmo tempo**, como simular todas as posições dos interruptores da casa para ver quando a lâmpada da sala acende.
-
-Por que o número de linhas cresce seguindo exatamente a potência **$2^n$** (onde $n$ é a quantidade de **proposições simples DISTINTAS** da frase)?
-Pelo Princípio da Bivalência (Eixo 1), cada proposição distinta só pode assumir **$2$ estados** (`V` ou `F`):
-- **1 proposição ($n = 1$, apenas $p$):** são **$2^1 = 2$ cenários** (`V` e `F`).
-- **2 proposições distintas ($n = 2$, letras $p$ e $q$):** para cada um dos $2$ estados de $p$, a letra $q$ pode combinar com outros $2$ estados $\Rightarrow 2 \times 2 = 2^2 = \mathbf{4\text{ linhas}}$.
-- **3 proposições distintas ($n = 3$, letras $p, q, r$):** cada combinação de $(p, q)$ abre mais $2$ ramos para $r$ $\Rightarrow 2 \times 2 \times 2 = 2^3 = \mathbf{8\text{ linhas}}$.
-- **4 proposições distintas ($n = 4$):** $2^4 = \mathbf{16\text{ linhas}}$.
+A Tabela-Verdade apenas testa **todas as combinações possíveis** dos interruptores. O total de linhas é sempre **$2^n$**, onde **$n$ conta apenas as proposições simples DISTINTAS**:
+- $n = 1$ ($p$): $2^1 = \mathbf{2}$ linhas (`V, F`);
+- $n = 2$ ($p, q$): $2^2 = \mathbf{4}$ linhas (`p: V,V,F,F` | `q: V,F,V,F`);
+- $n = 3$ ($p, q, r$): $2^3 = \mathbf{8}$ linhas (`p: 4V,4F` | `q: 2V,2F...` | `r: V,F,V,F...`).
 
 > [!WARNING]
-> **Pegadinha clássica da contagem de linhas:**
-> Na expressão `~(p ∧ q) → (~p ∨ p)`, quantas linhas tem a Tabela-Verdade?
-> Embora a letra $p$ apareça **três vezes** e exista negação `~p`, **quantas proposições simples DISTINTAS** existem na fórmula? Apenas **duas** ($p$ e $q$)! Logo, $n = 2 \implies 2^2 = \mathbf{4\text{ linhas}}$ — jamais $2^3$ ou $2^4$! Repetir uma letra ou negá-la não cria nova coluna de interruptor independente.
+> **Pegadinha clássica:** Na fórmula `~(p ∧ q) → (~p ∨ p)`, quantas linhas existem? Apesar de `p` aparecer três vezes e com negação, só existem **duas letras diferentes** ($p$ e $q$)! Logo $n = 2 \implies 2^2 = \mathbf{4\text{ linhas}}$ — nunca $2^3$ ou $2^4$!
 
-##### Padrão organizado para preencher as colunas iniciais sem esquecer nenhum caso
-Para não repetir nem pular nenhuma combinação ao montar a tabela no rascunho, use o padrão da **metade-em-metade**:
-- Em **4 linhas ($p, q$):**
-  - Coluna $p$: metade `V`, metade `F` $\rightarrow$ **`V, V, F, F`**
-  - Coluna $q$: alterna de $1$ em $1$ $\rightarrow$ **`V, F, V, F`**
-- Em **8 linhas ($p, q, r$):**
-  - Coluna $p$: $4$ `V`, $4$ `F`
-  - Coluna $q$: $2$ `V`, $2$ `F`, $2$ `V`, $2$ `F`
-  - Coluna $r$: `V, F, V, F, V, F, V, F`
+**Ordem de Precedência (sem parênteses):** resolve-se exatamente nesta fila:
+1º) **`( ... )` Parênteses** (de dentro para fora) $\to$ 2º) **`~` Negação** $\to$ 3º) **`∧` (`E`) e `∨` (`OU`)** $\to$ 4º) **`→` Condicional** $\to$ 5º) **`↔` Bicondicional** (sempre por último).
 
 ---
 
-### 2. Ordem de Precedência dos Conectivos (A Ordem das Contas nas Frases)
+### 2. Duas Tabelas-Verdade Coloridas nos Bastidores
 
-Na Semana 01, aprendemos que em $2 + 3 \times 4$ resolvemos primeiro a multiplicação, e não da esquerda para a direita. Com os conectivos lógicos é exatamente igual! Se uma fórmula não tiver parênteses separando tudo, você **tem uma fila de prioridade obrigatória** para calcular:
+Compare visualmente as colunas verdes e rosas e veja duas propriedades famosas nascerem diante dos seus olhos:
 
-1. **`( ... )` Parênteses / Colchetes:** de dentro para fora (sempre primeiro!).
-2. **`~` Negação:** cola apenas na proposição ou no bloco imediatamente seguinte.
-3. **`∧` Conjunção (`E`) e `∨` Disjunção (`OU`):** na ausência de parênteses, avaliam-se após a negação *(obs.: entre `∧` e `∨` juntos sem parênteses, recomenda-se sempre usar parênteses para evitar ambiguidade, embora muitos manuais deem leve prioridade ao `∧`)*.
-4. **`→` Condicional (`SE... ENTÃO`):** vem depois de `~`, `∧` e `∨`. Por isso, `p ∧ q → r` significa `(p ∧ q) → r`, e não `p ∧ (q → r)`.
-5. **`↔` Bicondicional (`SE E SOMENTE SE`):** é sempre o **último** a ser resolvido (o conectivo principal quando não houver parênteses externos).
+#### Prova Visual 1 — Por que $\sim(p \land q) \equiv (\sim p \lor \sim q)$ (1ª Lei de De Morgan)
 
----
+| Linha | $p$ | $q$ | $(p \land q)$ | **$\sim(p \land q)$** | $\sim p$ | $\sim q$ | **$(\sim p \lor \sim q)$** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1** | `V` | `V` | `V` | <mark class="hl-rose">**`F`**</mark> | `F` | `F` | <mark class="hl-rose">**`F`**</mark> |
+| **2** | `V` | `F` | `F` | <mark class="hl-emerald">**`V`**</mark> | `F` | `V` | <mark class="hl-emerald">**`V`**</mark> |
+| **3** | `F` | `V` | `F` | <mark class="hl-emerald">**`V`**</mark> | `V` | `F` | <mark class="hl-emerald">**`V`**</mark> |
+| **4** | `F` | `F` | `F` | <mark class="hl-emerald">**`V`**</mark> | `V` | `V` | <mark class="hl-emerald">**`V`**</mark> |
 
-### 3. Desmontando 2 Tabelas-Verdade Completas nos Bastidores
+Olhe as duas colunas destacadas: **`F, V, V, V`** nas duas! Isso prova que negar o `E` equivale a negar as duas e trocar por `OU`.
 
-Para dominar de verdade, vamos construir **duas tabelas inteiras passo a passo**, como uma conta armada no rascunho — sem pular nenhuma coluna intermediária.
+#### Prova Visual 2 — Por que $(p \to q) \leftrightarrow (\sim q \to \sim p)$ é uma Tautologia
 
-#### Exemplo Guiado 1 — Provando nos bastidores por que $\sim(p \land q)$ gera $\sim p \lor \sim q$
+| Linha | $p$ | $q$ | $\sim q$ | $\sim p$ | $(p \to q)$ | $(\sim q \to \sim p)$ | **$(p \to q) \leftrightarrow (\sim q \to \sim p)$** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1** | `V` | `V` | `F` | `F` | <mark class="hl-emerald">`V`</mark> | <mark class="hl-emerald">`V`</mark> | <mark class="hl-emerald">**`V`**</mark> |
+| **2** | `V` | `F` | `V` | `F` | <mark class="hl-rose">`F`</mark> | <mark class="hl-rose">`F`</mark> | <mark class="hl-emerald">**`V`**</mark> |
+| **3** | `F` | `V` | `F` | `V` | <mark class="hl-emerald">`V`</mark> | <mark class="hl-emerald">`V`</mark> | <mark class="hl-emerald">**`V`**</mark> |
+| **4** | `F` | `F` | `V` | `V` | <mark class="hl-emerald">`V`</mark> | <mark class="hl-emerald">`V`</mark> | <mark class="hl-emerald">**`V`**</mark> |
 
-Observe cada coluna construída na ordem exata de precedência:
-- Primeiro resolvemos os parênteses `(p ∧ q)`, depois negamos o resultado para obter `~(p ∧ q)`.
-- Separadamente, montamos `~p`, depois `~q`, e por fim juntamos os dois com `OU` (`~p ∨ ~q`).
-
-```text
-Linha |  p  |  q  | (p ∧ q) | ~(p ∧ q) || ~p | ~q | (~p ∨ ~q)
-------+-----+-----+---------+----------++----+----+-----------
-  1   |  V  |  V  |    V    |    F     || F  | F  |     F
-  2   |  V  |  F  |    F    |    V     || F  | V  |     V
-  3   |  F  |  V  |    F    |    V     || V  | F  |     V
-  4   |  F  |  F  |    F    |    V     || V  | V  |     V
-```
-
-Olhe atentamente para a coluna **`~(p ∧ q)`** e compare com a coluna **`(~p ∨ ~q)`**:
-Linha 1 (`F` e `F`), Linha 2 (`V` e `V`), Linha 3 (`V` e `V`), Linha 4 (`V` e `V`)! Elas são **idênticas em todas as 4 situações possíveis**. Você acabou de provar por conta própria a **1ª Lei de De Morgan** que usaremos no Eixo 3!
-
-#### Exemplo Guiado 2 — Construindo `(p → q) ↔ (~q → ~p)`
-
-Agora vamos montar uma bicondicional comparando a frase normal `p → q` com a sua irmã invertida e negada `~q → ~p`:
-
-```text
-Linha |  p  |  q  | ~q | ~p | (p → q) | (~q → ~p) | (p → q) ↔ (~q → ~p)
-------+-----+-----+----+----+---------+-----------+---------------------
-  1   |  V  |  V  | F  | F  |    V    |     V     |          V
-  2   |  V  |  F  | V  | F  |    F    |     F     |          V
-  3   |  F  |  V  | F  | V  |    V    |     V     |          V
-  4   |  F  |  F  | V  | V  |    V    |     V     |          V
-```
-
-Preste atenção na Linha 2 (`p = V, q = F`):
-- Na coluna `(p → q)`: `V → F = F`.
-- Na coluna `(~q → ~p)`: `~q` é `V` e `~p` é `F`, logo `V → F = F` também!
-- No passo final (`↔`): como os dois lados valem **`F` e `F` (iguais!)**, o resultado do bicondicional é **`V`**! A última coluna ficou `V, V, V, V`.
+Na Linha 2, ambos os lados deram `F`; como o bicondicional dá `V` para lados iguais, a coluna final fechou **`V, V, V, V`**!
 
 ---
 
-### 4. Classificação da Coluna Final: Tautologia, Contradição e Contingência
+### 3. Semáforo da Coluna Final e Árvore de Engenharia Reversa
 
-Quando terminamos de preencher a **última coluna** da Tabela-Verdade de uma proposição composta, só existem **três nomes possíveis** para o resultado final. Vamos ver **um por vez** com seu exemplo imediato:
-
-1. **<mark class="hl-emerald">Tautologia</mark> (Sempre Verdadeira):**
-   A coluna final resulta exclusivamente em **`V`** em todas as linhas possíveis — não importa se as peças simples são `V` ou `F`, a frase inteira nunca falha.
-   *Exemplo prático:* *"Hoje vai chover **ou** hoje não vai chover"* ($p \lor \sim p$). Se chover (`V ∨ F = V`); se não chover (`F ∨ V = V`). É sempre verdade! O próprio exemplo `(p → q) ↔ (~q → ~p)` acima também fechou `V, V, V, V`, logo é uma tautologia!
-
-2. **<mark class="hl-rose">Contradição</mark> (Sempre Falsa):**
-   A coluna final resulta exclusivamente em **`F`** em todas as linhas possíveis — é logicamente impossível que aconteça.
-   *Exemplo prático:* *"O candidato foi aprovado **e** o candidato não foi aprovado"* ($p \land \sim p$). Como um lado é `V` e o outro obrigatoriamente é `F`, na conjunção `E` teremos sempre `V ∧ F = F` ou `F ∧ V = F`. Nunca dá verdadeiro!
-
-3. **<mark class="hl-amber">Contingência</mark> (Pode ser V ou F):**
-   A coluna final apresenta **pelo menos um `V` e pelo menos um `F`** misturados. O resultado *depende* do valor real de cada proposição simples no dia.
-   *Exemplo prático:* `p ∧ q` (dá `V` na linha 1 e `F` nas linhas 2, 3 e 4) ou `p → q` (`F` na linha 2 e `V` nas demais).
-
----
-
-### 5. Atalho de Prova: Engenharia Reversa na Tabela-Verdade (Sem Montar 8 Linhas!)
-
-Muitas questões difíceis de concurso trazem 3 ou 4 proposições combinadas e dizem no enunciado: **"Sabe-se que a proposição composta abaixo é FALSA (ou VERDADEIRA)."**
-
-Você **NÃO** deve montar uma tabela de 8 ou 16 linhas! Use a **Engenharia Reversa** (parecida com o Princípio da Reversão da Semana 06): comece pelo **conectivo principal** e descubra qual é a única combinação que gera aquele resultado travado!
-
-**Exemplo Guiado de Engenharia Reversa:**
-Suponha que a banca informe que a afirmação inteira é **FALSA**:
-$$(p \land \sim q) \to (r \lor s) \quad \text{é } \mathbf{F}$$
-
-Desmontando de fora para dentro:
-1. Qual é o **conectivo principal** no meio? É a seta do condicional **`→`**.
-2. Quando um condicional `A → B` é **FALSO**? **Em um único caso na vida**: quando o bloco inteiro da esquerda é **`V`** e o bloco inteiro da direita é **`F`**!
-   - Bloco esquerdo: $(p \land \sim q) = \mathbf{V}$
-   - Bloco direito: $(r \lor s) = \mathbf{F}$
-3. Agora abrimos cada bloco sozinho:
-   - Na esquerda, temos uma conjunção `E` que deu **`V`**: isso só acontece quando os dois lados são `V`! Logo, **$p = \mathbf{V}$** e $\sim q = \mathbf{V} \implies$ **$q = \mathbf{F}$**.
-   - Na direita, temos um `OU` (`∨`) que deu **`F`**: isso só acontece quando os dois lados são `F`! Logo, **$r = \mathbf{F}$** e **$s = \mathbf{F}$**.
-4. Pronto! Em menos de 20 segundos, sem tabela gigante, descobrimos com 100% de certeza que: **$p = V$, $q = F$, $r = F$ e $s = F$**.
+Olhando apenas para a **última coluna** da Tabela-Verdade, existem 3 classificações possíveis:
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
     <div class="edu-comp-title">
-      <span>DIAGRAMA VISUAL 2: MÁQUINA DA TABELA-VERDADE</span>
+      <span>CLASSIFICAÇÃO DA COLUNA FINAL DA TABELA-VERDADE</span>
+    </div>
+    <span class="edu-comp-badge">Semáforo Lógico</span>
+  </div>
+  <div class="edu-cards-grid grid-3">
+    <div class="edu-card card-emerald">
+      <div class="edu-card-top"><span class="card-badge">Tudo V</span></div>
+      <h4 class="card-title">Tautologia</h4>
+      <p class="card-text">Coluna final só com <code>V</code>. Ex.: <code>p ∨ ~p</code> (<i>"Chove ou não chove"</i>) ou <code>(p ∧ q) → p</code>.</p>
+    </div>
+    <div class="edu-card card-amber">
+      <div class="edu-card-top"><span class="card-badge">Mista</span></div>
+      <h4 class="card-title">Contingência</h4>
+      <p class="card-text">Mistura pelo menos um <code>V</code> e um <code>F</code>. Ex.: <code>p ∧ q</code>, <code>p ∨ q</code> ou <code>p → q</code>.</p>
+    </div>
+    <div class="edu-card card-rose">
+      <div class="edu-card-top"><span class="card-badge">Tudo F</span></div>
+      <h4 class="card-title">Contradição</h4>
+      <p class="card-text">Coluna final só com <code>F</code> (impossível). Ex.: <code>p ∧ ~p</code> (<i>"Passou e não passou"</i>).</p>
+    </div>
+  </div>
+</div>
+
+E se a banca der uma frase gigante com 4 letras e avisar que o resultado final foi **`F`** (ou **`V`**)? Nunca monte 16 linhas! Desmonte de fora para dentro com a **Árvore de Engenharia Reversa**:
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title">
+      <span>DIAGRAMA VISUAL 4: ÁRVORE DE ENGENHARIA REVERSA (SEM TABELA DE 16 LINHAS!)</span>
     </div>
     <span class="edu-comp-badge">SVG Interativo</span>
   </div>
-  <svg viewBox="0 0 760 285" class="w-full h-auto" role="img" aria-label="Diagrama da máquina da tabela-verdade mostrando cálculo 2 elevado a n linhas, fila de precedência dos conectivos e semáforo de tautologia, contingência e contradição">
-    <rect x="0" y="0" width="760" height="285" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Engrenagem Completa da Tabela-Verdade</text>
+  <svg viewBox="0 0 760 250" class="w-full h-auto" role="img" aria-label="Árvore visual resolvendo (p e não q) implica (r ou s) igual a Falso de cima para baixo até achar p=V, q=F, r=F, s=F">
+    <rect x="0" y="0" width="760" height="250" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="380" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Atalho de Prova: Desmontando (p ∧ ~q) → (r ∨ s) = F em 15 Segundos</text>
 
-    <!-- Bloco 1: 2^n -->
-    <rect x="20" y="44" width="220" height="222" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="2" />
-    <text x="130" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3730a3">1. Quantas Linhas? (2ⁿ)</text>
-    <text x="130" y="88" text-anchor="middle" font-size="11" fill="#4338ca">n = proposições distintas</text>
-    <rect x="38" y="102" width="184" height="30" rx="6" fill="#ffffff" stroke="#a5b4fc" />
-    <text x="130" y="121" text-anchor="middle" font-size="12" fill="#1e293b">n = 1 (p) → 2¹ = 2 linhas</text>
-    <rect x="38" y="140" width="184" height="30" rx="6" fill="#ffffff" stroke="#a5b4fc" />
-    <text x="130" y="159" text-anchor="middle" font-size="12" fill="#1e293b">n = 2 (p, q) → 2² = 4 linhas</text>
-    <rect x="38" y="178" width="184" height="30" rx="6" fill="#ffffff" stroke="#a5b4fc" />
-    <text x="130" y="197" text-anchor="middle" font-size="12" fill="#1e293b">n = 3 (p, q, r) → 2³ = 8 linhas</text>
-    <text x="130" y="232" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">Repetir p ou ~p NÃO</text>
-    <text x="130" y="247" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">aumenta o valor de n!</text>
+    <!-- Nível 1: Raiz -->
+    <rect x="230" y="40" width="300" height="36" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+    <text x="380" y="63" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9f1239">(p ∧ ~q)  →  (r ∨ s)  =  F</text>
 
-    <!-- Bloco 2: Precedência -->
-    <rect x="260" y="44" width="236" height="222" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" />
-    <text x="378" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">2. Ordem de Cálculo</text>
-    <text x="378" y="88" text-anchor="middle" font-size="11" fill="#b45309">De cima para baixo</text>
-    <rect x="280" y="100" width="196" height="26" rx="5" fill="#fef3c7" stroke="#f59e0b" />
-    <text x="378" y="117" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">1º) Parênteses ( ... )</text>
-    <rect x="280" y="132" width="196" height="26" rx="5" fill="#ffffff" stroke="#fcd34d" />
-    <text x="378" y="149" text-anchor="middle" font-size="11.5" fill="#1e293b">2º) Negação ( ~ )</text>
-    <rect x="280" y="164" width="196" height="26" rx="5" fill="#ffffff" stroke="#fcd34d" />
-    <text x="378" y="181" text-anchor="middle" font-size="11.5" fill="#1e293b">3º) Conjunção ( ∧ ) e Disj. ( ∨ )</text>
-    <rect x="280" y="196" width="196" height="26" rx="5" fill="#ffffff" stroke="#fcd34d" />
-    <text x="378" y="213" text-anchor="middle" font-size="11.5" fill="#1e293b">4º) Condicional ( → )</text>
-    <rect x="280" y="228" width="196" height="26" rx="5" fill="#ffffff" stroke="#fcd34d" />
-    <text x="378" y="245" text-anchor="middle" font-size="11.5" fill="#1e293b">5º) Bicondicional ( ↔ )</text>
+    <!-- Galhos 1 -->
+    <path d="M 310 76 L 195 104" stroke="#059669" stroke-width="2.2" /><polygon points="190,105 198,98 201,108" fill="#059669" />
+    <path d="M 450 76 L 565 104" stroke="#e11d48" stroke-width="2.2" /><polygon points="570,105 559,108 562,98" fill="#e11d48" />
+    <text x="380" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Único caso F no →: V → F</text>
 
-    <!-- Bloco 3: Coluna Final -->
-    <rect x="516" y="44" width="224" height="222" rx="10" fill="#f0fdf4" stroke="#10b981" stroke-width="2" />
-    <text x="628" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">3. Coluna Final</text>
-    <rect x="534" y="88" width="188" height="50" rx="7" fill="#d1fae5" stroke="#059669" />
-    <text x="628" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">TAUTOLOGIA</text>
-    <text x="628" y="126" text-anchor="middle" font-size="11" fill="#047857">Tudo V (V, V, V, V)</text>
-    <rect x="534" y="148" width="188" height="50" rx="7" fill="#fef3c7" stroke="#d97706" />
-    <text x="628" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">CONTINGÊNCIA</text>
-    <text x="628" y="186" text-anchor="middle" font-size="11" fill="#b45309">Mistura V e F (ex: V, F, V, V)</text>
-    <rect x="534" y="208" width="188" height="50" rx="7" fill="#ffe4e6" stroke="#e11d48" />
-    <text x="628" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">CONTRADIÇÃO</text>
-    <text x="628" y="246" text-anchor="middle" font-size="11" fill="#be123c">Tudo F (F, F, F, F)</text>
+    <!-- Nível 2 -->
+    <rect x="70" y="106" width="240" height="36" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+    <text x="190" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Esquerda: (p ∧ ~q) = V</text>
+
+    <rect x="450" y="106" width="240" height="36" rx="8" fill="#fff1f2" stroke="#f43f5e" stroke-width="2" />
+    <text x="570" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">Direita: (r ∨ s) = F</text>
+
+    <!-- Galhos 2 -->
+    <path d="M 135 142 L 95 170" stroke="#059669" stroke-width="2" />
+    <path d="M 245 142 L 285 170" stroke="#059669" stroke-width="2" />
+    <path d="M 515 142 L 475 170" stroke="#e11d48" stroke-width="2" />
+    <path d="M 625 142 L 665 170" stroke="#e11d48" stroke-width="2" />
+
+    <!-- Nível 3: Folhas -->
+    <rect x="24" y="172" width="136" height="44" rx="8" fill="#d1fae5" stroke="#059669" />
+    <text x="92" y="199" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">p = V</text>
+
+    <rect x="206" y="172" width="154" height="44" rx="8" fill="#ffe4e6" stroke="#e11d48" />
+    <text x="283" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">~q = V</text>
+    <text x="283" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">Logo: q = F</text>
+
+    <rect x="404" y="172" width="136" height="44" rx="8" fill="#ffe4e6" stroke="#e11d48" />
+    <text x="472" y="199" text-anchor="middle" font-size="13" font-weight="700" fill="#9f1239">r = F</text>
+
+    <rect x="596" y="172" width="136" height="44" rx="8" fill="#ffe4e6" stroke="#e11d48" />
+    <text x="664" y="199" text-anchor="middle" font-size="13" font-weight="700" fill="#9f1239">s = F</text>
+
+    <text x="380" y="237" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">Resultado travado com 100% de certeza: p = V, q = F, r = F, s = F</text>
+  </svg>
+</div>
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title">
+      <span>DIAGRAMA VISUAL 5: ENGRENAGEM DA TABELA-VERDADE</span>
+    </div>
+    <span class="edu-comp-badge">SVG Interativo</span>
+  </div>
+  <svg viewBox="0 0 760 250" class="w-full h-auto" role="img" aria-label="Resumo visual da tabela-verdade com cálculo 2 elevado a n, ordem de precedência e classificação da última coluna">
+    <rect x="0" y="0" width="760" height="250" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Painel do Eixo 3: Linhas, Ordem de Cálculo e Veredicto Final</text>
+
+    <rect x="20" y="38" width="220" height="196" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="2" />
+    <text x="130" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">1. Linhas (2ⁿ)</text>
+    <rect x="36" y="74" width="188" height="28" rx="6" fill="#ffffff" stroke="#a5b4fc" />
+    <text x="130" y="92" text-anchor="middle" font-size="11.5" fill="#1e293b">n = 1 (p) → 2 linhas</text>
+    <rect x="36" y="110" width="188" height="28" rx="6" fill="#ffffff" stroke="#a5b4fc" />
+    <text x="130" y="128" text-anchor="middle" font-size="11.5" fill="#1e293b">n = 2 (p, q) → 4 linhas</text>
+    <rect x="36" y="146" width="188" height="28" rx="6" fill="#ffffff" stroke="#a5b4fc" />
+    <text x="130" y="164" text-anchor="middle" font-size="11.5" fill="#1e293b">n = 3 (p, q, r) → 8 linhas</text>
+    <text x="130" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">Repetir letra ou ~p NÃO</text>
+    <text x="130" y="213" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">aumenta o valor de n!</text>
+
+    <rect x="260" y="38" width="236" height="196" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" />
+    <text x="378" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">2. Precedência (1º → 5º)</text>
+    <rect x="278" y="72" width="200" height="26" rx="5" fill="#fef3c7" stroke="#f59e0b" />
+    <text x="378" y="89" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">1º) Parênteses ( ... )</text>
+    <rect x="278" y="104" width="200" height="26" rx="5" fill="#ffffff" stroke="#fcd34d" />
+    <text x="378" y="121" text-anchor="middle" font-size="11" fill="#1e293b">2º) Negação ( ~ )</text>
+    <rect x="278" y="136" width="200" height="26" rx="5" fill="#ffffff" stroke="#fcd34d" />
+    <text x="378" y="153" text-anchor="middle" font-size="11" fill="#1e293b">3º) Conjunção (∧) e Disj. (∨)</text>
+    <rect x="278" y="168" width="200" height="26" rx="5" fill="#ffffff" stroke="#fcd34d" />
+    <text x="378" y="185" text-anchor="middle" font-size="11" fill="#1e293b">4º) Condicional ( → )</text>
+    <rect x="278" y="200" width="200" height="26" rx="5" fill="#ffffff" stroke="#fcd34d" />
+    <text x="378" y="217" text-anchor="middle" font-size="11" fill="#1e293b">5º) Bicondicional ( ↔ )</text>
+
+    <rect x="516" y="38" width="224" height="196" rx="10" fill="#f0fdf4" stroke="#10b981" stroke-width="2" />
+    <text x="628" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">3. Coluna Final</text>
+    <rect x="534" y="76" width="188" height="44" rx="7" fill="#d1fae5" stroke="#059669" />
+    <text x="628" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">TAUTOLOGIA (Tudo V)</text>
+    <text x="628" y="110" text-anchor="middle" font-size="10" fill="#047857">Ex.: p ∨ ~p | (p∧q) → p</text>
+    <rect x="534" y="128" width="188" height="44" rx="7" fill="#fef3c7" stroke="#d97706" />
+    <text x="628" y="146" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">CONTINGÊNCIA (Mista)</text>
+    <text x="628" y="162" text-anchor="middle" font-size="10" fill="#b45309">Mistura V e F na coluna</text>
+    <rect x="534" y="180" width="188" height="44" rx="7" fill="#ffe4e6" stroke="#e11d48" />
+    <text x="628" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">CONTRADIÇÃO (Tudo F)</text>
+    <text x="628" y="214" text-anchor="middle" font-size="10" fill="#be123c">Ex.: p ∧ ~p (Impossível)</text>
   </svg>
 </div>
 
 > [!TIP]
-> **Síntese Feynman de 3 Linhas — Eixo 2**
-> 1. O tamanho da Tabela-Verdade é **$2^n$**, onde $n$ conta apenas as proposições simples **diferentes** (negar ou repetir letras não cria linhas extras).
-> 2. Resolva seguindo a precedência exata: **parênteses $\to$ `~` $\to$ `∧ / ∨` $\to$ `→` $\to$ `↔`**. A última coluna define o veredicto: só `V` = **Tautologia**, só `F` = **Contradição**, mista = **Contingência**.
-> 3. Quando a banca der o valor final da expressão grande (especialmente se um `E` for `V`, um `OU` for `F` ou um `SE... ENTÃO` for `F`), use a **engenharia reversa** para descobrir o valor de cada letra em segundos.
+> **Síntese Feynman de 3 Linhas — Eixo 3**
+> 1. O total de linhas da Tabela-Verdade é **$2^n$**, contando somente proposições simples **distintas** (letras repetidas ou negadas não somam linhas).
+> 2. Resolva na fila **`()` $\to$ `~` $\to$ `∧/∨` $\to$ `→` $\to$ `↔`**. Coluna final toda `V` = **Tautologia**; toda `F` = **Contradição**; mista = **Contingência**.
+> 3. Se a questão der o valor final da expressão grande (especialmente `→ = F`, `∧ = V` ou `∨ = F`), abra a **Árvore de Engenharia Reversa** de fora para dentro sem construir tabela gigante.
 
 ---
 
-### 🛑 Checkpoints do Eixo 2 (Fixação Imediata)
+### 🛑 Checkpoints do Eixo 3 (Fixação Imediata)
 
-### Questão 04
+### Questão 06
 **Banca:** Adaptada Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
 O servidor Lucas está programando as validações lógicas de um formulário eletrônico usando a proposição composta:
 
@@ -694,13 +807,11 @@ Considerando o número de proposições simples **distintas** presentes nessa ex
 <details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
 
 **Gabarito Oficial: C**
-- **(C) CORRETA:** Embora a expressão contenha repetições e negações ($p$, $\sim q$, $r$, $p$, $\sim r$, $q$), há apenas **$n = 3$ proposições simples distintas**: $p$, $q$ e $r$. Aplicando a fórmula do total de linhas: $2^n = 2^3 = 2 \times 2 \times 2 = \mathbf{8\text{ linhas}}$.
-- **(A) ERRADA:** Corresponderia a apenas 2 proposições distintas ($2^2 = 4$).
-- **(B) ERRADA:** Erro típico de multiplicar $2 \times 3 = 6$ em vez de calcular a potência $2^3$.
-- **(D) ERRADA:** Erro comum de contar letras repetidas ou suas negações como variáveis independentes ($2^4 = 16$).
+- **(C) CORRETA:** Há apenas **$n = 3$ proposições simples distintas** ($p$, $q$ e $r$). Logo, $2^3 = \mathbf{8\text{ linhas}}$. Repetir letras ou aplicar negação (`~q`, `~r`) não cria variáveis independentes extras.
+- **(A), (B) e (D) ERRADAS:** Correspondem a $2^2 = 4$, erro $2 \times 3 = 6$ ou contagem indevida de letras repetidas ($2^4 = 16$).
 </details>
 
-### Questão 05
+### Questão 07
 **Banca:** Adaptada Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
 Ao auditar regras de segurança de acesso ao sistema municipal, a técnica Helena construiu a Tabela-Verdade das três expressões lógicas abaixo para verificar seu comportamento em todos os cenários possíveis:
 
@@ -717,20 +828,17 @@ Classificando a última coluna de cada Tabela-Verdade quanto a **Tautologia**, *
 <details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
 
 **Gabarito Oficial: A**
-- **(A) CORRETA:** Testando cada expressão em todas as linhas:
-  - **I ($p \lor \sim p$):** Como $p$ e $\sim p$ têm sempre valores opostos (`V` e `F`, ou `F` e `V`), no conectivo `OU` uma delas sempre será `V` $\implies$ coluna final `V, V` (**Tautologia**).
-  - **II ($(p \land q) \land \sim p$):** Exige simultaneamente que $p$ seja `V` (para $(p \land q)$ ser `V`) e que $\sim p$ seja `V` (ou seja, $p = F$). Pela Não Contradição, é impossível nas 4 linhas $\implies$ coluna final `F, F, F, F` (**Contradição**).
-  - **III ($(p \land q) \to p$):** Para dar `F`, precisaríamos de $(p \land q) = V$ e $p = F$. Mas se $(p \land q) = V$, então $p$ já vale `V`! Jamais ocorre `V → F` $\implies$ coluna final `V, V, V, V` (**Tautologia**).
-- **(B), (C) e (D) ERRADAS:** Deixam de reconhecer que $(p \land q) \to p$ é sempre verdadeira ou confundem II com contingência.
+- **(A) CORRETA:** Em I ($p \lor \sim p$), um lado sempre é `V` (**Tautologia**). Em II ($(p \land q) \land \sim p$), exige $p = V$ e $p = F$ simultaneamente (**Contradição**). Em III ($(p \land q) \to p$), se a esquerda der `V`, então $p$ já vale `V`, impedindo `V → F` (**Tautologia**).
+- **(B), (C) e (D) ERRADAS:** Classificam incorretamente III ou II.
 </details>
 
-### Questão 06
+### Questão 08
 **Banca:** Adaptada Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
 Um sistema automatizado de triagem acusou que a proposição composta abaixo assumiu valor lógico **FALSO**:
 
 > *"Se Ana digitou o ofício e Bruno não revisou a ata, então Carlos arquivou o processo ou Diana enviou o e-mail."*
 
-Utilizando exclusivamente a análise lógica da Tabela-Verdade dessa afirmação composta, assinale a alternativa CORRETA sobre os valores individuais das ações:
+Utilizando exclusivamente a engenharia reversa sobre a Tabela-Verdade dessa afirmação composta, assinale a alternativa CORRETA:
 
 (A) Ana não digitou o ofício e Carlos arquivou o processo.
 (B) Carlos arquivou o processo e Diana enviou o e-mail.
@@ -739,311 +847,229 @@ Utilizando exclusivamente a análise lógica da Tabela-Verdade dessa afirmação
 <details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
 
 **Gabarito Oficial: D**
-- **(D) CORRETA:** Chamando as ações simples de $A$ (Ana digitou), $\sim B$ (Bruno não revisou), $C$ (Carlos arquivou) e $D$ (Diana enviou), a estrutura inteira é $(A \land \sim B) \to (C \lor D) = \mathbf{F}$.
-  1. Como o conectivo principal é `→` e deu **Falso**, estamos obrigatoriamente no caso `V → F`:
-     - Antecedente: $(A \land \sim B) = \mathbf{V}$
-     - Consequente: $(C \lor D) = \mathbf{F}$
-  2. No antecedente (`E` verdadeiro), ambos são verdadeiros: **$A = V$** (*Ana digitou o ofício*) e **$\sim B = V$** (*Bruno não revisou a ata*, logo $B = F$).
-  3. No consequente (`OU` falso), ambos são falsos: **$C = F$** (*Carlos não arquivou o processo*) e **$D = F$** (*Diana não enviou o e-mail*).
-  Portanto, ambas as partes da letra (D) são verdadeiras!
-- **(A), (B) e (C) ERRADAS:** Contradizem diretamente os valores determinados por `V → F = F` ($A = V$, $B = F$, $C = F$, $D = F$).
+- **(D) CORRETA:** Pela árvore $(A \land \sim B) \to (C \lor D) = F$, temos obrigatoriamente `V → F`. Logo: esquerda $(A \land \sim B) = V \implies A = V$ (*Ana digitou*) e $B = F$ (*Bruno não revisou*); direita $(C \lor D) = F \implies C = F$ (*Carlos não arquivou*) e $D = F$ (*Diana não enviou*).
+- **(A), (B) e (C) ERRADAS:** Contrariam os valores forçados por `V → F = F`.
 </details>
 
 ---
 
-## EIXO 3: Negações (Leis de De Morgan) e Equivalências Lógicas — Reescrever sem Mudar a Verdade
+## EIXO 4: Padrões de Reescrita — Negações (`De Morgan`, `MANÉ`, Quantificadores) × Equivalências (`Contrapositiva`, `NEYMAR`)
 
-### 1. Negação × Equivalência: A Diferença que Ninguém Pode Confundir
+### 1. Divisor de Águas: Inverter a Frase (`~`) × Trocar só a Roupa (`≡`)
 
-Antes de decorar qualquer regrinha, entenda a diferença entre essas duas operações — porque em prova a banca oferece uma **equivalência** como distrator quando pediu uma **negação** (e vice-versa!):
-
-- **<mark class="hl-rose">Negação</mark> ($\sim P$):** É o **oposto exato** da frase original. Na Tabela-Verdade, onde a frase original era `V`, a negação vira `F`; onde era `F`, vira `V`. Muda 100% o sentido de verdade!
-- **<mark class="hl-emerald">Equivalência</mark> ($P \equiv Q$):** É uma **reescrita com outra roupa**. Você troca o conectivo ou inverte a ordem, mas a coluna final da Tabela-Verdade continua **exatamente idêntica** à original. Se a original era `V`, a equivalente também é `V`.
-
----
-
-### 2. Negações — Uma por Vez, com Prova Lógica e Certo × Errado
-
-#### Caso 1 — Negação do "E" (`~(p ∧ q) ≡ ~p ∨ ~q`) — 1ª Lei de De Morgan
-
-Por que não basta negar as duas palavras mantendo o `"e"`?
-Imagine que seu chefe diga: *"Para ganhar o abono, você precisa **chegar no horário (`p`) E entregar o relatório (`q`)**."*
-Para provar que alguém **NÃO** cumpriu essa regra (negar a afirmação!), você precisa provar que ela falhou nas duas coisas ao mesmo tempo? **Não!** Basta provar que **ou** não chegou no horário, **ou** não entregou o relatório!
-Por isso, o matemático Augustus De Morgan formalizou a regra de ouro:
-
-> **1ª Lei de De Morgan:** $\sim(p \land q) \equiv \sim p \lor \sim q$  
-> *"Nega a primeira, **troca o `E` por `OU`**, e nega a segunda."*
-
-*(Já provamos essa igualdade coluna por coluna no Eixo 2!)*
+Antes de olhar qualquer fórmula, bata o olho no comando da questão para nunca confundir as duas operações:
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
     <div class="edu-comp-title">
-      <span>1ª LEI DE DE MORGAN NA PRÁTICA: NEGAR O "E"</span>
+      <span>NEGAÇÃO × EQUIVALÊNCIA: NÃO CONFUNDA OS COMANDOS</span>
     </div>
-    <span class="edu-comp-badge">Certo × Errado</span>
+    <span class="edu-comp-badge">Oposto vs. Espelho</span>
   </div>
-  <div class="edu-ex-list">
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><strong>Frase original:</strong> <mark class="hl-indigo">Bruno é alto</mark> <mark class="hl-purple">e</mark> <mark class="hl-sky">Carlos não é careca</mark>.</div>
-      <div class="edu-ex-note"><mark class="hl-emerald"><strong>CERTO:</strong></mark> Bruno <strong>não</strong> é alto <strong>ou</strong> Carlos <strong>é</strong> careca. (Negou as duas e trocou <code>E</code> por <code>OU</code>; como "não é careca" já tinha "não", sua negação limpa é "é careca" — dupla negação!)</div>
+  <div class="edu-cards-grid grid-2">
+    <div class="edu-card card-rose">
+      <div class="edu-card-top"><span class="card-badge">Inverter (~P)</span></div>
+      <h4 class="card-title">NEGAÇÃO</h4>
+      <p class="card-text">Cria o <strong>oposto exato</strong>: onde a original era <code>V</code>, vira <code>F</code>; onde era <code>F</code>, vira <code>V</code>. Muda o veredicto!</p>
     </div>
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-rose"><strong>ERRADO (armadilha):</strong></mark> Bruno não é alto <strong>e</strong> Carlos é careca.</div>
-      <div class="edu-ex-note">Esqueceu de trocar o <code>E</code> por <code>OU</code>! Se Bruno for baixo e Carlos continuar não sendo careca, a frase original já foi negada mesmo sem ambos falharem juntos.</div>
+    <div class="edu-card card-emerald">
+      <div class="edu-card-top"><span class="card-badge">Reescrever (P ≡ Q)</span></div>
+      <h4 class="card-title">EQUIVALÊNCIA</h4>
+      <p class="card-text">Apenas <strong>troca a roupa</strong> da frase: a coluna final da Tabela-Verdade continua <strong>100% idêntica</strong>!</p>
     </div>
   </div>
 </div>
 
 ---
 
-#### Caso 2 — Negação do "OU" (`~(p ∨ q) ≡ ~p ∧ ~q`) — 2ª Lei de De Morgan
+### 2. Padrões de Negação — Um por Vez
 
-Agora inverta a lógica! A vaga diz: *"Exige experiência em **protocolo (`p`) OU arquivo (`q`)**."*
-Quando uma pessoa **NÃO** cumpre essa regra flexível? Quando ela **não tem protocolo E também não tem arquivo** — ou seja, quando os dois falham ao mesmo tempo!
-
-> **2ª Lei de De Morgan:** $\sim(p \lor q) \equiv \sim p \land \sim q$  
-> *"Nega a primeira, **troca o `OU` por `E`**, e nega a segunda."*
+#### Padrão 1 — Negar o `E` (1ª Lei de De Morgan): `~(p ∧ q) ≡ ~p ∨ ~q`
+Para derrubar uma regra que exige **dois requisitos com `E`**, basta provar que **um deles** falhou: **nega a 1ª, troca `E` por `OU`, e nega a 2ª**.
 
 <div class="edu-component my-6">
-  <div class="edu-comp-header">
-    <div class="edu-comp-title">
-      <span>2ª LEI DE DE MORGAN NA PRÁTICA: NEGAR O "OU"</span>
-    </div>
-    <span class="edu-comp-badge">Certo × Errado</span>
-  </div>
+  <div class="edu-comp-header"><div class="edu-comp-title"><span>1ª LEI DE DE MORGAN: NEGAR O "E"</span></div><span class="edu-comp-badge">Troca E → OU</span></div>
   <div class="edu-ex-list">
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><strong>Frase original:</strong> <mark class="hl-indigo">A portaria entra em vigor hoje</mark> <mark class="hl-purple">ou</mark> <mark class="hl-sky">o edital será adiado</mark>.</div>
-      <div class="edu-ex-note"><mark class="hl-emerald"><strong>CERTO:</strong></mark> A portaria <strong>não</strong> entra em vigor hoje <strong>e</strong> o edital <strong>não</strong> será adiado. (Negou as duas e trocou <code>OU</code> por <code>E</code>).</div>
+      <div class="edu-ex-sentence"><strong>Original:</strong> <mark class="hl-indigo">Bruno é alto</mark> <mark class="hl-purple">e</mark> <mark class="hl-sky">Carlos não é careca</mark>.</div>
+      <div class="edu-ex-note"><mark class="hl-emerald"><strong>CERTO:</strong></mark> Bruno <strong>não</strong> é alto <strong>ou</strong> Carlos <strong>é</strong> careca. (Negou ambas e trocou <code>E</code> por <code>OU</code>!).</div>
     </div>
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-rose"><strong>ERRADO (armadilha):</strong></mark> A portaria não entra em vigor hoje <strong>ou</strong> o edital não será adiado.</div>
-      <div class="edu-ex-note">Manteve o <code>OU</code>! Basta uma parte falhar no `OU` para a original ainda sobreviver se a outra for `V`. Para destruir o `OU`, você precisa derrubar os dois com `E`.</div>
+      <div class="edu-ex-sentence"><mark class="hl-rose"><strong>ERRADO:</strong></mark> Bruno não é alto <strong>e</strong> Carlos é careca. (Esqueceu de trocar <code>E</code> por <code>OU</code>!).</div>
+      <div class="edu-ex-note">Sem trocar o conectivo, se só Bruno falhar você não nega corretamente a exigência conjunta.</div>
     </div>
   </div>
 </div>
 
----
+#### Padrão 2 — Negar o `OU` (2ª Lei de De Morgan): `~(p ∨ q) ≡ ~p ∧ ~q`
+Para derrubar uma regra flexível com **`OU`** (*"Protocolo OU Arquivo"*), você precisa derrubar as **duas opções ao mesmo tempo**: **nega a 1ª, troca `OU` por `E`, e nega a 2ª**.
 
-#### Caso 3 — Negação do Condicional (`~(p → q) ≡ p ∧ ~q`) — A Famosa Regra do "MANÉ"
+<div class="edu-component my-6">
+  <div class="edu-comp-header"><div class="edu-comp-title"><span>2ª LEI DE DE MORGAN: NEGAR O "OU"</span></div><span class="edu-comp-badge">Troca OU → E</span></div>
+  <div class="edu-ex-list">
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><strong>Original:</strong> <mark class="hl-indigo">A portaria vigora hoje</mark> <mark class="hl-purple">ou</mark> <mark class="hl-sky">o edital será adiado</mark>.</div>
+      <div class="edu-ex-note"><mark class="hl-emerald"><strong>CERTO:</strong></mark> A portaria <strong>não</strong> vigora hoje <strong>e</strong> o edital <strong>não</strong> será adiado.</div>
+    </div>
+  </div>
+</div>
 
-Voltemos à nossa promessa no Eixo 1:
-*"**Se** eu passar no concurso ($p$), **então** pago o jantar ($q$)."*
-
-Como você **desmascara** essa pessoa (prova que a promessa dela é **falsa**)?
-A única linha em toda a Tabela-Verdade onde $p \to q$ dá **Falso (`F`)** é a linha da *Vera Fischer*: **$p$ aconteceu (`V`) E $q$ não aconteceu (`F`)**! Ou seja: *"Eu passei no concurso **e** não paguei o jantar."*
-
-Daí nasce o mnemônico mais valioso dos concursos: **Regra do MANÉ**!
-
-> **Negação de $p \to q$ (Regra do MANÉ):** $\sim(p \to q) \equiv p \land \sim q$  
-> **MA**ntém a primeira parte como está, troca o **`Se... então`** por **`E`**, e **NE**ga a segunda parte!
+#### Padrão 3 — Negar o `Se..., então...` (Regra do `MANÉ`): `~(p → q) ≡ p ∧ ~q`
+A única linha em que `p → q` falha é `V → F`! Logo, negar uma condicional é mostrar que a condição aconteceu (`p = V`) **E** o prometido falhou (`~q = V`): **MA**ntém a 1ª + coloca **`E`** + **NE**ga a 2ª!
 
 > [!CAUTION]
-> **O erro nº 1 dos candidatos ao negar "Se..., então...":**
-> **NEGAR uma condicional JAMAIS produz outro "Se..., então..."!** Se a questão pediu a **NEGAÇÃO** de *"Se chover, então não vou trabalhar"*, riscar imediatamente qualquer alternativa que comece com *"Se..."* já elimina 2 ou 3 armadilhas! A negação de `p → q` usa o conectivo **`E`**: *"Choveu **e** fui trabalhar."*
+> **Regra de corte instantâneo:** **NEGAR** um *"Se..., então..."* **JAMAIS** mantém *"Se..."*! Sempre vira **`E`** (`MANÉ`). Riscou toda opção com *"Se..."*, você já elimina metade dos distratores em 2 segundos!
 
 <div class="edu-component my-6">
-  <div class="edu-comp-header">
-    <div class="edu-comp-title">
-      <span>NEGAÇÃO DA CONDICIONAL (`MANÉ`): MANTÉM A 1ª + E + NEGA A 2ª</span>
-    </div>
-    <span class="edu-comp-badge">Certo × Errado</span>
-  </div>
+  <div class="edu-comp-header"><div class="edu-comp-title"><span>REGRA DO MANÉ: NEGAR O CONDICIONAL</span></div><span class="edu-comp-badge">Mantém 1ª + E + Nega 2ª</span></div>
   <div class="edu-ex-list">
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><strong>Frase original:</strong> Se <mark class="hl-indigo">o protocolo abrir</mark>, então <mark class="hl-sky">o documento não atrasa</mark>.</div>
-      <div class="edu-ex-note"><mark class="hl-emerald"><strong>CERTO (`p ∧ ~q`):</strong></mark> O protocolo abriu <strong>e</strong> o documento atrasou. (Manteve a 1ª exatamente igual, colocou <code>E</code>, e negou *"não atrasa"* virando *"atrasou"*).</div>
-    </div>
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-rose"><strong>ERRADO (confundiu com Equivalência):</strong></mark> Se o protocolo não abrir, então o documento atrasa.</div>
-      <div class="edu-ex-note">Manteve `Se... então...`! Quem pede negação da condicional obrigatoriamente troca pela conjunção `E` (a regra `MANÉ`).</div>
+      <div class="edu-ex-sentence"><strong>Original:</strong> Se <mark class="hl-indigo">o protocolo abrir</mark>, então <mark class="hl-sky">o documento não atrasa</mark>.</div>
+      <div class="edu-ex-note"><mark class="hl-emerald"><strong>CERTO (<code>p ∧ ~q</code>):</strong></mark> O protocolo abriu <strong>e</strong> o documento atrasou. &nbsp;|&nbsp; <mark class="hl-rose"><strong>ERRADO:</strong></mark> <i>"Se não abrir, então atrasa."</i></div>
     </div>
   </div>
 </div>
 
----
+#### Padrão 4 — Negar `↔` e `⊻` (São Opostos Exatos!)
+- `~(p ↔ q) ≡ p ⊻ q` (ou `(p ∧ ~q) ∨ (~p ∧ q)`): nega *"Vou se e somente se chover"* virando *"**Ou** vou **ou** chove"*.
+- `~(p ⊻ q) ≡ p ↔ q`: nega *"Ou estudo ou trabalho"* virando *"Estudo se e somente se trabalho"*.
 
-#### Caso 4 — Negação do Bicondicional (`↔`) e do "OU... OU..." (`⊻`)
+#### Padrão 5 — Negação dos Quantificadores (`TODO`, `ALGUM`, `NENHUM`)
 
-Lembra que no Eixo 1 eles são opostos exatos?
-- O **Bicondicional (`↔`)** é `V` quando as duas entradas são **IGUAIS** (`VV` ou `FF`), e `F` quando são **DIFERENTES**.
-- A **Disjunção Exclusiva (`⊻`)** é `V` quando as duas entradas são **DIFERENTES**, e `F` quando são **IGUAIS**.
-
-Logo, um é exatamente a negação do outro!
-- $\sim(p \leftrightarrow q) \equiv p \veebar q$ (ou então $(p \land \sim q) \lor (\sim p \land q)$).
-- $\sim(p \veebar q) \equiv p \leftrightarrow q$.
-*Exemplo:* Negação de *"Vou ao teatro se e somente se chover"* $\equiv$ *"**Ou** vou ao teatro **ou** chove"* (também pode aparecer como *"Vou ao teatro e não chove, ou não vou ao teatro e chove"*).
-
----
-
-#### Caso 5 — Negação dos Quantificadores (`TODO`, `ALGUM`, `NENHUM`)
-
-Para negar frases com quantidades lógicas, pense com bom senso de fiscal:
-- Quando alguém afirma **"TODOS os processos têm capa azul"**, você precisa pintar todas as capas de vermelho para provar que essa frase é mentira? **Claro que não!** Basta encontrar **UM ÚNICO processo** sem capa azul que a afirmação *"todos têm"* já desabou!
-- E quando alguém afirma **"NENHUM estagiário chegou atrasado"**, basta encontrar **UM ÚNICO estagiário** que chegou atrasado para desmentir o *"nenhum"*!
-
-| Quantificador Original | Para NEGAR, troque por... | Exemplo Prático da Negação Correta | Armadilha Fatal (ERRADO!) |
-| :--- | :--- | :--- | :--- |
-| **TODO** $A$ é $B$ *(universal afirmativo)* | **ALGUM / PELO MENOS UM / EXISTE** $A$ que **NÃO** é $B$ | Original: *"Todos os alunos foram aprovados."* $\rightarrow$ Negação: **"Pelo menos um aluno não foi aprovado."** | Dizer *"Nenhum aluno foi aprovado"* ou *"Todos não foram aprovados"* — exagero! |
-| **NENHUM** $A$ é $B$ *(universal negativo)* | **ALGUM / PELO MENOS UM / EXISTE** $A$ que **É** $B$ | Original: *"Nenhum servidor faltou."* $\rightarrow$ Negação: **"Existe pelo menos um servidor que faltou."** | Dizer *"Todos os servidores faltaram"* — exagero! |
-| **ALGUM** $A$ é $B$ *(existencial afirmativo)* | **NENHUM** $A$ é $B$ *(ou **Todo** $A$ não é $B$)* | Original: *"Algum documento está rasgado."* $\rightarrow$ Negação: **"Nenhum documento está rasgado."** | Dizer *"Algum documento não está rasgado"* (ambas podem ser `V` juntas!). |
-| **ALGUM** $A$ **NÃO** é $B$ *(existencial negativo)* | **TODO** $A$ é $B$ | Original: *"Algum relatório não foi assinado."* $\rightarrow$ Negação: **"Todo relatório foi assinado."** | Dizer *"Nenhum relatório foi assinado"*. |
-
-*(Dica mnemônica rápida: **TODO** e **NENHUM** se negam com **PELO MENOS UM / ALGUM**; **ALGUM** e **ALGUM NÃO** se negam com **NENHUM** e **TODO**! Jamais negue "Todo" trocando direto por "Nenhum", pois se metade da sala passar e metade reprovar, tanto "Todos passaram" quanto "Nenhum passou" seriam falsas ao mesmo tempo!)*
-
----
-
-### 3. As 2 Equivalências Campeãs do Condicional (`p → q`)
-
-Quando a banca pede **"uma afirmação logicamente EQUIVALENTE"** a `Se p, então q`, ela **NÃO** quer a negação (`MANÉ`). Ela quer uma **segunda frase que tenha exatamente o mesmo valor lógico em todas as 4 linhas da Tabela-Verdade**! Existem apenas **duas grandes equivalentes** do condicional que caem em 95% das provas:
-
-#### Equivalência 1 — A Contrapositiva (`p → q ≡ ~q → ~p`): "Volta Negando"
-
-Imagine uma lei municipal verdadeira:
-> *"Se você mora em **Birigui (`p`)**, então você mora no **Estado de São Paulo (`q`)**."*
-
-Pense na lógica espacial dessa frase: se todo morador de Birigui está dentro do Estado de São Paulo, o que podemos afirmar com 100% de certeza sobre uma pessoa que **NÃO mora no Estado de São Paulo (`~q`)**?
-Ela **OBRIGATORIAMENTE não mora em Birigui (`~p`)**! Já uma pessoa que mora no Estado de São Paulo (`q`) pode muito bem morar em Araçatuba ou Campinas — não precisa morar em Birigui (`q → p` é falsa!). E quem não mora em Birigui (`~p`) pode muito bem morar em Penápolis dentro de SP (`~p → ~q` também é falsa!).
-
-Daí sai a regra cristalina da **Contrapositiva**:
-
-> **Equivalência Contrapositiva:** $p \to q \equiv \sim q \to \sim p$  
-> *"Mantém o `Se... então...`, **INVERTE a ordem** das duas partes e **NEGA as duas partes**."*
+Para desmentir *"Todos passaram"*, você não precisa provar que *"Nenhum passou"* — basta mostrar **um único aluno** reprovado (**contraexemplo**)! Veja o quadrado visual e a tabela de atalho:
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
     <div class="edu-comp-title">
-      <span>CONTRAPOSITIVA × AS 2 FALSAS EQUIVALÊNCIAS (CUIDADO NA PROVA!)</span>
-    </div>
-    <span class="edu-comp-badge">Inverte + Nega</span>
-  </div>
-  <div class="edu-ex-list">
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><strong>Original (`p → q`):</strong> Se <mark class="hl-indigo">almoço cedo</mark>, então <mark class="hl-sky">não janto tarde</mark>.</div>
-      <div class="edu-ex-note"><mark class="hl-emerald"><strong>EQUIVALENTE (`~q → ~p`):</strong></mark> Se <mark class="hl-sky">janto tarde</mark>, então <mark class="hl-indigo">não almoço cedo</mark>. (Trouxe a 2ª para frente tirando o "não", e mandou a 1ª para trás colocando o "não"!).</div>
-    </div>
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-rose"><strong>FALSA EQUIVALÊNCIA 1 (`~p → ~q`, só negou sem inverter):</strong></mark> Se não almoço cedo, então janto tarde.</div>
-      <div class="edu-ex-note">Erro fatal! Inverter a verdade dos dois sem trocar as posições altera a linha `F → V` da Tabela-Verdade.</div>
-    </div>
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-rose"><strong>FALSA EQUIVALÊNCIA 2 (`q → p`, só inverteu sem negar):</strong></mark> Se não janto tarde, então almoço cedo.</div>
-      <div class="edu-ex-note">Erro fatal! Apenas inverter a seta (a chamada <em>recíproca</em>) não garante equivalência.</div>
-    </div>
-  </div>
-</div>
-
----
-
-#### Equivalência 2 — A Disjunção Equivalente (`p → q ≡ ~p ∨ q`): Regra do "NEYMAR"
-
-E se nenhuma alternativa começar com `"Se... então..."` quando a banca pedir uma **EQUIVALENTE** de `p → q`? Então ela usou a segunda forma irmã: trocar o `"Se... então..."` por **`OU`**!
-
-Por que `p → q` vale exatamente o mesmo que `~p ∨ q`?
-Confira na Tabela-Verdade!
-- Em `p → q`, o único jeito de dar **`F`** é quando `p = V` e `q = F`.
-- Em `~p ∨ q`, o único jeito de um **`OU`** dar **`F`** é quando os dois lados são falsos: `~p = F` (logo `p = V`) e `q = F`!
-Elas falham **exatamente na mesma linha (`p=V, q=F`)** e dão `V` nas outras três! Logo, são 100% equivalentes!
-
-Memorize pelo famoso mnemônico **NEYMAR**:
-
-> **Equivalência Disjuntiva (Regra do NEYMAR):** $p \to q \equiv \sim p \lor q$  
-> **NE**ga a primeira parte, troca o **`Se... então`** por **`OU`**, e **MA**ntém a segunda parte igual!
-
-**E no caminho de volta (`OU` $\to$ `Se... então`)?** Basta fazer o inverso! Se a frase original for `p ∨ q`, você **nega a primeira** (`~p`), troca o `OU` por `Se... então` e **mantém a segunda** (`~p → q`)! Confira: $\sim(\sim p) \lor q \equiv p \lor q$ ✓!
-
-<div class="edu-component my-6">
-  <div class="edu-comp-header">
-    <div class="edu-comp-title">
-      <span>EQUIVALÊNCIA DISJUNTIVA (`NEYMAR`): NEGA A 1ª + OU + MANTÉM A 2ª</span>
-    </div>
-    <span class="edu-comp-badge">Transformação Se ↔ Ou</span>
-  </div>
-  <div class="edu-ex-list">
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><strong>Original (`p → q`):</strong> Se <mark class="hl-indigo">o sistema cair</mark>, então <mark class="hl-sky">o balcão usa papel</mark>.</div>
-      <div class="edu-ex-note"><mark class="hl-emerald"><strong>EQUIVALENTE (`~p ∨ q`):</strong></mark> O sistema <strong>não</strong> cai <mark class="hl-purple"><strong>ou</strong></mark> o balcão usa papel. (Negou a 1ª, trocou por <code>OU</code>, manteve a 2ª!).</div>
-    </div>
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><strong>Original invertido (`p ∨ q`):</strong> <mark class="hl-indigo">Carlos estuda</mark> <mark class="hl-purple">ou</mark> <mark class="hl-sky">Carlos reprova</mark>.</div>
-      <div class="edu-ex-note"><mark class="hl-emerald"><strong>EQUIVALENTE (`~p → q`):</strong></mark> Se Carlos <strong>não</strong> estudar, então Carlos reprova. (Também vale `~q → p`: Se Carlos não reprovar, então estudou!).</div>
-    </div>
-  </div>
-</div>
-
-##### Outras Equivalências Úteis Rápidas (Comutativa e De Morgan Inversa)
-- **Comutativa:** `p ∧ q ≡ q ∧ p`, `p ∨ q ≡ q ∨ p`, `p ↔ q ≡ q ↔ p` e `p ⊻ q ≡ q ⊻ p` (a ordem não muda nada — **só no `→` é que a ordem importa!**).
-- **Idempotência:** `p ∧ p ≡ p` e `p ∨ p ≡ p`.
-- **Bicondicional desmembrada:** $p \leftrightarrow q \equiv (p \to q) \land (q \to p)$ (ida **E** volta juntas!).
-
-Veja o painel mestre com todas as regras do Eixo 3 lado a lado para nunca confundir **Negação** com **Equivalência**:
-
-<div class="edu-component my-6">
-  <div class="edu-comp-header">
-    <div class="edu-comp-title">
-      <span>DIAGRAMA VISUAL 3: NEGAÇÕES (OPOSTO) × EQUIVALÊNCIAS (MESMA VERDADE)</span>
+      <span>DIAGRAMA VISUAL 6: O QUADRADO DE NEGAÇÃO DOS QUANTIFICADORES</span>
     </div>
     <span class="edu-comp-badge">SVG Interativo</span>
   </div>
-  <svg viewBox="0 0 760 315" class="w-full h-auto" role="img" aria-label="Painel visual separando Negações via Leis de De Morgan e MANÉ das Equivalências via Contrapositiva e NEYMAR, além da negação de quantificadores">
-    <rect x="0" y="0" width="760" height="315" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="380" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">O Divisor de Águas do Eixo 3: Inverter (Negação) × Reescrever (Equivalência)</text>
+  <svg viewBox="0 0 760 220" class="w-full h-auto" role="img" aria-label="Pares exatos de negação entre quantificadores: Todo nega com Algum não e Nenhum nega com Algum é, proibindo trocar Todo por Nenhum">
+    <rect x="0" y="0" width="760" height="220" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="380" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Como Negar Quantificadores sem Cair na Troca "Todo ↔ Nenhum"</text>
 
-    <!-- Lado Esquerdo: Negação -->
-    <rect x="20" y="44" width="350" height="252" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="2" />
-    <text x="195" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#9f1239">NEGAÇÃO (~): Inverte V ↔ F</text>
+    <!-- Diagonal 1 -->
+    <rect x="24" y="46" width="210" height="58" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2" />
+    <text x="129" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">TODO A é B</text>
+    <text x="129" y="90" text-anchor="middle" font-size="10.5" fill="#4338ca">(Ex.: Todos passaram)</text>
 
-    <rect x="34" y="82" width="322" height="44" rx="7" fill="#ffffff" stroke="#fecdd3" />
-    <text x="195" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">1ª De Morgan: ~(p ∧ q) ≡ ~p ∨ ~q</text>
-    <text x="195" y="117" text-anchor="middle" font-size="10.5" fill="#475569">Nega as duas e troca E por OU</text>
+    <path d="M 238 75 L 496 75" stroke="#059669" stroke-width="2.5" stroke-dasharray="5 4" />
+    <polygon points="502,75 492,69 492,81" fill="#059669" />
+    <polygon points="234,75 244,69 244,81" fill="#059669" />
+    <text x="368" y="65" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">NEGAÇÃO EXATA (Mútua)</text>
 
-    <rect x="34" y="134" width="322" height="44" rx="7" fill="#ffffff" stroke="#fecdd3" />
-    <text x="195" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">2ª De Morgan: ~(p ∨ q) ≡ ~p ∧ ~q</text>
-    <text x="195" y="169" text-anchor="middle" font-size="10.5" fill="#475569">Nega as duas e troca OU por E</text>
+    <rect x="506" y="46" width="230" height="58" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+    <text x="621" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">ALGUM / PELO MENOS UM A NÃO é B</text>
+    <text x="621" y="90" text-anchor="middle" font-size="10.5" fill="#047857">(Ex.: Pelo menos um não passou)</text>
 
-    <rect x="34" y="186" width="322" height="48" rx="7" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5" />
-    <text x="195" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">MANÉ (Condicional): ~(p → q) ≡ p ∧ ~q</text>
-    <text x="195" y="223" text-anchor="middle" font-size="10.5" fill="#881337">MAntém a 1ª + E + NEga a 2ª (nunca mantém "Se")</text>
+    <!-- Diagonal 2 -->
+    <rect x="24" y="120" width="210" height="58" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+    <text x="129" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#9f1239">NENHUM A é B</text>
+    <text x="129" y="164" text-anchor="middle" font-size="10.5" fill="#be123c">(Ex.: Ninguém faltou)</text>
 
-    <rect x="34" y="242" width="322" height="42" rx="7" fill="#ffffff" stroke="#fecdd3" />
-    <text x="195" y="260" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">Quantificadores: TODO ↔ ALGUM NÃO</text>
-    <text x="195" y="276" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">NENHUM ↔ ALGUM É  (jamais Todo ↔ Nenhum!)</text>
+    <path d="M 238 149 L 496 149" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="5 4" />
+    <polygon points="502,149 492,143 492,155" fill="#0284c7" />
+    <polygon points="234,149 244,143 244,155" fill="#0284c7" />
+    <text x="368" y="139" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">NEGAÇÃO EXATA (Mútua)</text>
 
-    <!-- Lado Direito: Equivalência -->
-    <rect x="390" y="44" width="350" height="252" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
-    <text x="565" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">EQUIVALÊNCIA (≡): Mantém Tabela Idêntica</text>
+    <rect x="506" y="120" width="230" height="58" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" />
+    <text x="621" y="144" text-anchor="middle" font-size="12.5" font-weight="700" fill="#075985">ALGUM / EXISTE A que É B</text>
+    <text x="621" y="164" text-anchor="middle" font-size="10.5" fill="#0369a1">(Ex.: Pelo menos um faltou)</text>
 
-    <rect x="404" y="82" width="322" height="62" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="1.5" />
-    <text x="565" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">1. Contrapositiva: (p → q) ≡ (~q → ~p)</text>
-    <text x="565" y="120" text-anchor="middle" font-size="10.5" fill="#047857">Mantém "Se... então", INVERTE as posições e NEGA ambas</text>
-    <text x="565" y="135" text-anchor="middle" font-size="10" fill="#9f1239">(Falsas: q → p ou ~p → ~q)</text>
+    <!-- Proibição na base -->
+    <rect x="24" y="188" width="712" height="24" rx="6" fill="#ffe4e6" stroke="#e11d48" />
+    <text x="380" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">PROIBIDO: TODO ✕ NENHUM nunca negam um ao outro! (Se metade passar, ambos ficam F ao mesmo tempo!)</text>
+  </svg>
+</div>
 
-    <rect x="404" y="154" width="322" height="62" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="1.5" />
-    <text x="565" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">2. Disjuntiva (NEYMAR): (p → q) ≡ (~p ∨ q)</text>
-    <text x="565" y="192" text-anchor="middle" font-size="10.5" fill="#047857">NEga a 1ª + troca por OU + MAntém a 2ª</text>
-    <text x="565" y="207" text-anchor="middle" font-size="10.5" fill="#047857">Volta: (p ∨ q) ≡ (~p → q) ≡ (~q → p)</text>
+---
 
-    <rect x="404" y="226" width="322" height="58" rx="7" fill="#ffffff" stroke="#a7f3d0" />
-    <text x="565" y="246" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">Bicondicional × Exclusiva (Opostos)</text>
-    <text x="565" y="264" text-anchor="middle" font-size="10.5" fill="#475569">~(p ↔ q) ≡ p ⊻ q   |   ~(p ⊻ q) ≡ p ↔ q</text>
-    <text x="565" y="278" text-anchor="middle" font-size="10.5" fill="#475569">p ↔ q ≡ (p → q) ∧ (q → p)</text>
+### 3. As 2 Equivalências Campeãs de `p → q` (Contrapositiva e `NEYMAR`)
+
+Quando a questão pedir frase **EQUIVALENTE** a `Se p, então q`, procure imediatamente uma destas **duas únicas irmãs**:
+
+1. **Equivalência 1 — Contrapositiva (`p → q ≡ ~q → ~p`) — "Volta Negando":**
+   Mantém o `Se... então`, **INVERTE** as posições e **NEGA as duas**!
+   - *Cuidado com as 2 falsas equivalências:* apenas inverter sem negar (`q → p`, *recíproca*) ou apenas negar sem inverter (`~p → ~q`, *inversa*) **ESTÃO ERRADAS**!
+2. **Equivalência 2 — Disjunção Equivalente (`p → q ≡ ~p ∨ q`) — Regra do `NEYMAR`:**
+   **NE**ga a 1ª parte, troca o `Se... então` por **`OU`**, e **MA**ntém a 2ª parte!
+   *(Volta `OU → Se... então`: se a questão der `p ∨ q` e pedir equivalente com `Se...`, negue a 1ª e mantenha a 2ª $\implies$ `~p → q`!)*
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header"><div class="edu-comp-title"><span>EQUIVALÊNCIAS DE "Se o sistema cair, então o balcão usa papel"</span></div><span class="edu-comp-badge">Contrapositiva &amp; NEYMAR</span></div>
+  <div class="edu-ex-list">
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><mark class="hl-emerald"><strong>CONTRAPOSITIVA (<code>~q → ~p</code>):</strong></mark> Se o balcão <strong>não</strong> usar papel, então o sistema <strong>não</strong> caiu.</div>
+      <div class="edu-ex-note">Inverteu a ordem e negou as duas! Mantém a Tabela-Verdade 100% idêntica.</div>
+    </div>
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><mark class="hl-emerald"><strong>NEYMAR (<code>~p ∨ q</code>):</strong></mark> O sistema <strong>não</strong> cai <mark class="hl-purple"><strong>ou</strong></mark> o balcão usa papel.</div>
+      <div class="edu-ex-note">Negou a 1ª, trocou para <code>OU</code> e manteve a 2ª!</div>
+    </div>
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><mark class="hl-rose"><strong>ARMADILHAS FALSAS:</strong></mark> <i>"Se usar papel, então caiu"</i> (só inverteu) &nbsp;|&nbsp; <i>"Se não cair, então não usa papel"</i> (só negou).</div>
+      <div class="edu-ex-note">Ambas alteram o valor lógico da linha <code>F → V</code>!</div>
+    </div>
+  </div>
+</div>
+
+*(Equivalências rápidas extras: a ordem não importa em `∧`, `∨`, `↔` e `⊻` (**Comutativa** — só no `→` a ordem importa!); `p ∧ p ≡ p` e `p ∨ p ≡ p` (**Idempotência**); e `p ↔ q ≡ (p → q) ∧ (q → p)`).*
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title">
+      <span>DIAGRAMA VISUAL 7: PAINEL MESTRE NEGAÇÃO (OPOSTO) × EQUIVALÊNCIA (ESPELHO)</span>
+    </div>
+    <span class="edu-comp-badge">SVG Interativo</span>
+  </div>
+  <svg viewBox="0 0 760 285" class="w-full h-auto" role="img" aria-label="Comparação lado a lado entre todas as regras de Negação e todas as regras de Equivalência Lógica">
+    <rect x="0" y="0" width="760" height="285" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="380" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Divisor de Águas: Inverter (Negação) × Trocar a Roupa (Equivalência)</text>
+
+    <rect x="20" y="40" width="350" height="230" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="2" />
+    <text x="195" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#9f1239">NEGAÇÃO (~): Inverte V ↔ F</text>
+    <rect x="34" y="74" width="322" height="40" rx="7" fill="#ffffff" stroke="#fecdd3" />
+    <text x="195" y="92" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">1ª De Morgan: ~(p ∧ q) ≡ ~p ∨ ~q</text>
+    <text x="195" y="107" text-anchor="middle" font-size="10" fill="#475569">Nega as duas e troca E → OU</text>
+    <rect x="34" y="122" width="322" height="40" rx="7" fill="#ffffff" stroke="#fecdd3" />
+    <text x="195" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">2ª De Morgan: ~(p ∨ q) ≡ ~p ∧ ~q</text>
+    <text x="195" y="155" text-anchor="middle" font-size="10" fill="#475569">Nega as duas e troca OU → E</text>
+    <rect x="34" y="170" width="322" height="44" rx="7" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5" />
+    <text x="195" y="189" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">MANÉ (Condicional): ~(p → q) ≡ p ∧ ~q</text>
+    <text x="195" y="205" text-anchor="middle" font-size="10" fill="#881337">MAntém 1ª + E + NEga 2ª (sem "Se")</text>
+    <rect x="34" y="222" width="322" height="36" rx="7" fill="#ffffff" stroke="#fecdd3" />
+    <text x="195" y="244" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9f1239">Quantif.: TODO ↔ ALGUM NÃO | NENHUM ↔ ALGUM É</text>
+
+    <rect x="390" y="40" width="350" height="230" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+    <text x="565" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">EQUIVALÊNCIA (≡): Tabela Idêntica</text>
+    <rect x="404" y="74" width="322" height="58" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="1.5" />
+    <text x="565" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">1. Contrapositiva: (p → q) ≡ (~q → ~p)</text>
+    <text x="565" y="111" text-anchor="middle" font-size="10.5" fill="#047857">INVERTE posições e NEGA ambas</text>
+    <text x="565" y="125" text-anchor="middle" font-size="9.5" fill="#9f1239">(Falsas: q → p ou ~p → ~q)</text>
+    <rect x="404" y="142" width="322" height="58" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="1.5" />
+    <text x="565" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">2. Disjuntiva (NEYMAR): (p → q) ≡ (~p ∨ q)</text>
+    <text x="565" y="179" text-anchor="middle" font-size="10.5" fill="#047857">NEga 1ª + OU + MAntém 2ª</text>
+    <text x="565" y="193" text-anchor="middle" font-size="10" fill="#047857">Volta: (p ∨ q) ≡ (~p → q) ≡ (~q → p)</text>
+    <rect x="404" y="210" width="322" height="48" rx="7" fill="#ffffff" stroke="#a7f3d0" />
+    <text x="565" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Opostos: ~(p ↔ q) ≡ p ⊻ q   |   ~(p ⊻ q) ≡ p ↔ q</text>
+    <text x="565" y="246" text-anchor="middle" font-size="10" fill="#475569">p ↔ q ≡ (p → q) ∧ (q → p)</text>
   </svg>
 </div>
 
 > [!TIP]
-> **Síntese Feynman de 3 Linhas — Eixo 3**
-> 1. **Negação** inverte o resultado da frase (`V` vira `F`): nas **Leis de De Morgan**, negue tudo e troque **`E` $\leftrightarrow$ `OU`**; no **`Se... então`**, use o **`MANÉ`** (`p ∧ ~q`: mantém a 1ª, põe `E`, nega a 2ª).
-> 2. **Quantificadores:** nunca negue `TODO` com `NENHUM`! A negação de *"Todo A é B"* é *"Pelo menos um / Algum A NÃO é B"*; e a negação de *"Nenhum A é B"* é *"Pelo menos um / Algum A É B"*.
-> 3. **Equivalência** reescreve `p → q` mantendo o mesmo valor lógico: **Contrapositiva** (`~q → ~p`, inverte e nega as duas) ou **NEYMAR** (`~p ∨ q`, nega a 1ª, troca por `OU`, mantém a 2ª).
+> **Síntese Feynman de 3 Linhas — Eixo 4**
+> 1. **Negação** inverte `V/F`: em **De Morgan**, negue os dois lados e troque **`E` ↔ `OU`**; no **`Se... então`**, aplique **`MANÉ`** (`p ∧ ~q`: mantém 1ª, põe `E`, nega 2ª).
+> 2. **Quantificadores:** `TODO` nega com `ALGUM/PELO MENOS UM NÃO`, e `NENHUM` nega com `ALGUM/EXISTE É` — nunca troque `TODO` por `NENHUM`.
+> 3. **Equivalência** de `p → q` mantém a verdade: **Contrapositiva** (`~q → ~p`, volta negando) ou **NEYMAR** (`~p ∨ q`, nega 1ª + `OU` + mantém 2ª).
 
 ---
 
-### 🛑 Checkpoints do Eixo 3 (Fixação Imediata)
+### 🛑 Checkpoints do Eixo 4 (Fixação Imediata)
 
-### Questão 07
+### Questão 09
 **Banca:** Adaptada Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
-Um edital de chamamento municipal publicou a seguinte regra de indeferimento: *"O cadastro será cancelado **ou** a inscrição não terá validade técnica"*. Para elaborar uma nota técnica informando exatamente a **negação lógica** dessa afirmação, a servidora Renata deve registrar que:
+Um edital municipal publicou a regra: *"O cadastro será cancelado **ou** a inscrição não terá validade técnica"*. Assinale a alternativa que apresenta corretamente a **NEGAÇÃO lógica** dessa afirmação:
 
 (A) O cadastro será cancelado e a inscrição não terá validade técnica.
 (B) O cadastro não será cancelado e a inscrição terá validade técnica.
@@ -1052,15 +1078,13 @@ Um edital de chamamento municipal publicou a seguinte regra de indeferimento: *"
 <details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
 
 **Gabarito Oficial: B**
-- **(B) CORRETA:** Trata-se da **2ª Lei de De Morgan**, pois a proposição original usa o conectivo **`OU`**: $p \lor \sim q$, onde $p =$ *"O cadastro será cancelado"* e $\sim q =$ *"a inscrição não terá validade técnica"*. Para negar $\sim(p \lor \sim q)$, negamos ambas as partes e trocamos **`OU` por `E`**: $\sim p \land q$, ou seja, *"O cadastro **não** será cancelado **e** a inscrição **terá** validade técnica."*
-- **(A) ERRADA:** Apenas trocou `OU` por `E`, deixando as duas proposições intactas sem negá-las.
-- **(C) ERRADA:** Negou as duas proposições, mas esqueceu de trocar o conectivo `OU` por `E`.
-- **(D) ERRADA:** Trouxe uma **equivalência** do tipo *NEYMAR* aplicada equivocadamente em forma de condicional quando o pedido era a negação com `E`.
+- **(B) CORRETA:** Pela **2ª Lei de De Morgan**, para negar `p ∨ ~q`, negamos ambas as partes e trocamos `OU` por `E`: `~p ∧ q` (*"não será cancelado e terá validade técnica"*).
+- **(A), (C) e (D) ERRADAS:** Esquecem de negar as proposições, mantêm `OU` ou usam condicional de equivalência.
 </details>
 
-### Questão 08
+### Questão 10
 **Banca:** Adaptada Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
-Durante a conferência de prazos do setor de compras, o diretor afirmou ao estagiário Tiago: *"Se o fornecedor entregar as notas fiscais no prazo, então o pagamento será liberado na sexta-feira"*. Para demonstrar que a promessa do diretor foi descumprida — isto é, apresentar a **negação lógica** dessa proposição condicional —, assinale a alternativa CORRETA:
+O diretor afirmou ao estagiário Tiago: *"Se o fornecedor entregar as notas fiscais no prazo, então o pagamento será liberado na sexta-feira"*. Para demonstrar que a promessa do diretor é **FALSA** (apresentar sua **NEGAÇÃO lógica**), assinale a alternativa CORRETA:
 
 (A) Se o fornecedor não entregar as notas fiscais no prazo, então o pagamento não será liberado na sexta-feira.
 (B) O fornecedor não entregou as notas fiscais no prazo e o pagamento foi liberado na sexta-feira.
@@ -1069,15 +1093,15 @@ Durante a conferência de prazos do setor de compras, o diretor afirmou ao estag
 <details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
 
 **Gabarito Oficial: C**
-- **(C) CORRETA:** Aplicando a **Regra do MANÉ** ($\sim(p \to q) \equiv p \land \sim q$): **MA**ntém a primeira (*"O fornecedor entregou as notas fiscais no prazo"*), troca o condicional por **`E`**, e **NE**ga a segunda (*"o pagamento não foi liberado na sexta-feira"*). É o único caso em que a promessa condicional se torna falsa.
-- **(A) ERRADA:** Erro típico de manter a estrutura `Se... então...` ao tentar negar uma condicional (e ainda com a falsa equivalência `~p → ~q`).
-- **(B) ERRADA:** Negou a primeira em vez da segunda ($\sim p \land q$).
-- **(D) ERRADA:** Apresentou a **equivalência** disjuntiva pelo método *NEYMAR* ($\sim p \lor q$), e não a negação da frase.
+- **(C) CORRETA:** Aplica a **Regra do MANÉ** ($\sim(p \to q) \equiv p \land \sim q$): mantém a 1ª (*entregou no prazo*), coloca **`e`**, e nega a 2ª (*não foi liberado*).
+- **(A) ERRADA:** Manteve `Se... então...` (erro ao tentar negar condicional).
+- **(B) ERRADA:** Negou a 1ª parte em vez da 2ª.
+- **(D) ERRADA:** Apresentou a equivalência `NEYMAR` ($\sim p \lor q$), e não a negação.
 </details>
 
-### Questão 09
+### Questão 11
 **Banca:** Adaptada Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
-Em um comunicado oficial da Prefeitura, lê-se a norma: *"Se o usuário apresentar a guia autenticada, então o atendimento será concluído no mesmo dia"*. Assinale a alternativa que apresenta uma proposição **logicamente EQUIVALENTE** a essa norma:
+Leia a norma: *"Se o usuário apresentar a guia autenticada, então o atendimento será concluído no mesmo dia"*. Assinale a alternativa **logicamente EQUIVALENTE** a essa norma:
 
 (A) O usuário não apresenta a guia autenticada ou o atendimento é concluído no mesmo dia.
 (B) O usuário apresenta a guia autenticada e o atendimento não é concluído no mesmo dia.
@@ -1086,248 +1110,172 @@ Em um comunicado oficial da Prefeitura, lê-se a norma: *"Se o usuário apresent
 <details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
 
 **Gabarito Oficial: A**
-- **(A) CORRETA:** Como nenhuma alternativa trouxe a Contrapositiva (*"Se o atendimento não for concluído no mesmo dia, então o usuário não apresentou a guia"*), aplicamos a **Equivalência Disjuntiva (Regra do NEYMAR)**: $p \to q \equiv \sim p \lor q$. **NE**gamos a primeira (*"O usuário não apresenta a guia autenticada"*), trocamos pelo conectivo **`OU`**, e **MA**ntemos a segunda (*"o atendimento é concluído no mesmo dia"*).
-- **(B) ERRADA:** Essa é a **negação** da condicional (`MANÉ`), nunca sua equivalência!
-- **(C) ERRADA:** É a *recíproca* ($q \to p$, apenas inverteu sem negar as proposições), não equivalente à original.
-- **(D) ERRADA:** É a *inversa* ($\sim p \to \sim q$, apenas negou sem inverter as posições), também sem equivalência lógica.
+- **(A) CORRETA:** Aplica a equivalência **NEYMAR** ($p \to q \equiv \sim p \lor q$): nega a 1ª (*não apresenta a guia*), troca para **`ou`**, e mantém a 2ª (*atendimento concluído no mesmo dia*).
+- **(B) ERRADA:** É a negação (`MANÉ`), não equivalência.
+- **(C) e (D) ERRADAS:** São as duas falsas equivalências (*recíproca* e *inversa*).
 </details>
 
 ---
 
-## EIXO 4: Lógica de Argumentação, Diagramas Lógicos e Dedução na Prática
+## EIXO 5: Argumentação Dedutiva — Regras Válidas, Falácias Clássicas e Efeito Dominó
 
-### 1. O que é um Argumento, Dedução × Indução e Verdade × Validade
+### 1. Argumento, Dedução × Indução e Verdade × Validade
 
-No dia a dia, "argumentar" parece tentar convencer alguém no grito. Na Lógica Matemática, um <mark class="hl-indigo">argumento</mark> é uma estrutura objetiva composta por duas partes:
-- **<mark class="hl-sky">Premissas</mark>:** As afirmações dadas como ponto de partida (as pistas ou regras aceitas no problema).
-- **<mark class="hl-emerald">Conclusão</mark>:** A afirmação final que tentamos garantir a partir dessas premissas.
-
-Primeiro, diferencie os dois grandes tipos de raciocínio lógico (já cobrados pela ACCESS em Estrela Dalva/MG):
-- **Lógica Dedutiva (Dedução):** Parte de uma **regra geral** (ex.: *"Todo aluno estuda"* e *"Caio é aluno"*) para cravar uma conclusão particular **100% obrigatória e necessária** (*"Caio estuda"*). Se as premissas são verdadeiras, é impossível a conclusão falhar!
-- **Lógica Indutiva (Indução):** Observa **casos particulares repetidos** (ex.: *"Este paciente aprovou, o segundo aprovou, o terceiro aprovou..."*) para formular uma generalização **provável** — mas não 100% garantida.
-
-Agora, a distinção mais importante deste Eixo: **Verdade Real × Validade Lógica**!
-Um argumento é **VÁLIDO** quando a conclusão decorre **obrigatoriamente** das premissas dadas — mesmo que as premissas sejam absurdas no mundo real!
-- *Exemplo:* Premissa 1: *"Todos os peixes voam."* Premissa 2: *"A baleia é um peixe."* Conclusão: *"Logo, a baleia voa."* Na biologia real tudo está errado, **mas o argumento é 100% LÓGICO E VÁLIDO**, porque *se* as duas premissas fossem `V`, a conclusão seria forçada a ser `V`!
-- Por outro lado, um argumento é **INVÁLIDO (Falácia ou Sofisma)** quando as premissas podem ser todas `V` e, ainda assim, a conclusão consegue escapar sendo `F`!
-
----
-
-### 2. As 4 Regras Válidas de Inferência × As 2 Falácias Clássicas da ACCESS
-
-Veja **um padrão por vez** para reconhecer argumentos válidos e desmontar falácias na hora da prova (observe como tudo nasce diretamente da Tabela-Verdade do Eixo 1!):
-
-1. **Modus Ponens (Afirmar o Antecedente $\implies$ VÁLIDO):**
-   *Estrutura:* Premissa 1: $p \to q$ | Premissa 2: $p$ (**antecedente confirmado**) $\implies$ **Conclusão:** $q$.
-   *Por que funciona?* Se a regra $p \to q$ é `V` e $p$ também é `V`, então $q$ **não pode ser `F`** (senão daria `V → F = F`, violando a premissa!).
-   *Exemplo:* *"Se os alunos usam dispositivos fora da escola, então se engajam mais em aula. Os alunos usam fora da escola. Logo, se engajam mais em aula."* (Questão oficial de Apiaí/SP 2025!).
-
-2. **Modus Tollens (Negar o Consequente $\implies$ VÁLIDO):**
-   *Estrutura:* Premissa 1: $p \to q$ | Premissa 2: $\sim q$ (**consequente negado**) $\implies$ **Conclusão:** $\sim p$.
-   *Por que funciona?* É a Contrapositiva ($\sim q \to \sim p$) em ação! Se $q$ não aconteceu e sabemos que $p$ sempre puxaria $q$, então $p$ **não pode ter acontecido**.
-   *Exemplo:* *"Se o arquivo foi salvo, o aviso verde aparece. O aviso verde NÃO apareceu. Logo, o arquivo NÃO foi salvo."*
-
-3. **Silogismo Hipotético / Transitivo (Efeito Dominó $\implies$ VÁLIDO):**
-   *Estrutura:* Premissa 1: $p \to q$ | Premissa 2: $q \to r$ $\implies$ **Conclusão:** $p \to r$.
-   *Exemplo:* *"Se chover, a rua alaga. Se a rua alagar, o ônibus atrasa. Logo, se chover, o ônibus atrasa."*
-
-4. **Silogismo Disjuntivo (Eliminação do OU $\implies$ VÁLIDO):**
-   *Estrutura:* Premissa 1: $p \lor q$ | Premissa 2: $\sim p$ $\implies$ **Conclusão:** $q$.
-   *Por que funciona?* No `OU` verdadeiro, pelo menos um lado precisa ser `V`. Se você eliminou um lado ($\sim p$), o outro lado ($q$) obrigatoriamente é `V`!
-
-Agora, compare com as **2 Armadilhas Famosas (FALÁCIAS FORMAIS)** que derrubam quem lê sem cuidado:
+Um **argumento** reúne <mark class="hl-sky">Premissas</mark> (regras/pistas aceitas como ponto de partida) para tentar garantir uma <mark class="hl-emerald">Conclusão</mark>.
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
     <div class="edu-comp-title">
-      <span>ARGUMENTOS VÁLIDOS × FALÁCIAS CLÁSSICAS NA CONDICIONAL (`p → q`)</span>
+      <span>DOIS CONTRASTES ESSENCIAIS DA ARGUMENTAÇÃO</span>
     </div>
-    <span class="edu-comp-badge">Nunca Caia Nisso</span>
+    <span class="edu-comp-badge">Dedução &amp; Validade</span>
   </div>
-  <div class="edu-ex-legend">
-    <span><mark class="hl-emerald">Válido (Conclusão Obrigatória)</mark></span>
-    <span><mark class="hl-rose">Falácia Formal (Conclusão Inválida)</mark></span>
-  </div>
-  <div class="edu-ex-list">
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><strong>Regra base (`p → q`):</strong> Se <mark class="hl-indigo">choveu</mark> ($p$), então <mark class="hl-sky">o pátio está molhado</mark> ($q$).</div>
-      <div class="edu-ex-note">Use esta mesma frase nos quatro testes abaixo para enxergar o motivo exato de cada erro!</div>
+  <div class="edu-cards-grid grid-2">
+    <div class="edu-card card-indigo">
+      <div class="edu-card-top"><span class="card-badge">Tipo de Raciocínio</span></div>
+      <h4 class="card-title">Dedução × Indução</h4>
+      <p class="card-text"><strong>Dedução:</strong> regra geral → conclusão 100% obrigatória. <strong>Indução:</strong> casos particulares repetidos → generalização apenas provável.</p>
     </div>
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-emerald"><strong>Modus Ponens (VÁLIDO):</strong></mark> Choveu ($p$) → Logo, o pátio está molhado ($q$).</div>
-      <div class="edu-ex-note">Confirmou o antecedente ($p = V$). Como não existe `V → F`, $q$ é garantido!</div>
-    </div>
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-emerald"><strong>Modus Tollens (VÁLIDO):</strong></mark> O pátio NÃO está molhado ($\sim q$) → Logo, NÃO choveu ($\sim p$).</div>
-      <div class="edu-ex-note">Negou o consequente ($\sim q$). Pela contrapositiva ($\sim q \to \sim p$), garante $\sim p$!</div>
-    </div>
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-rose"><strong>Falácia 1 — Afirmação do Consequente (INVÁLIDO):</strong></mark> O pátio está molhado ($q$) → Logo, choveu ($p$).</div>
-      <div class="edu-ex-note"><strong>Por que é falsa?</strong> Alguém pode ter lavado o pátio com uma mangueira ou caminhão-pipa! Na Tabela-Verdade, `F → V` é verdadeiro sem que $p$ aconteça.</div>
-    </div>
-    <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-rose"><strong>Falácia 2 — Negação do Antecedente (INVÁLIDO):</strong></mark> NÃO choveu ($\sim p$) → Logo, o pátio NÃO está molhado ($\sim q$).</div>
-      <div class="edu-ex-note"><strong>Por que é falsa?</strong> Mesmo sem chuva, alguém pode ter molhado o pátio com a mangueira! Negar o lado esquerdo da seta não impede o direito de acontecer por outro motivo.</div>
+    <div class="edu-card card-emerald">
+      <div class="edu-card-top"><span class="card-badge">Pegadinha da Banca</span></div>
+      <h4 class="card-title">Verdade Real × Validade</h4>
+      <p class="card-text">Argumento <strong>VÁLIDO</strong> força a conclusão caso as premissas sejam aceitas — mesmo absurdas (<i>"Todo peixe voa; baleia é peixe → baleia voa"</i> é 100% válido!).</p>
     </div>
   </div>
 </div>
 
 ---
 
-### 3. O Método Prático Universal para Validar Qualquer Argumento em Cascata
+### 2. Os 4 Moldes Válidos × As 2 Falácias Clássicas da ACCESS
 
-Quando a prova entregar **3 ou 4 premissas seguidas** e perguntar o que se conclui delas, siga sempre este roteiro de **3 passos**:
-
-1. **Considere TODAS as premissas dadas como 100% VERDADEIRAS (`V`).**
-2. **Comece sempre pela premissa "âncora"** — isto é, uma **proposição simples solta** (ex.: *"Pedro não assinou"* $\implies P = F$) ou uma **conjunção `E`** (porque sabemos que no `E` verdadeiro os dois lados são obrigatoriamente `V`!).
-3. **Vá substituindo esse valor nas outras premissas em cascata**, derrubando os dominós um após o outro até cravar o valor de todas as letras.
-
-**Exemplo Guiado Desmontado Passo a Passo:**
-Premissa 1: *Se Lucas for promovido, então Carla ganha aumento.* ($L \to C$)  
-Premissa 2: *Se Carla ganhar aumento, então o orçamento sobe.* ($C \to O$)  
-Premissa 3: *O orçamento não subiu **ou** Marcos assumiu o setor.* ($\sim O \lor M$)  
-Premissa 4: *Marcos não assumiu o setor **e** Paulo tirou férias.* ($\sim M \land F$)  
-
-Vamos desmontar na ordem certa (de trás para frente, pela âncora!):
-```text
-Passo 1 (Âncora na Premissa 4 — conjunção E verdadeira):
-  ~M ∧ F = V  ==>  ~M = V (logo M = F: Marcos NÃO assumiu)  e  F = V (Paulo tirou férias).
-
-Passo 2 (Substitua M = F na Premissa 3 — OU verdadeiro):
-  ~O ∨ M = V  ==>  ~O ∨ F = V  ==>  Para o OU fechar V, o outro lado TEM que ser V!
-  Logo ~O = V  ==>  O = F (O orçamento NÃO subiu!).
-
-Passo 3 (Substitua O = F na Premissa 2 — Modus Tollens!):
-  C → O = V  ==>  C → F = V  ==>  Para não dar "Vera Fischer" (V → F = F), C TEM que ser F!
-  Logo C = F (Carla NÃO ganhou aumento!).
-
-Passo 4 (Substitua C = F na Premissa 1 — Modus Tollens de novo!):
-  L → C = V  ==>  L → F = V  ==>  L TEM que ser F!
-  Logo L = F (Lucas NÃO foi promovido!).
-```
-Pronto! Sem adivinhação: **Lucas não foi promovido, Carla não ganhou aumento, o orçamento não subiu, Marcos não assumiu e Paulo tirou férias.** *(Se uma letra ficar indeterminada entre `V` e `F`, cuidado: não afirme certeza sobre ela!)*
-
----
-
-### 4. Diagramas Lógicos (`TODO`, `NENHUM`, `ALGUM`) — Conectando com os Conjuntos da Semana 02
-
-Quando as premissas usarem **quantificadores** em vez de `e`/`ou`/`se... então`, **NÃO resolva no ouvido — desenhe círculos!** É a aplicação direta dos Conjuntos da Semana 02:
-
-- **`Todo A é B` (Inclusão):** Desenhe o conjunto $A$ **inteiro dentro** de $B$ ($A \subset B$). *(Atenção: não significa que todo $B$ seja $A$! Todo servidor de Birigui é brasileiro, mas nem todo brasileiro é servidor de Birigui.)*
-- **`Nenhum A é B` (Separação Total / Disjuntos):** Desenhe $A$ e $B$ **totalmente separados**, sem tocar um no outro ($A \cap B = \emptyset$).
-- **`Algum A é B` (Interseção Garantida):** Desenhe $A$ e $B$ se cruzando e **marque um ponto sólido `•` bem dentro da região comum** ($A \cap B \neq \emptyset$). *(Cuidado: na Lógica, "algum" significa **"pelo menos um"** — nunca significa "apenas uma minoria" ou "não são todos"!)*
-
-**Exemplo Guiado com 3 Premissas (Estilo Rodeiro/MG):**
-- P1: *Toda tarefa urgente deve ser revisada.* (`Urgente ⊂ Revisada`)
-- P2: *Algumas tarefas urgentes são confidenciais.* (`•` na interseção de `Urgente ∩ Confidencial`)
-- P3: *Nenhuma tarefa confidencial vai para estagiários.* (`Confidencial` e `Estagiários` totalmente separados!)
-
-Como `Urgente` está dentro de `Revisada`, e existe `•` dentro de `Urgente ∩ Confidencial`:
-1. Esse mesmo ponto `•` mostra que **existem tarefas urgentes e confidenciais que são revisadas**.
-2. E como `Confidencial` está 100% proibida de tocar `Estagiários`, **nenhuma tarefa urgente e confidencial pode ir para estagiários**! (Repare que outras tarefas urgentes *não confidenciais* ainda poderiam ir — por isso a conclusão certa foca nas *"urgentes e confidenciais"*!).
-
----
-
-### 5. Dedução de Ordem, Tabela de Associação Lógica e Verdades & Mentiras
-
-Além dos conectivos e diagramas, o Instituto ACCESS cobra três quebra-cabeças práticos recorrentes nas provas de nível médio (como Passos/MG, Conquista/MG e Domingos Martins/ES):
-
-1. **Problemas de Ordem (Fila ou Chegada):**
-   - Traduza todas as pistas usando o sinal de ordem (`A > B` = chegou antes / é maior / ganha mais).
-   - Exemplo rápido: *Aline antes de Diana (`A > D`), mas depois de Elaine (`E > A`). Beatriz antes de Carla (`B > C`), e Carla antes de Aline (`C > A`).*
-   - Unindo as cadeias: `B > C > A > D` e `E > A`. Veja que **Elaine, Beatriz e Carla** ficaram antes de Aline, mas quem veio primeiro entre `E` e `B`/`C` ficou **em aberto** — **porém `D` (Diana) ficou com certeza atrás de todo mundo**, logo Diana foi a última! *(Regra de ouro: nunca invente uma ordem exata onde a pista deixou empates abertos!)*
-
-2. **Problemas de Associação Lógica (Matriz `[V]` / `[X]`):**
-   - Nunca tente guardar 3 pessoas $\times$ 3 setores $\times$ 3 cores na cabeça! Desenhe uma **tabela em grade**: sempre que confirmar um par (`[V]`), risque todo o resto da linha e da coluna daquele bloco com `[X]`. Quando sobrar só um espaço livre numa linha ou coluna, ele automaticamente vira `[V]`!
-   *Exemplo rápido:* Ana, Bruno e Carla trabalham no Protocolo, Compras e Arquivo. (1) *Ana não trabalha em Compras nem no Arquivo* $\implies$ **Ana = Protocolo (`[V]`)** (risca Protocolo para Bruno e Carla!). (2) *Bruno não trabalha no Arquivo* $\implies$ como Protocolo já é de Ana, sobrou **Bruno = Compras (`[V]`)** e **Carla = Arquivo (`[V]`)**!
-
-3. **Problemas de Verdades e Mentiras (Teste por Hipótese e Contradição):**
-   - Se a questão disser *"apenas um fala a verdade"* (ou *"apenas um mente"*), **teste uma hipótese por vez** (ex.: suponha que João diz a verdade) e cheque se a contagem de mentirosos e sinceros fecha sem contradição!
-   - *Dica relâmpago:* se duas pessoas dão depoimentos **totalmente opostos** (ex.: *João diz "Foi Pedro"* e *Pedro diz "Não fui eu"*), com certeza **um deles diz a verdade e o outro mente**! Se só houver 1 sincero na sala inteira, ele já está dentro dessa dupla — logo **todos os outros fora da dupla estão mentindo**!
+Bata o olho e memorize os **4 moldes válidos** de prova:
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
     <div class="edu-comp-title">
-      <span>DIAGRAMA VISUAL 4: CAIXA DE FERRAMENTAS DA DEDUÇÃO E ARGUMENTAÇÃO</span>
+      <span>AS 4 REGRAS VÁLIDAS DE INFERÊNCIA</span>
+    </div>
+    <span class="edu-comp-badge">Conclusão Obrigatória</span>
+  </div>
+  <div class="edu-cards-grid grid-4">
+    <div class="edu-card card-emerald">
+      <div class="edu-card-top"><span class="card-badge">1. Modus Ponens</span></div>
+      <h4 class="card-title">Afirma Antecedente</h4>
+      <p class="card-text"><code>p → q</code> e <code>p</code> ⊢ <strong><code>q</code></strong>. Se choveu, garante o chão molhado.</p>
+    </div>
+    <div class="edu-card card-indigo">
+      <div class="edu-card-top"><span class="card-badge">2. Modus Tollens</span></div>
+      <h4 class="card-title">Nega Consequente</h4>
+      <p class="card-text"><code>p → q</code> e <code>~q</code> ⊢ <strong><code>~p</code></strong>. Volta negando: chão seco garante que não choveu.</p>
+    </div>
+    <div class="edu-card card-sky">
+      <div class="edu-card-top"><span class="card-badge">3. Sil. Hipotético</span></div>
+      <h4 class="card-title">Efeito Dominó</h4>
+      <p class="card-text"><code>p → q</code> e <code>q → r</code> ⊢ <strong><code>p → r</code></strong>. Liga a 1ª ponta direto na última.</p>
+    </div>
+    <div class="edu-card card-amber">
+      <div class="edu-card-top"><span class="card-badge">4. Sil. Disjuntivo</span></div>
+      <h4 class="card-title">Eliminação do OU</h4>
+      <p class="card-text"><code>p ∨ q</code> e <code>~p</code> ⊢ <strong><code>q</code></strong>. No <code>OU</code> verdadeiro, derrubou um lado, sobra o outro.</p>
+    </div>
+  </div>
+</div>
+
+Agora compare lado a lado com as **2 FALÁCIAS FORMAIS** (argumentos inválidos) usando a regra *"Se choveu (`p`), então o pátio está molhado (`q`)"*:
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title">
+      <span>AS 2 FALÁCIAS CLÁSSICAS NA CONDICIONAL ("SE CHOVEU, PÁTIO MOLHADO")</span>
+    </div>
+    <span class="edu-comp-badge">Sempre Inválidas</span>
+  </div>
+  <div class="edu-cards-grid grid-2">
+    <div class="edu-card card-rose">
+      <div class="edu-card-top"><span class="card-badge">Falácia 1 — INVÁLIDA</span></div>
+      <h4 class="card-title">Afirmação do Consequente (p → q, q ⊢ p)</h4>
+      <p class="card-text"><i>"O pátio está molhado → Logo, choveu."</i> <strong>Por que falha?</strong> Alguém pode ter lavado o pátio com uma mangueira! (<code>F → V = V</code>).</p>
+    </div>
+    <div class="edu-card card-rose">
+      <div class="edu-card-top"><span class="card-badge">Falácia 2 — INVÁLIDA</span></div>
+      <h4 class="card-title">Negação do Antecedente (p → q, ~p ⊢ ~q)</h4>
+      <p class="card-text"><i>"NÃO choveu → Logo, o pátio NÃO está molhado."</i> <strong>Por que falha?</strong> Mesmo sem chuva, o pátio pode estar molhado pela mangueira!</p>
+    </div>
+  </div>
+</div>
+
+---
+
+### 3. O Método do Efeito Dominó em Cascata
+
+Quando a prova entregar **3 ou 4 premissas verdadeiras**, nunca leia de cima para baixo tentando adivinhar:
+1. Assuma **TODAS as premissas como `V`**;
+2. Encontre a **Âncora** — uma **proposição simples solta** (`~H`) ou uma **conjunção `E`** (`~M ∧ F`, onde ambos são `V`);
+3. Propague os valores como **pedras de dominó** derrubando uma premissa após a outra!
+
+Veja na prática para: **P1:** $L \to C$ | **P2:** $C \to O$ | **P3:** $\sim O \lor M$ | **P4:** $\sim M \land F$ *(Lucas promovido, Carla aumento, Orçamento subiu, Marcos assumiu, Paulo férias)*:
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title">
+      <span>DIAGRAMA VISUAL 8: VALIDAÇÃO EM CASCATA (EFEITO DOMINÓ)</span>
     </div>
     <span class="edu-comp-badge">SVG Interativo</span>
   </div>
-  <svg viewBox="0 0 760 285" class="w-full h-auto" role="img" aria-label="Painel visual do Eixo 4 exibindo os diagramas lógicos de Todo, Nenhum e Algum, além do exemplo de grade de associação lógica">
-    <rect x="0" y="0" width="760" height="285" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Diagramas Lógicos (Quantificadores) e Tabela de Associação</text>
+  <svg viewBox="0 0 760 215" class="w-full h-auto" role="img" aria-label="Sequência em cascata de quatro passos partindo da âncora E verdadeira (~M e F) até travar L=F por Modus Tollens">
+    <rect x="0" y="0" width="760" height="215" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="380" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Propagação dos Valores: Comece Sempre pela Âncora (Simples ou E)</text>
 
-    <!-- Todo A é B -->
-    <rect x="18" y="46" width="172" height="220" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="2" />
-    <text x="104" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">TODO A é B (A ⊂ B)</text>
-    <circle cx="104" cy="148" r="54" fill="#c7d2fe" stroke="#4f46e5" stroke-width="2" />
-    <text x="104" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#312e81">B</text>
-    <circle cx="104" cy="158" r="28" fill="#6366f1" stroke="#312e81" stroke-width="2" />
-    <text x="104" y="163" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">A</text>
-    <text x="104" y="226" text-anchor="middle" font-size="10.5" fill="#1e293b">A fica inteiro dentro de B.</text>
-    <text x="104" y="242" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9f1239">Todo B é A? FALSO!</text>
+    <rect x="18" y="44" width="168" height="122" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2" />
+    <text x="102" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312e81">1. ÂNCORA (P4: ∧ = V)</text>
+    <text x="102" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">~M ∧ F = V</text>
+    <text x="102" y="112" text-anchor="middle" font-size="10.5" fill="#475569">No "E" = V, ambos são V:</text>
+    <rect x="34" y="124" width="136" height="28" rx="6" fill="#4f46e5" />
+    <text x="102" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">M = F  e  F = V</text>
 
-    <!-- Nenhum A é B -->
-    <rect x="200" y="46" width="172" height="220" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="2" />
-    <text x="286" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">NENHUM A é B</text>
-    <circle cx="248" cy="148" r="32" fill="#fda4af" stroke="#e11d48" stroke-width="2" />
-    <text x="248" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#881337">A</text>
-    <circle cx="324" cy="148" r="32" fill="#fecdd3" stroke="#e11d48" stroke-width="2" />
-    <text x="324" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#881337">B</text>
-    <text x="286" y="226" text-anchor="middle" font-size="10.5" fill="#1e293b">Conjuntos separados.</text>
-    <text x="286" y="242" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Simétrico: Nenhum B é A!</text>
+    <path d="M 188 105 L 204 105" stroke="#475569" stroke-width="2.2" /><polygon points="208,105 200,100 200,110" fill="#475569" />
 
-    <!-- Algum A é B -->
-    <rect x="382" y="46" width="172" height="220" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
-    <text x="468" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">ALGUM A é B</text>
-    <circle cx="446" cy="148" r="36" fill="rgba(16,185,129,0.25)" stroke="#059669" stroke-width="2" />
-    <text x="424" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">A</text>
-    <circle cx="490" cy="148" r="36" fill="rgba(14,165,233,0.22)" stroke="#0284c7" stroke-width="2" />
-    <text x="512" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#075985">B</text>
-    <circle cx="468" cy="148" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5" />
-    <text x="468" y="226" text-anchor="middle" font-size="10.5" fill="#1e293b">Ponto • garante pelo</text>
-    <text x="468" y="242" text-anchor="middle" font-size="10.5" fill="#1e293b">menos 1 na interseção!</text>
+    <rect x="210" y="44" width="168" height="122" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+    <text x="294" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">2. SIL. DISJUNTIVO (P3)</text>
+    <text x="294" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">~O ∨ M = V</text>
+    <text x="294" y="112" text-anchor="middle" font-size="10.5" fill="#475569">Como M = F, exige ~O = V:</text>
+    <rect x="226" y="124" width="136" height="28" rx="6" fill="#d97706" />
+    <text x="294" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">O = F (não subiu)</text>
 
-    <!-- Tabela de Associação -->
-    <rect x="564" y="46" width="178" height="220" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" />
-    <text x="653" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Grade Lógica [V] / [X]</text>
-    <rect x="578" y="84" width="150" height="128" rx="6" fill="#ffffff" stroke="#fcd34d" />
-    <line x1="628" y1="84" x2="628" y2="212" stroke="#cbd5e1" />
-    <line x1="661" y1="84" x2="661" y2="212" stroke="#cbd5e1" />
-    <line x1="694" y1="84" x2="694" y2="212" stroke="#cbd5e1" />
-    <line x1="578" y1="114" x2="728" y2="114" stroke="#cbd5e1" />
-    <line x1="578" y1="146" x2="728" y2="146" stroke="#cbd5e1" />
-    <line x1="578" y1="178" x2="728" y2="178" stroke="#cbd5e1" />
-    <text x="644" y="103" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Pr</text>
-    <text x="677" y="103" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Co</text>
-    <text x="711" y="103" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Ar</text>
-    <text x="603" y="134" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Ana</text>
-    <text x="644" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">V</text>
-    <text x="677" y="134" text-anchor="middle" font-size="11" fill="#e11d48">X</text>
-    <text x="711" y="134" text-anchor="middle" font-size="11" fill="#e11d48">X</text>
-    <text x="603" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Bru</text>
-    <text x="644" y="166" text-anchor="middle" font-size="11" fill="#e11d48">X</text>
-    <text x="677" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">V</text>
-    <text x="711" y="166" text-anchor="middle" font-size="11" fill="#e11d48">X</text>
-    <text x="603" y="199" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Car</text>
-    <text x="644" y="199" text-anchor="middle" font-size="11" fill="#e11d48">X</text>
-    <text x="677" y="199" text-anchor="middle" font-size="11" fill="#e11d48">X</text>
-    <text x="711" y="199" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">V</text>
-    <text x="653" y="230" text-anchor="middle" font-size="10" fill="#78350f">1 V fecha toda a linha</text>
-    <text x="653" y="244" text-anchor="middle" font-size="10" fill="#78350f">e toda a coluna com X!</text>
+    <path d="M 380 105 L 396 105" stroke="#475569" stroke-width="2.2" /><polygon points="400,105 392,100 392,110" fill="#475569" />
+
+    <rect x="402" y="44" width="168" height="122" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+    <text x="486" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">3. MODUS TOLLENS (P2)</text>
+    <text x="486" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">C → O = V</text>
+    <text x="486" y="112" text-anchor="middle" font-size="10.5" fill="#475569">Se O = F, evita V → F:</text>
+    <rect x="418" y="124" width="136" height="28" rx="6" fill="#059669" />
+    <text x="486" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">C = F (sem aumento)</text>
+
+    <path d="M 572 105 L 588 105" stroke="#475569" stroke-width="2.2" /><polygon points="592,105 584,100 584,110" fill="#475569" />
+
+    <rect x="594" y="44" width="148" height="122" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+    <text x="668" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">4. TOLLENS (P1)</text>
+    <text x="668" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">L → C = V</text>
+    <text x="668" y="112" text-anchor="middle" font-size="10.5" fill="#475569">Se C = F, fecha L:</text>
+    <rect x="608" y="124" width="120" height="28" rx="6" fill="#e11d48" />
+    <text x="668" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">L = F (não prom.)</text>
+
+    <rect x="18" y="176" width="724" height="26" rx="6" fill="#e0f2fe" stroke="#38bdf8" />
+    <text x="380" y="193" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">Dica de ouro: se alguma letra ficar livre entre V e F no final, nunca afirme certeza sobre ela!</text>
   </svg>
 </div>
 
 > [!TIP]
-> **Síntese Feynman de 3 Linhas — Eixo 4**
-> 1. Um argumento é **válido** quando a conclusão decorre **obrigatoriamente** das premissas dadas (independente de serem realistas): confie no *Modus Ponens* (`p → q, p ⊢ q`), *Modus Tollens* (`p → q, ~q ⊢ ~p`) e desconfie das 2 falácias (*afirmar consequente* e *negar antecedente*).
-> 2. Para validar várias premissas compostas, assuma todas como **`V`**, ache a proposição simples (ou `E`) como âncora e propague os valores em cascata até travar a conclusão.
-> 3. Em quantificadores, desenhe os **Diagramas de Venn** (`Todo` = dentro; `Nenhum` = separados; `Algum` = ponto na interseção); em associação e ordem, monte a grade `[V]`/`[X]` sem tentar guardar tudo de cabeça.
+> **Síntese Feynman de 3 Linhas — Eixo 5**
+> 1. **Validade lógica** depende apenas da estrutura (mesmo com premissas irreais): confie no *Modus Ponens* (`p→q, p ⊢ q`), *Modus Tollens* (`p→q, ~q ⊢ ~p`), *Silogismo Hipotético* e *Silogismo Disjuntivo*.
+> 2. Nunca caia nas **2 falácias formais**: confirmar o consequente (`p→q, q`) ou negar o antecedente (`p→q, ~p`) **não** garante conclusão nenhuma!
+> 3. Em cadeias de várias premissas, assuma todas como `V`, ache a **âncora** (proposição simples ou `E`) e derrube os valores em dominó.
 
 ---
 
-### 🛑 Checkpoints do Eixo 4 (Fixação Imediata)
+### 🛑 Checkpoints do Eixo 5 (Fixação Imediata)
 
-### Questão 10
+### Questão 12
 **Banca:** Adaptada Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
 No setor de licitações da Prefeitura, considere verdadeiras as quatro afirmações a seguir:
 
@@ -1336,7 +1284,7 @@ No setor de licitações da Prefeitura, considere verdadeiras as quatro afirmaç
 - O contrato atual **não** foi prorrogado ou a equipe de compras fará hora extra.
 - A equipe de compras **não** fez hora extra.
 
-A partir exclusivamente dessas premissas verdadeiras, assinale a conclusão logicamente NECESSÁRIA:
+Assinale a conclusão logicamente NECESSÁRIA:
 
 (A) O edital foi republicado, mas o pregão não sofreu atraso.
 (B) O pregão atrasou e o contrato atual foi devidamente prorrogado.
@@ -1345,18 +1293,13 @@ A partir exclusivamente dessas premissas verdadeiras, assinale a conclusão logi
 <details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
 
 **Gabarito Oficial: D**
-- **(D) CORRETA:** Aplicando o método das premissas verdadeiras em cascata (de trás para frente pela âncora):
-  1. Premissa 4 (simples = `V`): *"A equipe não fez hora extra"* $\implies H = \mathbf{F}$.
-  2. Premissa 3 (`~P ∨ H = V`): como $H = F$, para a disjunção continuar `V`, precisamos de $\sim P = \mathbf{V} \implies$ **$P = F$** (*O contrato atual não foi prorrogado*).
-  3. Premissa 2 (`A → P = V`): como $P = F$, por *Modus Tollens*, **$A = F$** (*O pregão não atrasou*).
-  4. Premissa 1 (`E → A = V`): como $A = F$, novamente por *Modus Tollens*, **$E = F$** (*O edital não foi republicado*).
-  Logo, é obrigatório que o contrato não tenha sido prorrogado **e** o edital não tenha sido republicado.
-- **(A), (B) e (C) ERRADAS:** Contradizem a cadeia de *Modus Tollens* disparada por $H = F$.
+- **(D) CORRETA:** Pela âncora *"equipe não fez hora extra"* (`H = F`): no `OU` verdadeiro (`~P ∨ H`), exige `P = F` (*contrato não prorrogado*); por *Modus Tollens* em `A → P`, `A = F` (*não atrasou*); por *Modus Tollens* em `E → A`, `E = F` (*edital não republicado*).
+- **(A), (B) e (C) ERRADAS:** Contradizem a cadeia de *Modus Tollens* disparada por `H = F`.
 </details>
 
-### Questão 11
+### Questão 13
 **Banca:** Adaptada Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
-Durante uma auditoria interna de processos administrativos, um servidor defendeu a seguinte argumentação diante da chefia:
+Durante uma auditoria interna de processos administrativos, um servidor defendeu a seguinte argumentação:
 
 *"Se o processo contiver erro formal no protocolo de entrada, então o sistema emitirá alerta vermelho. O sistema emitiu alerta vermelho agora mesmo nesta tela. Logo, conclui-se obrigatoriamente que o processo contém erro formal no protocolo de entrada."*
 
@@ -1369,15 +1312,210 @@ Avaliando rigorosamente a estrutura lógica desse raciocínio, assinale a altern
 <details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
 
 **Gabarito Oficial: B**
-- **(B) CORRETA:** Temos a regra condicional $E \to A$ (*"Se erro formal, então alerta vermelho"*), seguida pela confirmação do **consequente** $A$ (*"emitiu alerta vermelho"*), tentando concluir o antecedente $E$. Isso constitui exatamente a **falácia da afirmação do consequente**: o alerta vermelho pode ter sido disparado por outro motivo (ex.: falta de assinatura digital ou prazo vencido), mesmo sem erro no protocolo de entrada (`F → V = V`).
-- **(A) ERRADA:** O *Modus Ponens* afirma o *antecedente* ($E$), não o consequente ($A$).
-- **(C) ERRADA:** O *Modus Tollens* nega o consequente ($\sim A$) para concluir $\sim E$.
-- **(D) ERRADA:** A negação do antecedente parte de *"não houve erro formal"* ($\sim E$), o que não ocorreu aqui.
+- **(B) CORRETA:** Diante de $E \to A$, o argumento confirmou o **consequente** $A$ (*emitiu alerta*) tentando concluir o antecedente $E$ — é a clássica **falácia da afirmação do consequente** (o alerta pode ter outra causa!).
+- **(A), (C) e (D) ERRADAS:** *Modus Ponens* afirma o antecedente; *Modus Tollens* nega o consequente; e a negação do antecedente parte de $\sim E$.
 </details>
 
-### Questão 12
+---
+
+## EIXO 6: Quebra-Cabeças Visuais da ACCESS — Diagramas de Venn, Ordem, Grade `[V]/[X]` e Verdades & Mentiras
+
+### 1. Diagramas Lógicos (`TODO`, `NENHUM`, `ALGUM`) — Conectando com a Semana 02
+
+Quando as premissas usarem **quantificadores**, não chute pelo ouvido — **desenhe os círculos**:
+- **`Todo A é B`:** círculo $A$ inteiro **dentro** de $B$ ($A \subset B$). *(Mas nem todo $B$ precisa ser $A$!)*
+- **`Nenhum A é B`:** círculos **100% separados** ($A \cap B = \emptyset$). *(Simétrico: nenhum $B$ é $A$).*
+- **`Algum A é B`:** círculos cruzando com um ponto sólido **`•`** bem na interseção. *("Algum" significa apenas **"pelo menos um"** — nunca presuma que os outros não são!)*
+
+Veja na prática o **Exemplo Guiado de 3 Premissas (Estilo Rodeiro/MG)** finalmente desenhado ao lado dos três modelos base:
+- P1: *Toda tarefa urgente (`U`) deve ser revisada (`R`).* $\implies$ `U` dentro de `R`.
+- P2: *Algumas tarefas urgentes são confidenciais (`C`).* $\implies$ marque **`•`** em `U ∩ C`.
+- P3: *Nenhuma tarefa confidencial vai para estagiários (`E`).* $\implies$ `C` totalmente longe de `E`.
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title">
+      <span>DIAGRAMA VISUAL 9: DIAGRAMAS BASE E O CASO RODEIRO/MG RESOLVIDO</span>
+    </div>
+    <span class="edu-comp-badge">SVG Interativo</span>
+  </div>
+  <svg viewBox="0 0 760 255" class="w-full h-auto" role="img" aria-label="Diagramas de Venn para Todo, Nenhum e Algum à esquerda e resolução visual completa das três premissas sobre tarefas urgentes, revisadas, confidenciais e estagiários à direita">
+    <rect x="0" y="0" width="760" height="255" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Desenhando Quantificadores: Os 3 Moldes Base + Exemplo Aplicado</text>
+
+    <!-- 3 moldes pequenos à esquerda -->
+    <rect x="18" y="40" width="138" height="196" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8" />
+    <text x="87" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3730a3">1. TODO A é B</text>
+    <circle cx="87" cy="126" r="44" fill="#c7d2fe" stroke="#4f46e5" stroke-width="1.8" />
+    <text x="87" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">B</text>
+    <circle cx="87" cy="134" r="22" fill="#6366f1" />
+    <text x="87" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">A</text>
+    <text x="87" y="196" text-anchor="middle" font-size="9.5" fill="#1e293b">A dentro de B</text>
+    <text x="87" y="212" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9f1239">Todo B é A? FALSO!</text>
+
+    <rect x="164" y="40" width="138" height="196" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.8" />
+    <text x="233" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">2. NENHUM A é B</text>
+    <circle cx="204" cy="126" r="24" fill="#fda4af" stroke="#e11d48" stroke-width="1.8" />
+    <text x="204" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#881337">A</text>
+    <circle cx="262" cy="126" r="24" fill="#fecdd3" stroke="#e11d48" stroke-width="1.8" />
+    <text x="262" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#881337">B</text>
+    <text x="233" y="196" text-anchor="middle" font-size="9.5" fill="#1e293b">100% separados</text>
+    <text x="233" y="212" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">Nenhum B é A: V!</text>
+
+    <rect x="310" y="40" width="138" height="196" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" />
+    <text x="379" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">3. ALGUM A é B</text>
+    <circle cx="362" cy="126" r="28" fill="rgba(16,185,129,0.22)" stroke="#059669" stroke-width="1.8" />
+    <text x="344" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">A</text>
+    <circle cx="396" cy="126" r="28" fill="rgba(14,165,233,0.22)" stroke="#0284c7" stroke-width="1.8" />
+    <text x="414" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">B</text>
+    <circle cx="379" cy="126" r="5" fill="#d97706" stroke="#ffffff" stroke-width="1.5" />
+    <text x="379" y="196" text-anchor="middle" font-size="9.5" fill="#1e293b">Ponto • = pelo menos 1</text>
+    <text x="379" y="212" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">Algum B é A: V!</text>
+
+    <!-- Caso Rodeiro Resolvido à direita -->
+    <rect x="462" y="40" width="280" height="196" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" />
+    <text x="602" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">CASO RODEIRO/MG RESOLVIDO</text>
+
+    <!-- Revisada (R) contendo Urgente (U) -->
+    <circle cx="536" cy="128" r="52" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8" />
+    <text x="518" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#312e81">Revisada</text>
+    <circle cx="536" cy="134" r="32" fill="#c7d2fe" stroke="#4338ca" stroke-width="1.8" />
+    <text x="516" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#312e81">Urgente</text>
+
+    <!-- Confidencial (C) cruzando U com ponto -->
+    <circle cx="598" cy="134" r="36" fill="rgba(217,119,6,0.20)" stroke="#d97706" stroke-width="1.8" />
+    <text x="615" y="132" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">Confid.</text>
+    <circle cx="564" cy="134" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5" />
+
+    <!-- Estagiários (E) longe de C -->
+    <circle cx="696" cy="134" r="30" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8" />
+    <text x="696" y="137" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9f1239">Estag.</text>
+    <line x1="636" y1="134" x2="664" y2="134" stroke="#e11d48" stroke-width="2" stroke-dasharray="3 2" />
+    <text x="650" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">✕</text>
+
+    <text x="602" y="200" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">• Urgente &amp; Confid. está dentro de Revisada</text>
+    <text x="602" y="216" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">e 100% proibida para Estagiários (0 repasses)!</text>
+  </svg>
+</div>
+
+---
+
+### 2. Quebra-Cabeças Práticos da ACCESS: Ordem, Grade `[V]/[X]` e Verdades & Mentiras
+
+1. **Ordem de Chegada / Fila:** Traduza as pistas com o sinal `>` (*A chegou antes de B* $\to A > B$) e empilhe em linha — sem inventar ordem exata onde houver empate aberto!
+   - *Exemplo:* `Elaine > Aline > Diana` e `Beatriz > Carla > Aline`. Veja no gráfico abaixo que `{Elaine, Beatriz, Carla}` empatam antes de Aline, mas **Diana ficou garantidamente em último lugar**.
+2. **Associação Lógica (`[V]` / `[X]`):** Desenhe a grade! Cada **`[V]`** confirmado risca toda a linha e toda a coluna daquele bloco com **`[X]`**. Quando restar 1 casa livre, ela vira **`[V]`** no automático!
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title">
+      <span>DIAGRAMA VISUAL 10: LINHA DE ORDEM E GRADE DE ASSOCIAÇÃO [V] / [X]</span>
+    </div>
+    <span class="edu-comp-badge">SVG Interativo</span>
+  </div>
+  <svg viewBox="0 0 760 225" class="w-full h-auto" role="img" aria-label="Linha visual de ordem com empates abertos garantindo Diana em último lugar à esquerda e matriz de associação lógica passo a passo à direita">
+    <rect x="0" y="0" width="760" height="225" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Nunca Resolva de Cabeça: Linha de Ordem &amp; Grade Lógica</text>
+
+    <!-- Lado Esquerdo: Ordem -->
+    <rect x="20" y="40" width="380" height="168" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8" />
+    <text x="210" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="#312e81">1. LINHA DE ORDEM (EMPATE ABERTO)</text>
+    <text x="210" y="79" text-anchor="middle" font-size="10" fill="#4338ca">Pistas: E &gt; A &gt; D   e   B &gt; C &gt; A</text>
+
+    <rect x="34" y="94" width="144" height="58" rx="8" fill="#ffffff" stroke="#6366f1" stroke-dasharray="4 3" />
+    <text x="106" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#312e81">Antes de Aline:</text>
+    <text x="106" y="131" text-anchor="middle" font-size="10" fill="#475569">Elaine e (Beatriz &gt; Carla)</text>
+    <text x="106" y="145" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">(ordem entre E e B/C aberta)</text>
+
+    <path d="M 182 123 L 200 123" stroke="#4f46e5" stroke-width="2" /><polygon points="205,123 197,118 197,128" fill="#4f46e5" />
+
+    <rect x="208" y="102" width="70" height="42" rx="8" fill="#4f46e5" />
+    <text x="243" y="127" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Aline</text>
+
+    <path d="M 282 123 L 300 123" stroke="#e11d48" stroke-width="2" /><polygon points="305,123 297,118 297,128" fill="#e11d48" />
+
+    <rect x="308" y="102" width="78" height="42" rx="8" fill="#e11d48" />
+    <text x="347" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Diana</text>
+    <text x="347" y="136" text-anchor="middle" font-size="9.5" fill="#ffe4e6">(Última!)</text>
+
+    <text x="210" y="182" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">Só cravamos certeza onde NÃO há empate: Diana é a última!</text>
+
+    <!-- Lado Direito: Grade [V]/[X] -->
+    <rect x="416" y="40" width="324" height="168" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8" />
+    <text x="578" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">2. GRADE LÓGICA [V] / [X]</text>
+
+    <rect x="444" y="74" width="268" height="100" rx="6" fill="#ffffff" stroke="#fcd34d" />
+    <line x1="514" y1="74" x2="514" y2="174" stroke="#cbd5e1" />
+    <line x1="580" y1="74" x2="580" y2="174" stroke="#cbd5e1" />
+    <line x1="646" y1="74" x2="646" y2="174" stroke="#cbd5e1" />
+    <line x1="444" y1="99" x2="712" y2="99" stroke="#cbd5e1" />
+    <line x1="444" y1="124" x2="712" y2="124" stroke="#cbd5e1" />
+    <line x1="444" y1="149" x2="712" y2="149" stroke="#cbd5e1" />
+
+    <text x="547" y="91" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Protocolo</text>
+    <text x="613" y="91" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Compras</text>
+    <text x="679" y="91" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Arquivo</text>
+
+    <text x="479" y="116" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Ana</text>
+    <text x="547" y="116" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">V</text>
+    <text x="613" y="116" text-anchor="middle" font-size="11" fill="#e11d48">X</text>
+    <text x="679" y="116" text-anchor="middle" font-size="11" fill="#e11d48">X</text>
+
+    <text x="479" y="141" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Bruno</text>
+    <text x="547" y="141" text-anchor="middle" font-size="11" fill="#e11d48">X</text>
+    <text x="613" y="141" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">V</text>
+    <text x="679" y="141" text-anchor="middle" font-size="11" fill="#e11d48">X</text>
+
+    <text x="479" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Carla</text>
+    <text x="547" y="166" text-anchor="middle" font-size="11" fill="#e11d48">X</text>
+    <text x="613" y="166" text-anchor="middle" font-size="11" fill="#e11d48">X</text>
+    <text x="679" y="166" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">V</text>
+
+    <text x="578" y="194" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">1 V fecha linha e coluna inteira com X!</text>
+  </svg>
+</div>
+
+3. **Verdades &amp; Mentiras (Protocolo em 3 Passos):**
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title">
+      <span>PROTOCOLO RELÂMPAGO PARA VERDADES &amp; MENTIRAS</span>
+    </div>
+    <span class="edu-comp-badge">Dupla Contraditória</span>
+  </div>
+  <div class="edu-cards-grid grid-3">
+    <div class="edu-card card-indigo">
+      <div class="edu-card-top"><span class="card-badge">Passo 1</span></div>
+      <h4 class="card-title">Ache a Contradição</h4>
+      <p class="card-text">Duas falas opostas (<i>"Foi Pedro"</i> × <i>"Não fui eu"</i>): uma é <code>V</code> e a outra é <code>F</code>!</p>
+    </div>
+    <div class="edu-card card-amber">
+      <div class="edu-card-top"><span class="card-badge">Passo 2</span></div>
+      <h4 class="card-title">Trave Quem Sobrou</h4>
+      <p class="card-text">Se só há 1 sincero e ele já está na dupla oposta, todos de fora estão mentindo!</p>
+    </div>
+    <div class="edu-card card-emerald">
+      <div class="edu-card-top"><span class="card-badge">Passo 3</span></div>
+      <h4 class="card-title">Teste Sem Chutar</h4>
+      <p class="card-text">Se não houver dupla oposta, suponha 1 sincero por vez e veja se a contagem fecha.</p>
+    </div>
+  </div>
+</div>
+
+> [!TIP]
+> **Síntese Feynman de 3 Linhas — Eixo 6**
+> 1. Em quantificadores, desenhe os **Diagramas de Venn**: **`Todo`** (círculo dentro), **`Nenhum`** (separados) e **`Algum`** (cruzando com ponto **`•`** na interseção = pelo menos um).
+> 2. Em **Ordem**, empilhe `A > B` e respeite empates abertos; em **Associação**, monte a grade `[V]/[X]` onde cada `V` risca sua linha e coluna inteira.
+> 3. Em **Verdades &amp; Mentiras**, caçe imediatamente **duas falas opostas** (uma é `V`, outra é `F`) para descobrir o valor de todo o restante do grupo!
+
+---
+
+### 🛑 Checkpoints do Eixo 6 (Fixação Imediata)
+
+### Questão 14
 **Banca:** Adaptada Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
-Três servidoras concursadas — Beatriz, Fernanda e Gabriela — atuam exclusivamente em um destes três setores municipais: Protocolo, Arquivo e Almoxarifado, não necessariamente nessa ordem, e utilizam pastas de cores distintas: amarela, azul e verde. Sabe-se que:
+Três servidoras concursadas — Beatriz, Fernanda e Gabriela — atuam exclusivamente em um destes três setores municipais: Protocolo, Arquivo e Almoxarifado, e utilizam pastas de cores distintas: amarela, azul e verde. Sabe-se que:
 
 - Beatriz e Gabriela não atuam no Almoxarifado.
 - Quem atua no Almoxarifado usa pasta amarela, e a responsável pelo Protocolo usa pasta azul.
@@ -1392,21 +1530,36 @@ Com base exclusiva nessas pistas dedutivas, assinale a alternativa CORRETA:
 <details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
 
 **Gabarito Oficial: C**
-- **(C) CORRETA:** Preenchendo a grade de associação passo a passo:
-  1. **Almoxarifado:** Nem Beatriz nem Gabriela atuam lá $\implies$ **Fernanda = Almoxarifado**. Como quem atua no Almoxarifado usa pasta amarela, **Fernanda usa pasta amarela**.
-  2. **Gabriela:** Não atua no Arquivo (pista 3) nem no Almoxarifado (que já é de Fernanda) $\implies$ **Gabriela = Protocolo**, e pela pista 2 usa **pasta azul** (confirmando também que ela não usa pasta verde).
-  3. **Beatriz:** Por eliminação direta das colunas restantes, **Beatriz = Arquivo** e utiliza a última cor livre: **pasta verde**.
-- **(A) ERRADA:** Fernanda atua no Almoxarifado com pasta amarela, não no Arquivo.
-- **(B) ERRADA:** Quem atua no Protocolo com pasta azul é Gabriela, não Beatriz.
-- **(D) ERRADA:** Inverte os setores de Gabriela e Fernanda e atribui incorretamente a pasta azul a Fernanda.
+- **(C) CORRETA:** Pela grade: Almoxarifado só pode ser **Fernanda** (pasta amarela). Gabriela não é Arquivo nem Almoxarifado $\implies$ **Gabriela = Protocolo** (pasta azul). Sobra **Beatriz = Arquivo** (pasta verde).
+- **(A), (B) e (D) ERRADAS:** Trocam os setores e cores das três servidoras.
 </details>
 
+### Questão 15
+**Banca:** Adaptada Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
+Um processo sigiloso desapareceu do guichê e três estagiários — Lucas, Marcos e Natan — deram as declarações abaixo diante da chefia, sabendo-se que **exatamente um deles diz a verdade** e os outros dois mentem:
+
+- **Lucas:** *"Foi o Marcos quem levou a pasta."*
+- **Marcos:** *"Eu não levei a pasta."*
+- **Natan:** *"Eu não levei a pasta."*
+
+Com base exclusiva nessas informações, quem disse a verdade e quem levou a pasta, respectivamente?
+
+(A) Marcos disse a verdade e Natan levou a pasta.
+(B) Lucas disse a verdade e Marcos levou a pasta.
+(C) Natan disse a verdade e Lucas levou a pasta.
+(D) Marcos disse a verdade e Lucas levou a pasta.
+<details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
+
+**Gabarito Oficial: A**
+- **(A) CORRETA:** Lucas (*"Foi Marcos"*) e Marcos (*"Não fui eu"*) formam uma **dupla contraditória** — exatamente um deles fala a verdade! Como só existe **1 sincero** no trio, ele está entre Lucas e Marcos; logo, **Natan obrigatoriamente mente** (*"Eu não levei"* é falsa $\implies$ **Natan levou a pasta**!). Se Natan levou, então Marcos falou a verdade!
+- **(B), (C) e (D) ERRADAS:** Ignoram a contradição entre Lucas e Marcos ou atribuem a única verdade a Natan (o que faria Marcos também verdadeiro — contradição!).
+</details>
 
 ---
 
 ## Bateria Final: 10 Questões no Padrão Instituto ACCESS (Reais + Adaptadas)
 
-### Questão 13
+### Questão 16
 **Banca:** Instituto ACCESS — AMARP/MG (2024 — Assistente Administrativo, Q17)
 Na lógica, uma proposição condicional é uma proposição que afirma que uma proposição inicial implica uma outra proposição resultante. Em qual situação uma proposição condicional é considerada falsa?
 
@@ -1422,7 +1575,7 @@ Na lógica, uma proposição condicional é uma proposição que afirma que uma 
 - **(B) ERRADA:** Quando ambas são verdadeiras (`V → V`), o condicional também resulta em **Verdadeiro**.
 </details>
 
-### Questão 14
+### Questão 17
 **Banca:** Instituto ACCESS — Universidade Federal de Jataí/GO (UFJ 2023 — Assistente em Administração, Q17)
 A negação da proposição lógica “Bruno é alto e Carlos não é careca“ é a afirmativa:
 
@@ -1441,7 +1594,7 @@ A negação da proposição lógica “Bruno é alto e Carlos não é careca“ 
 - **(E) ERRADA:** Manteve intactas ambas as proposições originais, trocando apenas o conectivo.
 </details>
 
-### Questão 15
+### Questão 18
 **Banca:** Instituto ACCESS — Prefeitura Municipal de Tombos/MG (2023 — Agente de Administração Escolar, Q19)
 Considere verdadeira a declaração: “Se almoço cedo, então não janto tarde.” Assim, é correto concluir que
 
@@ -1458,7 +1611,7 @@ Considere verdadeira a declaração: “Se almoço cedo, então não janto tarde
 - **(D) ERRADA:** É a *recíproca* ($\sim J \to A$ misturada com negação no final), incorreta logicamente.
 </details>
 
-### Questão 16
+### Questão 19
 **Banca:** Instituto ACCESS — Câmara Municipal de Conquista/MG (2024 — Assistente Legislativo, Q13)
 Considere a afirmação: “Todos os alunos do curso foram aprovados no concurso.” A negação dessa afirmativa é que
 
@@ -1474,7 +1627,7 @@ Considere a afirmação: “Todos os alunos do curso foram aprovados no concurso
 - **(B) ERRADA:** *"Pelo menos um foi aprovado"* é perfeitamente compatível com *"todos foram aprovados"* — não nega a frase original.
 </details>
 
-### Questão 17
+### Questão 20
 **Banca:** Instituto ACCESS — Prefeitura Municipal de Apiaí/SP (2025 — Escriturário Tipo 1, Q11)
 Durante uma reunião pedagógica, a diretora de uma escola defende a ampliação do uso de tecnologia em sala de aula com o seguinte raciocínio:
 
@@ -1499,7 +1652,7 @@ Com base na lógica argumentativa, o raciocínio da diretora é um exemplo de:
 - **(D) ERRADA:** O argumento parte de uma regra condicional geral aplicada a um caso específico — raciocínio **dedutivo**, não indutivo.
 </details>
 
-### Questão 18
+### Questão 21
 **Banca:** Instituto ACCESS — Prefeitura Municipal de Rodeiro/MG (2025 — Assistente Administrativo, Q18)
 Em um conjunto de regras internas, sabe-se que:
 Toda tarefa urgente deve ser revisada imediatamente.
@@ -1514,7 +1667,7 @@ Com base nessas relações, determine uma inferência lógica correta derivada d
 <details><summary><b>Ver Gabarito e Comentário Detalhado</b></summary>
 
 **Gabarito Oficial: A**
-- **(A) CORRETA:** Desenhando os diagramas de conjuntos (Eixo 4):
+- **(A) CORRETA:** Desenhando os diagramas de conjuntos (Eixo 6):
   - `Urgente ⊂ Revisada imediatamente`.
   - `Urgente ∩ Confidencial ≠ ∅` (existem tarefas na interseção das duas).
   - `Confidencial` e `Estagiários` são totalmente separados (`Nenhum confidencial → estagiário`).
@@ -1524,7 +1677,7 @@ Com base nessas relações, determine uma inferência lógica correta derivada d
 - **(D) ERRADA:** Contraria frontalmente a restrição das tarefas urgentes que também são confidenciais.
 </details>
 
-### Questão 19
+### Questão 22
 **Banca:** Instituto ACCESS — Câmara Municipal de Conquista/MG (2024 — Assistente Legislativo, Q14)
 Aline, Beatriz, Carla, Diana e Elaine saíram no mesmo horário até um evento. Sabe-se ainda que:
 − Aline chegou primeiro do que Diana, mas depois do que Elaine no evento;
@@ -1546,7 +1699,7 @@ Aline, Beatriz, Carla, Diana e Elaine saíram no mesmo horário até um evento. 
 - **(B) e (C) ERRADAS:** Nenhuma pista compara diretamente a hora de chegada de Elaine com Beatriz ou Carla; ambas as ordens ficam em aberto.
 </details>
 
-### Questão 20
+### Questão 23
 **Banca:** Adaptada Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
 Considerando as propriedades da Lógica Proposicional — Tabela-Verdade, classificação das proposições compostas, negações e equivalências — analise as afirmativas a seguir e classifique cada uma como **V** (verdadeira) ou **F** (falsa):
 
@@ -1572,7 +1725,7 @@ Assinale a alternativa que apresenta a sequência CORRETA, de cima para baixo:
 - **(B), (C) e (D) ERRADAS:** Trocam a definição de tautologia/contradição ou o cálculo de linhas da Tabela-Verdade.
 </details>
 
-### Questão 21
+### Questão 24
 **Banca:** Adaptada Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
 No manual de atendimento ao cidadão de uma Prefeitura, considere a seguinte diretriz verdadeira:
 
@@ -1600,7 +1753,7 @@ Assinale a alternativa CORRETA:
 - **(A), (C) e (D) ERRADAS:** Deixam de fora pelo menos um item totalmente verdadeiro.
 </details>
 
-### Questão 22
+### Questão 25
 **Banca:** Adaptada Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
 Um servidor analisou quatro casos cotidianos construídos sobre a regra condicional base: *"Se o servidor cumprir a meta diária ($M$), então receberá folga compensatória ($F$)"*. Relacione a **Coluna I** (conceito lógico aplicado) à respectiva formulação na **Coluna II**:
 
@@ -1636,8 +1789,9 @@ Assinale a alternativa que apresenta a sequência numérica CORRETA da Coluna II
 ---
 
 ## Checklist de Fixação Ativa para o Caderno
-- [ ] Consigo aplicar o **"Teste do Juiz (`V` ou `F`)"** para separar proposições fechadas de perguntas, ordens, sentenças abertas (com $x$ ou *"ele"*) e paradoxos?
-- [ ] Sei explicar o porquê da linha única falsa em cada conectivo — principalmente `V → F = F` (*Vera Fischer*), **`V ⊻ V = F`** (exclusiva) e **`F ↔ F = V`** (bicondicional) — além de distinguir condição **suficiente** (esquerda) de **necessária** (ponta da seta)?
-- [ ] Consigo contar $2^n$ linhas apenas com proposições **distintas**, calcular qualquer Tabela-Verdade pela precedência (`()` $\to$ `~` $\to$ `∧/∨` $\to$ `→` $\to$ `↔`) e usar **engenharia reversa** sem montar tabela gigante?
-- [ ] Domino **De Morgan** (`~(p∧q) ≡ ~p∨~q`, `~(p∨q) ≡ ~p∧~q`), **`MANÉ`** (`~(p→q) ≡ p∧~q`), negação de quantificadores (**Todo $\leftrightarrow$ Algum não**, **Nenhum $\leftrightarrow$ Algum**) e as duas equivalentes de `p → q` (**Contrapositiva** `~q → ~p` e **`NEYMAR`** `~p ∨ q`)?
-- [ ] Consigo validar argumentos em cascata pelo método das premissas verdadeiras, separar **Modus Ponens / Tollens** das duas falácias clássicas e desenhar **Todo / Algum / Nenhum** em Diagramas de Venn sem chutar?
+- [ ] Consigo aplicar o **Teste do Juiz (`V`/`F`)** em 5 segundos separando proposições fechadas de perguntas, ordens, sentenças abertas e paradoxos?
+- [ ] Bato o olho nos **5 conectivos** e reconheço o único caso decisivo de cada um (`V∧V=V`, `F∨F=F`, `Opostos=V` no `⊻`, `V→F=F`, `Iguais=V` no `↔`), além de posicionar **Suficiente** $\to$ **Necessária** (`somente se`)?
+- [ ] Conto $2^n$ linhas apenas com letras distintas, sigo a precedência (`() → ~ → ∧/∨ → → → ↔`) e desmonto expressões grandes com a **Árvore de Engenharia Reversa**?
+- [ ] Aplico instantaneamente **De Morgan** (`∧ ↔ ∨`), **`MANÉ`** (`~(p→q) ≡ p∧~q`), **Quantificadores** (`Todo ↔ Algum não`, `Nenhum ↔ Algum é`), **Contrapositiva** (`~q→~p`) e **`NEYMAR`** (`~p∨q`)?
+- [ ] Distingo **Modus Ponens / Tollens** das **2 falácias formais** e resolvo argumentos longos pelo **Efeito Dominó** começando pela âncora?
+- [ ] Desenho **Diagramas de Venn** (`Todo`, `Nenhum`, `Algum`), **Linha de Ordem**, **Grade `[V]/[X]`** e **Dupla Contraditória** em Verdades & Mentiras sem tentar resolver tudo de cabeça?
