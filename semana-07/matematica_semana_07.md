@@ -997,6 +997,11 @@ Utilizando exclusivamente a engenharia reversa sobre a Tabela-Verdade dessa afir
 
 ### 1. Divisor de Águas: Inverter a Frase (`~`) × Trocar só a Roupa (`≡`)
 
+Na prova da banca ACCESS, quase toda questão de reescrita pede uma de **duas coisas completamente diferentes**: **negar** uma afirmação ou encontrar outra **equivalente** a ela. Misturar essas duas operações é o erro número 1 de quem estuda na pressa.
+
+- **Quando o enunciado pede NEGAÇÃO** (*"A negação lógica de..."*, *"É falso afirmar que..."*): o seu trabalho é **desmentir** a frase original — ela precisa virar exatamente o **oposto** (`V` vira `F` e `F` vira `V`).
+- **Quando o enunciado pede EQUIVALÊNCIA** (*"É logicamente equivalente a..."*, *"Diz a mesma coisa que..."*): o seu trabalho é apenas **trocar a roupa** da frase. Pense na analogia do copo: dizer *"O copo está meio cheio"* e *"O copo está meio vazio"* usa palavras diferentes, mas **descreve exatamente a mesma realidade** (100% mesma Tabela-Verdade)!
+
 Antes de olhar qualquer fórmula, bata o olho no comando da questão para nunca confundir as duas operações:
 
 <div class="edu-component my-6">
@@ -1022,10 +1027,12 @@ Antes de olhar qualquer fórmula, bata o olho no comando da questão para nunca 
 
 ---
 
-### 2. Padrões de Negação — Um por Vez
+### 2. Padrões de Negação — Um por Vez (O Porquê de Cada Regra)
+
+Muita gente acha que para negar *"Estudo **e** trabalho"* basta colocar um `"não"` na frente dos dois verbos (*"Não estudo **e** não trabalho"*). Isso **dá errado** — e entender o **porquê** de cada regra impede você de decorar no escuro:
 
 #### Padrão 1 — Negar o `E` (1ª Lei de De Morgan): `~(p ∧ q) ≡ ~p ∨ ~q`
-Para derrubar uma regra que exige **dois requisitos com `E`**, basta provar que **um deles** falhou: **nega a 1ª, troca `E` por `OU`, e nega a 2ª**.
+**Por que troca `E` por `OU`?** Imagine que um edital municipal exige do candidato: *"Ter Ensino Médio **e** CNH"*. Em que situação alguém é desclassificado dessa regra? Não precisa faltar os dois documentos ao mesmo tempo — basta faltar **pelo menos um** (*"Não tem Ensino Médio **ou** não tem CNH"*). Por isso, para derrubar uma exigência com **`E`**, a regra é: **nega a 1ª, troca `E` por `OU`, e nega a 2ª**.
 
 <div class="edu-component my-6">
   <div class="edu-comp-header"><div class="edu-comp-title"><span>1ª LEI DE DE MORGAN: NEGAR O "E"</span></div><span class="edu-comp-badge">Troca E → OU</span></div>
@@ -1042,7 +1049,7 @@ Para derrubar uma regra que exige **dois requisitos com `E`**, basta provar que 
 </div>
 
 #### Padrão 2 — Negar o `OU` (2ª Lei de De Morgan): `~(p ∨ q) ≡ ~p ∧ ~q`
-Para derrubar uma regra flexível com **`OU`** (*"Protocolo OU Arquivo"*), você precisa derrubar as **duas opções ao mesmo tempo**: **nega a 1ª, troca `OU` por `E`, e nega a 2ª**.
+**Por que troca `OU` por `E`?** Agora imagine uma vaga que aceita *"Inglês **ou** Espanhol"*. Para provar que o candidato **não** atende à vaga, dizer que ele não sabe inglês não basta (ele ainda pode saber espanhol!). Você precisa derrubar as **duas possibilidades juntas**: **nega a 1ª, troca `OU` por `E`, e nega a 2ª**.
 
 <div class="edu-component my-6">
   <div class="edu-comp-header"><div class="edu-comp-title"><span>2ª LEI DE DE MORGAN: NEGAR O "OU"</span></div><span class="edu-comp-badge">Troca OU → E</span></div>
@@ -1055,7 +1062,7 @@ Para derrubar uma regra flexível com **`OU`** (*"Protocolo OU Arquivo"*), você
 </div>
 
 #### Padrão 3 — Negar o `Se..., então...` (Regra do `MANÉ`): `~(p → q) ≡ p ∧ ~q`
-A única linha em que `p → q` falha é `V → F`! Logo, negar uma condicional é mostrar que a condição aconteceu (`p = V`) **E** o prometido falhou (`~q = V`): **MA**ntém a 1ª + coloca **`E`** + **NE**ga a 2ª!
+**Por que vira `E` e perde o `"Se..."`?** Lembra da promessa do chefe no Eixo 2 (*"Se entregar o relatório (`p`), então sai mais cedo (`q`)"*)? Qual é o **único** cenário em que você vai ao RH provar que o chefe **mentiu**? É mostrar o caso `V → F`: você **entregou o relatório (`p`) E ele não te liberou (`~q`)**! Por isso, negar o condicional é aplicar o **`MANÉ`**: **MA**ntém a 1ª + coloca **`E`** + **NE**ga a 2ª!
 
 > [!CAUTION]
 > **Regra de corte instantâneo:** **NEGAR** um *"Se..., então..."* **JAMAIS** mantém *"Se..."*! Sempre vira **`E`** (`MANÉ`). Riscou toda opção com *"Se..."*, você já elimina metade dos distratores em 2 segundos!
@@ -1070,13 +1077,24 @@ A única linha em que `p → q` falha é `V → F`! Logo, negar uma condicional 
   </div>
 </div>
 
-#### Padrão 4 — Negar `↔` e `⊻` (São Opostos Exatos!)
-- `~(p ↔ q) ≡ p ⊻ q` (ou `(p ∧ ~q) ∨ (~p ∧ q)`): nega *"Vou se e somente se chover"* virando *"**Ou** vou **ou** chove"*.
-- `~(p ⊻ q) ≡ p ↔ q`: nega *"Ou estudo ou trabalho"* virando *"Estudo se e somente se trabalho"*.
+#### Padrão 4 — Negar `↔` e `⊻` (Espelhos Opostos)
+Por que esses dois conectivos se negam um ao outro? Lembra do Eixo 2: o bicondicional (`↔`, *"se e somente se"*) só é verdadeiro quando os dois lados são **IGUAIS** (`V/V` ou `F/F`), enquanto a disjunção exclusiva (`⊻`, *"ou... ou..."*) só é verdadeira quando os dois lados são **DIFERENTES** (`V/F` ou `F/V`). Ou seja, exatamente onde um dá `V`, o outro dá `F`!
+- **`~(p ↔ q) ≡ p ⊻ q`** (ou `(p ∧ ~q) ∨ (~p ∧ q)`): nega *"Vou se e somente se chover"* virando *"**Ou** vou **ou** chove"*.
+- **`~(p ⊻ q) ≡ p ↔ q`**: nega *"Ou estudo ou trabalho"* virando *"Estudo **se e somente se** trabalho"*.
 
 #### Padrão 5 — Negação dos Quantificadores (`TODO`, `ALGUM`, `NENHUM`)
 
-Para desmentir *"Todos passaram"*, você não precisa provar que *"Nenhum passou"* — basta mostrar **um único aluno** reprovado (**contraexemplo**)! Veja o quadrado visual e a tabela de atalho:
+Chamamos de **quantificadores** as palavras que dizem **quantos** elementos de um grupo cumprem uma regra:
+- **Universais (100% ou 0%):** `todo / qualquer / cada` e `nenhum / ninguém`.
+- **Existenciais (pelo menos 1):** `algum / existe / pelo menos um / há quem`.
+
+**Por que `TODO` e `NENHUM` NUNCA negam um ao outro?** Imagine uma sala com 10 candidatos onde **5 passaram e 5 reprovaram**:
+- A frase *"Todos os candidatos passaram"* é **FALSA (`F`)**.
+- A frase *"Nenhum candidato passou"* também é **FALSA (`F`)**!
+
+Como uma negação real precisa virar **VERDADEIRA (`V`)** quando a original falha, desmentir *"Todos passaram"* não exige provar que *"Nenhum passou"* — basta apontar **um único candidato reprovado** (um contraexemplo)! E para desmentir *"Nenhum atrasou"*, basta apontar **um único atraso**:
+- *"Todo servidor foi vacinado"* $\implies$ negação: **"Pelo menos um servidor não foi vacinado"** (ou *"Algum servidor não foi vacinado"*).
+- *"Nenhum protocolo atrasou"* $\implies$ negação: **"Algum protocolo atrasou"** (ou *"Existe pelo menos um protocolo que atrasou"*).
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -1127,14 +1145,16 @@ Para desmentir *"Todos passaram"*, você não precisa provar que *"Nenhum passou
 
 ### 3. As 2 Equivalências Campeãs de `p → q` (Contrapositiva e `NEYMAR`)
 
-Quando a questão pedir frase **EQUIVALENTE** a `Se p, então q`, procure imediatamente uma destas **duas únicas irmãs**:
+Agora mudamos de comando: não queremos mais desmentir a frase, queremos **dizer exatamente a mesma coisa com outras palavras**. Quando a questão pedir uma frase **EQUIVALENTE** a `Se p, então q`, só existem **duas reescritas campeãs** que preservam 100% da Tabela-Verdade:
 
-1. **Equivalência 1 — Contrapositiva (`p → q ≡ ~q → ~p`) — "Volta Negando":**
-   Mantém o `Se... então`, **INVERTE** as posições e **NEGA as duas**!
-   - *Cuidado com as 2 falsas equivalências:* apenas inverter sem negar (`q → p`, *recíproca*) ou apenas negar sem inverter (`~p → ~q`, *inversa*) **ESTÃO ERRADAS**!
-2. **Equivalência 2 — Disjunção Equivalente (`p → q ≡ ~p ∨ q`) — Regra do `NEYMAR`:**
-   **NE**ga a 1ª parte, troca o `Se... então` por **`OU`**, e **MA**ntém a 2ª parte!
-   *(Volta `OU → Se... então`: se a questão der `p ∨ q` e pedir equivalente com `Se...`, negue a 1ª e mantenha a 2ª $\implies$ `~p → q`!)*
+1. **Equivalência 1 — Contrapositiva (`p → q ≡ ~q → ~p`) — "Volta Negando":**  
+   - **Por que funciona?** Pense na frase: *"Se nasci em Birigui (`p`), então sou paulista (`q`)."* Quem nasce em Birigui é obrigado a ser paulista. Então, se alguém **NÃO** é paulista (`~q`), temos certeza absoluta de que **NÃO** nasceu em Birigui (`~p`)!
+   - **A regra:** mantém o `Se... então`, **INVERTE** as posições e **NEGA as duas**.
+   - **Por que as 2 armadilhas falham?** Apenas inverter sem negar (*"Se sou paulista, nasci em Birigui"* = `q → p`, chamada de *recíproca*) ou apenas negar sem inverter (*"Se não nasci em Birigui, não sou paulista"* = `~p → ~q`, chamada de *inversa*) **ESTÃO ERRADAS**, pois quem nasce em Campinas é paulista e não nasceu em Birigui!
+2. **Equivalência 2 — Disjunção Equivalente (`p → q ≡ ~p ∨ q`) — Regra do `NEYMAR`:**  
+   - **Por que funciona?** Dizer *"Se o sistema cair (`p`), então o balcão usa papel (`q`)"* significa que só há dois cenários aceitáveis no atendimento: **ou** o sistema **não** cai (`~p`), **ou** o balcão usa papel (`q`). O único caso proibido era o sistema cair sem usar papel!
+   - **A regra:** **NE**ga a 1ª parte, troca o `Se... então` por **`OU`**, e **MA**ntém a 2ª parte!
+   - **Caminho de volta (`OU` $\to$ `Se... então`):** se a questão der `p ∨ q` e pedir um equivalente com `Se... então`, aplique o raciocínio inverso: **nega a 1ª**, troca `OU` por `Se... então`, e **mantém a 2ª** $\implies$ `~p → q`!
 
 <div class="edu-component my-6">
   <div class="edu-comp-header"><div class="edu-comp-title"><span>EQUIVALÊNCIAS DE "Se o sistema cair, então o balcão usa papel"</span></div><span class="edu-comp-badge">Contrapositiva &amp; NEYMAR</span></div>
@@ -1154,7 +1174,10 @@ Quando a questão pedir frase **EQUIVALENTE** a `Se p, então q`, procure imedia
   </div>
 </div>
 
-*(Equivalências rápidas extras: a ordem não importa em `∧`, `∨`, `↔` e `⊻` (**Comutativa** — só no `→` a ordem importa!); `p ∧ p ≡ p` e `p ∨ p ≡ p` (**Idempotência**); e `p ↔ q ≡ (p → q) ∧ (q → p)`).*
+**Outras equivalências rápidas que ajudam a limpar frases na prova:**
+- **Ordem livre no `E`, `OU`, `⊻` e `↔` (Propriedade Comutativa):** dizer *"Café **e** açúcar"* vale o mesmo que *"Açúcar **e** café"* (`p ∧ q ≡ q ∧ p`). **Atenção:** o único conectivo onde você **NÃO** pode trocar a ordem livremente é a seta simples (`→`)!
+- **Repetir a mesma frase não muda nada (Propriedade da Idempotência):** dizer *"Chove **e** chove"* (ou *"Chove **ou** chove"*) equivale simplesmente a dizer *"Chove"* (`p ∧ p ≡ p` e `p ∨ p ≡ p`).
+- **Seta dupla = duas setas simples juntas:** dizer *"Passo se e somente se estudar"* (`p ↔ q`) equivale a dizer que vale a ida **e** vale a volta ao mesmo tempo: `(p → q) ∧ (q → p)`.
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -1259,9 +1282,14 @@ Leia a norma: *"Se o usuário apresentar a guia autenticada, então o atendiment
 
 ## EIXO 5: Argumentação Dedutiva — Regras Válidas, Falácias Clássicas e Efeito Dominó
 
-### 1. Argumento, Dedução × Indução e Verdade × Validade
+### 1. O que é um Argumento? Dedução × Indução e Verdade × Validade
 
-Um **argumento** reúne <mark class="hl-sky">Premissas</mark> (regras/pistas aceitas como ponto de partida) para tentar garantir uma <mark class="hl-emerald">Conclusão</mark>.
+Na prática, um **argumento** nada mais é do que juntar algumas <mark class="hl-sky">Premissas</mark> (regras ou pistas que o enunciado manda você aceitar como verdadeiras) para ver se elas obrigam uma <mark class="hl-emerald">Conclusão</mark>. Veja um exemplo simples da Prefeitura:
+- **Premissa 1 (pista aceita):** *"Todo servidor efetivo de Birigui cumpre estágio probatório."*
+- **Premissa 2 (pista aceita):** *"Ana é servidora efetiva de Birigui."*
+- **Conclusão:** *"Logo, Ana cumpre estágio probatório."*
+
+Na prova, a banca gosta de testar **dois contrastes essenciais** antes mesmo de qualquer fórmula:
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -1274,12 +1302,12 @@ Um **argumento** reúne <mark class="hl-sky">Premissas</mark> (regras/pistas ace
     <div class="edu-card card-indigo">
       <div class="edu-card-top"><span class="card-badge">Tipo de Raciocínio</span></div>
       <h4 class="card-title">Dedução × Indução</h4>
-      <p class="card-text"><strong>Dedução:</strong> regra geral → conclusão 100% obrigatória. <strong>Indução:</strong> casos particulares repetidos → generalização apenas provável.</p>
+      <p class="card-text"><strong>Dedução:</strong> parte de uma regra geral e garante uma conclusão 100% obrigatória. <strong>Indução:</strong> observa casos particulares repetidos (<i>"Choveu nos últimos 5 sábados → vai chover no próximo"</i>) e gera conclusão apenas provável.</p>
     </div>
     <div class="edu-card card-emerald">
       <div class="edu-card-top"><span class="card-badge">Pegadinha da Banca</span></div>
       <h4 class="card-title">Verdade Real × Validade</h4>
-      <p class="card-text">Argumento <strong>VÁLIDO</strong> força a conclusão caso as premissas sejam aceitas — mesmo absurdas (<i>"Todo peixe voa; baleia é peixe → baleia voa"</i> é 100% válido!).</p>
+      <p class="card-text">A Lógica Formal confere apenas o <strong>encaixe da estrutura</strong>, sem discutir biologia ou geografia! Se as premissas forem aceitas — mesmo absurdas (<i>"Todo peixe voa; baleia é peixe → baleia voa"</i>) —, o argumento é <strong>100% VÁLIDO</strong>!</p>
     </div>
   </div>
 </div>
@@ -1288,7 +1316,12 @@ Um **argumento** reúne <mark class="hl-sky">Premissas</mark> (regras/pistas ace
 
 ### 2. Os 4 Moldes Válidos × As 2 Falácias Clássicas da ACCESS
 
-Bata o olho e memorize os **4 moldes válidos** de prova. **Antes, traduza o símbolo `⊢`:** ele parece uma parede com um braço ("catraca") e lê-se **"logo, conclui-se obrigatoriamente que"** (à esquerda de `⊢` ficam as pistas aceitas; à direita vem a conclusão garantida):
+Antes de decorar os nomes em latim abaixo, traduza dois detalhes em português claro:
+- **Lembrete da seta (`p → q`):** o lado esquerdo (`p`) é o **Antecedente** (o gatilho / causa) e o lado direito (`q`) é o **Consequente** (o resultado).
+- **Tradução do símbolo `⊢` ("catraca"):** lê-se **"logo, conclui-se obrigatoriamente que"** (à esquerda ficam as pistas aceitas; à direita vem a conclusão garantida).
+- **Sem susto com os nomes em latim:** *Modus Ponens* só quer dizer **"ir para frente confirmando"**; *Modus Tollens* só quer dizer **"voltar negando"** (igual à Contrapositiva do Eixo 4!); *Silogismo Hipotético* é **"emendar duas setas em fila"**; e *Silogismo Disjuntivo* é **"no `OU` verdadeiro, se eliminou uma opção, sobra a outra"**.
+
+Bata o olho nos **4 moldes válidos** de prova:
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -1321,7 +1354,7 @@ Bata o olho e memorize os **4 moldes válidos** de prova. **Antes, traduza o sí
   </div>
 </div>
 
-Agora compare lado a lado com as **2 FALÁCIAS FORMAIS** (argumentos inválidos) usando a regra *"Se choveu (`p`), então o pátio está molhado (`q`)"*:
+Agora compare lado a lado com as **2 FALÁCIAS FORMAIS** (argumentos inválidos que derrubam muita gente) usando a regra *"Se choveu (`p`), então o pátio está molhado (`q`)"*:
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -1348,12 +1381,24 @@ Agora compare lado a lado com as **2 FALÁCIAS FORMAIS** (argumentos inválidos)
 
 ### 3. O Método do Efeito Dominó em Cascata
 
-Quando a prova entregar **3 ou 4 premissas verdadeiras**, nunca leia de cima para baixo tentando adivinhar:
-1. Assuma **TODAS as premissas como `V`**;
-2. Encontre a **Âncora** — uma **proposição simples solta** (`~H`) ou uma **conjunção `E`** (`~M ∧ F`, onde ambos são `V`);
+Quando a prova entregar **3 ou 4 premissas verdadeiras**, nunca comece de cima para baixo (`P1`) tentando adivinhar — uma seta solta (`L → C`) tem **3 jeitos** de ser verdadeira, então você trava! Em vez disso:
+1. Assuma **TODAS as premissas como `V`**.
+2. Procure a **Âncora** — uma **proposição simples solta** (como `~H`) ou uma **conjunção `E`** (como `~M ∧ F`), porque no `E = V` os dois lados são obrigados a ser `V`!
 3. Propague os valores como **pedras de dominó** derrubando uma premissa após a outra!
 
-Veja na prática para: **P1:** $L \to C$ | **P2:** $C \to O$ | **P3:** $\sim O \lor M$ | **P4:** $\sim M \land F$ *(Lucas promovido, Carla aumento, Orçamento subiu, Marcos assumiu, Paulo férias)*:
+Veja na prática para estas 4 premissas sobre servidores da Prefeitura (`L` = Lucas promovido, `C` = Carla ganhou aumento, `O` = Orçamento subiu, `M` = Marcos assumiu, `F` = Paulo tirou férias):
+- **P1:** *"Se Lucas for promovido, então Carla ganha aumento."* ($L \to C$)
+- **P2:** *"Se Carla ganhar aumento, então o orçamento sobe."* ($C \to O$)
+- **P3:** *"O orçamento não sobe **ou** Marcos assume o setor."* ($\sim O \lor M$)
+- **P4 (ÂNCORA):** *"Marcos **não** assumiu **e** Paulo tirou férias."* ($\sim M \land F$)
+
+**Passo a passo em cascata (de baixo para cima):**
+- **Passo 1 (P4 — Âncora `E`):** Para `~M ∧ F` ser `V`, os dois lados valem `V` $\implies$ **`M = F`** (*Marcos não assumiu*) e **`F = V`** (*Paulo tirou férias*).
+- **Passo 2 (P3 — Eliminação do `OU`):** Em `~O ∨ M = V`, já sabemos que `M = F`. Para o `OU` continuar `V`, o outro lado (`~O`) tem que ser `V` $\implies$ **`O = F`** (*o orçamento não subiu*).
+- **Passo 3 (P2 — Volta negando):** Em `C → O = V`, já sabemos que `O = F`. Para evitar `V → F = F`, **`C = F`** (*Carla não ganhou aumento*).
+- **Passo 4 (P1 — Volta negando):** Em `L → C = V`, como `C = F`, fechamos **`L = F`** (*Lucas não foi promovido*).
+
+Veja exatamente essa cascata no diagrama abaixo:
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -1462,15 +1507,15 @@ Avaliando rigorosamente a estrutura lógica desse raciocínio, assinale a altern
 
 ### 1. Diagramas Lógicos (`TODO`, `NENHUM`, `ALGUM`) — Conectando com a Semana 02
 
-Quando as premissas usarem **quantificadores**, não chute pelo ouvido — **desenhe os círculos** *(lembrando os 3 símbolos de conjuntos da Semana 02: **`⊂`** = "está inteiro dentro de", **`∩`** = "parte em comum / interseção", e **`∅`** = "conjunto vazio / nada em comum")*:
-- **`Todo A é B`:** círculo $A$ inteiro **dentro** de $B$ ($A \subset B$). *(Mas nem todo $B$ precisa ser $A$!)*
-- **`Nenhum A é B`:** círculos **100% separados** ($A \cap B = \emptyset$). *(Simétrico: nenhum $B$ é $A$).*
-- **`Algum A é B`:** círculos cruzando com um ponto sólido **`•`** bem na interseção. *("Algum" significa apenas **"pelo menos um"** — nunca presuma que os outros não são!)*
+Quando as premissas usarem **quantificadores**, não tente resolver de cabeça pelo "som" da frase — **desenhe os círculos** *(lembrando os 3 símbolos de conjuntos da Semana 02: **`⊂`** = "está inteiro dentro de", **`∩`** = "parte em comum / interseção", e **`∅`** = "conjunto vazio / nada em comum")*:
+- **`Todo A é B`:** círculo $A$ inteiro **dentro** de $B$ ($A \subset B$). *Ex.: "Todo morador de Birigui (`A`) é paulista (`B`)."* **Por que não pode inverter?** Porque o círculo maior (`B`) tem espaço sobrando fora de `A` (quem mora em Campinas é paulista e não é de Birigui!).
+- **`Nenhum A é B`:** círculos **100% separados** ($A \cap B = \emptyset$). *Ex.: "Nenhuma tarefa confidencial vai para estagiários."* Aqui inverter funciona (*"Nenhum estagiário recebe tarefa confidencial"*), pois os dois círculos não se tocam.
+- **`Algum A é B`:** círculos cruzando com um ponto sólido **`•`** bem na interseção. **Atenção à maior pegadinha da língua portuguesa:** na Lógica, `"algum"` significa apenas **"pelo menos um"** — ele **NÃO** proíbe que todos sejam, e **NÃO** garante que "algum não é"!
 
-Veja na prática o **Exemplo Guiado de 3 Premissas (Estilo Rodeiro/MG)** finalmente desenhado ao lado dos três modelos base:
-- P1: *Toda tarefa urgente (`U`) deve ser revisada (`R`).* $\implies$ `U` dentro de `R`.
-- P2: *Algumas tarefas urgentes são confidenciais (`C`).* $\implies$ marque **`•`** em `U ∩ C`.
-- P3: *Nenhuma tarefa confidencial vai para estagiários (`E`).* $\implies$ `C` totalmente longe de `E`.
+Veja na prática o **Exemplo Guiado de 3 Premissas (Estilo Rodeiro/MG)** desenhado ao lado dos três modelos base:
+- **P1:** *Toda tarefa urgente (`U`) deve ser revisada (`R`).* $\implies$ `U` dentro de `R`.
+- **P2:** *Algumas tarefas urgentes são confidenciais (`C`).* $\implies$ marque **`•`** na interseção `U ∩ C`.
+- **P3:** *Nenhuma tarefa confidencial vai para estagiários (`E`).* $\implies$ `C` totalmente longe de `E`.
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -1538,13 +1583,19 @@ Veja na prática o **Exemplo Guiado de 3 Premissas (Estilo Rodeiro/MG)** finalme
   </svg>
 </div>
 
+**Como ler a resposta direto no desenho:**
+- O ponto laranja **`•`** está dentro de `Urgente` e de `Confidencial`. Como `Urgente` fica inteiro dentro de `Revisada`, esse ponto obrigatoriamente está dentro de **`Revisada`**.
+- Como `Confidencial` é totalmente proibido de encostar em `Estagiários`, o ponto nunca vai para `Estagiários` $\implies$ conclusão 100% obrigatória: **"Pelo menos uma tarefa revisada não vai para estagiários."**
+
 ---
 
-### 2. Quebra-Cabeças Práticos da ACCESS: Ordem, Grade `[V]/[X]` e Verdades & Mentiras
+### 2. Ordem de Chegada / Fila e Grade Lógica de Associação `[V]/[X]`
 
-1. **Ordem de Chegada / Fila:** Traduza as pistas com o sinal `>` (*A chegou antes de B* $\to A > B$) e empilhe em linha — sem inventar ordem exata onde houver empate aberto!
-   - *Exemplo:* `Elaine > Aline > Diana` e `Beatriz > Carla > Aline`. Veja no gráfico abaixo que `{Elaine, Beatriz, Carla}` empatam antes de Aline, mas **Diana ficou garantidamente em último lugar**.
-2. **Associação Lógica (`[V]` / `[X]`):** Desenhe a grade! Cada **`[V]`** confirmado risca toda a linha e toda a coluna daquele bloco com **`[X]`**. Quando restar 1 casa livre, ela vira **`[V]`** no automático!
+- **Ordem de Chegada / Fila:** Traduza as pistas com o sinal `>` (*"A chegou antes de B"* $\to A > B$) e empilhe em linha. Se duas pistas dizem `Elaine > Aline > Diana` e `Beatriz > Carla > Aline`, sabemos com 100% de certeza que Elaine, Beatriz e Carla chegaram antes de Aline e que **Diana é a última**, mas as pistas **não dizem** quem chegou primeiro entre Elaine e Beatriz — isso é um **empate aberto** (na prova, nunca marque alternativa que chute quem venceu um empate aberto!).
+- **Grade Lógica de Associação (`[V]` / `[X]`):** Em problemas de combinar pessoas, setores e cores, nunca faça de cabeça — desenhe a grade! Veja as pistas que montam exatamente a grade do gráfico abaixo (*Ana, Bruno e Carla trabalham cada um em um setor diferente: Protocolo, Compras e Arquivo*):
+  - **Pista 1:** *"Ana trabalha no Protocolo."* $\implies$ marque **`V`** em Ana/Protocolo e risque com **`X`** toda a linha de Ana e toda a coluna de Protocolo.
+  - **Pista 2:** *"Carla não trabalha em Compras."* $\implies$ marque **`X`** em Carla/Compras. Como Protocolo e Compras já têm `X` para Carla, só sobra **`V` em Arquivo para Carla** (riscando Arquivo para Bruno).
+  - **Fechamento automático:** Só sobrou a casa vazia de **Bruno em Compras** $\implies$ **`V`**!
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -1615,7 +1666,9 @@ Veja na prática o **Exemplo Guiado de 3 Premissas (Estilo Rodeiro/MG)** finalme
   </svg>
 </div>
 
-3. **Verdades &amp; Mentiras (Protocolo em 3 Passos):**
+---
+
+### 3. Verdades & Mentiras: O Protocolo da Dupla Contraditória (com Exemplo Resolvido)
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -1639,6 +1692,27 @@ Veja na prática o **Exemplo Guiado de 3 Premissas (Estilo Rodeiro/MG)** finalme
       <div class="edu-card-top"><span class="card-badge">Passo 3</span></div>
       <h4 class="card-title">Teste Sem Chutar</h4>
       <p class="card-text">Se não houver dupla oposta, suponha 1 sincero por vez e veja se a contagem fecha.</p>
+    </div>
+  </div>
+</div>
+
+Veja esse protocolo funcionando na hora em **30 segundos**:
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title">
+      <span>EXEMPLO RESOLVIDO: QUEM SUMIU COM O PROCESSO?</span>
+    </div>
+    <span class="edu-comp-badge">1 Sincero &amp; 2 Mentirosos</span>
+  </div>
+  <div class="edu-ex-list">
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><strong>Falas:</strong> Ana: <em>"Foi o Bruno."</em> &nbsp;|&nbsp; Bruno: <em>"Não fui eu."</em> &nbsp;|&nbsp; Carla: <em>"Não fui eu."</em> &nbsp;(Apenas <strong>1</strong> fala a verdade!)</div>
+      <div class="edu-ex-note">
+        <strong>Passo 1 (Dupla oposta):</strong> Ana (<em>"Foi o Bruno"</em>) e Bruno (<em>"Não fui eu"</em>) se contradizem diretamente — logo, o único sincero (<code>V</code>) está obrigatoriamente entre Ana e Bruno.<br/>
+        <strong>Passo 2 (Trave quem sobrou):</strong> Como só há 1 sincero e ele já está na dupla, <mark class="hl-rose">Carla está 100% MENTINDO (<code>F</code>)</mark>!<br/>
+        <strong>Passo 3 (Inverta a mentira):</strong> Se Carla mentiu ao dizer <em>"Não fui eu"</em>, então <mark class="hl-emerald"><strong>FOI A CARLA</strong></mark>! <em>(Conferência: Ana = F, Bruno = V, Carla = F → bate exato 1 V e 2 F!)</em>
+      </div>
     </div>
   </div>
 </div>
