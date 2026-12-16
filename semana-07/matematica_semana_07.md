@@ -363,7 +363,7 @@ Os conectivos lógicos funcionam como **regras de portão** que ligam duas propo
 
 | $p$ | $q$ | $p \land q$ (`e` / `mas`) | Leitura do Padrão |
 | :---: | :---: | :---: | :--- |
-| `V` | `V` | <mark class="hl-emerald">**`V`**</mark> | **Único caso `V`: tudo `V`!** |
+| `V` | `V` | <mark class="hl-emerald">V</mark> | **Único caso `V`: tudo `V`!** |
 | `V` | `F` | `F` | Falhou uma chave → `F` |
 | `F` | `V` | `F` | Falhou uma chave → `F` |
 | `F` | `F` | `F` | Falharam as duas → `F` |
@@ -387,7 +387,7 @@ Os conectivos lógicos funcionam como **regras de portão** que ligam duas propo
 | `V` | `V` | `V` | Inclusiva aceita as duas (`V`) |
 | `V` | `F` | `V` | Bastou uma `V` |
 | `F` | `V` | `V` | Bastou uma `V` |
-| `F` | `F` | <mark class="hl-rose">**`F`**</mark> | **Único caso `F`: tudo `F`!** |
+| `F` | `F` | <mark class="hl-rose">F</mark> | **Único caso `F`: tudo `F`!** |
 
 <div class="edu-component my-6">
   <div class="edu-comp-header"><div class="edu-comp-title"><span>DISJUNÇÃO INCLUSIVA NA PRÁTICA</span></div><span class="edu-comp-badge">Gatilho F ∨ F</span></div>
@@ -406,8 +406,8 @@ Os conectivos lógicos funcionam como **regras de portão** que ligam duas propo
 | $p$ | $q$ | $p \veebar q$ (`ou... ou...`) | Leitura do Padrão |
 | :---: | :---: | :---: | :--- |
 | `V` | `V` | `F` | Empate `VV` quebra exclusividade → `F` |
-| `V` | `F` | <mark class="hl-emerald">**`V`**</mark> | **Valores diferentes → `V`!** |
-| `F` | `V` | <mark class="hl-emerald">**`V`**</mark> | **Valores diferentes → `V`!** |
+| `V` | `F` | <mark class="hl-emerald">V</mark> | **Valores diferentes → `V`!** |
+| `F` | `V` | <mark class="hl-emerald">V</mark> | **Valores diferentes → `V`!** |
 | `F` | `F` | `F` | Nenhuma ocorreu → `F` |
 
 <div class="edu-component my-6">
@@ -644,52 +644,67 @@ Os valores lógicos das Proposições I e II são, respectivamente:
 
 ## EIXO 3: Tabela-Verdade Sem Sofrer — Contagem $2^n$, Precedência e Engenharia Reversa Visual
 
-### 1. Contagem de Linhas ($2^n$) e Ordem de Precedência
+### 1. O que é a Tabela-Verdade e Como Preencher as Linhas ($2^n$)
 
-A Tabela-Verdade apenas testa **todas as combinações possíveis** dos interruptores. O total de linhas é sempre **$2^n$**, onde **$n$ conta apenas as proposições simples DISTINTAS**:
-- $n = 1$ ($p$): $2^1 = \mathbf{2}$ linhas (`V, F`);
-- $n = 2$ ($p, q$): $2^2 = \mathbf{4}$ linhas (`p: V,V,F,F` | `q: V,F,V,F`);
-- $n = 3$ ($p, q, r$): $2^3 = \mathbf{8}$ linhas (`p: 4V,4F` | `q: 2V,2F...` | `r: V,F,V,F...`).
+Pense na Tabela-Verdade como uma **planilha que testa todos os cenários possíveis** dos interruptores (`V` ou `F`) — igual testar todas as combinações de dois botões na parede sem esquecer nenhuma e sem repetir nenhuma.
+
+O total de linhas dessa planilha segue uma fórmula fixa: **$2^n$**, onde **`2`** representa os dois valores possíveis (`V` e `F`) e **$n$** conta **apenas as proposições simples DISTINTAS** (letras diferentes):
+- **$n = 1$** (`p`): $2^1 = \mathbf{2}$ linhas (`V`, `F`).
+- **$n = 2$** (`p`, `q`): $2^2 = \mathbf{4}$ linhas.
+- **$n = 3$** (`p`, `q`, `r`): $2^3 = \mathbf{8}$ linhas.
 
 > [!WARNING]
 > **Pegadinha clássica:** Na fórmula `~(p ∧ q) → (~p ∨ p)`, quantas linhas existem? Apesar de `p` aparecer três vezes e com negação, só existem **duas letras diferentes** ($p$ e $q$)! Logo $n = 2 \implies 2^2 = \mathbf{4\text{ linhas}}$ — nunca $2^3$ ou $2^4$!
 
-**Ordem de Precedência (sem parênteses):** resolve-se exatamente nesta fila:
-1º) **`( ... )` Parênteses** (de dentro para fora) $\to$ 2º) **`~` Negação** $\to$ 3º) **`∧` (`E`) e `∨` (`OU`)** $\to$ 4º) **`→` Condicional** $\to$ 5º) **`↔` Bicondicional** (sempre por último).
+**Como preencher as colunas iniciais sem errar ("Regra da Metade"):**
+1. Divida o total de linhas pela **metade** na 1ª coluna (`p`): em 4 linhas, são **2 `V` e 2 `F`** (em 8 linhas, seriam 4 `V` e 4 `F`).
+2. Divida de novo pela **metade** na 2ª coluna (`q`): alterne **1 `V` e 1 `F`** até o fim (`V, F, V, F`). Assim todas as combinações saem na ordem certa automaticamente:
+
+| Linha | `p` *(2 `V`, 2 `F`)* | `q` *(alterna 1 `V`, 1 `F`)* | Cenário testado |
+| :---: | :---: | :---: | :--- |
+| **1** | `V` | `V` | As duas afirmações são verdadeiras |
+| **2** | `V` | `F` | Só a 1ª é verdadeira |
+| **3** | `F` | `V` | Só a 2ª é verdadeira |
+| **4** | `F` | `F` | As duas afirmações são falsas |
 
 ---
 
-### 2. Duas Tabelas-Verdade Coloridas nos Bastidores
+### 2. Ordem de Precedência: Quem Você Calcula Primeiro?
 
-Compare visualmente as colunas verdes e rosas e veja duas propriedades famosas nascerem diante dos seus olhos:
+Na aritmética, em `2 + 3 × 4`, você faz a multiplicação **antes** da soma para não errar o resultado. Na Lógica existe exatamente a mesma fila de prioridade quando uma fórmula mistura vários símbolos:
 
-#### Prova Visual 1 — Por que $\sim(p \land q) \equiv (\sim p \lor \sim q)$ (1ª Lei de De Morgan)
+1º) **`( ... )` Parênteses** *(sempre resolva o que está dentro primeiro, de dentro para fora)*
+2º) **`~` Negação** *(inverter o valor de uma letra vem antes dos conectivos)*
+3º) **`∧` (`E`) e `∨` (`OU`)** *(conjunção e disjunção)*
+4º) **`→` Condicional** *(`Se... então`)*
+5º) **`↔` Bicondicional** *(`Se e somente se` — sempre fica por último)*
 
-| Linha | $p$ | $q$ | $(p \land q)$ | **$\sim(p \land q)$** | $\sim p$ | $\sim q$ | **$(\sim p \lor \sim q)$** |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1** | `V` | `V` | `V` | <mark class="hl-rose">**`F`**</mark> | `F` | `F` | <mark class="hl-rose">**`F`**</mark> |
-| **2** | `V` | `F` | `F` | <mark class="hl-emerald">**`V`**</mark> | `F` | `V` | <mark class="hl-emerald">**`V`**</mark> |
-| **3** | `F` | `V` | `F` | <mark class="hl-emerald">**`V`**</mark> | `V` | `F` | <mark class="hl-emerald">**`V`**</mark> |
-| **4** | `F` | `F` | `F` | <mark class="hl-emerald">**`V`**</mark> | `V` | `V` | <mark class="hl-emerald">**`V`**</mark> |
+Veja na prática como o parêntese muda tudo:
 
-Olhe as duas colunas destacadas: **`F, V, V, V`** nas duas! Isso prova que negar o `E` equivale a negar as duas e trocar por `OU`.
-
-#### Prova Visual 2 — Por que $(p \to q) \leftrightarrow (\sim q \to \sim p)$ é uma Tautologia
-
-| Linha | $p$ | $q$ | $\sim q$ | $\sim p$ | $(p \to q)$ | $(\sim q \to \sim p)$ | **$(p \to q) \leftrightarrow (\sim q \to \sim p)$** |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1** | `V` | `V` | `F` | `F` | <mark class="hl-emerald">`V`</mark> | <mark class="hl-emerald">`V`</mark> | <mark class="hl-emerald">**`V`**</mark> |
-| **2** | `V` | `F` | `V` | `F` | <mark class="hl-rose">`F`</mark> | <mark class="hl-rose">`F`</mark> | <mark class="hl-emerald">**`V`**</mark> |
-| **3** | `F` | `V` | `F` | `V` | <mark class="hl-emerald">`V`</mark> | <mark class="hl-emerald">`V`</mark> | <mark class="hl-emerald">**`V`**</mark> |
-| **4** | `F` | `F` | `V` | `V` | <mark class="hl-emerald">`V`</mark> | <mark class="hl-emerald">`V`</mark> | <mark class="hl-emerald">**`V`**</mark> |
-
-Na Linha 2, ambos os lados deram `F`; como o bicondicional dá `V` para lados iguais, a coluna final fechou **`V, V, V, V`**!
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title">
+      <span>DIFERENÇA DE PRECEDÊNCIA NA PRÁTICA: <code>~p ∧ q</code> vs. <code>~(p ∧ q)</code></span>
+    </div>
+    <span class="edu-comp-badge">Regra da Fila</span>
+  </div>
+  <div class="edu-ex-list">
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><mark class="hl-indigo">Caso 1: <code>~p ∧ q</code> (sem parênteses)</mark> — com <code>p = V</code> e <code>q = V</code></div>
+      <div class="edu-ex-note">Na fila, o <code>~</code> vem <strong>antes</strong> do <code>∧</code>. Primeiro negamos só o <code>p</code> (<code>~V = F</code>); depois juntamos com <code>q</code> (<code>F ∧ V = F</code>). Resultado: <strong><code>F</code></strong>.</div>
+    </div>
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><mark class="hl-emerald">Caso 2: <code>~(p ∧ q)</code> (com parênteses)</mark> — com os mesmos <code>p = V</code> e <code>q = V</code></div>
+      <div class="edu-ex-note">Os parênteses mandam primeiro: calculamos <code>(V ∧ V) = V</code> lá dentro e <strong>só no final</strong> o <code>~</code> de fora inverte tudo (<code>~V = F</code>). Se fosse <code>p = V, q = F</code>, no Caso 1 daria <code>F ∧ F = F</code>, já aqui daria <code>~(V ∧ F) = ~F = V</code>!</div>
+    </div>
+  </div>
+</div>
 
 ---
 
-### 3. Semáforo da Coluna Final e Árvore de Engenharia Reversa
+### 3. Os 3 Veredictos da Coluna Final e 2 Tabelas Montadas Passo a Passo
 
-Olhando apenas para a **última coluna** da Tabela-Verdade, existem 3 classificações possíveis:
+Depois de preencher todas as contas da tabela seguindo a ordem de precedência, você olha apenas para a **última coluna**. Só existem 3 resultados possíveis:
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -702,22 +717,69 @@ Olhando apenas para a **última coluna** da Tabela-Verdade, existem 3 classifica
     <div class="edu-card card-emerald">
       <div class="edu-card-top"><span class="card-badge">Tudo V</span></div>
       <h4 class="card-title">Tautologia</h4>
-      <p class="card-text">Coluna final só com <code>V</code>. Ex.: <code>p ∨ ~p</code> (<i>"Chove ou não chove"</i>) ou <code>(p ∧ q) → p</code>.</p>
+      <p class="card-text">Coluna final 100% <code>V</code> (verdadeira em qualquer cenário). Ex.: <code>p ∨ ~p</code> (<i>"Chove ou não chove"</i>) ou <code>(p ∧ q) → p</code>.</p>
     </div>
     <div class="edu-card card-amber">
       <div class="edu-card-top"><span class="card-badge">Mista</span></div>
       <h4 class="card-title">Contingência</h4>
-      <p class="card-text">Mistura pelo menos um <code>V</code> e um <code>F</code>. Ex.: <code>p ∧ q</code>, <code>p ∨ q</code> ou <code>p → q</code>.</p>
+      <p class="card-text">Mistura pelo menos um <code>V</code> e um <code>F</code> na coluna final. Ex.: <code>p ∧ q</code>, <code>p ∨ q</code> ou <code>p → q</code>.</p>
     </div>
     <div class="edu-card card-rose">
       <div class="edu-card-top"><span class="card-badge">Tudo F</span></div>
       <h4 class="card-title">Contradição</h4>
-      <p class="card-text">Coluna final só com <code>F</code> (impossível). Ex.: <code>p ∧ ~p</code> (<i>"Passou e não passou"</i>).</p>
+      <p class="card-text">Coluna final 100% <code>F</code> (impossível acontecer). Ex.: <code>p ∧ ~p</code> (<i>"Passou e não passou"</i>).</p>
     </div>
   </div>
 </div>
 
-E se a banca der uma frase gigante com 4 letras e avisar que o resultado final foi **`F`** (ou **`V`**)? Nunca monte 16 linhas! Desmonte de fora para dentro com a **Árvore de Engenharia Reversa**:
+Agora acompanhe **duas tabelas montadas passo a passo** — repare nas etiquetas coloridas apenas nas colunas de decisão para o seu olho enxergar o padrão na hora:
+
+#### Exemplo Guiado 1 — Testando uma Tautologia passo a passo: `(p ∧ q) → p`
+
+Queremos testar a frase: *"Se João passou em Português e em Matemática, então João passou em Português"*. Faz sentido dizer que ela é **sempre verdadeira**? Vamos calcular na ordem: **Passo 1** resolve `(p ∧ q)` *(parênteses)*; **Final** aplica `Passo 1 → p` *(condicional)*:
+
+| Linha | `p` | `q` | Passo 1: `(p ∧ q)` | Final: `(p ∧ q) → p` |
+| :---: | :---: | :---: | :---: | :---: |
+| **1** | `V` | `V` | `V` *(V ∧ V = V)* | <mark class="hl-emerald">V</mark> *(V → V = V)* |
+| **2** | `V` | `F` | `F` *(V ∧ F = F)* | <mark class="hl-emerald">V</mark> *(F → V = V)* |
+| **3** | `F` | `V` | `F` *(F ∧ V = F)* | <mark class="hl-emerald">V</mark> *(F → F = V)* |
+| **4** | `F` | `F` | `F` *(F ∧ F = F)* | <mark class="hl-emerald">V</mark> *(F → F = V)* |
+
+- **Como ler essa tabela:** no **Passo 1**, só deu `V` na Linha 1 (porque o `E` exige duas entradas `V`). Na coluna **Final**, compare `Passo 1` (lado esquerdo da seta) com `p` (lado direito): na Linha 1 dá `V → V = V`; nas Linhas 2, 3 e 4 o lado esquerdo é `F`, e lembra da promessa do Eixo 2? Quando começa com `F`, o condicional nunca mente (`F → qualquer coisa = V`).
+- **Veredicto:** a última coluna fechou **100% verde (`V, V, V, V`)** — logo, **`(p ∧ q) → p` é uma TAUTOLOGIA**.
+
+#### Exemplo Guiado 2 — Comparando duas colunas para provar que são equivalentes (`≡`): `~(p ∧ q)` vs. `(~p ∨ ~q)`
+
+Na prova, muitas vezes você quer descobrir se **duas expressões diferentes dão exatamente o mesmo resultado linha por linha**. Veja abaixo o passo a passo comparando o lado esquerdo (**Passo 2**) com o lado direito (**Passo 4**):
+
+| Linha | `p` | `q` | Passo 1: `p ∧ q` | **Passo 2 (Esq.): `~(p ∧ q)`** | Passo 3: `~p` / `~q` | **Passo 4 (Dir.): `~p ∨ ~q`** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1** | `V` | `V` | `V` | <mark class="hl-rose">F</mark> | `F` / `F` | <mark class="hl-rose">F</mark> |
+| **2** | `V` | `F` | `F` | <mark class="hl-emerald">V</mark> | `F` / `V` | <mark class="hl-emerald">V</mark> |
+| **3** | `F` | `V` | `F` | <mark class="hl-emerald">V</mark> | `V` / `F` | <mark class="hl-emerald">V</mark> |
+| **4** | `F` | `F` | `F` | <mark class="hl-emerald">V</mark> | `V` / `V` | <mark class="hl-emerald">V</mark> |
+
+- **Passo 1 e 2 (Lado Esquerdo):** calculamos `p ∧ q` dentro dos parênteses (`V, F, F, F`) e depois o `~` de fora inverte tudo: vira **`F, V, V, V`** (**Passo 2**).
+- **Passo 3 e 4 (Lado Direito):** negamos as duas letras isoladas (`~p` e `~q`) e aplicamos o `OU` (`∨`). Só dá **`F`** na Linha 1 (`F ∨ F`); nas Linhas 2, 3 e 4 basta um `V` para dar **`V`** (**Passo 4**).
+- **Conclusão visual:** olhe apenas para os blocos coloridos das colunas **Passo 2** e **Passo 4** — **ambas deram exatamente vermelho na Linha 1 (`F`) e verde nas Linhas 2, 3 e 4 (`V, V, V`)**. Como as duas colunas são idênticas linha a linha, provamos que `~(p ∧ q) ≡ (~p ∨ ~q)` *(esse é o truque que vai gerar as regras rápidas de negação no Eixo 4!)*.
+
+---
+
+### 4. Atalho de Prova: Árvore de Engenharia Reversa (Sem Montar 16 Linhas!)
+
+E se a banca der uma frase gigante com 4 letras (`p, q, r, s`, o que exigiria $2^4 = 16$ linhas!) e **já avisar que o resultado final foi `F` (ou `V`)**? Nunca monte 16 linhas! Trabalhe **de trás para frente**, desmontando os conectivos de fora para dentro.
+
+Veja com um exemplo real: *"Se Ana entregou o relatório (`p`) e Bruno não revisou (`~q`), então Carlos arquivou (`r`) ou Diana enviou (`s`)."* A questão afirma que **toda essa frase composta é FALSA (`F`)**. Siga os 3 passos:
+
+1. **Passo 1 — Ache o conectivo principal (o que está fora dos parênteses):** A frase inteira tem a estrutura `(p ∧ ~q) → (r ∨ s) = F`. O último conectivo a agir é a seta **`→`**.
+2. **Passo 2 — Aplique o único caso que torna esse conectivo decisivo:** No condicional (`→`), a **única** forma de dar `F` é **`V → F` ("Vera Fischer")**. Isso trava os dois blocos grandes de uma vez só:
+   - Lado esquerdo inteiro `(p ∧ ~q)` tem que ser **`V`**.
+   - Lado direito inteiro `(r ∨ s)` tem que ser **`F`**.
+3. **Passo 3 — Abra cada bloco pelas regras do Eixo 2:**
+   - Na conjunção (`E`), para dar `V` as duas partes têm que ser `V`: logo **`p = V`** (*Ana entregou*) e **`~q = V`**, o que significa **`q = F`** (*Bruno revisou? NÃO — `~q` é verdadeira, logo `q` é falsa*).
+   - Na disjunção (`OU`), para dar `F` as duas partes têm que ser `F`: logo **`r = F`** (*Carlos não arquivou*) e **`s = F`** (*Diana não enviou*).
+
+Veja esse mesmo raciocínio desenhado no diagrama abaixo e, em seguida, o painel resumo de todo o Eixo 3:
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -821,7 +883,7 @@ E se a banca der uma frase gigante com 4 letras e avisar que o resultado final f
 
 > [!TIP]
 > **Síntese Feynman de 3 Linhas — Eixo 3**
-> 1. O total de linhas da Tabela-Verdade é **$2^n$**, contando somente proposições simples **distintas** (letras repetidas ou negadas não somam linhas).
+> 1. O total de linhas da Tabela-Verdade é **$2^n$**, contando somente proposições simples **distintas** (letras repetidas ou negadas não somam linhas); preencha com a **Regra da Metade**.
 > 2. Resolva na fila **`()` $\to$ `~` $\to$ `∧/∨` $\to$ `→` $\to$ `↔`**. Coluna final toda `V` = **Tautologia**; toda `F` = **Contradição**; mista = **Contingência**.
 > 3. Se a questão der o valor final da expressão grande (especialmente `→ = F`, `∧ = V` ou `∨ = F`), abra a **Árvore de Engenharia Reversa** de fora para dentro sem construir tabela gigante.
 
