@@ -222,7 +222,7 @@ Como o texto vai se encostar nas margens esquerda e direita do papel? Há exatam
   <div class="edu-cards-grid grid-4">
     <div class="edu-card card-indigo">
       <div class="edu-card-top">
-        <span class="edu-icon-chip"><img src="/assets/semana-08/word_icon_alinhar_esquerda_ms.gif" alt="Ícone real Alinhar à Esquerda no Word" class="w-5 h-5" /></span>
+        <span class="edu-icon-chip"><img src="/assets/semana-08/word_icon_alinhar_esquerda_ms.gif" alt="Ícone real Alinhar à Esquerda no Word" class="edu-inline-icon w-5 h-5" data-no-zoom="true" /></span>
         <kbd class="edu-kbd edu-kbd-indigo">Ctrl + Q</kbd>
       </div>
       <h4 class="card-title">Esquerda</h4>
@@ -230,7 +230,7 @@ Como o texto vai se encostar nas margens esquerda e direita do papel? Há exatam
     </div>
     <div class="edu-card card-sky">
       <div class="edu-card-top">
-        <span class="edu-icon-chip"><img src="/assets/semana-08/word_icon_centralizar_ms.gif" alt="Ícone real Centralizar no Word" class="w-5 h-5" /></span>
+        <span class="edu-icon-chip"><img src="/assets/semana-08/word_icon_centralizar_ms.gif" alt="Ícone real Centralizar no Word" class="edu-inline-icon w-5 h-5" data-no-zoom="true" /></span>
         <kbd class="edu-kbd edu-kbd-sky">Ctrl + E</kbd>
       </div>
       <h4 class="card-title">Centralizar</h4>
@@ -238,7 +238,7 @@ Como o texto vai se encostar nas margens esquerda e direita do papel? Há exatam
     </div>
     <div class="edu-card card-amber">
       <div class="edu-card-top">
-        <span class="edu-icon-chip"><img src="/assets/semana-08/word_icon_alinhar_direita_ms.gif" alt="Ícone real Alinhar à Direita no Word" class="w-5 h-5" /></span>
+        <span class="edu-icon-chip"><img src="/assets/semana-08/word_icon_alinhar_direita_ms.gif" alt="Ícone real Alinhar à Direita no Word" class="edu-inline-icon w-5 h-5" data-no-zoom="true" /></span>
         <kbd class="edu-kbd edu-kbd-amber">Ctrl + G</kbd>
       </div>
       <h4 class="card-title">Direita</h4>
@@ -246,7 +246,7 @@ Como o texto vai se encostar nas margens esquerda e direita do papel? Há exatam
     </div>
     <div class="edu-card card-emerald">
       <div class="edu-card-top">
-        <span class="edu-icon-chip"><img src="/assets/semana-08/word_icon_justificar_ms.gif" alt="Ícone real Justificar no Word" class="w-5 h-5" /></span>
+        <span class="edu-icon-chip"><img src="/assets/semana-08/word_icon_justificar_ms.gif" alt="Ícone real Justificar no Word" class="edu-inline-icon w-5 h-5" data-no-zoom="true" /></span>
         <kbd class="edu-kbd edu-kbd-emerald">Ctrl + J</kbd>
       </div>
       <h4 class="card-title">Justificar</h4>

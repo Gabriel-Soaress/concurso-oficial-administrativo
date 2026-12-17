@@ -308,10 +308,13 @@ function formatRawHtmlComponent(rawHtml: string): string {
     return fullSvg;
   });
 
-  // Imagens HTML dentro de componentes também ganham botão de expansão em tela cheia
+  // Imagens HTML dentro de componentes também ganham botão de expansão em tela cheia (exceto ícones pequenos)
   s = s.replace(/(<div[^>]*data-zoom-diagram[\s\S]*?<\/div>)|(<img\b[^>]*>)/gi, (match, existingWrap, imgTag) => {
     if (existingWrap) return existingWrap;
     if (imgTag) {
+      if (/\b(?:data-no-zoom|edu-inline-icon|w-[3456]|h-[3456])\b/i.test(imgTag)) {
+        return imgTag;
+      }
       return `<div class="edu-zoomable-diagram my-3" data-zoom-diagram="true" role="button" tabindex="0" aria-label="Ampliar imagem em tela cheia">${imgTag}<div class="text-center"><button type="button" class="edu-zoom-hint">🔍 Expandir em tela cheia</button></div></div>`;
     }
     return match;
