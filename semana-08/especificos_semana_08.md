@@ -230,7 +230,7 @@ Como o texto vai se encostar nas margens esquerda e direita do papel? Há exatam
     </div>
     <div class="edu-card card-sky">
       <div class="edu-card-top">
-        <span class="edu-icon-chip"><img src="/assets/semana-08/word_icon_centralizar_ms.gif" alt="Ícone real Centralizar no Word" class="edu-inline-icon w-5 h-5" data-no-zoom="true" /></span>
+        <span class="edu-icon-chip"><img src="/assets/semana-08/word_icon_centralizar_ms.gif?v=2" alt="Ícone real Centralizar no Word" class="edu-inline-icon w-5 h-5" data-no-zoom="true" /></span>
         <kbd class="edu-kbd edu-kbd-sky">Ctrl + E</kbd>
       </div>
       <h4 class="card-title">Centralizar</h4>
@@ -238,7 +238,7 @@ Como o texto vai se encostar nas margens esquerda e direita do papel? Há exatam
     </div>
     <div class="edu-card card-amber">
       <div class="edu-card-top">
-        <span class="edu-icon-chip"><img src="/assets/semana-08/word_icon_alinhar_direita_ms.gif" alt="Ícone real Alinhar à Direita no Word" class="edu-inline-icon w-5 h-5" data-no-zoom="true" /></span>
+        <span class="edu-icon-chip"><img src="/assets/semana-08/word_icon_alinhar_direita_ms.gif?v=2" alt="Ícone real Alinhar à Direita no Word" class="edu-inline-icon w-5 h-5" data-no-zoom="true" /></span>
         <kbd class="edu-kbd edu-kbd-amber">Ctrl + G</kbd>
       </div>
       <h4 class="card-title">Direita</h4>
