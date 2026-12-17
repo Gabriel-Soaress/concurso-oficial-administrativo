@@ -56,23 +56,23 @@ Antes do surgimento dos pacotes modernos do Microsoft Office (a partir do Office
 
 Vamos desmontar de cima para baixo cada peça da tela do Word BR, uma de cada vez:
 
-* **Barra de Título:** Fica no topo central e mostra o **nome do arquivo** que está aberto (ex.: `Oficio_042_Compras.docx - Word`).
-* **Barra de Ferramentas de Acesso Rápido:** Fica no canto superior esquerdo, **acima das guias**. Ela existe para deixar a um único clique os botões que você usa o dia inteiro, independentemente da guia em que esteja — os três padrões clássicos são <mark class="hl-emerald">**Salvar**</mark> (ícone de disquete, <kbd class="edu-kbd edu-kbd-rose">Ctrl + B</kbd>), **Desfazer** (<kbd class="edu-kbd">Ctrl + Z</kbd>) e **Refazer** (<kbd class="edu-kbd">Ctrl + R</kbd>).
-* **Guias (ou Abas da Faixa de Opções):** São as "etiquetas das gavetas" logo abaixo da Barra de Título: **Arquivo**, **Página Inicial**, **Inserir**, **Design**, **Layout** (chamada *Layout da Página* no Word 2010), **Referências**, **Correspondências**, **Revisão** e **Exibição**. Cada guia junta ferramentas que pertencem ao mesmo momento do seu trabalho.
-* **Grupos:** Dentro de cada guia, os botões ficam separados por linhas verticais em pequenos blocos com nome embaixo. Por exemplo: na guia **Página Inicial**, temos os grupos **Área de Transferência** (Copiar/Colar/Pincel), **Fonte**, **Parágrafo**, **Estilos** e **Editando**.
+* **Barra de Título:** Fica no topo central e mostra o **nome do arquivo** que está aberto (ex.: `Documento1 - Word` ou `Oficio_042_Compras.docx - Word`).
+* **Barra de Ferramentas de Acesso Rápido:** Fica no canto superior esquerdo, **acima das guias** (bloco `1` do print abaixo). Ela existe para deixar a um único clique os botões que você usa o dia inteiro, independentemente da guia em que esteja — os três padrões clássicos são <mark class="hl-emerald">**Salvar**</mark> (ícone de disquete, <kbd class="edu-kbd edu-kbd-rose">Ctrl + B</kbd>), **Desfazer** (<kbd class="edu-kbd">Ctrl + Z</kbd>) e **Refazer** (<kbd class="edu-kbd">Ctrl + R</kbd>).
+* **Guias (ou Abas da Faixa de Opções):** São as "etiquetas das gavetas" logo abaixo da Barra de Título (bloco `2`): **Arquivo**, **Página Inicial**, **Inserir**, **Design**, **Layout** (chamada *Layout da Página* no Word 2010), **Referências**, **Correspondências**, **Revisão** e **Exibir** (*Exibição* no Word 2010/2019). Cada guia junta ferramentas que pertencem ao mesmo momento do seu trabalho.
+* **Grupos:** Dentro de cada guia, os botões ficam separados por linhas verticais em pequenos blocos com nome embaixo. Por exemplo: na guia **Página Inicial**, temos os grupos **Área de Transferência** (`3`), **Fonte** (`4`), **Parágrafo** (`5`), **Estilos** (`6`) e **Editando** (`7`).
 * **Atalho da Faixa:** Se o monitor do setor for pequeno e você quiser ganhar espaço para ler um processo longo, o atalho <kbd class="edu-kbd edu-kbd-amber">Ctrl + F1</kbd> **exibe ou oculta (recolhe/expande) a Faixa de Opções**. Essa perguntinha direta já caiu exatamente assim na prova de Oficial de Administração da Prefeitura de Passos/MG!
 
-Primeiro, veja o **print oficial real da Faixa de Opções do Microsoft Word 365** mostrando exatamente onde ficam as **Guias**, os **Grupos** (*Área de Transferência*, *Fonte*, *Parágrafo*) e os **Comandos**:
+Primeiro, veja o **print real completo da tela do Microsoft Word BR** com todos os **7 blocos numerados** para você enxergar na hora exatamente onde mora cada recurso:
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
-    <div class="edu-comp-title"><span>PRINT REAL DO WORD: GUIAS, GRUPOS E COMANDOS NA FAIXA DE OPÇÕES</span></div>
-    <span class="edu-comp-badge">MICROSOFT WORD REAL</span>
+    <div class="edu-comp-title"><span>TELA REAL DO WORD BR — GUIA PÁGINA INICIAL E SEUS GRUPOS</span></div>
+    <span class="edu-comp-badge">PRINT REAL WORD BR</span>
   </div>
   <div class="p-3 sm:p-4 text-center">
-    <img src="/assets/semana-08/word_faixa_opcoes_oficial_ms.png" alt="Print oficial do Microsoft Word 365 destacando as Guias no topo, os Grupos Área de Transferência, Fonte e Parágrafo na base e os comandos reais de formatação" class="max-w-full h-auto rounded-lg mx-auto block bg-white p-1.5 border border-slate-200 dark:border-slate-700" loading="lazy" />
+    <img src="/assets/semana-08/word_real_tela_completa_inicio.png" alt="Print real do Microsoft Word em português brasileiro mostrando a Barra de Acesso Rápido, Guias da Faixa de Opções e os grupos Área de Transferência, Fonte, Parágrafo, Estilos e Editando" class="max-w-full h-auto rounded-lg mx-auto block bg-white p-1.5 border border-slate-200 dark:border-slate-700" loading="lazy" />
   </div>
-  <div class="px-4 pb-3 text-xs text-sec text-center">Repare nos botões reais do grupo <strong>Fonte</strong> no centro (Negrito, Itálico, Sublinhado, Tachado, Subscrito <code>x₂</code>, Sobrescrito <code>x²</code>, Realce e Cor da Fonte) e no <strong>Pincel de Formatação</strong> à esquerda.</div>
+  <div class="px-4 pb-3 text-xs text-sec text-center">Toque em <strong>Expandir em tela cheia</strong> para inspecionar cada ícone de perto: os 7 blocos numerados mostram todos os caminhos do Eixo 1 (<code>Acesso Rápido</code>, <code>Área de Transferência</code>, <code>Fonte</code>, <code>Parágrafo</code>, <code>Estilos</code> e <code>Editando</code>).</div>
 </div>
 
 Agora observe no mapa esquemático abaixo **em qual guia mora cada comando** que mais cai nas provas da banca ACCESS:
@@ -164,20 +164,20 @@ A banca **Instituto ACCESS** adora colocar o **ícone verdadeiro do Word** no en
 
 ### 1.2. Formatação de Fonte e a Lógica dos Atalhos em Português BR
 
-Quando falamos em <mark class="hl-indigo">**formatação de fonte**</mark>, estamos falando exclusivamente da **aparência dos caracteres individuais** (letras, números e símbolos) — independentemente do parágrafo inteiro. Primeiro você **seleciona** a palavra ou trecho que quer alterar e só então aplica o formato.
+Quando falamos em <mark class="hl-indigo">**formatação de fonte**</mark>, estamos falando exclusivamente da **aparência dos caracteres individuais** (letras, números e símbolos) — independentemente do parágrafo inteiro. **Onde fica na tela:** todos os comandos abaixo estão no caminho **`Guia Página Inicial → Grupo Fonte`** (bloco `4` do print real da seção 1.1). Primeiro você **seleciona** a palavra ou trecho que quer alterar e só então aplica o formato.
 
-Vamos ver cada recurso de fonte e **por que o atalho tem aquela letra no Word em Português (BR)**:
+Vamos ver cada recurso do grupo **Fonte** e **por que o atalho tem aquela letra no Word em Português (BR)**:
 
-1. **Família da Fonte e Tamanho (`pt`):** É o desenho da letra (ex.: *Calibri*, *Times New Roman*, *Arial*) e sua altura medida em **pontos (`pt`)**. Na Semana 05 (Redação Oficial), você viu que o Manual da Presidência recomenda fonte *Calibri* ou *Carlito* tamanho `12 pt` no corpo do texto.
-2. **Negrito — <kbd class="edu-kbd edu-kbd-indigo">Ctrl + N</kbd>:** Deixa o traço da letra mais grosso e escuro para destacar títulos ou decisões. *Por que `Ctrl + N` e não `Ctrl + B`?* Porque o pacote Office traduzido para o português usa a inicial de **N**egrito!
+1. **Família da Fonte e Tamanho (`pt`):** *(Caminho: `Página Inicial → Fonte → Fonte / Tamanho da Fonte`)* É o desenho da letra (ex.: *Aptos*, *Calibri*, *Times New Roman*, *Arial*) e sua altura medida em **pontos (`pt`)**. Na Semana 05 (Redação Oficial), você viu que o Manual da Presidência recomenda fonte *Calibri* ou *Carlito* tamanho `12 pt` no corpo do texto.
+2. **Negrito — <kbd class="edu-kbd edu-kbd-indigo">Ctrl + N</kbd> (botão `N`):** *(Caminho: `Página Inicial → Fonte → Negrito`)* Deixa o traço da letra mais grosso e escuro para destacar títulos ou decisões. *Por que `Ctrl + N` e não `Ctrl + B`?* Porque o pacote Office traduzido para o português usa a inicial de **N**egrito!
    * *Atenção máxima:* em programas em **inglês**, `Ctrl + B` vem de *Bold* (negrito), e `Ctrl + N` vem de *New* (novo arquivo). **No Word BR é o oposto:** <kbd class="edu-kbd edu-kbd-indigo">Ctrl + N</kbd> aplica **N**egrito e <kbd class="edu-kbd edu-kbd-rose">Ctrl + B</kbd> executa **Salvar** (vem de *B*ackup / gravar)! Essa inversão derruba milhares de candidatos apressados.
-3. **Itálico — <kbd class="edu-kbd edu-kbd-emerald">Ctrl + I</kbd>:** Inclina as letras levemente para a direita — usado em palavras estrangeiras (ex.: *software*, *habeas corpus*) ou citações de leis/livros. A inicial **I** vem de **I**tálico.
-4. **Sublinhado — <kbd class="edu-kbd edu-kbd-rose">Ctrl + S</kbd>:** Passa uma linha contínua embaixo das letras selecionadas (**S** de **S**ublinhado). *Cuidado redobrado:* no Excel ou Word **BR**, <kbd class="edu-kbd edu-kbd-rose">Ctrl + S</kbd> **NÃO** salva — ele **Sublinha**!
-5. **Sobrescrito (<kbd class="edu-kbd">Ctrl + Shift + =</kbd>), Subscrito (<kbd class="edu-kbd">Ctrl + =</kbd>) e Tachado:**
-   * **Sobrescrito** joga o caractere para cima em tamanho menor (ex.: `10 m²`, `art. 1º`, notas de rodapé¹);
-   * **Subscrito** joga para baixo (ex.: fórmula da água `H₂O` ou metas climáticas `CO₂` que você viu em Conhecimentos Gerais);
-   * **Tachado** risca a palavra ao meio (`valor antigo`) sem apagá-la do controle de revisões.
-6. **Maiúsculas e Minúsculas — <kbd class="edu-kbd edu-kbd-amber">Shift + F3</kbd>:** Alterna um texto já digitado entre *tudo minúsculo*, *Primeira letra maiúscula* e *TUDO MAIÚSCULO* sem precisar apagar e redigitar tudo!
+3. **Itálico — <kbd class="edu-kbd edu-kbd-emerald">Ctrl + I</kbd> (botão `I`):** *(Caminho: `Página Inicial → Fonte → Itálico`)* Inclina as letras levemente para a direita — usado em palavras estrangeiras (ex.: *software*, *habeas corpus*) ou citações de leis/livros. A inicial **I** vem de **I**tálico.
+4. **Sublinhado — <kbd class="edu-kbd edu-kbd-rose">Ctrl + S</kbd> (botão `S`):** *(Caminho: `Página Inicial → Fonte → Sublinhado`)* Passa uma linha contínua embaixo das letras selecionadas (**S** de **S**ublinhado). *Cuidado redobrado:* no Excel ou Word **BR**, <kbd class="edu-kbd edu-kbd-rose">Ctrl + S</kbd> **NÃO** salva — ele **Sublinha**!
+5. **Tachado (`ab`), Subscrito (`x₂` — <kbd class="edu-kbd">Ctrl + =</kbd>) e Sobrescrito (`x²` — <kbd class="edu-kbd">Ctrl + Shift + =</kbd>):** *(Todos em `Página Inicial → Fonte`, logo à direita do botão `S` no bloco `4` do print real)*:
+   * **Tachado (`ab` riscado)** risca a palavra ao meio (`valor antigo`) sem apagá-la do controle de revisões;
+   * **Subscrito (`x₂`)** joga para baixo (ex.: fórmula da água `H₂O` ou metas climáticas `CO₂` que você viu em Conhecimentos Gerais);
+   * **Sobrescrito (`x²`)** joga o caractere para cima em tamanho menor (ex.: `10 m²`, `art. 1º`, notas de rodapé¹).
+6. **Maiúsculas e Minúsculas — <kbd class="edu-kbd edu-kbd-amber">Shift + F3</kbd> (botão `Aa`):** *(Caminho: `Página Inicial → Fonte → Maiúsculas e Minúsculas`)* Alterna um texto já digitado entre *tudo minúsculo*, *Primeira letra maiúscula* e *TUDO MAIÚSCULO* sem precisar apagar e redigitar tudo! No mesmo grupo, o botão **`A` com borrachinha** ao lado executa **Limpar Toda a Formatação**.
 
 Veja como essas formatações aparecem na edição de um despacho preparado por Lucas:
 
@@ -257,13 +257,13 @@ Como o texto vai se encostar nas margens esquerda e direita do papel? Há exatam
 
 #### Conceito B: Recuo e Espaçamento entre Linhas
 
-* **Recuo de Primeira Linha:** Empurra só a **primeira linha** do parágrafo para a direita (no Padrão Ofício da Semana 05, usa-se `2,5 cm` de recuo na primeira linha — jamais dando vários espaços com a barra de espaço ou usando `Tab` desalinhado!).
-* **Espaçamento entre Linhas (Entrelinhas):** É a distância vertical entre uma linha e a próxima dentro do mesmo parágrafo (ex.: simples `1,0` = <kbd class="edu-kbd">Ctrl + 1</kbd>, espaço `1,5` = <kbd class="edu-kbd">Ctrl + 5</kbd>, duplo `2,0` = <kbd class="edu-kbd">Ctrl + 2</kbd>). Já o **Espaçamento Antes/Depois** cria uma folga automática *entre um parágrafo e o seguinte*, evitando que você precise apertar `Enter` duas vezes.
+* **Recuo de Primeira Linha:** *(Caminho: **`Guia Página Inicial → Grupo Parágrafo → iniciador da caixa de diálogo [setinha no canto inferior direito] → Recuo Especial: Primeira linha`**; recuos gerais de esquerda/direita também ficam em **`Guia Layout → Grupo Parágrafo → Recuar`**)* Empurra só a **primeira linha** do parágrafo para a direita (no Padrão Ofício da Semana 05, usa-se `2,5 cm` de recuo na primeira linha — jamais dando vários espaços com a barra de espaço ou usando `Tab` desalinhado!).
+* **Espaçamento entre Linhas (Entrelinhas) e Entre Parágrafos:** *(Caminho: **`Guia Página Inicial → Grupo Parágrafo → botão Espaçamento de Linha e Parágrafo`** [logo à direita do botão Justificar no bloco `5` do print da seção 1.1]; e espaçamento Antes/Depois também em **`Guia Layout → Grupo Parágrafo → Espaçamento`**)* É a distância vertical entre uma linha e a próxima dentro do mesmo parágrafo (ex.: simples `1,0` = <kbd class="edu-kbd">Ctrl + 1</kbd>, espaço `1,5` = <kbd class="edu-kbd">Ctrl + 5</kbd>, duplo `2,0` = <kbd class="edu-kbd">Ctrl + 2</kbd>). Já o **Espaçamento Antes/Depois** cria uma folga automática *entre um parágrafo e o seguinte*, evitando que você precise apertar `Enter` duas vezes.
 
 #### Conceito C: Pincel de Formatação (<kbd class="edu-kbd edu-kbd-indigo">Ctrl + Shift + C</kbd> / <kbd class="edu-kbd edu-kbd-emerald">Ctrl + Shift + V</kbd>)
 
 Imagine que Lucas formatou o título da Seção 1 com letra azul, negrito, tamanho 14 e fundo sombreado, e agora precisa aplicar **exatamente a mesma aparência** em mais 8 títulos do relatório. Ele vai repetir 4 cliques para cada título?
-Não! Para isso existe o **Pincel de Formatação** (ícone de pincel no grupo *Área de Transferência*, guia *Página Inicial*): ele **copia apenas a formatação visual** (não copia as palavras!) de um trecho e "pinta" outro trecho com ela.
+Não! Para isso existe o **Pincel de Formatação** — **caminho exato: `Guia Página Inicial → Grupo Área de Transferência → Pincel de Formatação`** (ícone de pincel no bloco `3` da seção 1.1 e destacado abaixo): ele **copia apenas a formatação visual** (não copia as palavras!) de um trecho e "pinta" outro trecho com ela.
 
 * **Um clique no Pincel:** aplica a formatação **uma única vez** no próximo clique/seleção e desliga sozinho.
 * **Duplo clique no Pincel:** trava a ferramenta ligada para você **pintar vários trechos seguidos** em páginas diferentes; só desliga quando você clica de novo no ícone ou aperta a tecla <kbd class="edu-kbd">Esc</kbd>.
@@ -301,9 +301,9 @@ Lucas pega um Manual de Atendimento da Prefeitura com **45 páginas**. Quem escr
 
 Qual é o recurso do Word que resolve esse problema estrutural? São três engrenagens que trabalham juntas:
 
-1. **Lista de Vários Níveis (Numeração Automática):** Em vez de digitar `1`, `1.1`, `1.1.1` manualmente, você seleciona os títulos e configura em **Página Inicial → grupo Parágrafo → `Numeração de vários níveis`** (também chamada *Lista de Vários Níveis*). Se você inserir um novo item entre `1.1` e `1.2`, o Word renumera tudo sozinho!
-2. **Estilos (`Título 1`, `Título 2`, `Título 3`...):** Um **Estilo** (guia **Página Inicial → grupo Estilos**) é uma "etiqueta estrutural com pacote de formatação". Quando você aplica o estilo **`Título 1`** aos capítulos principais e **`Título 2`** às seções secundárias, o Word passa a *entender* a hierarquia do texto — exatamente o que você usa na Semana 02 ao diferenciar o título geral de seus desdobramentos. Se alterar a cor de `Título 1` uma única vez no painel de Estilos, os 15 capítulos do edital mudam juntos instantaneamente.
-3. **Sumário Automático (Guia `Referências`):** Só funciona porque os capítulos receberam os **Estilos `Título 1`, `Título 2`, `Título 3`**. Basta ir na guia **`Referências` → `Sumário` → `Sumário Automático`**. O Word lê todos os títulos marcados, monta o índice perfeito e coloca os números de página exatos. Se você editar o documento depois, basta clicar em **`Atualizar Sumário`** (*Atualizar apenas os números de página* ou *Atualizar o índice inteiro*).
+1. **Lista de Vários Níveis (Numeração Automática):** Em vez de digitar `1`, `1.1`, `1.1.1` manualmente, você seleciona os títulos e configura no caminho **`Guia Página Inicial → Grupo Parágrafo → Lista de Vários Níveis`** *(também chamada **Numeração de vários níveis** — terceiro botão da fileira superior do bloco `5` no print da seção 1.1)*. Se você inserir um novo item entre `1.1` e `1.2`, o Word renumera tudo sozinho!
+2. **Estilos (`Título 1`, `Título 2`, `Título 3`...):** Um **Estilo** (**caminho: `Guia Página Inicial → Grupo Estilos`**, bloco `6` no print da seção 1.1) é uma "etiqueta estrutural com pacote de formatação". Quando você aplica o estilo **`Título 1`** aos capítulos principais e **`Título 2`** às seções secundárias, o Word passa a *entender* a hierarquia do texto — exatamente o que você usa na Semana 02 ao diferenciar o título geral de seus desdobramentos. Se alterar a cor de `Título 1` uma única vez no painel de Estilos, os 15 capítulos do edital mudam juntos instantaneamente.
+3. **Sumário Automático:** Só funciona porque os capítulos receberam os **Estilos `Título 1`, `Título 2`, `Título 3`**. **Caminho exato: `Guia Referências → Grupo Sumário → Sumário → Sumário Automático`**. O Word lê todos os títulos marcados, monta o índice perfeito e coloca os números de página exatos. Se você editar o documento depois, basta clicar em **`Atualizar Sumário`** (no mesmo grupo **`Referências → Sumário`**) e escolher *Atualizar apenas os números de página* ou *Atualizar o índice inteiro*.
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -392,15 +392,29 @@ Agora que o texto de Lucas está bem formatado e com títulos estruturados, surg
 
 ### 2.1. Layout de Página: Retrato × Paisagem, Margens e Quebra de Página
 
-Na guia **`Layout`** (chamada *Layout da Página* no Word 2010), você controla o **comportamento físico da folha de papel** antes de imprimir ou gerar PDF:
+Na guia **`Layout`** *(chamada **Layout da Página** no Word 2010)*, dentro do **`Grupo Configurar Página`**, você controla o **comportamento físico da folha de papel** antes de imprimir ou gerar PDF:
 
-* **Margens:** É o espaço em branco reservado nas quatro bordas do papel para encadernação, perfuração no arquivo da repartição (Semana 07) e leitura confortável. Na **Semana 05 (Redação Oficial)**, você estudou as margens do Padrão Ofício (`3,0 cm` na margem esquerda para furar o processo e `1,5 cm` na direita; ou superior/inferior equilibradas). No Word, acessamos em **`Layout → Margens → Margens Personalizadas`**.
-* **Orientação da Página (`Retrato` × `Paisagem`):**
+* **Margens:** *(Caminho: **`Guia Layout → Grupo Configurar Página → Margens → Margens Personalizadas`** — bloco `1` abaixo)* É o espaço em branco reservado nas quatro bordas do papel para encadernação, perfuração no arquivo da repartição (Semana 07) e leitura confortável. Na **Semana 05 (Redação Oficial)**, você estudou as margens do Padrão Ofício (`3,0 cm` na margem esquerda para furar o processo e `1,5 cm` na direita; ou superior/inferior equilibradas).
+* **Orientação da Página (`Retrato` × `Paisagem`):** *(Caminho: **`Guia Layout → Grupo Configurar Página → Orientação`** — bloco `2` abaixo)*
   * **Retrato (em pé):** A folha fica na posição vertical — a margem lateral é **mais comprida** que a margem superior. É o padrão de ofícios, memorandos e portarias.
   * **Paisagem (deitada):** A folha gira 90 graus — portanto, a **margem superior fica mais comprida que a margem lateral**! É exatamente essa frase descritiva que a banca **Instituto ACCESS** usou na prova de **Tombos/MG (2023)** para cobrar orientação em modo *paisagem*. Ideal para quadros orçamentários largos com muitas colunas.
-* **Quebra de Página (<kbd class="edu-kbd edu-kbd-emerald">Ctrl + Enter</kbd>) vs. "Vários Enters":**
-  Nunca aperte `Enter` 15 vezes seguidas para mandar um novo capítulo para a folha de baixo! Por quê? Porque se depois você inserir 3 linhas lá no começo do texto, todos aqueles 15 `Enters` vazios descem junto e empurram seu título para o meio da página seguinte. Ao pressionar <kbd class="edu-kbd edu-kbd-emerald">Ctrl + Enter</kbd> (ou ir em `Inserir / Layout → Quebras → Quebra de Página`), você crava uma fronteira fixa: o conteúdo seguinte começa **sempre** no topo da próxima página, não importa o quanto você digite antes.
-* **Cabeçalho e Rodapé (`Inserir → Cabeçalho / Rodapé`):** Repetem automaticamente brasão da Prefeitura, nome da Secretaria e numeração de páginas (`Página 1 de 8`) em todas as folhas do documento. Para editar rápido, basta dar **duplo clique na área superior ou inferior da folha**.
+* **Tamanho do Papel:** *(Caminho: **`Guia Layout → Grupo Configurar Página → Tamanho`** — bloco `3` abaixo)* Define o formato físico da folha (ex.: `A4` para ofícios ou `A3` para quadros técnicos maiores).
+* **Quebra de Página (<kbd class="edu-kbd edu-kbd-emerald">Ctrl + Enter</kbd>) e Quebra de Seção vs. "Vários Enters":** *(Caminho: **`Guia Layout → Grupo Configurar Página → Quebras`** [bloco `4` abaixo] — onde ficam tanto **Quebra de Página** quanto **Quebra de Seção (Próxima Página)**; a Quebra de Página simples também fica em **`Guia Inserir → Grupo Páginas → Quebra de Página`**)*
+  Nunca aperte `Enter` 15 vezes seguidas para mandar um novo capítulo para a folha de baixo! Por quê? Porque se depois você inserir 3 linhas lá no começo do texto, todos aqueles 15 `Enters` vazios descem junto e empurram seu título para o meio da página seguinte. Ao pressionar <kbd class="edu-kbd edu-kbd-emerald">Ctrl + Enter</kbd>, você crava uma fronteira fixa: o conteúdo seguinte começa **sempre** no topo da próxima página, não importa o quanto você digite antes. E para misturar folhas em *Retrato* com uma página em *Paisagem* no mesmo documento, use **Quebra de Seção (Próxima Página)** em `Layout → Configurar Página → Quebras`.
+* **Cabeçalho e Rodapé:** *(Caminho: **`Guia Inserir → Grupo Cabeçalho e Rodapé → Cabeçalho / Rodapé / Número de Página`** — bloco `4` do print real da guia `Inserir` na seção 2.2)* Repetem automaticamente brasão da Prefeitura, nome da Secretaria e numeração de páginas (`Página 1 de 8`) em todas as folhas do documento. Para editar rápido, basta dar **duplo clique na área superior ou inferior da folha**.
+
+Veja a **guia `Layout` real do Microsoft Word BR** com todos esses comandos marcados (inclusive **Recuar** e **Espaçamento Antes/Depois** no grupo `Parágrafo` ao lado!):
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title"><span>GUIA LAYOUT REAL NO WORD BR — CONFIGURAR PÁGINA E PARÁGRAFO</span></div>
+    <span class="edu-comp-badge">PRINT REAL WORD BR</span>
+  </div>
+  <div class="p-3 sm:p-4 text-center">
+    <img src="/assets/semana-08/word_real_guia_layout.png" alt="Print real da guia Layout do Microsoft Word BR destacando Margens, Orientação, Tamanho e Quebras no grupo Configurar Página, além de Recuar e Espaçamento no grupo Parágrafo" class="max-w-full h-auto rounded-lg mx-auto block bg-white p-1.5 border border-slate-200 dark:border-slate-700" loading="lazy" />
+  </div>
+  <div class="px-4 pb-3 text-xs text-sec text-center">Atenção à versão na prova: no Word 2010 essa guia chamava-se <em>Layout da Página</em>; nas versões atuais chama-se <strong>Layout</strong>, mantendo o mesmo grupo <strong>Configurar Página</strong>.</div>
+</div>
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -419,17 +433,41 @@ Na guia **`Layout`** (chamada *Layout da Página* no Word 2010), você controla 
 
 Nesta etapa, a banca Instituto ACCESS costuma testar se você realmente conhece a cara dos botões oficiais do Word BR — e chega a inventar ícones falsos muito parecidos para confundir quem só leu resumos sem olhar para a tela! Observe cada recurso e o **comparativo real extraído das provas da ACCESS**:
 
-1. **Ortografia e Gramática (`F7` — Guia `Revisão`):**
-   Ao clicar no ícone **`ABC` com um visto de confirmação** (ou pressionar a tecla **`F7`**), o Word varre o texto comparando palavras com seu dicionário e apontando sublinhados vermelhos (erro ortográfico ou palavra desconhecida) e azuis/verdes (concordância ou espaço duplo).
+1. **Ortografia e Gramática (<kbd class="edu-kbd edu-kbd-emerald">F7</kbd>):** *(Caminho: **`Guia Revisão → Grupo Revisão de Texto → Ortografia e Gramática`** — em atualizações recentes do Microsoft 365 pode aparecer como **Editor**, mantendo o atalho `F7` — bloco `3` abaixo)*
+   Ao clicar no ícone **`ABC` com um visto de confirmação** (ou pressionar a tecla <kbd class="edu-kbd edu-kbd-emerald">F7</kbd>), o Word varre o texto comparando palavras com seu dicionário e apontando sublinhados vermelhos (erro ortográfico ou palavra desconhecida) e azuis/verdes (concordância ou espaço duplo). No mesmo grupo **Revisão de Texto**, ficam também **Dicionário de Sinônimos** (`Shift + F7`) e **Contagem de Palavras**.
    * **Conexão com as Semanas 06 e 07:** O corretor `F7` **NÃO** lê contexto jurídico nem percebe diferenças sutis de sentido em **Regência Verbal** (*assistir o médico* vs. *assistir ao filme*) ou **Crase** obrigatória! Ele ajuda a caçar erros de digitação, mas o domínio de Português do Oficial Administrativo continua essencial.
-2. **Inserir Nota de Rodapé (`Alt + Ctrl + F` — Guia `Referências`):**
-   Quando você quer colocar uma explicação curta ou citação de lei no **pé da própria página** onde o assunto aparece (com um número pequenininho `¹` sobrescrito no texto), você aciona **Inserir Nota de Rodapé** na guia **`Referências`** (ou atalho **`Alt + Ctrl + F`** — vem de *F*ootnote; já a Nota de *Fim*, no final do documento inteiro, é `Alt + Ctrl + D`). O ícone verdadeiro tem **`AB¹`** sobre a legenda!
-   * *(Atenção: não confunda **Rodapé** da guia `Inserir`, que se repete em todas as páginas, com **Nota de Rodapé** da guia `Referências`, que explica um termo específico numa única página!)*
-3. **Inserir Tabela (`Inserir → Tabela`) e Classificar Seleção (`AZ↓` — Guia `Página Inicial → Parágrafo`):**
-   * Uma **Tabela** organiza dados em linhas e colunas dentro do documento de texto (sem fórmulas automáticas complexas como no Excel, embora faça somas simples). Seu ícone oficial é uma **grade quadriculada**.
-   * Selecionou os nomes dos servidores ou valores dentro de uma tabela ou lista e quer colocar tudo de `A` a `Z` ou do menor ao maior número? Clique no botão **`AZ↓` (`Classificar`)** na guia **Página Inicial → grupo Parágrafo** (também acessível em *Layout de Tabela → Classificar*). Conforme a questão real da ACCESS (Tombos/MG), ele permite **organizar a seleção em ordem alfabética E numérica** (crescente ou decrescente)!
-4. **Inserir Símbolo (`Ω` — Guia `Inserir → Símbolos`):**
-   Precisou digitar um símbolo que não está no teclado comum (como `§`, `®`, `©`, `±`, `Ω` Ômega ou marca de visto)? O botão com a letra grega **`Ω`** na guia **Inserir** serve exatamente para **inserir um símbolo**!
+2. **Inserir Nota de Rodapé (<kbd class="edu-kbd edu-kbd-sky">Alt + Ctrl + F</kbd>):** *(Caminho: **`Guia Referências → Grupo Notas de Rodapé → Inserir Nota de Rodapé`** — bloco `2` abaixo)*
+   Quando você quer colocar uma explicação curta ou citação de lei no **pé da própria página** onde o assunto aparece (com um número pequenininho `¹` sobrescrito no texto), você aciona **Inserir Nota de Rodapé** (atalho <kbd class="edu-kbd edu-kbd-sky">Alt + Ctrl + F</kbd> — vem de *F*ootnote; já **Inserir Nota de Fim**, no final do documento inteiro, fica no mesmo grupo e usa <kbd class="edu-kbd">Alt + Ctrl + D</kbd>). O ícone verdadeiro tem **`AB¹`** sobre a legenda!
+   * *(Atenção: não confunda **Rodapé** de `Guia Inserir → Grupo Cabeçalho e Rodapé`, que se repete em todas as páginas, com **Nota de Rodapé** de `Guia Referências → Grupo Notas de Rodapé`, que explica um termo específico numa única página!)*
+3. **Inserir Tabela e Classificar Seleção (`AZ↓`):**
+   * **Inserir Tabela:** *(Caminho: **`Guia Inserir → Grupo Tabelas → Tabela`** — bloco `2` do print da guia Inserir abaixo)* Organiza dados em linhas e colunas dentro do documento de texto (sem fórmulas automáticas complexas como no Excel, embora faça somas simples). Seu ícone oficial é uma **grade quadriculada**.
+   * **Classificar (`AZ↓`):** *(Caminho: **`Guia Página Inicial → Grupo Parágrafo → Classificar`** [bloco `5` do print no Eixo 1]; quando o cursor está dentro de uma tabela, aparece também em **`Layout da Tabela → Grupo Dados → Classificar`**)* Selecionou nomes de servidores ou valores dentro de uma tabela ou lista? O botão **`AZ↓`** permite **organizar a seleção em ordem alfabética E numérica** (crescente ou decrescente), conforme cobrado pela ACCESS em Tombos/MG!
+4. **Inserir Símbolo (`Ω`):** *(Caminho: **`Guia Inserir → Grupo Símbolos → Símbolo`** — bloco `6` do print da guia Inserir abaixo)*
+   Precisou digitar um símbolo que não está no teclado comum (como `§`, `®`, `©`, `±`, `Ω` Ômega ou marca de visto)? O botão com a letra grega **`Ω`** na guia **Inserir → Símbolos** serve exatamente para **inserir um símbolo**!
+
+Veja nos **dois prints reais da Faixa de Opções do Word BR** onde estão exatamente os grupos das guias **Referências**, **Revisão** e **Inserir**:
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title"><span>GUIAS REAIS REFERÊNCIAS E REVISÃO NO WORD BR</span></div>
+    <span class="edu-comp-badge">PRINT REAL WORD BR</span>
+  </div>
+  <div class="p-3 sm:p-4 text-center">
+    <img src="/assets/semana-08/word_real_guias_referencias_revisao.png" alt="Print real das guias Referências e Revisão do Microsoft Word BR destacando Sumário, Notas de Rodapé, Revisão de Texto com Ortografia e Gramática F7 e Controlar Alterações" class="max-w-full h-auto rounded-lg mx-auto block bg-white p-1.5 border border-slate-200 dark:border-slate-700" loading="lazy" />
+  </div>
+  <div class="px-4 pb-3 text-xs text-sec text-center">No topo, a guia <strong>Referências</strong> (Sumário Automático e Nota de Rodapé <code>ab¹</code>); embaixo, a guia <strong>Revisão</strong> (Ortografia e Gramática <code>F7</code> e Controlar Alterações).</div>
+</div>
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title"><span>GUIA REAL INSERIR NO WORD BR — TABELAS, LINKS, RODAPÉ, WORDART E SÍMBOLO Ω</span></div>
+    <span class="edu-comp-badge">PRINT REAL WORD BR</span>
+  </div>
+  <div class="p-3 sm:p-4 text-center">
+    <img src="/assets/semana-08/word_real_guia_inserir.png" alt="Print real da guia Inserir do Microsoft Word BR destacando os grupos Páginas, Tabelas, Links, Cabeçalho e Rodapé, Texto com WordArt e Símbolos com o ícone Ômega" class="max-w-full h-auto rounded-lg mx-auto block bg-white p-1.5 border border-slate-200 dark:border-slate-700" loading="lazy" />
+  </div>
+  <div class="px-4 pb-3 text-xs text-sec text-center">Repare na diferença visual: <strong>Cabeçalho e Rodapé</strong> (bloco 4) fica em <em>Inserir</em>; já <strong>Nota de Rodapé (ab¹)</strong> fica em <em>Referências</em>!</div>
+</div>
 
 Veja abaixo as **duas pegadinhas visuais reais** que o Instituto ACCESS criou nas provas de CRBio-08 e Passos/MG misturando ícones verdadeiros com ícones falsos:
 
@@ -489,30 +527,44 @@ Por que tantos candidatos erram atalhos em concurso? Porque misturam atalhos do 
   </div>
 </div>
 
-Agora consulte a **tabela completa de todos os atalhos campeões** com a lógica em português:
+Agora consulte a **tabela completa de todos os atalhos campeões** com o **caminho exato na tela (`Guia → Grupo → Botão`)** e a lógica em português:
 
-| Atalho no Word BR | O que realmente faz | Por que essa letra? (Lógica BR) | Pegadinha clássica de prova (Inglês × Português) |
+| Atalho no Word BR | O que realmente faz | Onde fica na tela (`Guia → Grupo → Botão`) | Lógica BR & Pegadinha clássica de prova |
 | :--- | :--- | :--- | :--- |
-| <kbd class="edu-kbd edu-kbd-rose">Ctrl + B</kbd> | **Salvar** o documento | Lembra "**B**ackup / guardar" (para não bater com *S*ublinhado!) | **Armadilha nº 1:** Candidato acha que `Ctrl+B` aplica negrito (*Bold*) ou que `Ctrl+S` salva! |
-| <kbd class="edu-kbd edu-kbd-indigo">Ctrl + N</kbd> | Aplicar **Negrito** | Inicial de **N**egrito | No inglês `Ctrl+N` abre Novo documento; no Word BR, **N** = **N**egrito! |
-| <kbd class="edu-kbd edu-kbd-indigo">Ctrl + I</kbd> | Aplicar **Itálico** | Inicial de **I**tálico | Igual nos dois idiomas. |
-| <kbd class="edu-kbd edu-kbd-rose">Ctrl + S</kbd> | Aplicar **Sublinhado** | Inicial de **S**ublinhado | **Armadilha nº 2:** `Ctrl+S` **NÃO salva** no Word/Excel BR — ele **Sublinha**! |
-| <kbd class="edu-kbd edu-kbd-amber">Ctrl + O</kbd> | Abrir **Novo documento** em branco | Com `N` em Negrito e `A` em Abrir, `O` ficou para Novo | Muitos acham que `Ctrl+O` *Abre* um arquivo (*Open*) — errado! Quem abre é `Ctrl+A`. |
-| <kbd class="edu-kbd edu-kbd-rose">Ctrl + A</kbd> | **Abrir** um documento existente | Inicial de **A**brir | **Armadilha nº 3:** No Windows/Chrome, `Ctrl+A` seleciona tudo (*All*). No Word BR, **`Ctrl+A` = Abrir**! |
-| <kbd class="edu-kbd edu-kbd-emerald">Ctrl + T</kbd> | **Selecionar Tudo** no documento | Vem de selecionar **T**udo | Substitui o *All* (`Ctrl+A`), já que `Ctrl+A` ficou com *Abrir*. |
-| <kbd class="edu-kbd edu-kbd-sky">Ctrl + L</kbd> | **Localizar** palavra ou trecho | Inicial de **L**ocalizar | No navegador `Ctrl+L` foca a barra de endereços; no Word BR abre o painel de busca. |
-| <kbd class="edu-kbd edu-kbd-amber">Ctrl + U</kbd> | **Substituir** palavra por outra | Segunda consoante de s**u**bstituir (`Ctrl+S` já era Sublinhado!) | Muito confundido com *Sublinhado* (*Underline* em inglês) — no BR, **`Ctrl+U` = Substituir**! |
-| <kbd class="edu-kbd edu-kbd-indigo">Ctrl + Q</kbd> <kbd class="edu-kbd edu-kbd-sky">E</kbd> <kbd class="edu-kbd edu-kbd-amber">G</kbd> <kbd class="edu-kbd edu-kbd-emerald">J</kbd> | Alinhar **Esquerda (`Q`)**, **Centro (`E`)**, **Direita (`G`)**, **Justificar (`J`)** | Es**q**uerda, c**e**ntralizado, direita (`G`), **J**ustificado | **`Ctrl+E`** não é esquerda (é **Centralizado**!); **`Ctrl+C`** continua sendo Copiar. |
-| <kbd class="edu-kbd edu-kbd-purple">Ctrl + K</kbd> | Inserir **Hiperlink** (link clicável) | Letra final de lin**k** | Muito útil para linkar editais do Diário Oficial dentro do texto. |
-| <kbd class="edu-kbd edu-kbd-amber">Ctrl + F1</kbd> | **Exibir ou Ocultar a Faixa de Opções** | F1 de ajuda modificado | Já caiu literal na prova ACCESS de Passos/MG! |
-| <kbd class="edu-kbd edu-kbd-emerald">F7</kbd> | Iniciar revisão de **Ortografia e Gramática** | Tecla de função dedicada no Office | Sempre `F7` no Word, PowerPoint e Excel. |
-| <kbd class="edu-kbd edu-kbd-emerald">F12</kbd> | Abrir janela **Salvar Como** | Tecla de função dedicada no Office | Mais rápido que clicar em *Arquivo → Salvar Como*. |
+| <kbd class="edu-kbd edu-kbd-rose">Ctrl + B</kbd> | **Salvar** o documento | `Barra de Acesso Rápido (Disquete)` ou `Arquivo → Salvar` | Lembra "**B**ackup / guardar". **Armadilha nº 1:** NÃO aplica negrito (*Bold*)! |
+| <kbd class="edu-kbd edu-kbd-indigo">Ctrl + N</kbd> | Aplicar **Negrito** | `Página Inicial → Fonte → Negrito (N)` | Inicial de **N**egrito (no inglês `Ctrl+N` cria Novo; no Word BR é Negrito!). |
+| <kbd class="edu-kbd edu-kbd-indigo">Ctrl + I</kbd> | Aplicar **Itálico** | `Página Inicial → Fonte → Itálico (I)` | Inicial de **I**tálico (igual nos dois idiomas). |
+| <kbd class="edu-kbd edu-kbd-rose">Ctrl + S</kbd> | Aplicar **Sublinhado** | `Página Inicial → Fonte → Sublinhado (S)` | **Armadilha nº 2:** `Ctrl+S` **NÃO salva** no Word/Excel BR — ele **Sublinha**! |
+| <kbd class="edu-kbd edu-kbd-amber">Ctrl + O</kbd> | Abrir **Novo documento** | `Arquivo → Novo → Documento em Branco` | Muitos acham que `Ctrl+O` *Abre* arquivo (*Open*) — errado! Quem abre é `Ctrl+A`. |
+| <kbd class="edu-kbd edu-kbd-rose">Ctrl + A</kbd> | **Abrir** documento salvo | `Arquivo → Abrir` | **Armadilha nº 3:** No Chrome seleciona tudo (*All*); no Word BR, **`Ctrl+A` = Abrir**! |
+| <kbd class="edu-kbd edu-kbd-emerald">Ctrl + T</kbd> | **Selecionar Tudo** | `Página Inicial → Editando → Selecionar → Selecionar Tudo` | Vem de selecionar **T**udo (substitui o `Ctrl+A` que ficou com *Abrir*). |
+| <kbd class="edu-kbd edu-kbd-sky">Ctrl + L</kbd> | **Localizar** palavra/trecho | `Página Inicial → Editando → Localizar` | Inicial de **L**ocalizar (abre o painel de navegação/busca). |
+| <kbd class="edu-kbd edu-kbd-amber">Ctrl + U</kbd> | **Substituir** palavra | `Página Inicial → Editando → Substituir` | Segunda consoante de s**u**bstituir — NÃO é sublinhado (*Underline*)! |
+| <kbd class="edu-kbd edu-kbd-indigo">Ctrl + Q</kbd> <kbd class="edu-kbd edu-kbd-sky">E</kbd> <kbd class="edu-kbd edu-kbd-amber">G</kbd> <kbd class="edu-kbd edu-kbd-emerald">J</kbd> | Alinhar **Esq. (`Q`)**, **Centro (`E`)**, **Dir. (`G`)**, **Justif. (`J`)** | `Página Inicial → Parágrafo` (4 botões de alinhamento) | **`Ctrl+E`** é **Centralizado** (não esquerda!); **`Ctrl+C`** continua sendo Copiar. |
+| <kbd class="edu-kbd edu-kbd-purple">Ctrl + K</kbd> | Inserir **Hiperlink / Link** | `Inserir → Links → Link` | Letra final de lin**k** (útil para linkar editais do Diário Oficial). |
+| <kbd class="edu-kbd">Ctrl + P</kbd> | **Imprimir** documento | `Arquivo → Imprimir` (ou `Acesso Rápido` se fixado) | Abre visualização de impressão e escolha de impressora/páginas. |
+| <kbd class="edu-kbd edu-kbd-emerald">Ctrl + Enter</kbd> | Inserir **Quebra de Página** | `Inserir → Páginas → Quebra de Página` ou `Layout → Configurar Página → Quebras` | Cria fronteira fixa de folha sem usar vários `Enters` soltos. |
+| <kbd class="edu-kbd edu-kbd-amber">Ctrl + F1</kbd> | **Exibir/Ocultar Faixa** | Seta `^` no canto inferior direito da própria Faixa de Opções | Já caiu literal na prova ACCESS de Passos/MG! |
+| <kbd class="edu-kbd edu-kbd-sky">Alt + Ctrl + F</kbd> | **Inserir Nota de Rodapé** | `Referências → Notas de Rodapé → Inserir Nota de Rodapé (AB¹)` | Vem de *F*ootnote (Nota de Fim usa `Alt + Ctrl + D`). |
+| <kbd class="edu-kbd edu-kbd-emerald">F7</kbd> | **Ortografia e Gramática** | `Revisão → Revisão de Texto → Ortografia e Gramática` | Sempre `F7` no Word, PowerPoint e Excel (`Shift + F7` = Sinônimos). |
+| <kbd class="edu-kbd edu-kbd-emerald">F12</kbd> | Abrir janela **Salvar Como** | `Arquivo → Salvar Como` | Mais rápido que clicar em *Arquivo → Salvar Como*. |
 
 ---
 
 ### 2.4. Salvar, Salvar Como (`F12`) e Exportação para PDF/XPS
 
-Terminada a redação e feita a revisão com `F7`, Lucas precisa publicar o Edital de Chamamento Público nº 09/2026 no portal da Prefeitura. Qual botão usar? Entender a diferença entre **três formas de gravar** evita perder versões de trabalho ou enviar um arquivo que o cidadão consiga editar por engano:
+Terminada a redação e feita a revisão com `F7`, Lucas precisa publicar o Edital de Chamamento Público nº 09/2026 no portal da Prefeitura. Qual botão usar? Veja o ponto exato no canto superior esquerdo do Word BR e a diferença entre as **três formas de gravar** para não perder versões de trabalho nem enviar arquivo editável por engano:
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title"><span>CAMINHOS NO WORD BR — SALVAR, SALVAR COMO (F12) E EXPORTAR PDF/XPS</span></div>
+    <span class="edu-comp-badge">PRINT REAL + FLUXO</span>
+  </div>
+  <div class="p-3 sm:p-4 text-center">
+    <img src="/assets/semana-08/word_real_arquivo_fluxo_pdf.png" alt="Recorte real da Barra de Acesso Rápido e guia Arquivo do Microsoft Word BR com o fluxo exato para Salvar Ctrl+B, Salvar Como F12 e Exportar para PDF/XPS" class="max-w-full h-auto rounded-lg mx-auto block bg-white p-1.5 border border-slate-200 dark:border-slate-700" loading="lazy" />
+  </div>
+  <div class="px-4 pb-3 text-xs text-sec text-center">No topo, o recorte real do Word BR mostrando o <strong>Disquete (1)</strong> na Barra de Acesso Rápido e a guia <strong>Arquivo (2)</strong>, onde ficam <em>Salvar Como</em> e <em>Exportar → Criar PDF/XPS</em>.</div>
+</div>
 
 1. **Salvar (`Ctrl + B` ou Disquete):**
    * Se o arquivo é inédito (nunca foi gravado), ele abre a tela para escolher pasta e nome.
@@ -598,18 +650,30 @@ Sobre os procedimentos de gravação e conversão de documentos oficiais produzi
 
 ### 3.1. Anatomia de uma Planilha Real de Órgão Público
 
-Antes de escrever qualquer cálculo, observe como o Excel organiza a informação na tela — exatamente igual a um **fichário de papelaria** (você já viu fichários no estudo de Arquivologia da Semana 07!):
+Antes de escrever qualquer cálculo, observe no print real abaixo como o **Microsoft Excel BR** organiza a informação na tela — exatamente igual a um **fichário de papelaria** (você já viu fichários no estudo de Arquivologia da Semana 07!):
 
+* **Barra de Acesso Rápido `(1)` e Faixa de Guias `(2)`:** No topo esquerdo ficam os botões rápidos (`Salvar Ctrl + B`, `Desfazer Ctrl + Z`, `Refazer`). Logo abaixo ficam as **Guias principais** do Excel (`Arquivo`, `Página Inicial`, `Inserir`, `Layout da Página`, `Fórmulas`, `Dados`, `Revisão`, `Exibição`).
 * **Pasta de Trabalho (`.xlsx`):** É o **arquivo inteiro** salvo no computador (o fichário completo). Por padrão, o Excel moderno salva com a extensão **`.xlsx`** (até o Excel 2003 era `.xls`; e o padrão livre no LibreOffice Calc é `.ods`).
-* **Planilhas (ou Abas / Guias):** São as **folhas individuais dentro do fichário**, listadas lá embaixo (`Planilha1`, `Novembro`, `Dezembro`, `BA1`, `BA2`). Uma única Pasta de Trabalho pode conter dezenas de planilhas interligadas!
+* **Planilhas / Abas `(6)`:** São as **folhas individuais dentro do fichário**, listadas lá embaixo (`Compras`, `Resumo` — ou `Planilha1`, `BA1`, `BA2`). Uma única Pasta de Trabalho pode conter dezenas de planilhas interligadas!
 * **Colunas e Linhas:**
   * **Colunas** correm de cima para baixo e recebem **LETRAS** (`A`, `B`, `C` ... `Z`, depois `AA`, `AB` ... até `XFD`).
   * **Linhas** correm da esquerda para a direita e recebem **NÚMEROS** (`1`, `2`, `3` ... até `1.048.576`).
-* **Célula (Endereço):** É cada quadradinho formado pelo cruzamento de uma Coluna com uma Linha. Sempre se lê **`Letra da Coluna + Número da Linha`** — exemplo: **`B9`**. A célula selecionada no momento com borda grossa chama-se **célula ativa**, e seu endereço aparece na **Caixa de Nome** (canto superior esquerdo).
-* **Barra de Fórmulas:** É a linha branca comprida logo acima das colunas (`fx`). **Regra de ouro:** a célula na grade mostra o *resultado* (ex.: `R$ 1.199,00`), mas a **Barra de Fórmulas** revela o *segredo por trás dela* (ex.: `=MÍNIMO(B9:D9)`).
-* **Alça de Preenchimento:** É o quadradinho minúsculo bem no **canto inferior direito** da borda da célula selecionada. Quando o mouse vira uma **cruz preta fina `+`**, arrastar esse quadradinho copia a fórmula ou continua sequências (`Janeiro → Fevereiro → Março`; `1, 2 → 3, 4`) automaticamente!
+* **Caixa de Nome `(3)` e Célula Ativa `(5)`:** Cada quadradinho formado pelo cruzamento de uma Coluna com uma Linha é uma **célula**, sempre lida como **`Letra da Coluna + Número da Linha`** — exemplo: **`E2`**. A célula selecionada com borda verde destacada chama-se **célula ativa**, e seu endereço aparece automaticamente na **Caixa de Nome `(3)`** (canto superior esquerdo).
+* **Barra de Fórmulas `(4)`:** É a linha comprida logo acima das colunas (`fx`). **Regra de ouro:** a célula na grade mostra o *resultado* (ex.: `R\$ 2.880,00` em `E2`), mas a **Barra de Fórmulas `(4)`** revela o *segredo real por trás dela* (ex.: `=C2*D2`).
+* **Alça de Preenchimento `(5)`:** É o quadradinho verde minúsculo bem no **canto inferior direito** da borda da célula ativa. Quando o mouse vira uma **cruz preta fina `+`**, arrastar esse quadradinho copia a fórmula ou continua sequências (`Janeiro → Fevereiro → Março`; `1, 2 → 3, 4`) automaticamente!
 
-Veja todos esses elementos numa **planilha real de licitação de órgão público** cobrada em concurso do **Instituto ACCESS** (UFJ 2023):
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title"><span>ANATOMIA REAL DO MICROSOFT EXCEL BR (PASTA DE TRABALHO .XLSX)</span></div>
+    <span class="edu-comp-badge">CAPTURA REAL OFFICE BR</span>
+  </div>
+  <div class="p-3 sm:p-4 text-center">
+    <img src="/assets/semana-08/excel_real_anatomia_planilha.png" alt="Print real anotado do Microsoft Excel BR mostrando (1) Acesso Rápido, (2) Guias do Excel, (3) Caixa de Nome exibindo E2, (4) Barra de Fórmulas exibindo =C2*D2, (5) Célula Ativa E2 com alça de preenchimento exibindo R\$ 2.880,00 e (6) Abas Compras e Resumo" class="max-w-full h-auto rounded-lg mx-auto block bg-white p-1 border border-slate-200 dark:border-slate-700" loading="lazy" />
+  </div>
+  <div class="px-4 pb-3 text-xs text-sec text-center">Enxergue a diferença fundamental na prática: em <strong>(5)</strong> a célula <code>E2</code> mostra <code>R\$ 2.880,00</code>, mas em <strong>(4)</strong> a Barra de Fórmulas revela <code>=C2*D2</code>. Já em <strong>(6)</strong>, <em>Compras</em> e <em>Resumo</em> são duas abas dentro da mesma Pasta de Trabalho <code>.xlsx</code>.</div>
+</div>
+
+Agora veja esses mesmos elementos numa **planilha real de licitação de órgão público** cobrada em concurso do **Instituto ACCESS** (UFJ 2023):
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -761,49 +825,64 @@ O Excel coloca o nome da aba seguido do **ponto de exclamação (`!`)** antes da
 
 Imagine que Lucas controla o vencimento de 150 contratos da Prefeitura numa planilha. Em vez de pintar um por um de vermelho toda segunda-feira, ele pede para o Excel **"olhar os números e pintar sozinho quem tiver menos de 30 dias para vencer"**.
 
-Esse é o conceito de <mark class="hl-purple">**Formatação Condicional**</mark> (guia **Página Inicial → grupo Estilos → Formatação Condicional**):
-* Ela aplica **cores, bordas, barras de dados ou ícones** automaticamente com base no valor da célula (ex.: *"É maior que 100"*, *"Texto que contém: VENCIDO"*, *"Valores duplicados"*).
+Esse é o conceito de <mark class="hl-purple">**Formatação Condicional**</mark> (**Guia Página Inicial → Grupo Estilos → Formatação Condicional**):
+* Ela aplica **cores, bordas, barras de dados, escalas de cor ou conjuntos de ícones** automaticamente com base no valor da célula (ex.: *Regras de Realce das Células → "É Maior do Que..."*, *"Texto que Contém: PENDENTE"*, *"Valores Duplicados"*).
 * **Ponto crucial de prova:** A Formatação Condicional muda apenas a **aparência visual** (estilo), **NUNCA altera o valor matemático nem o conteúdo armazenado na célula**! E sempre que o número for atualizado, a cor muda sozinha na hora.
+* Logo à esquerda dela, na mesma guia **Página Inicial**, fica o **Grupo Número** (`Moeda R\$`, `Porcentagem %`, `Separador de Milhares`, `Aumentar/Diminuir Casas Decimais` — ou a janela completa **Formatar Células** pelo atalho **`Ctrl + 1`**); e à direita fica o **Grupo Edição** (`AutoSoma Σ`, `Classificar e Filtrar` e `Localizar e Selecionar`).
 
-Feche este Eixo gravando os **6 atalhos campeões do Excel BR** em formato visual de teclas:
+Veja esses três grupos essenciais diretamente na faixa real da guia **Página Inicial** do Excel BR:
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
-    <div class="edu-comp-title"><span>OS 6 ATALHOS CAMPEÕES DO MICROSOFT EXCEL BR</span></div>
+    <div class="edu-comp-title"><span>GUIA PÁGINA INICIAL NO EXCEL BR: NÚMERO (CTRL+1), FORMATAÇÃO CONDICIONAL E EDIÇÃO</span></div>
+    <span class="edu-comp-badge">CAPTURA REAL OFFICE BR</span>
+  </div>
+  <div class="p-3 sm:p-4 text-center">
+    <img src="/assets/semana-08/excel_real_formatacao_condicional_numero.png" alt="Print real anotado do Excel BR mostrando na guia Página Inicial: (1) Grupo Número com Moeda, Porcentagem e Casas Decimais, (2) Grupo Estilos com o menu Formatação Condicional aberto exibindo Regras de Realce, Barras de Dados e Conjuntos de Ícones, e (3) Grupo Edição com AutoSoma e Classificar e Filtrar" class="max-w-full h-auto rounded-lg mx-auto block bg-white p-1 border border-slate-200 dark:border-slate-700" loading="lazy" />
+  </div>
+  <div class="px-4 pb-3 text-xs text-sec text-center">Caminho exato cobrado em prova: <strong>(1)</strong> <code>Página Inicial → Número</code> (atalho <code>Ctrl + 1</code>); <strong>(2)</strong> <code>Página Inicial → Estilos → Formatação Condicional</code> (menu suspenso aberto); <strong>(3)</strong> <code>Página Inicial → Edição</code> (acesso rápido a <code>AutoSoma Σ</code> e <code>Classificar e Filtrar</code>).</div>
+</div>
+
+Feche este Eixo gravando os **6 atalhos campeões do Excel BR** em formato visual de teclas — agora com o caminho exato na Faixa de Opções onde cada recurso mora:
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title"><span>OS 6 ATALHOS CAMPEÕES DO MICROSOFT EXCEL BR (+ ONDE FICA NA TELA)</span></div>
     <span class="edu-comp-badge">MEMÓRIA VISUAL</span>
   </div>
   <div class="edu-cards-grid grid-3">
     <div class="edu-card card-rose">
       <div class="edu-card-top"><kbd class="edu-kbd edu-kbd-rose edu-kbd-big">Ctrl + B</kbd><span class="card-badge">Igual ao Word</span></div>
       <h4 class="card-title">Salvar Pasta</h4>
-      <p class="card-text">Salva a pasta de trabalho atual no Excel BR (lembre: <code>Ctrl+S</code> aplica Sublinhado!).</p>
+      <p class="card-text">Salva a pasta de trabalho atual no Excel BR (lembre: <code>Ctrl+S</code> aplica Sublinhado!).<br /><strong>Onde fica:</strong> Guia <em>Arquivo → Salvar</em> (ou ícone Disquete no Acesso Rápido).</p>
     </div>
     <div class="edu-card card-indigo">
       <div class="edu-card-top"><kbd class="edu-kbd edu-kbd-indigo edu-kbd-big">F2</kbd><span class="card-badge">Edição</span></div>
       <h4 class="card-title">Editar Célula</h4>
-      <p class="card-text">Entra em modo de edição dentro da célula selecionada sem apagar o que já está escrito.</p>
+      <p class="card-text">Entra em modo de edição dentro da célula selecionada sem apagar o que já está escrito.<br /><strong>Onde fica:</strong> Equivalente a clicar duas vezes na célula ou clicar na <em>Barra de Fórmulas</em>.</p>
     </div>
     <div class="edu-card card-amber">
-      <div class="edu-card-top"><kbd class="edu-kbd edu-kbd-amber edu-kbd-big">F4</kbd><span class="card-badge">Trava $</span></div>
+      <div class="edu-card-top"><kbd class="edu-kbd edu-kbd-amber edu-kbd-big">F4</kbd><span class="card-badge">Trava \$</span></div>
       <h4 class="card-title">Alternar Cifrões</h4>
-      <p class="card-text">Editando fórmula, cicla <code>A1</code> → <code>\$A\$1</code> → <code>A\$1</code> → <code>\$A1</code>; fora de fórmula, repete a última ação.</p>
+      <p class="card-text">Editando fórmula, cicla <code>A1</code> → <code>\$A\$1</code> → <code>A\$1</code> → <code>\$A1</code>; fora de fórmula, repete a última ação.<br /><strong>Onde fica:</strong> Atalho exclusivo de teclado dentro da <em>Barra de Fórmulas / Edição de célula</em>.</p>
     </div>
     <div class="edu-card card-sky">
       <div class="edu-card-top"><kbd class="edu-kbd edu-kbd-sky edu-kbd-big">Ctrl + 1</kbd><span class="card-badge">Formato</span></div>
       <h4 class="card-title">Formatar Células</h4>
-      <p class="card-text">Abre a janela completa para ajustar moeda (<code>R$</code>), porcentagem (<code>%</code>), datas e bordas.</p>
+      <p class="card-text">Abre a janela completa para ajustar moeda (<code>R\$</code>), porcentagem (<code>%</code>), datas e bordas.<br /><strong>Onde fica:</strong> <em>Página Inicial → Grupo Número / Alinhamento / Fonte</em> (setinha no canto do grupo).</p>
     </div>
     <div class="edu-card card-purple">
       <div class="edu-card-top"><kbd class="edu-kbd edu-kbd-purple edu-kbd-big">Ctrl + ;</kbd><span class="card-badge">Data</span></div>
       <h4 class="card-title">Data de Hoje</h4>
-      <p class="card-text">Insere automaticamente a <strong>data atual</strong> fixa na célula (ponto e vírgula).</p>
+      <p class="card-text">Insere automaticamente a <strong>data atual</strong> fixa na célula (ponto e vírgula).<br /><strong>Onde fica:</strong> Atalho direto de teclado (diferente de <code>=HOJE()</code>, que atualiza todo dia).</p>
     </div>
     <div class="edu-card card-emerald">
       <div class="edu-card-top"><kbd class="edu-kbd edu-kbd-emerald edu-kbd-big">Ctrl + Shift + L</kbd><span class="card-badge">Filtro</span></div>
       <h4 class="card-title">Ligar AutoFiltro</h4>
-      <p class="card-text">Liga ou desliga rapidamente os botões de <strong>Filtro</strong> nos cabeçalhos da tabela!</p>
+      <p class="card-text">Liga ou desliga rapidamente os botões de <strong>Filtro</strong> nos cabeçalhos da tabela!<br /><strong>Onde fica:</strong> <em>Dados → Classificar e Filtrar → Filtro</em> (ou <em>Página Inicial → Edição → Classificar e Filtrar</em>).</p>
     </div>
   </div>
+  <div class="px-4 pb-3 pt-1 text-xs text-sec text-center"><strong>Bônus de prova:</strong> <kbd class="edu-kbd edu-kbd-emerald">Alt + =</kbd> insere <strong>AutoSoma (Σ)</strong> na hora (<em>Página Inicial → Edição → AutoSoma</em> ou <em>Fórmulas → Biblioteca de Funções → AutoSoma</em>), e <kbd class="edu-kbd edu-kbd-indigo">Ctrl + F1</kbd> recolhe/expande a Faixa de Opções (também funciona no Word!).</div>
 </div>
 
 > [!TIP] Síntese Feynman de 3 Linhas — Eixo 3
@@ -873,11 +952,31 @@ Os recursos CORRETOS utilizados por Lucas são, respectivamente:
 
 ## EIXO 4: Microsoft Excel BR — Funções Essenciais (`SOMA`, `MÉDIA`, `MAIOR`, `CONT.SE`, `SE`, `MOD`) e Filtros
 
-Depois de dominar os operadores básicos e o cifrão, Lucas agora vai resolver problemas reais da Prefeitura usando **funções prontas do Excel** — que nada mais são do que mini-máquinas automáticas dentro da fórmula (`=NOME_DA_FUNÇÃO(argumentos)`). E a banca **Instituto ACCESS** tem suas funções "queridinhas", repetidas quase todo mês nas provas de nível médio! Vamos desmontar cada uma nos mínimos detalhes.
+Depois de dominar os operadores básicos e o cifrão, Lucas agora vai resolver problemas reais da Prefeitura usando **funções prontas do Excel** — que nada mais são do que mini-máquinas automáticas dentro da fórmula (`=NOME_DA_FUNÇÃO(argumentos)`).
+
+Antes de desmontar cada função, veja **onde elas moram na Faixa de Opções** — na **Guia Fórmulas → Grupo Biblioteca de Funções**:
+* **`Inserir Função (fx)` `(1)`:** Abre o assistente guiado para pesquisar qualquer função e preencher seus argumentos sem decorar a sintaxe.
+* **`AutoSoma (Σ)` `(2)`:** Botão rápido (atalho `Alt + =`, também presente em `Página Inicial → Grupo Edição`) que oferece de imediato `SOMA`, `MÉDIA`, `CONT.NÚM`, `MÁXIMO` e `MÍNIMO`.
+* **`Lógica` `(3)`:** Categoria onde moram `SE`, `E`, `OU` e `NÃO`.
+* **`Matemática e Trigonometria` e `Mais Funções → Estatística` `(4)`:** Em *Matemática e Trigonometria* ficam `MOD`, `SOMASE`, `SOMARPRODUTO` e `SUBTOTAL`; em *Mais Funções → Estatística* ficam `MÉDIA`, `MED`, `MAIOR`, `MENOR`, `CONT.SE` e `CONT.VALORES`.
+* **`Auditoria de Fórmulas` `(5)`:** Permite clicar em **Mostrar Fórmulas** (para enxergar todas as fórmulas direto na grade) e **Rastrear Precedentes / Verificação de Erros**.
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title"><span>GUIA FÓRMULAS DO EXCEL BR — BIBLIOTECA DE FUNÇÕES E AUDITORIA</span></div>
+    <span class="edu-comp-badge">CAPTURA REAL OFFICE BR</span>
+  </div>
+  <div class="p-3 sm:p-4 text-center">
+    <img src="/assets/semana-08/excel_real_guia_formulas.png" alt="Print real anotado da Guia Fórmulas do Microsoft Excel BR mostrando no grupo Biblioteca de Funções: (1) Inserir Função fx, (2) AutoSoma Σ, (3) Lógica, (4) Matemática e Trigonometria e Mais Funções, e no grupo Auditoria de Fórmulas: (5) Rastrear Precedentes, Mostrar Fórmulas e Verificação de Erros" class="max-w-full h-auto rounded-lg mx-auto block bg-white p-1 border border-slate-200 dark:border-slate-700" loading="lazy" />
+  </div>
+  <div class="px-4 pb-3 text-xs text-sec text-center">Mapa das funções na Faixa: se uma questão perguntar onde está <code>AutoSoma</code>, <code>Inserir Função (fx)</code>, a categoria <code>Lógica (SE)</code> ou <code>Mostrar Fórmulas</code>, todas pertencem à <strong>Guia Fórmulas</strong> (sendo que <code>AutoSoma Σ</code> também aparece como atalho em <code>Página Inicial → Edição</code>).</div>
+</div>
+
+Agora sim, vamos desmontar uma por uma as funções "queridinhas" da banca **Instituto ACCESS** nos mínimos detalhes!
 
 ### 4.1. `SOMA`, `MÉDIA` e a Pegadinha Clássica de `MED` (Mediana)
 
-Vamos aprender essas três funções vizinhas uma de cada vez para você nunca mais confundir **`MÉDIA`** com **`MED`**:
+Vamos aprender essas três funções vizinhas uma de cada vez (disponíveis via **`Fórmulas → Biblioteca de Funções → AutoSoma / Mais Funções → Estatística`**) para você nunca mais confundir **`MÉDIA`** com **`MED`**:
 
 1. **`=SOMA(núm1; núm2; ...)`:** Soma todos os valores numéricos encontrados nos argumentos ou intervalos indicados. Se houver uma célula vazia ou com texto dentro do intervalo `A1:A5`, ela simplesmente ignora sem dar erro.
 2. **`=MÉDIA(núm1; núm2; ...)`:** Calcula a **média aritmética** — soma os números e **divide pela quantidade de células que contêm números**.
@@ -1012,11 +1111,34 @@ No fim do expediente, Lucas recebe uma planilha com **1.200 guias de protocolo**
   * Coloca as linhas em **ordem alfabética**, **numérica** ou **cronológica** (crescente ou decrescente).
   * **Cuidado fatal na repartição:** Se você selecionar **somente uma coluna** da tabela (ex.: apenas a coluna de salários) e clicar para ordenar ignorando o aviso do Excel para *"Expandir a seleção"*, ele vai reordenar os salários deixando os nomes dos funcionários parados — **misturando o salário de João no nome de Maria!** Regra prática: clique apenas em **uma única célula** dentro da tabela e acione Classificar — assim o Excel expande automaticamente para todas as colunas juntas, mantendo cada linha intacta!
 * **Filtro (AutoFiltro):**
-  * Ao ativar o Filtro (`Ctrl + Shift + L`), aparecem **setinhas suspensas** nos cabeçalhos da tabela (`Mês`, `Setor`, `Valor`).
-  * **Verdade nº 1 de prova:** **Filtrar NÃO apaga nem exclui nenhuma linha da planilha!** O filtro apenas **oculta temporariamente** da visualização as linhas que não atendem ao critério escolhido (você percebe que há um filtro ativo porque o ícone da seta ganha um mini-funil e os números das linhas ficam **azuis**, pulando números como `3, 7, 12`). Ao clicar em *Limpar Filtro*, todas as linhas reaparecem intactas!
+  * Ao ativar o Filtro (**`Guia Dados → Grupo Classificar e Filtrar → Filtro`**, ou **`Guia Página Inicial → Grupo Edição → Classificar e Filtrar → Filtro`**, ou pelo atalho **`Ctrl + Shift + L`**), aparecem **setinhas suspensas** nos cabeçalhos da tabela (`Setor`, `Item de Licitação`, `Qtde`, `Valor Unit.`, `Total`, `Situação`).
+  * **Verdade nº 1 de prova:** **Filtrar NÃO apaga nem exclui nenhuma linha da planilha!** O filtro apenas **oculta temporariamente** da visualização as linhas que não atendem ao critério escolhido. Você identifica visualmente que há um filtro ativo por dois sinais inconfundíveis na tela real: o ícone da seta da coluna filtrada ganha um **mini-funil `(2)`** e os **números das linhas ficam AZUIS `(3)`**, pulando números como `2, 5, 8` (provando que `3, 4, 6, 7, 9` estão apenas escondidas!). Ao clicar em **`Dados → Classificar e Filtrar → Limpar`**, todas as linhas reaparecem intactas!
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title"><span>GUIA DADOS NO EXCEL BR — CLASSIFICAR E AUTOFILTRO (CTRL+SHIFT+L) ATIVO</span></div>
+    <span class="edu-comp-badge">CAPTURA REAL OFFICE BR</span>
+  </div>
+  <div class="p-3 sm:p-4 text-center">
+    <img src="/assets/semana-08/excel_real_autofiltro_ativo.png" alt="Print real anotado da Guia Dados do Microsoft Excel BR mostrando (1) Grupo Classificar e Filtrar com Classificar, Filtro e Limpar, (2) ícone de funil na coluna Setor filtrada para Saúde, e (3) números de linhas em azul 2, 5 e 8 comprovando ocultação temporária" class="max-w-full h-auto rounded-lg mx-auto block bg-white p-1 border border-slate-200 dark:border-slate-700" loading="lazy" />
+  </div>
+  <div class="px-4 pb-3 text-xs text-sec text-center">Observe no print real: <strong>(1)</strong> caminho oficial <code>Dados → Classificar e Filtrar → Filtro / Limpar</code>; <strong>(2)</strong> o funil na coluna <em>Setor</em> mostra o filtro ativo em "Saúde"; <strong>(3)</strong> os números azuis <code>2, 5, 8</code> provam que as demais linhas foram <strong>ocultadas</strong>, nunca apagadas!</div>
+</div>
+
   * **Verdade nº 2 (`=SOMA` × `=SUBTOTAL` em planilhas filtradas):**
-    * Se você aplicar um filtro e houver um `=SOMA(E4:E13)` lá embaixo, **a função `=SOMA` continua somando TODAS as linhas**, inclusive as linhas que foram **ocultadas pelo filtro**!
-    * Para somar **somente as linhas visíveis após o filtro** (ignorando as ocultas), o Excel usa a função **`=SUBTOTAL(9; E4:E13)`** (onde o código `9` representa *SOMA* respeitando filtros — ou `1` para *MÉDIA*, `2` para *CONT.NÚM*, etc.)!
+    * Olhe atentamente para as células `E11` e `E12` do print acima — vamos dar um zoom real nessa diferença letal de prova! Se você aplicar um filtro e houver um `=SOMA(E2:E9)` lá embaixo (`E11`), **a função `=SOMA` continua somando TODAS as linhas** (`R\$ 7.660,00`), inclusive as linhas de Educação, Obras e Administração que foram **ocultadas pelo filtro**!
+    * Para somar **somente as linhas visíveis após o filtro** (ignorando as ocultas), o Excel usa a função **`=SUBTOTAL(9; E2:E9)`** (`E12` → `2.880 + 600 + 700 = R\$ 4.180,00`), onde o código `9` representa *SOMA* respeitando filtros (ou `1` para *MÉDIA*, `2` para *CONT.NÚM*, etc.)!
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title"><span>PROVA REAL NO EXCEL FILTRADO: =SOMA(E2:E9) × =SUBTOTAL(9;E2:E9)</span></div>
+    <span class="edu-comp-badge">CAPTURA REAL OFFICE BR</span>
+  </div>
+  <div class="p-3 sm:p-4 text-center">
+    <img src="/assets/semana-08/excel_real_soma_vs_subtotal_filtro.png" alt="Print real comparativo no Microsoft Excel BR com AutoFiltro ativo em Saúde mostrando em (1) E11 com =SOMA(E2:E9) retornando R\$ 7.660,00 incluindo linhas ocultas, e em (2) E12 com =SUBTOTAL(9;E2:E9) retornando R\$ 4.180,00 somando apenas as três linhas visíveis" class="max-w-full h-auto rounded-lg mx-auto block bg-white p-1 border border-slate-200 dark:border-slate-700" loading="lazy" />
+  </div>
+  <div class="px-4 pb-3 text-xs text-sec text-center">Com o mesmo filtro ativo (apenas 3 linhas visíveis: <code>2.880 + 600 + 700 = R\$ 4.180,00</code>), <strong>(1)</strong> <code>=SOMA(E2:E9)</code> ignora o filtro e soma todas as linhas (<code>R\$ 7.660,00</code>), enquanto <strong>(2)</strong> <code>=SUBTOTAL(9;E2:E9)</code> respeita o filtro e exibe apenas o total visível (<code>R\$ 4.180,00</code>).</div>
+</div>
 
 | Recurso de Organização | O que faz na prática | Impacto nos Dados Originais | Pegadinha Clássica de Prova |
 | :--- | :--- | :--- | :--- |
