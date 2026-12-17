@@ -56,6 +56,24 @@ export interface ParsedClassifierData {
   outroMd: string;
 }
 
+export interface PairDrillItem {
+  id: string;
+  title: string;
+  eixo?: string;
+  sentence: string;
+  verdicts: string[];
+  reasons: string[];
+  answerVerdict: string;
+  answerReason: string;
+  explanation: string;
+  tip?: string;
+}
+
+export interface ParsedPairDrillData {
+  items: PairDrillItem[];
+  remainingMd: string;
+}
+
 export interface LessonDocument {
   id: string;
   file: string;
@@ -106,6 +124,8 @@ export interface LessonAxis {
   cleanTitle: string;
   rawMd: string;
   theoryMd: string;
+  pairDrills: PairDrillItem[];
+  classifierItems: ClassifierItem[];
   checkpointQuestions: MCQuestion[];
 }
 
@@ -116,6 +136,9 @@ export interface ParsedLessonStepper {
   axes: LessonAxis[];
   extraLabMd: string;
   finalQuestionsTitle: string;
+  finalIntroMd?: string;
+  finalPairDrills: PairDrillItem[];
+  finalClassifierItems: ClassifierItem[];
   finalQuestions: MCQuestion[];
   checklistMd: string;
 }

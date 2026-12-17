@@ -131,6 +131,40 @@ export function parseClassifierMarkdown(mdText: string): ParsedClassifierData | 
 }
 
 /**
+ * Extrai blocos ```classifier-item ... ``` embutidos dentro de uma aula ou eixo híbrido,
+ * removendo-os do Markdown restante para renderização independente.
+ */
+export function extractClassifierBlocks(mdText: string): {
+  items: ClassifierItem[];
+  remainingMd: string;
+} {
+  const norm = String(mdText || "").replace(/\r\n/g, "\n");
+  const blockRe = /^```classifier-item\s*\n([\s\S]*?)^```\s*$/gm;
+
+  const items: ClassifierItem[] = [];
+  const remaining = norm.replace(blockRe, (_full, body: string) => {
+    const jsonBody = String(body || "").trim();
+    if (!jsonBody) return "";
+    try {
+      const parsed = JSON.parse(jsonBody);
+      const item = normalizeItem(parsed);
+      if (item) items.push(item);
+    } catch {
+      // Ignora blocos com JSON inválido sem quebrar os demais exercícios
+    }
+    return "";
+  });
+
+  const cleanRemaining = remaining
+    .replace(/\n{3,}/g, "\n\n")
+    .replace(/^(?:\s*---+\s*\n)+/, "")
+    .replace(/(?:\n\s*---+\s*)+$/, "")
+    .trim();
+
+  return { items, remainingMd: cleanRemaining };
+}
+
+/**
  * Retorna apenas os trechos classificáveis (que possuem slotId e gabarito),
  * garantindo badge sequencial e cor padrão caso omitidos no JSON.
  */

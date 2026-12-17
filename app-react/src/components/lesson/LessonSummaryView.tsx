@@ -40,7 +40,13 @@ export function LessonSummaryView({
   const doneCount = parsed.axes.filter((a) => completedAxes.includes(a.id)).length;
   const allAxesDone = doneCount === parsed.axes.length && parsed.axes.length > 0;
 
-  const ctaUrl = allAxesDone && parsed.finalQuestions.length > 0
+  const finalActivityCount =
+    parsed.finalPairDrills.length +
+    parsed.finalClassifierItems.length +
+    parsed.finalQuestions.length;
+  const hasFinalActivities = finalActivityCount > 0;
+
+  const ctaUrl = allAxesDone && hasFinalActivities
     ? `${baseUrl}/questoes`
     : `${baseUrl}/eixo/${firstPendingAxis ? firstPendingAxis.index : 1}`;
 
@@ -48,10 +54,21 @@ export function LessonSummaryView({
     doneCount === 0
       ? "Iniciar Estudo · Eixo 1"
       : allAxesDone
-        ? "Ir para Bateria Final de Questões"
+        ? hasFinalActivities
+          ? "Ir para Bateria Final"
+          : "Revisar Eixo 1"
         : `Continuar de onde parei · Eixo ${firstPendingAxis?.index ?? 1}`;
 
+  const totalAxisPairs = parsed.axes.reduce((acc, a) => acc + a.pairDrills.length, 0);
+  const totalAxisCls = parsed.axes.reduce((acc, a) => acc + a.classifierItems.length, 0);
   const totalCheckpointQ = parsed.axes.reduce((acc, a) => acc + a.checkpointQuestions.length, 0);
+  const totalAxisActivities = totalAxisPairs + totalAxisCls + totalCheckpointQ;
+  const isHybridLab =
+    totalAxisPairs +
+      totalAxisCls +
+      parsed.finalPairDrills.length +
+      parsed.finalClassifierItems.length >
+    0;
 
   const introBody = parsed.introMd
     ? parsed.introMd
@@ -71,7 +88,7 @@ export function LessonSummaryView({
     }
     if (
       /^(?:bateria|quest[õo]es|se[çc][ãa]o-de-fixa|checklist)/i.test(slug) &&
-      parsed.finalQuestions.length > 0
+      hasFinalActivities
     ) {
       navigate(`${baseUrl}/questoes`);
     }
@@ -101,16 +118,26 @@ export function LessonSummaryView({
             </div>
           </div>
           <div className="surface-muted rounded-xl p-3.5">
-            <div className="text-[11px] font-mono uppercase text-mut">Questões Finais</div>
+            <div className="text-[11px] font-mono uppercase text-mut">
+              {isHybridLab ? "Bateria Final" : "Questões Finais"}
+            </div>
             <div className="text-lg font-extrabold text-pri mt-0.5">
-              {parsed.finalQuestions.length}{" "}
-              <span className="text-xs font-medium text-mut">reais + adaptadas</span>
+              {finalActivityCount}{" "}
+              <span className="text-xs font-medium text-mut">
+                {isHybridLab ? "atividades mistas" : "reais + adaptadas"}
+              </span>
             </div>
           </div>
           <div className="surface-muted rounded-xl p-3.5 col-span-2 sm:col-span-1">
-            <div className="text-[11px] font-mono uppercase text-mut">Checkpoints</div>
+            <div className="text-[11px] font-mono uppercase text-mut">
+              {isHybridLab ? "Atividades nos Eixos" : "Checkpoints"}
+            </div>
             <div className="text-lg font-extrabold text-pri mt-0.5">
-              {totalCheckpointQ > 0 ? `${totalCheckpointQ} diretas` : `${parsed.axes.length} etapas`}
+              {isHybridLab
+                ? `${totalAxisActivities} práticas`
+                : totalCheckpointQ > 0
+                  ? `${totalCheckpointQ} diretas`
+                  : `${parsed.axes.length} etapas`}
             </div>
           </div>
         </div>
@@ -230,9 +257,22 @@ export function LessonSummaryView({
                             Próximo passo
                           </span>
                         )}
+                        {axis.pairDrills.length > 0 && (
+                          <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-[10px] font-mono font-semibold">
+                            +{axis.pairDrills.length} pares
+                          </span>
+                        )}
+                        {axis.classifierItems.length > 0 && (
+                          <span className="px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-400 text-[10px] font-mono font-semibold">
+                            +{axis.classifierItems.length} arrastar
+                          </span>
+                        )}
                         {axis.checkpointQuestions.length > 0 && (
                           <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 text-[10px] font-mono font-semibold">
-                            +{axis.checkpointQuestions.length} questões diretas
+                            +{axis.checkpointQuestions.length}{" "}
+                            {axis.pairDrills.length > 0 || axis.classifierItems.length > 0
+                              ? "ACCESS"
+                              : "questões diretas"}
                           </span>
                         )}
                       </div>
@@ -263,8 +303,8 @@ export function LessonSummaryView({
             );
           })}
 
-          {/* Etapa Final: Bateria de Questões */}
-          {parsed.finalQuestions.length > 0 && (
+          {/* Etapa Final: Bateria de Questões / Arena Mista */}
+          {hasFinalActivities && (
             <Link
               to={`${baseUrl}/questoes`}
               className="group flex items-center justify-between gap-3 p-4 rounded-xl border border-indigo-500/30 bg-gradient-to-r from-indigo-500/[0.06] to-sky-500/[0.06] hover:border-indigo-500 transition-all"
@@ -276,7 +316,11 @@ export function LessonSummaryView({
                     Etapa Final · Consolidação
                   </span>
                   <div className="text-sm sm:text-[15px] font-bold text-pri mt-0.5">
-                    {parsed.finalQuestionsTitle} ({parsed.finalQuestions.length} questões)
+                    {parsed.finalQuestionsTitle} (
+                    {isHybridLab
+                      ? `${finalActivityCount} atividades`
+                      : `${parsed.finalQuestions.length} questões`}
+                    )
                   </div>
                 </div>
               </div>

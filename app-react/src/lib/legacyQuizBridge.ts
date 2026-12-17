@@ -126,6 +126,9 @@ function compactQuizDocState(doc: QuizDocState): QuizDocState {
     "wsChecked",
     "clsAnswers",
     "clsChecked",
+    "pairVerdicts",
+    "pairReasons",
+    "pairChecked",
     "innerChecks",
   ] as const;
 
@@ -155,6 +158,9 @@ function mergeQuizDocState(localDoc: QuizDocState = {}, cloudDoc: QuizDocState =
     wsChecked: { ...(localDoc.wsChecked || {}), ...(cloudDoc.wsChecked || {}) },
     clsAnswers: { ...(localDoc.clsAnswers || {}), ...(cloudDoc.clsAnswers || {}) },
     clsChecked: { ...(localDoc.clsChecked || {}), ...(cloudDoc.clsChecked || {}) },
+    pairVerdicts: { ...(localDoc.pairVerdicts || {}), ...(cloudDoc.pairVerdicts || {}) },
+    pairReasons: { ...(localDoc.pairReasons || {}), ...(cloudDoc.pairReasons || {}) },
+    pairChecked: { ...(localDoc.pairChecked || {}), ...(cloudDoc.pairChecked || {}) },
     innerChecks: { ...(localDoc.innerChecks || {}), ...(cloudDoc.innerChecks || {}) },
   });
 }

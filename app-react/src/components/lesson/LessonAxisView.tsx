@@ -4,6 +4,8 @@ import type { LessonAxis } from "@/types";
 import { renderInlineMarkdown } from "@/lib/markdown";
 import { MarkdownRenderer } from "./MarkdownRenderer";
 import { MCQuestionList } from "./MCQuestionList";
+import { PairDrillLab } from "./PairDrillLab";
+import { SentenceClassifierLab } from "./SentenceClassifierLab";
 import { useToast } from "@/contexts/ToastContext";
 
 interface LessonAxisViewProps {
@@ -99,11 +101,13 @@ export function LessonAxisView({
           )}
         </div>
 
-        <MarkdownRenderer
-          content={axis.theoryMd}
-          contextId={`${docId}_axis_${axis.index}`}
-          docId={docId}
-        />
+        {axis.theoryMd.trim().length > 0 && (
+          <MarkdownRenderer
+            content={axis.theoryMd}
+            contextId={`${docId}_axis_${axis.index}`}
+            docId={docId}
+          />
+        )}
 
         {/* Se for o último eixo e houver Laboratório/Raio-X antes da bateria, exibe aqui */}
         {isLastAxis && extraLabMd && (
@@ -117,21 +121,55 @@ export function LessonAxisView({
         )}
       </article>
 
-      {/* Bloco de 3 Questões Diretas de Checkpoint do Eixo (quando presentes no .md) */}
+      {/* Bloco de Desafios Rápidos em Par (Veredicto + Justificativa) */}
+      {axis.pairDrills.length > 0 && (
+        <PairDrillLab
+          docId={docId}
+          items={axis.pairDrills}
+          title={`Desafios Rápidos em Par · Eixo ${axis.index}`}
+          subtitle="Marque se a crase é Obrigatória, Facultativa ou Proibida e selecione a justificativa exata para fechar o par."
+          compact
+        />
+      )}
+
+      {/* Bloco de Classificação em Blocos (Arrastar e Soltar) */}
+      {axis.classifierItems.length > 0 && (
+        <SentenceClassifierLab
+          docId={docId}
+          data={{ introMd: "", items: axis.classifierItems, outroMd: "" }}
+          badgeLabel="Arrastar e Soltar em Blocos"
+          title={`Classificação em Blocos · Eixo ${axis.index} (${axis.classifierItems.length} ${axis.classifierItems.length === 1 ? "frase" : "frases"})`}
+          subtitle="Toque em um trecho destacado (ou card numerado) e clique na regra correspondente — ou arraste a etiqueta direto para o bloco."
+          compact
+          allowHintToggle
+        />
+      )}
+
+      {/* Bloco de Questões Diretas / Múltipla Escolha ACCESS do Eixo */}
       {axis.checkpointQuestions.length > 0 && (
         <section className="space-y-4">
           <div className="flex items-center gap-2 px-1">
             <Sparkles className="w-4 h-4 text-amber-500" />
             <h3 className="text-sm font-mono uppercase tracking-wider font-extrabold text-amber-600 dark:text-amber-400">
-              Checkpoint Rápido · Fixação Imediata do Eixo {axis.index}
+              {axis.pairDrills.length > 0 || axis.classifierItems.length > 0
+                ? `Múltipla Escolha · Padrão Instituto ACCESS (Eixo ${axis.index})`
+                : `Checkpoint Rápido · Fixação Imediata do Eixo ${axis.index}`}
             </h3>
           </div>
           <MCQuestionList
             docId={docId}
             scopeKey={`axis_${axis.index}`}
             questions={axis.checkpointQuestions}
-            title={`Prática Direta do Eixo ${axis.index}`}
-            subtitle="Resolva estas questões curtas antes de avançar para consolidar o conceito na memória."
+            title={
+              axis.pairDrills.length > 0 || axis.classifierItems.length > 0
+                ? `Questões de Múltipla Escolha · Eixo ${axis.index}`
+                : `Prática Direta do Eixo ${axis.index}`
+            }
+            subtitle={
+              axis.pairDrills.length > 0 || axis.classifierItems.length > 0
+                ? "Questões inéditas e adaptadas no padrão Instituto ACCESS sem dicas no enunciado."
+                : "Resolva estas questões curtas antes de avançar para consolidar o conceito na memória."
+            }
             compact
           />
         </section>

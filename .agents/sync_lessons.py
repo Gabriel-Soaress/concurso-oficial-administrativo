@@ -45,13 +45,20 @@ def classify_subject(filename, h1_text):
 
 def detect_kind_and_counts(filename, text):
     fname = filename.lower()
+    pair_blocks = re.findall(r'^```pair-drill-item\s*$', text, flags=re.M)
     classifier_blocks = re.findall(r'^```classifier-item\s*$', text, flags=re.M)
-    if classifier_blocks:
+    mc_questions = re.findall(r'^###\s+Questão\s+\d+', text, flags=re.M)
+    axis_blocks = re.findall(r'^##\s+(?:[^\w\s]*\s*)?(?:EIXO|BLOCO)\s+\d+', text, flags=re.M | re.I)
+
+    # Lab Híbrido dividido por Eixos (misturando Pares Rápidos + Arrastar + Múltipla Escolha)
+    if len(axis_blocks) >= 2 and (pair_blocks or (classifier_blocks and mc_questions)):
+        return "lesson", len(pair_blocks) + len(classifier_blocks) + len(mc_questions)
+
+    if classifier_blocks and not pair_blocks and not mc_questions:
         return "classifier", len(classifier_blocks)
 
-    mc_questions = re.findall(r'^###\s+Questão\s+\d+', text, flags=re.M)
-    if mc_questions:
-        return "lesson", len(mc_questions)
+    if pair_blocks or classifier_blocks or mc_questions:
+        return "lesson", len(pair_blocks) + len(classifier_blocks) + len(mc_questions)
 
     # Check if it's a numbered worksheet like exercicios_fracoes_decimais_dizimas.md
     if "## 📝 Caderno de Questões" in text or fname.startswith("exercicios") or fname.startswith("lista"):
@@ -62,7 +69,7 @@ def detect_kind_and_counts(filename, text):
     return "lesson", len(mc_questions)
 
 
-def build_short_title(filename, h1_text, kind, q_count):
+def build_short_title(filename, h1_text, kind, q_count, text=""):
     fname_low = filename.lower()
     if kind == "classifier":
         m_part = re.search(r'parte_0?(\d+)', fname_low)
@@ -96,6 +103,8 @@ def build_short_title(filename, h1_text, kind, q_count):
             return f"Estudo Dirigido: {q_count} Questões por Ponto da Aula"
         if "revisao_geral" in fname_low or "revisão geral" in h1_text.lower():
             return f"Revisão Geral: {q_count} Questões de Concurso"
+        if "```pair-drill-item" in text and "```classifier-item" in text:
+            return f"Lab Híbrido de Fixação: {q_count} Atividades (Pares + Arrastar + ACCESS)"
         if fname_low.startswith(("exercicios", "lista")):
             return f"Lista de Fixação: {q_count} Questões Preparatórias"
         if q_count > 0:
@@ -128,7 +137,7 @@ def scan_all_weeks():
             subj = classify_subject(fname, h1_text)
             kind, q_count = detect_kind_and_counts(fname, content)
             is_main = bool(re.match(r"^(?:portugues|matematica|conhecimentos_[a-z]+)_semana_\d+\.md$", fname.lower())) and (kind == "lesson")
-            short_title = build_short_title(fname, h1_text, kind, q_count)
+            short_title = build_short_title(fname, h1_text, kind, q_count, content)
 
             block_key = f"w{week_num}_{subj}"
             if block_key not in data:

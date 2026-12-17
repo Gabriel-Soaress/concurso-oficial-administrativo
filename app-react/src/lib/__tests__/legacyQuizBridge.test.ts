@@ -440,4 +440,42 @@ describe("legacyQuizBridge", () => {
     });
     expect(merged._simulados?.revisao_simulado_v1?.answers).toEqual({ pt_q01: "A", q19: "C" });
   });
+
+  it("preserva e mescla pairVerdicts, pairReasons e pairChecked em _quizStore na sincronização", () => {
+    const localTab: ChecklistState = {
+      _quizStore: {
+        w8_port_doc1: {
+          pairVerdicts: { pd_e1_01: "Proibida" },
+          pairReasons: { pd_e1_01: "VTD sem preposição" },
+          pairChecked: { pd_e1_01: true },
+        },
+      },
+    };
+    const cloudRow: ChecklistState = {
+      _quizStore: {
+        w8_port_doc1: {
+          pairVerdicts: { pd_e1_02: "Obrigatória" },
+          pairReasons: { pd_e1_02: "Regência nominal" },
+          pairChecked: { pd_e1_02: true },
+        },
+      },
+    };
+
+    const merged = mergeChecklistForPush(localTab, cloudRow, {
+      preferLocalQuizStore: true,
+    });
+
+    expect(merged._quizStore?.w8_port_doc1?.pairVerdicts).toEqual({
+      pd_e1_01: "Proibida",
+      pd_e1_02: "Obrigatória",
+    });
+    expect(merged._quizStore?.w8_port_doc1?.pairReasons).toEqual({
+      pd_e1_01: "VTD sem preposição",
+      pd_e1_02: "Regência nominal",
+    });
+    expect(merged._quizStore?.w8_port_doc1?.pairChecked).toEqual({
+      pd_e1_01: true,
+      pd_e1_02: true,
+    });
+  });
 });

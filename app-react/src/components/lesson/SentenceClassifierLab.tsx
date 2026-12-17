@@ -12,6 +12,11 @@ import {
 interface SentenceClassifierLabProps {
   docId: string;
   data: ParsedClassifierData;
+  title?: string;
+  subtitle?: string;
+  badgeLabel?: string;
+  compact?: boolean;
+  allowHintToggle?: boolean;
 }
 
 interface ColorToken {
@@ -80,7 +85,15 @@ function resolveActiveSlotId(
   return firstEmpty ? firstEmpty.slotId : slots[0]?.slotId || "";
 }
 
-export function SentenceClassifierLab({ docId, data }: SentenceClassifierLabProps) {
+export function SentenceClassifierLab({
+  docId,
+  data,
+  title,
+  subtitle,
+  badgeLabel = "Treino Ativo de Sintaxe",
+  compact = false,
+  allowHintToggle = false,
+}: SentenceClassifierLabProps) {
   const { getQuizDoc, updateQuizDoc } = useProgress();
   const docState = getQuizDoc(docId);
 
@@ -89,6 +102,7 @@ export function SentenceClassifierLab({ docId, data }: SentenceClassifierLabProp
 
   const [activeSlotByItem, setActiveSlotByItem] = useState<Record<string, string>>({});
   const [dragOverKey, setDragOverKey] = useState<string | null>(null);
+  const [revealedTips, setRevealedTips] = useState<Record<string, boolean>>({});
 
   const score = computeClassifierScore(data.items, answers, checked);
 
@@ -202,19 +216,20 @@ export function SentenceClassifierLab({ docId, data }: SentenceClassifierLabProp
   };
 
   return (
-    <div className="space-y-6">
+    <div className={compact ? "space-y-4" : "space-y-6"}>
       {/* Barra Superior do Laboratório */}
       <div className="surface rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border border-tech">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-[11px] font-mono font-bold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Treino Ativo de Sintaxe</span>
+            <span>{badgeLabel}</span>
           </div>
           <h3 className="text-base sm:text-lg font-extrabold text-pri">
-            Laboratório de Classificação em Blocos ({data.items.length} frases)
+            {title || `Laboratório de Classificação em Blocos (${data.items.length} frases)`}
           </h3>
           <p className="text-xs sm:text-sm text-sec">
-            Toque em um bloco colorido da frase (ou card numerado) e clique na função sintática correspondente — ou arraste a etiqueta direto para o bloco.
+            {subtitle ||
+              "Toque em um bloco colorido da frase (ou card numerado) e clique na função sintática correspondente — ou arraste a etiqueta direto para o bloco."}
           </p>
         </div>
 
@@ -312,17 +327,46 @@ export function SentenceClassifierLab({ docId, data }: SentenceClassifierLabProp
                   {item.prompt && <p className="text-xs sm:text-sm text-sec">{item.prompt}</p>}
                 </div>
 
-                {isItemChecked && (
-                  <button
-                    type="button"
-                    onClick={() => resetItem(item, slots)}
-                    className="btn-secondary !py-1.5 !px-3 !text-xs shrink-0"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    <span>Refazer</span>
-                  </button>
-                )}
+                <div className="flex items-center gap-2 shrink-0">
+                  {allowHintToggle && !isItemChecked && item.tip && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setRevealedTips((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
+                      }
+                      aria-expanded={Boolean(revealedTips[item.id])}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                        revealedTips[item.id]
+                          ? "border-amber-500/50 bg-amber-500/15 text-amber-800 dark:text-amber-300"
+                          : "surface border-tech text-sec hover:text-amber-700 dark:hover:text-amber-300 hover:border-amber-500/45"
+                      }`}
+                    >
+                      <Lightbulb className="w-3.5 h-3.5" />
+                      <span>{revealedTips[item.id] ? "Ocultar dica" : "Ver dica"}</span>
+                    </button>
+                  )}
+                  {isItemChecked && (
+                    <button
+                      type="button"
+                      onClick={() => resetItem(item, slots)}
+                      className="btn-secondary !py-1.5 !px-3 !text-xs shrink-0"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>Refazer</span>
+                    </button>
+                  )}
+                </div>
               </div>
+
+              {allowHintToggle && !isItemChecked && item.tip && revealedTips[item.id] && (
+                <div className="rounded-xl p-3.5 border border-amber-500/35 bg-amber-500/[0.07] flex items-start gap-2.5 text-xs sm:text-sm text-pri">
+                  <Lightbulb className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                  <div>
+                    <span className="font-bold text-amber-800 dark:text-amber-300">Dica: </span>
+                    <span className="text-sec">{item.tip}</span>
+                  </div>
+                </div>
+              )}
 
               {/* Frase Segmentada com Destaque Sublinhado + Fundo Colorido */}
               <div className="rounded-xl p-4 sm:p-5 surface-muted border border-tech">

@@ -188,4 +188,47 @@ Explicação final.
       }
     }
   });
+
+  it("divide corretamente o Lab Híbrido de Crase da Semana 08 (4 Eixos + Bateria Final com 50 atividades)", () => {
+    const filePath = path.resolve(
+      __dirname,
+      "../../../../semana-08/exercicios_fixacao_portugues_semana_08.md"
+    );
+    const md = fs.readFileSync(filePath, "utf8");
+    const parsed = parseLessonIntoAxes(md);
+
+    expect(parsed.hasAxes).toBe(true);
+    expect(parsed.axes).toHaveLength(4);
+
+    for (const axis of parsed.axes) {
+      expect(axis.theoryMd).toContain("BLOCO DE RESUMO RÁPIDO");
+      expect(axis.theoryMd).not.toContain("pair-drill-item");
+      expect(axis.theoryMd).not.toContain("classifier-item");
+      expect(axis.pairDrills).toHaveLength(4);
+      expect(axis.classifierItems).toHaveLength(2);
+      expect(axis.checkpointQuestions).toHaveLength(3);
+
+      // Eixos 1–4: exatamente 2 Pares Rápidos com dica e 2 sem dica; 1º Arrastar com dica e 2º sem dica
+      expect(axis.pairDrills.filter((p) => Boolean(p.tip))).toHaveLength(2);
+      expect(Boolean(axis.classifierItems[0].tip)).toBe(true);
+      expect(axis.classifierItems[1].tip).toBeUndefined();
+    }
+
+    // Bateria Final: 100% sem dicas, 4 Pares + 2 Arrastar + 8 Múltipla Escolha
+    expect(parsed.finalPairDrills).toHaveLength(4);
+    expect(parsed.finalClassifierItems).toHaveLength(2);
+    expect(parsed.finalQuestions).toHaveLength(8);
+    expect(parsed.finalPairDrills.every((p) => !p.tip)).toBe(true);
+    expect(parsed.finalClassifierItems.every((c) => !c.tip)).toBe(true);
+
+    const totalActivities =
+      parsed.axes.reduce(
+        (acc, a) => acc + a.pairDrills.length + a.classifierItems.length + a.checkpointQuestions.length,
+        0
+      ) +
+      parsed.finalPairDrills.length +
+      parsed.finalClassifierItems.length +
+      parsed.finalQuestions.length;
+    expect(totalActivities).toBe(50);
+  });
 });

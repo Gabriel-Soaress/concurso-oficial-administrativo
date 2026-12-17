@@ -36,6 +36,7 @@ import { LessonAxisView } from "@/components/lesson/LessonAxisView";
 import { RichLessonView } from "@/components/lesson/RichLessonView";
 import { MarkdownRenderer } from "@/components/lesson/MarkdownRenderer";
 import { MCQuestionList } from "@/components/lesson/MCQuestionList";
+import { PairDrillLab } from "@/components/lesson/PairDrillLab";
 import { SentenceClassifierLab } from "@/components/lesson/SentenceClassifierLab";
 import { WorksheetForm } from "@/components/lesson/WorksheetForm";
 import type { RichLessonModule, SubjectKey, WeekLessonsMap } from "@/types";
@@ -146,6 +147,20 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
     mode === "axis" && parsedLesson?.hasAxes
       ? parsedLesson.axes.find((a) => a.index === parsedAxisNum) || parsedLesson.axes[0]
       : null;
+
+  const hasFinalActivities = Boolean(
+    parsedLesson &&
+      (parsedLesson.finalQuestions.length > 0 ||
+        parsedLesson.finalPairDrills.length > 0 ||
+        parsedLesson.finalClassifierItems.length > 0)
+  );
+
+  const isHybridStepperDoc = Boolean(
+    parsedLesson &&
+      (parsedLesson.axes.some((a) => a.pairDrills.length > 0 || a.classifierItems.length > 0) ||
+        parsedLesson.finalPairDrills.length > 0 ||
+        parsedLesson.finalClassifierItems.length > 0)
+  );
 
   const activeStepperStep: "summary" | "questoes" | number =
     mode === "questoes" ? "questoes" : mode === "axis" && currentAxis ? currentAxis.index : "summary";
@@ -416,7 +431,7 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
                 index: a.index,
                 label: a.cleanTitle,
               }))}
-              hasFinalQuestions={parsedLesson.finalQuestions.length > 0}
+              hasFinalQuestions={hasFinalActivities}
               activeStep={activeStepperStep}
               completedAxes={axesProgress.completedAxes}
             />
@@ -484,7 +499,7 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
               baseUrl={baseUrl}
               axis={currentAxis}
               totalAxes={parsedLesson.axes.length}
-              hasFinalQuestions={parsedLesson.finalQuestions.length > 0}
+              hasFinalQuestions={hasFinalActivities}
               extraLabMd={parsedLesson.extraLabMd}
               isCompleted={axesProgress.completedAxes.includes(currentAxis.id)}
               onCompleteAxis={(axisId, nextStep) => markAxisCompleted(doc.id, axisId, nextStep)}
@@ -494,13 +509,45 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
 
           {mode === "questoes" && (
             <div className="max-w-4xl mx-auto space-y-6">
-              <MCQuestionList
-                docId={doc.id}
-                scopeKey="final"
-                questions={parsedLesson.finalQuestions}
-                title={parsedLesson.finalQuestionsTitle}
-                subtitle="Questões reais e adaptadas no padrão Instituto ACCESS para consolidar todos os eixos da aula."
-              />
+              {parsedLesson.finalIntroMd && (
+                <div className="surface rounded-2xl p-5 sm:p-7 border border-tech">
+                  <MarkdownRenderer
+                    content={parsedLesson.finalIntroMd}
+                    contextId={`${doc.id}_final_intro`}
+                    docId={doc.id}
+                  />
+                </div>
+              )}
+
+              {parsedLesson.finalPairDrills.length > 0 && (
+                <PairDrillLab
+                  docId={doc.id}
+                  items={parsedLesson.finalPairDrills}
+                  badgeLabel="Arena Mista · Sem Dicas"
+                  title="Desafios Rápidos em Par · Bateria Final"
+                  subtitle="Todos os Eixos embaralhados e sem dicas: marque o veredicto e a justificativa exata."
+                />
+              )}
+
+              {parsedLesson.finalClassifierItems.length > 0 && (
+                <SentenceClassifierLab
+                  docId={doc.id}
+                  data={{ introMd: "", items: parsedLesson.finalClassifierItems, outroMd: "" }}
+                  badgeLabel="Arena Mista · Sem Dicas"
+                  title={`Arrastar e Soltar · Bateria Final (${parsedLesson.finalClassifierItems.length} ${parsedLesson.finalClassifierItems.length === 1 ? "frase" : "frases"})`}
+                  subtitle="Classifique cada ocorrência de crase misturando todos os Eixos em frases completas de expediente."
+                />
+              )}
+
+              {parsedLesson.finalQuestions.length > 0 && (
+                <MCQuestionList
+                  docId={doc.id}
+                  scopeKey="final"
+                  questions={parsedLesson.finalQuestions}
+                  title={parsedLesson.finalQuestionsTitle}
+                  subtitle="Questões reais e adaptadas no padrão Instituto ACCESS para consolidar todos os eixos da aula."
+                />
+              )}
 
               {parsedLesson.checklistMd && (
                 <div className="surface rounded-2xl p-5 sm:p-7 border border-tech">
@@ -553,13 +600,92 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
             </div>
           )}
 
-          <article className="surface rounded-2xl p-5 sm:p-8 border border-tech">
-            <MarkdownRenderer
-              content={parsedLesson.hasAxes ? doc.content.split(/^##\s+(?:[^\w\s]*\s*)?(?:BATERIA|SE[ÇC][ÃA]O DE FIXA[ÇC][ÃA]O|CADERNO DE \d+ QUEST)/im)[0] : parsedLesson.introMd}
-              contextId={`${doc.id}_full`}
+          {parsedLesson.hasAxes && isHybridStepperDoc ? (
+            <div className="space-y-8">
+              {parsedLesson.introMd && (
+                <article className="surface rounded-2xl p-5 sm:p-8 border border-tech">
+                  <MarkdownRenderer
+                    content={parsedLesson.introMd}
+                    contextId={`${doc.id}_cont_intro`}
+                    docId={doc.id}
+                  />
+                </article>
+              )}
+
+              {parsedLesson.axes.map((ax) => (
+                <div key={ax.id} className="space-y-5">
+                  <article className="surface rounded-2xl p-5 sm:p-7 border border-tech space-y-4">
+                    <div className="pb-3 border-b border-tech">
+                      <span className="px-2.5 py-0.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-mono text-xs font-bold">
+                        EIXO {ax.index} DE {parsedLesson.axes.length}
+                      </span>
+                      <h2 className="text-xl font-extrabold text-pri mt-1.5">{ax.cleanTitle}</h2>
+                    </div>
+                    {ax.theoryMd.trim().length > 0 && (
+                      <MarkdownRenderer
+                        content={ax.theoryMd}
+                        contextId={`${doc.id}_cont_ax_${ax.index}`}
+                        docId={doc.id}
+                      />
+                    )}
+                  </article>
+                  {ax.pairDrills.length > 0 && (
+                    <PairDrillLab
+                      docId={doc.id}
+                      items={ax.pairDrills}
+                      title={`Desafios Rápidos em Par · Eixo ${ax.index}`}
+                      compact
+                    />
+                  )}
+                  {ax.classifierItems.length > 0 && (
+                    <SentenceClassifierLab
+                      docId={doc.id}
+                      data={{ introMd: "", items: ax.classifierItems, outroMd: "" }}
+                      badgeLabel="Arrastar e Soltar em Blocos"
+                      title={`Classificação em Blocos · Eixo ${ax.index} (${ax.classifierItems.length} frases)`}
+                      compact
+                      allowHintToggle
+                    />
+                  )}
+                  {ax.checkpointQuestions.length > 0 && (
+                    <MCQuestionList
+                      docId={doc.id}
+                      scopeKey={`axis_${ax.index}`}
+                      questions={ax.checkpointQuestions}
+                      title={`Múltipla Escolha · Eixo ${ax.index}`}
+                      compact
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <article className="surface rounded-2xl p-5 sm:p-8 border border-tech">
+              <MarkdownRenderer
+                content={parsedLesson.hasAxes ? doc.content.split(/^##\s+(?:[^\w\s]*\s*)?(?:BATERIA|SE[ÇC][ÃA]O DE FIXA[ÇC][ÃA]O|CADERNO DE \d+ QUEST)/im)[0] : parsedLesson.introMd}
+                contextId={`${doc.id}_full`}
+                docId={doc.id}
+              />
+            </article>
+          )}
+
+          {parsedLesson.finalPairDrills.length > 0 && (
+            <PairDrillLab
               docId={doc.id}
+              items={parsedLesson.finalPairDrills}
+              badgeLabel="Arena Mista · Sem Dicas"
+              title="Desafios Rápidos em Par · Bateria Final"
             />
-          </article>
+          )}
+
+          {parsedLesson.finalClassifierItems.length > 0 && (
+            <SentenceClassifierLab
+              docId={doc.id}
+              data={{ introMd: "", items: parsedLesson.finalClassifierItems, outroMd: "" }}
+              badgeLabel="Arena Mista · Sem Dicas"
+              title={`Arrastar e Soltar · Bateria Final (${parsedLesson.finalClassifierItems.length} frases)`}
+            />
+          )}
 
           {parsedLesson.finalQuestions.length > 0 && (
             <MCQuestionList

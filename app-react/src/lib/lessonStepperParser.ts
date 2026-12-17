@@ -1,5 +1,7 @@
 import type { LessonAxis, ParsedLessonStepper } from "@/types";
+import { extractClassifierBlocks } from "./classifierParser";
 import { parseLessonWithMCQuestions } from "./mcParser";
+import { extractPairDrillBlocks } from "./pairDrillParser";
 
 const AXIS_HEADING_RE = /^##\s+(?:[^\w\s]*\s*)?(EIXO|BLOCO)\s+(\d+)\s*[:—–-]\s*(.+)$/i;
 const SUMMARY_HEADING_RE = /^##\s+(?:[^\w\s]*\s*)?Sum[aá]rio\b/i;
@@ -53,7 +55,9 @@ export function parseLessonIntoAxes(mdText: string): ParsedLessonStepper {
 
   // Se o documento não tiver EIXOs nem BLOCOs (ex: Banco ACCESS puro ou Caderno único de 30 questões)
   if (axisSections.length < 2) {
-    const parsed = parseLessonWithMCQuestions(norm);
+    const pairExt = extractPairDrillBlocks(norm);
+    const clsExt = extractClassifierBlocks(pairExt.remainingMd);
+    const parsed = parseLessonWithMCQuestions(clsExt.remainingMd);
     return {
       hasAxes: false,
       introMd: parsed.preMd,
@@ -61,6 +65,9 @@ export function parseLessonIntoAxes(mdText: string): ParsedLessonStepper {
       axes: [],
       extraLabMd: "",
       finalQuestionsTitle: "Questões Comentadas",
+      finalIntroMd: "",
+      finalPairDrills: pairExt.items,
+      finalClassifierItems: clsExt.items,
       finalQuestions: parsed.questions,
       checklistMd: parsed.postMd,
     };
@@ -99,8 +106,16 @@ export function parseLessonIntoAxes(mdText: string): ParsedLessonStepper {
       const cleanTitle = stripMarkdownFormatting(axisMatch[3] || rawTitle);
       const axisBody = sec.bodyLines.join("\n").trim();
 
-      // Se o próprio Eixo já contiver questões diretas (### Questão ...) ou seção Checkpoint, separa teoria + checkpoint
-      const parsedAxis = parseLessonWithMCQuestions(axisBody);
+      // Separa desafios em par, classificação em blocos, questões diretas e teoria/resumo do Eixo
+      const pairExtracted = extractPairDrillBlocks(axisBody);
+      const clsExtracted = extractClassifierBlocks(pairExtracted.remainingMd);
+      const parsedAxis = parseLessonWithMCQuestions(clsExtracted.remainingMd);
+      const cleanTheoryMd = [parsedAxis.preMd, parsedAxis.postMd]
+        .filter(Boolean)
+        .join("\n\n")
+        .replace(/^(?:\s*---+\s*\n)+/, "")
+        .replace(/(?:\n\s*---+\s*)+$/, "")
+        .trim();
 
       axes.push({
         index: axisNum,
@@ -108,7 +123,9 @@ export function parseLessonIntoAxes(mdText: string): ParsedLessonStepper {
         title: rawTitle,
         cleanTitle,
         rawMd: fullBlock,
-        theoryMd: parsedAxis.preMd + (parsedAxis.postMd ? `\n\n${parsedAxis.postMd}` : ""),
+        theoryMd: cleanTheoryMd,
+        pairDrills: pairExtracted.items,
+        classifierItems: clsExtracted.items,
         checkpointQuestions: parsedAxis.questions,
       });
       continue;
@@ -128,7 +145,10 @@ export function parseLessonIntoAxes(mdText: string): ParsedLessonStepper {
     } else {
       // Seção entre o último eixo e a bateria (ex: Laboratório, Raio-X das Armadilhas, Cola de Bolso)
       // Se contiver ### Questão, vai para a bateria; senão, agrega ao extraLabMd
-      if (/^###\s+Questão\s+\d+/m.test(fullBlock)) {
+      if (
+        /^###\s+Questão\s+\d+/m.test(fullBlock) ||
+        /^```(?:pair-drill-item|classifier-item)\s*$/m.test(fullBlock)
+      ) {
         finalBatteryParts.push(fullBlock);
       } else {
         extraLabParts.push(fullBlock);
@@ -137,7 +157,15 @@ export function parseLessonIntoAxes(mdText: string): ParsedLessonStepper {
   }
 
   const introMd = [preambleLines.join("\n").trim(), ...introExtraParts].filter(Boolean).join("\n\n");
-  const finalBatteryParsed = parseLessonWithMCQuestions(finalBatteryParts.join("\n\n"));
+  const finalRaw = finalBatteryParts.join("\n\n");
+  const finalPairExtracted = extractPairDrillBlocks(finalRaw);
+  const finalClsExtracted = extractClassifierBlocks(finalPairExtracted.remainingMd);
+  const finalBatteryParsed = parseLessonWithMCQuestions(finalClsExtracted.remainingMd);
+
+  const finalIntroMd = finalBatteryParsed.preMd
+    .replace(/^(?:\s*---+\s*\n)+/, "")
+    .replace(/(?:\n\s*---+\s*)+$/, "")
+    .trim();
 
   const finalChecklist = [
     finalBatteryParsed.postMd,
@@ -153,6 +181,9 @@ export function parseLessonIntoAxes(mdText: string): ParsedLessonStepper {
     axes,
     extraLabMd: extraLabParts.join("\n\n"),
     finalQuestionsTitle,
+    finalIntroMd,
+    finalPairDrills: finalPairExtracted.items,
+    finalClassifierItems: finalClsExtracted.items,
     finalQuestions: finalBatteryParsed.questions,
     checklistMd: finalChecklist,
   };
