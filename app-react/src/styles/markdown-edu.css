@@ -227,7 +227,7 @@
 
     /* Tabelas Markdown (Desktop com Bordas/Zebra & Mobile Card Empilhado — Zero Scroll) */
     .lesson-table-wrap {
-      margin: 1rem 0;
+      margin: 1.65rem 0;
       max-width: 100%;
     }
     .lesson-table {
@@ -325,8 +325,8 @@
     /* Callouts Pedagógicos (> [!NOTE], > [!TIP], > [!IMPORTANT], > [!WARNING], > [!CAUTION]) */
     .lesson-callout {
       border-radius: 0.95rem;
-      padding: 0.9rem 1rem;
-      margin: 1rem 0;
+      padding: 1rem 1.15rem;
+      margin: 1.55rem 0;
       border: 1px solid var(--border);
       border-left-width: 4px;
       background-color: var(--bg-elevated);
@@ -655,7 +655,7 @@
        SISTEMA DE COMPONENTES EDUCATIVOS DE ALTO NÍVEL (UI/UX)
        ========================================================= */
     .edu-component {
-      margin: 1.25rem 0;
+      margin: 1.85rem 0;
       border-radius: 1.15rem;
       border: 1px solid var(--border);
       background-color: var(--bg-surface);
@@ -3017,12 +3017,12 @@
     .edu-ex-list {
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
-      padding: 0.95rem 1.15rem;
+      gap: 0.85rem;
+      padding: 1.15rem 1.25rem;
     }
     .edu-ex-item {
-      padding: 0.85rem 1rem;
-      border-radius: 0.8rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 0.85rem;
       background-color: var(--bg-elevated);
       border: 1px solid var(--border);
       transition: border-color 0.15s ease;
@@ -3037,9 +3037,9 @@
       font-weight: 500;
     }
     .edu-ex-note {
-      margin-top: 0.42rem;
+      margin-top: 0.5rem;
       font-size: 0.84rem;
-      line-height: 1.55;
+      line-height: 1.6;
       color: var(--text-secondary);
     }
     @media (min-width: 640px) {
@@ -3049,5 +3049,141 @@
       .edu-ex-note {
         font-size: 0.88rem;
       }
+    }
+
+    /* Respiro editorial entre seções e divisores */
+    .md-content h3 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+    }
+    .md-content h4 {
+      margin-top: 1.65rem;
+      margin-bottom: 0.7rem;
+    }
+    .md-content hr {
+      margin: 2.25rem 0;
+      border-color: var(--border-strong);
+      opacity: 0.65;
+    }
+
+    /* =========================================================
+       TECLAS DE ATALHO FÍSICAS 3D (<kbd class="edu-kbd">)
+       ========================================================= */
+    .edu-kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      padding: 0.16rem 0.52rem;
+      margin: 0 0.08rem;
+      border-radius: 0.44rem;
+      font-family: 'JetBrains Mono', Consolas, Monaco, monospace;
+      font-size: 0.82em;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      vertical-align: middle;
+      background-color: #f8fafc;
+      color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+      border-bottom-width: 3px;
+      border-bottom-color: #94a3b8;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.10);
+    }
+    .edu-kbd-indigo {
+      background-color: #eef2ff;
+      color: #312e81;
+      border-color: #818cf8;
+      border-bottom-color: #4f46e5;
+    }
+    .edu-kbd-rose {
+      background-color: #fff1f2;
+      color: #9f1239;
+      border-color: #fb7185;
+      border-bottom-color: #e11d48;
+    }
+    .edu-kbd-emerald {
+      background-color: #ecfdf5;
+      color: #065f46;
+      border-color: #34d399;
+      border-bottom-color: #059669;
+    }
+    .edu-kbd-amber {
+      background-color: #fffbeb;
+      color: #92400e;
+      border-color: #fbbf24;
+      border-bottom-color: #d97706;
+    }
+    .edu-kbd-sky {
+      background-color: #f0f9ff;
+      color: #075985;
+      border-color: #38bdf8;
+      border-bottom-color: #0284c7;
+    }
+    .edu-kbd-purple {
+      background-color: #faf5ff;
+      color: #6b21a8;
+      border-color: #c084fc;
+      border-bottom-color: #9333ea;
+    }
+    html.dark .edu-kbd {
+      background-color: #1e293b;
+      color: #f1f5f9;
+      border-color: #475569;
+      border-bottom-color: #0f172a;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+    html.dark .edu-kbd-indigo {
+      background-color: #312e81;
+      color: #e0e7ff;
+      border-color: #6366f1;
+      border-bottom-color: #1e1b4b;
+    }
+    html.dark .edu-kbd-rose {
+      background-color: #881337;
+      color: #ffe4e6;
+      border-color: #f43f5e;
+      border-bottom-color: #4c0519;
+    }
+    html.dark .edu-kbd-emerald {
+      background-color: #064e3b;
+      color: #d1fae5;
+      border-color: #10b981;
+      border-bottom-color: #022c22;
+    }
+    html.dark .edu-kbd-amber {
+      background-color: #78350f;
+      color: #fef3c7;
+      border-color: #f59e0b;
+      border-bottom-color: #451a03;
+    }
+    html.dark .edu-kbd-sky {
+      background-color: #0c4a6e;
+      color: #e0f2fe;
+      border-color: #0ea5e9;
+      border-bottom-color: #082f49;
+    }
+    html.dark .edu-kbd-purple {
+      background-color: #581c87;
+      color: #f3e8ff;
+      border-color: #a855f7;
+      border-bottom-color: #3b0764;
+    }
+    .edu-kbd-big {
+      font-size: 1.05rem;
+      padding: 0.28rem 0.72rem;
+    }
+    .edu-icon-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.5rem;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 0.2rem;
+      flex-shrink: 0;
     }
 

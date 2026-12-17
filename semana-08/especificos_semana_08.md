@@ -57,12 +57,25 @@ Antes do surgimento dos pacotes modernos do Microsoft Office (a partir do Office
 Vamos desmontar de cima para baixo cada peça da tela do Word BR, uma de cada vez:
 
 * **Barra de Título:** Fica no topo central e mostra o **nome do arquivo** que está aberto (ex.: `Oficio_042_Compras.docx - Word`).
-* **Barra de Ferramentas de Acesso Rápido:** Fica no canto superior esquerdo, **acima das guias**. Ela existe para deixar a um único clique os botões que você usa o dia inteiro, independentemente da guia em que esteja — os três padrões clássicos são <mark class="hl-emerald">**Salvar** (ícone de disquete, atalho `Ctrl + B`)</mark>, **Desfazer** (`Ctrl + Z`) e **Refazer** (`Ctrl + R`).
+* **Barra de Ferramentas de Acesso Rápido:** Fica no canto superior esquerdo, **acima das guias**. Ela existe para deixar a um único clique os botões que você usa o dia inteiro, independentemente da guia em que esteja — os três padrões clássicos são <mark class="hl-emerald">**Salvar**</mark> (ícone de disquete, <kbd class="edu-kbd edu-kbd-rose">Ctrl + B</kbd>), **Desfazer** (<kbd class="edu-kbd">Ctrl + Z</kbd>) e **Refazer** (<kbd class="edu-kbd">Ctrl + R</kbd>).
 * **Guias (ou Abas da Faixa de Opções):** São as "etiquetas das gavetas" logo abaixo da Barra de Título: **Arquivo**, **Página Inicial**, **Inserir**, **Design**, **Layout** (chamada *Layout da Página* no Word 2010), **Referências**, **Correspondências**, **Revisão** e **Exibição**. Cada guia junta ferramentas que pertencem ao mesmo momento do seu trabalho.
 * **Grupos:** Dentro de cada guia, os botões ficam separados por linhas verticais em pequenos blocos com nome embaixo. Por exemplo: na guia **Página Inicial**, temos os grupos **Área de Transferência** (Copiar/Colar/Pincel), **Fonte**, **Parágrafo**, **Estilos** e **Editando**.
-* **Atalho da Faixa (`Ctrl + F1`):** Se o monitor do setor for pequeno e você quiser ganhar espaço para ler um processo longo, o atalho **`Ctrl + F1`** **exibe ou oculta (recolhe/expande) a Faixa de Opções**. Essa perguntinha direta já caiu exatamente assim na prova de Oficial de Administração da Prefeitura de Passos/MG!
+* **Atalho da Faixa:** Se o monitor do setor for pequeno e você quiser ganhar espaço para ler um processo longo, o atalho <kbd class="edu-kbd edu-kbd-amber">Ctrl + F1</kbd> **exibe ou oculta (recolhe/expande) a Faixa de Opções**. Essa perguntinha direta já caiu exatamente assim na prova de Oficial de Administração da Prefeitura de Passos/MG!
 
-Observe no diagrama SVG abaixo o mapa completo de onde moram os comandos mais cobrados em prova dentro das Guias do Word BR:
+Primeiro, veja o **print oficial real da Faixa de Opções do Microsoft Word 365** mostrando exatamente onde ficam as **Guias**, os **Grupos** (*Área de Transferência*, *Fonte*, *Parágrafo*) e os **Comandos**:
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title"><span>PRINT REAL DO WORD: GUIAS, GRUPOS E COMANDOS NA FAIXA DE OPÇÕES</span></div>
+    <span class="edu-comp-badge">MICROSOFT WORD REAL</span>
+  </div>
+  <div class="p-3 sm:p-4 text-center">
+    <img src="/assets/semana-08/word_faixa_opcoes_oficial_ms.png" alt="Print oficial do Microsoft Word 365 destacando as Guias no topo, os Grupos Área de Transferência, Fonte e Parágrafo na base e os comandos reais de formatação" class="max-w-full h-auto rounded-lg mx-auto block bg-white p-1.5 border border-slate-200 dark:border-slate-700" loading="lazy" />
+  </div>
+  <div class="px-4 pb-3 text-xs text-sec text-center">Repare nos botões reais do grupo <strong>Fonte</strong> no centro (Negrito, Itálico, Sublinhado, Tachado, Subscrito <code>x₂</code>, Sobrescrito <code>x²</code>, Realce e Cor da Fonte) e no <strong>Pincel de Formatação</strong> à esquerda.</div>
+</div>
+
+Agora observe no mapa esquemático abaixo **em qual guia mora cada comando** que mais cai nas provas da banca ACCESS:
 
 <svg viewBox="0 0 760 250" class="w-full h-auto" role="img" aria-label="Mapa visual da Faixa de Opções do Microsoft Word BR com Barra de Acesso Rápido, Guias e Grupos">
   <rect x="6" y="6" width="748" height="238" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
@@ -156,15 +169,15 @@ Quando falamos em <mark class="hl-indigo">**formatação de fonte**</mark>, esta
 Vamos ver cada recurso de fonte e **por que o atalho tem aquela letra no Word em Português (BR)**:
 
 1. **Família da Fonte e Tamanho (`pt`):** É o desenho da letra (ex.: *Calibri*, *Times New Roman*, *Arial*) e sua altura medida em **pontos (`pt`)**. Na Semana 05 (Redação Oficial), você viu que o Manual da Presidência recomenda fonte *Calibri* ou *Carlito* tamanho `12 pt` no corpo do texto.
-2. **Negrito (`Ctrl + N`):** Deixa o traço da letra mais grosso e escuro para destacar títulos ou decisões. *Por que `Ctrl + N` e não `Ctrl + B`?* Porque o pacote Office traduzido para o português usa a inicial de **N**egrito!
-   * *Atenção máxima:* em programas em **inglês**, `Ctrl + B` vem de *Bold* (negrito), e `Ctrl + N` vem de *New* (novo arquivo). **No Word BR é o oposto:** **`Ctrl + N`** aplica **N**egrito e **`Ctrl + B`** executa **Salvar** (vem de *B*ackup / gravar)! Essa inversão derruba milhares de candidatos apressados.
-3. **Itálico (`Ctrl + I`):** Inclina as letras levemente para a direita — usado em palavras estrangeiras (ex.: *software*, *habeas corpus*) ou citações de leis/livros. A inicial **I** vem de **I**tálico.
-4. **Sublinhado (`Ctrl + S`):** Passa uma linha contínua embaixo das letras selecionadas (**S** de **S**ublinhado). *Cuidado redobrado:* no Excel ou Word **BR**, `Ctrl + S` **NÃO** salva — ele **Sublinha**!
-5. **Sobrescrito (`Ctrl + Shift + =`), Subscrito (`Ctrl + =`) e Tachado:**
+2. **Negrito — <kbd class="edu-kbd edu-kbd-indigo">Ctrl + N</kbd>:** Deixa o traço da letra mais grosso e escuro para destacar títulos ou decisões. *Por que `Ctrl + N` e não `Ctrl + B`?* Porque o pacote Office traduzido para o português usa a inicial de **N**egrito!
+   * *Atenção máxima:* em programas em **inglês**, `Ctrl + B` vem de *Bold* (negrito), e `Ctrl + N` vem de *New* (novo arquivo). **No Word BR é o oposto:** <kbd class="edu-kbd edu-kbd-indigo">Ctrl + N</kbd> aplica **N**egrito e <kbd class="edu-kbd edu-kbd-rose">Ctrl + B</kbd> executa **Salvar** (vem de *B*ackup / gravar)! Essa inversão derruba milhares de candidatos apressados.
+3. **Itálico — <kbd class="edu-kbd edu-kbd-emerald">Ctrl + I</kbd>:** Inclina as letras levemente para a direita — usado em palavras estrangeiras (ex.: *software*, *habeas corpus*) ou citações de leis/livros. A inicial **I** vem de **I**tálico.
+4. **Sublinhado — <kbd class="edu-kbd edu-kbd-rose">Ctrl + S</kbd>:** Passa uma linha contínua embaixo das letras selecionadas (**S** de **S**ublinhado). *Cuidado redobrado:* no Excel ou Word **BR**, <kbd class="edu-kbd edu-kbd-rose">Ctrl + S</kbd> **NÃO** salva — ele **Sublinha**!
+5. **Sobrescrito (<kbd class="edu-kbd">Ctrl + Shift + =</kbd>), Subscrito (<kbd class="edu-kbd">Ctrl + =</kbd>) e Tachado:**
    * **Sobrescrito** joga o caractere para cima em tamanho menor (ex.: `10 m²`, `art. 1º`, notas de rodapé¹);
    * **Subscrito** joga para baixo (ex.: fórmula da água `H₂O` ou metas climáticas `CO₂` que você viu em Conhecimentos Gerais);
    * **Tachado** risca a palavra ao meio (`valor antigo`) sem apagá-la do controle de revisões.
-6. **Maiúsculas e Minúsculas (`Shift + F3`):** Alterna um texto já digitado entre *tudo minúsculo*, *Primeira letra maiúscula* e *TUDO MAIÚSCULO* sem precisar apagar e redigitar tudo!
+6. **Maiúsculas e Minúsculas — <kbd class="edu-kbd edu-kbd-amber">Shift + F3</kbd>:** Alterna um texto já digitado entre *tudo minúsculo*, *Primeira letra maiúscula* e *TUDO MAIÚSCULO* sem precisar apagar e redigitar tudo!
 
 Veja como essas formatações aparecem na edição de um despacho preparado por Lucas:
 
@@ -174,9 +187,9 @@ Veja como essas formatações aparecem na edição de um despacho preparado por 
     <span class="edu-comp-badge">1 CONCEITO POR VEZ</span>
   </div>
   <div class="edu-ex-legend">
-    <span><mark class="hl-indigo">Negrito (Ctrl+N)</mark></span>
-    <span><mark class="hl-emerald">Itálico (Ctrl+I)</mark></span>
-    <span><mark class="hl-sky">Sublinhado (Ctrl+S)</mark></span>
+    <span><mark class="hl-indigo">Negrito</mark> <kbd class="edu-kbd edu-kbd-indigo">Ctrl + N</kbd></span>
+    <span><mark class="hl-emerald">Itálico</mark> <kbd class="edu-kbd edu-kbd-emerald">Ctrl + I</kbd></span>
+    <span><mark class="hl-sky">Sublinhado</mark> <kbd class="edu-kbd edu-kbd-rose">Ctrl + S</kbd></span>
     <span><mark class="hl-amber">Sobrescrito / Subscrito</mark></span>
   </div>
   <div class="edu-ex-list">
@@ -185,8 +198,8 @@ Veja como essas formatações aparecem na edição de um despacho preparado por 
       <div class="edu-ex-note">Negrito destaca a identificação oficial; sobrescrito/subscrito ajustam unidades e siglas químicas; Itálico marca termo estrangeiro.</div>
     </div>
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><u>Atenção</u>: caso Lucas pressione <mark class="hl-sky">Ctrl + B</mark> com uma palavra selecionada no Word BR, o texto <mark class="hl-rose">não fica em negrito</mark> — o arquivo é <strong>salvo</strong> imediatamente.</div>
-      <div class="edu-ex-note">Sublinhado (`Ctrl+S`) cria linha inferior; Salvar no Office BR exige `Ctrl+B` (ou clique no disquete da Barra de Acesso Rápido).</div>
+      <div class="edu-ex-sentence"><u>Atenção</u>: caso Lucas pressione <kbd class="edu-kbd edu-kbd-rose">Ctrl + B</kbd> com uma palavra selecionada no Word BR, o texto <mark class="hl-rose">não fica em negrito</mark> — o arquivo é <strong>salvo</strong> imediatamente.</div>
+      <div class="edu-ex-note">Sublinhado (<kbd class="edu-kbd edu-kbd-rose">Ctrl + S</kbd>) cria linha inferior; Salvar no Office BR exige <kbd class="edu-kbd edu-kbd-rose">Ctrl + B</kbd> (ou clique no disquete da Barra de Acesso Rápido).</div>
     </div>
   </div>
 </div>
@@ -197,23 +210,74 @@ Veja como essas formatações aparecem na edição de um despacho preparado por 
 
 Diferente da Fonte (que mexe caractere por caractere), a <mark class="hl-emerald">**formatação de parágrafo**</mark> afeta o **bloco inteiro de texto** separado por um `Enter`. Por isso, para alinhar um parágrafo, basta deixar o cursor **piscando em qualquer lugar dentro dele** (não precisa nem selecionar da primeira à última letra, embora selecionar vários permita formatar todos de uma vez!).
 
-#### Conceito A: Os 4 Alinhamentos Horizontais (`Ctrl + Q`, `E`, `G`, `J`)
-Como o texto vai se encostar nas margens esquerda e direita do papel? Há exatamente 4 opções, todas na guia **Página Inicial → grupo Parágrafo**:
+#### Conceito A: Os 4 Alinhamentos Horizontais (Ícones Reais + Atalhos BR)
 
-* **Alinhar à Esquerda (`Ctrl + Q`):** Deixa a borda esquerda reta e a direita irregular. Vem de es**q**uerda. Uso comum: listas e assinaturas.
-* **Centralizar (`Ctrl + E`):** Coloca cada linha exatamente no meio entre as duas margens (**E** de c**e**ntralizar — pois `Ctrl+C` já é Copiar!). Uso típico na Prefeitura: brasão, título `OFÍCIO Nº 15/2026` e bloco de assinatura final.
-* **Alinhar à Direita (`Ctrl + G`):** Encosta todo o texto na borda direita. Uso clássico em ofícios: linha de **Local e data** (`Birigui, 16 de dezembro de 2026.`) quando alinhada à direita, ou números em recibos.
-* **Justificar (`Ctrl + J`):** Estica levemente os espaços entre as palavras para deixar **tanto a margem esquerda quanto a margem direita perfeitamente retinhas**, como numa página de livro ou jornal. **Conexão com a Semana 05:** é o alinhamento exigido para o corpo de um Ofício Oficial!
+Como o texto vai se encostar nas margens esquerda e direita do papel? Há exatamente 4 opções, todas na guia **Página Inicial → grupo Parágrafo**. Observe o **ícone real do Word** e a **tecla de atalho** de cada um:
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title"><span>OS 4 ALINHAMENTOS DO WORD BR — ÍCONES REAIS E ATALHOS</span></div>
+    <span class="edu-comp-badge">PÁGINA INICIAL → PARÁGRAFO</span>
+  </div>
+  <div class="edu-cards-grid grid-4">
+    <div class="edu-card card-indigo">
+      <div class="edu-card-top">
+        <span class="edu-icon-chip"><img src="/assets/semana-08/word_icon_alinhar_esquerda_ms.gif" alt="Ícone real Alinhar à Esquerda no Word" class="w-5 h-5" /></span>
+        <kbd class="edu-kbd edu-kbd-indigo">Ctrl + Q</kbd>
+      </div>
+      <h4 class="card-title">Esquerda</h4>
+      <p class="card-text">Borda esquerda reta e direita irregular (<strong>Q</strong> de es<strong>q</strong>uerda). Uso: listas e assinaturas.</p>
+    </div>
+    <div class="edu-card card-sky">
+      <div class="edu-card-top">
+        <span class="edu-icon-chip"><img src="/assets/semana-08/word_icon_centralizar_ms.gif" alt="Ícone real Centralizar no Word" class="w-5 h-5" /></span>
+        <kbd class="edu-kbd edu-kbd-sky">Ctrl + E</kbd>
+      </div>
+      <h4 class="card-title">Centralizar</h4>
+      <p class="card-text">No meio exato entre as margens (<strong>E</strong> de c<strong>e</strong>ntralizar; <code>Ctrl+C</code> é Copiar!). Uso: brasão e títulos.</p>
+    </div>
+    <div class="edu-card card-amber">
+      <div class="edu-card-top">
+        <span class="edu-icon-chip"><img src="/assets/semana-08/word_icon_alinhar_direita_ms.gif" alt="Ícone real Alinhar à Direita no Word" class="w-5 h-5" /></span>
+        <kbd class="edu-kbd edu-kbd-amber">Ctrl + G</kbd>
+      </div>
+      <h4 class="card-title">Direita</h4>
+      <p class="card-text">Encosta todo o texto na borda direita. Uso: linha de <strong>Local e data</strong> ou valores em recibos.</p>
+    </div>
+    <div class="edu-card card-emerald">
+      <div class="edu-card-top">
+        <span class="edu-icon-chip"><img src="/assets/semana-08/word_icon_justificar_ms.gif" alt="Ícone real Justificar no Word" class="w-5 h-5" /></span>
+        <kbd class="edu-kbd edu-kbd-emerald">Ctrl + J</kbd>
+      </div>
+      <h4 class="card-title">Justificar</h4>
+      <p class="card-text">Deixa <strong>ambas as margens retinhas</strong> como livro. Exigido no corpo do Ofício (Semana 05)!</p>
+    </div>
+  </div>
+</div>
 
 #### Conceito B: Recuo e Espaçamento entre Linhas
-* **Recuo de Primeira Linha:** Empurra só a **primeira linha** do parágrafo para a direita (no Padrão Ofício da Semana 05, usa-se `2,5 cm` de recuo na primeira linha — jamais dando vários espaços com a barra de espaço ou usando `Tab` desalinhado!).
-* **Espaçamento entre Linhas (Entrelinhas):** É a distância vertical entre uma linha e a próxima dentro do mesmo parágrafo (ex.: simples `1,0`, `1,15`, `1,5` — nos atalhos `Ctrl+1`, `Ctrl+5`, `Ctrl+2`). Já o **Espaçamento Antes/Depois** cria uma folga automática *entre um parágrafo e o seguinte*, evitando que você precise apertar `Enter` duas vezes.
 
-#### Conceito C: Pincel de Formatação (`Ctrl + Shift + C` / `Ctrl + Shift + V`)
+* **Recuo de Primeira Linha:** Empurra só a **primeira linha** do parágrafo para a direita (no Padrão Ofício da Semana 05, usa-se `2,5 cm` de recuo na primeira linha — jamais dando vários espaços com a barra de espaço ou usando `Tab` desalinhado!).
+* **Espaçamento entre Linhas (Entrelinhas):** É a distância vertical entre uma linha e a próxima dentro do mesmo parágrafo (ex.: simples `1,0` = <kbd class="edu-kbd">Ctrl + 1</kbd>, espaço `1,5` = <kbd class="edu-kbd">Ctrl + 5</kbd>, duplo `2,0` = <kbd class="edu-kbd">Ctrl + 2</kbd>). Já o **Espaçamento Antes/Depois** cria uma folga automática *entre um parágrafo e o seguinte*, evitando que você precise apertar `Enter` duas vezes.
+
+#### Conceito C: Pincel de Formatação (<kbd class="edu-kbd edu-kbd-indigo">Ctrl + Shift + C</kbd> / <kbd class="edu-kbd edu-kbd-emerald">Ctrl + Shift + V</kbd>)
+
 Imagine que Lucas formatou o título da Seção 1 com letra azul, negrito, tamanho 14 e fundo sombreado, e agora precisa aplicar **exatamente a mesma aparência** em mais 8 títulos do relatório. Ele vai repetir 4 cliques para cada título?
 Não! Para isso existe o **Pincel de Formatação** (ícone de pincel no grupo *Área de Transferência*, guia *Página Inicial*): ele **copia apenas a formatação visual** (não copia as palavras!) de um trecho e "pinta" outro trecho com ela.
+
 * **Um clique no Pincel:** aplica a formatação **uma única vez** no próximo clique/seleção e desliga sozinho.
-* **Duplo clique no Pincel:** trava a ferramenta ligada para você **pintar vários trechos seguidos** em páginas diferentes; só desliga quando você clica de novo no ícone ou aperta a tecla **`Esc`**.
+* **Duplo clique no Pincel:** trava a ferramenta ligada para você **pintar vários trechos seguidos** em páginas diferentes; só desliga quando você clica de novo no ícone ou aperta a tecla <kbd class="edu-kbd">Esc</kbd>.
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title"><span>PRINT REAL DO WORD: ÁREA DE TRANSFERÊNCIA E PINCEL DE FORMATAÇÃO</span></div>
+    <span class="edu-comp-badge">PÁGINA INICIAL REAL</span>
+  </div>
+  <div class="p-3 sm:p-4 text-center">
+    <img src="/assets/semana-08/word_pincel_formatacao_faixa_ms.png" alt="Print real do Microsoft Word BR mostrando os botões Desfazer, Refazer, Colar, Recortar, Copiar e o cursor apontando para o ícone do Pincel de Formatação na guia Página Inicial" class="max-w-full h-auto rounded-lg mx-auto block bg-white p-1.5 border border-slate-200 dark:border-slate-700" loading="lazy" />
+  </div>
+  <div class="px-4 pb-3 text-xs text-sec text-center">Veja o <strong>Pincel de Formatação</strong> real abaixo de Recortar e Copiar no grupo <em>Área de Transferência</em>. Atalhos de teclado: <kbd class="edu-kbd edu-kbd-indigo">Ctrl + Shift + C</kbd> copia o formato e <kbd class="edu-kbd edu-kbd-emerald">Ctrl + Shift + V</kbd> cola o formato!</div>
+</div>
 
 #### Conceito D: WordArt e Ícones da Barra de Acesso Rápido
 Para criar capas de relatórios, cartazes internos da Secretaria ou cabeçalhos decorativos com letras estilizadas em 3D, contorno ou sombra, o Word oferece o recurso **WordArt** na guia **`Inserir` → grupo `Texto`**. Na prova de **Cataguases/MG (2024)** para Oficial Administrativo, o Instituto ACCESS trouxe o print real do nome estilizado da Prefeitura junto com os ícones de Salvar e Imprimir — confira na imagem real abaixo:
@@ -240,6 +304,17 @@ Qual é o recurso do Word que resolve esse problema estrutural? São três engre
 1. **Lista de Vários Níveis (Numeração Automática):** Em vez de digitar `1`, `1.1`, `1.1.1` manualmente, você seleciona os títulos e configura em **Página Inicial → grupo Parágrafo → `Numeração de vários níveis`** (também chamada *Lista de Vários Níveis*). Se você inserir um novo item entre `1.1` e `1.2`, o Word renumera tudo sozinho!
 2. **Estilos (`Título 1`, `Título 2`, `Título 3`...):** Um **Estilo** (guia **Página Inicial → grupo Estilos**) é uma "etiqueta estrutural com pacote de formatação". Quando você aplica o estilo **`Título 1`** aos capítulos principais e **`Título 2`** às seções secundárias, o Word passa a *entender* a hierarquia do texto — exatamente o que você usa na Semana 02 ao diferenciar o título geral de seus desdobramentos. Se alterar a cor de `Título 1` uma única vez no painel de Estilos, os 15 capítulos do edital mudam juntos instantaneamente.
 3. **Sumário Automático (Guia `Referências`):** Só funciona porque os capítulos receberam os **Estilos `Título 1`, `Título 2`, `Título 3`**. Basta ir na guia **`Referências` → `Sumário` → `Sumário Automático`**. O Word lê todos os títulos marcados, monta o índice perfeito e coloca os números de página exatos. Se você editar o documento depois, basta clicar em **`Atualizar Sumário`** (*Atualizar apenas os números de página* ou *Atualizar o índice inteiro*).
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title"><span>PRINT REAL DO WORD: GUIA REFERÊNCIAS → SUMÁRIO AUTOMÁTICO</span></div>
+    <span class="edu-comp-badge">MICROSOFT WORD REAL</span>
+  </div>
+  <div class="p-3 sm:p-4 text-center">
+    <img src="/assets/semana-08/word_referencias_sumario_ms.png" alt="Print real da guia Referências no Microsoft Word mostrando o menu Sumário com modelos Automático 1 e 2 baseados em Título 1, Título 2 e Título 3" class="max-w-full h-auto rounded-lg mx-auto block bg-white p-1.5 border border-slate-200 dark:border-slate-700" loading="lazy" />
+  </div>
+  <div class="px-4 pb-3 text-xs text-sec text-center">Repare na hierarquia real dentro do menu: o Word só monta esse índice sozinho porque os capítulos receberam os estilos <strong>Título 1</strong>, <strong>Título 2</strong> e <strong>Título 3</strong> na guia <em>Página Inicial</em>.</div>
+</div>
 
 | Critério de Comparação | Formatação Manual ("no braço") | Estilos + Numeração de Vários Níveis + Sumário Automático |
 | :--- | :--- | :--- |
@@ -323,9 +398,20 @@ Na guia **`Layout`** (chamada *Layout da Página* no Word 2010), você controla 
 * **Orientação da Página (`Retrato` × `Paisagem`):**
   * **Retrato (em pé):** A folha fica na posição vertical — a margem lateral é **mais comprida** que a margem superior. É o padrão de ofícios, memorandos e portarias.
   * **Paisagem (deitada):** A folha gira 90 graus — portanto, a **margem superior fica mais comprida que a margem lateral**! É exatamente essa frase descritiva que a banca **Instituto ACCESS** usou na prova de **Tombos/MG (2023)** para cobrar orientação em modo *paisagem*. Ideal para quadros orçamentários largos com muitas colunas.
-* **Quebra de Página (`Ctrl + Enter`) vs. "Vários Enters":**
-  Nunca aperte `Enter` 15 vezes seguidas para mandar um novo capítulo para a folha de baixo! Por quê? Porque se depois você inserir 3 linhas lá no começo do texto, todos aqueles 15 `Enters` vazios descem junto e empurram seu título para o meio da página seguinte. Ao pressionar **`Ctrl + Enter`** (ou ir em `Inserir / Layout → Quebras → Quebra de Página`), você crava uma fronteira fixa: o conteúdo seguinte começa **sempre** no topo da próxima página, não importa o quanto você digite antes.
+* **Quebra de Página (<kbd class="edu-kbd edu-kbd-emerald">Ctrl + Enter</kbd>) vs. "Vários Enters":**
+  Nunca aperte `Enter` 15 vezes seguidas para mandar um novo capítulo para a folha de baixo! Por quê? Porque se depois você inserir 3 linhas lá no começo do texto, todos aqueles 15 `Enters` vazios descem junto e empurram seu título para o meio da página seguinte. Ao pressionar <kbd class="edu-kbd edu-kbd-emerald">Ctrl + Enter</kbd> (ou ir em `Inserir / Layout → Quebras → Quebra de Página`), você crava uma fronteira fixa: o conteúdo seguinte começa **sempre** no topo da próxima página, não importa o quanto você digite antes.
 * **Cabeçalho e Rodapé (`Inserir → Cabeçalho / Rodapé`):** Repetem automaticamente brasão da Prefeitura, nome da Secretaria e numeração de páginas (`Página 1 de 8`) em todas as folhas do documento. Para editar rápido, basta dar **duplo clique na área superior ou inferior da folha**.
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title"><span>PRINT REAL DO WORD: BOTÃO QUEBRA DE PÁGINA NA GUIA INSERIR</span></div>
+    <span class="edu-comp-badge">ATALHO CTRL + ENTER</span>
+  </div>
+  <div class="p-3 sm:p-4 text-center">
+    <img src="/assets/semana-08/word_quebra_pagina_ms.png" alt="Print real da guia Inserir no Microsoft Word destacando o botão Quebra de Página" class="max-w-full h-auto rounded-lg mx-auto block bg-white p-1.5 border border-slate-200 dark:border-slate-700" loading="lazy" />
+  </div>
+  <div class="px-4 pb-3 text-xs text-sec text-center">O mesmo comando do botão <strong>Quebra de Página</strong> acima pode ser acionado em 1 segundo no teclado com <kbd class="edu-kbd edu-kbd-emerald">Ctrl + Enter</kbd>.</div>
+</div>
 
 ---
 
@@ -362,24 +448,65 @@ Veja abaixo as **duas pegadinhas visuais reais** que o Instituto ACCESS criou na
 
 ### 2.3. Mapa Definitivo dos Atalhos Campeões do Word BR
 
-Por que tantos candidatos erram atalhos em concurso? Porque misturam atalhos do Chrome/Windows em inglês com o Word traduzido para o português! Entender a **origem da letra em português** elimina a chance de chute errado:
+Por que tantos candidatos erram atalhos em concurso? Porque misturam atalhos do Chrome/Windows em inglês com o Word traduzido para o português! Antes da tabela completa, **bata o olho neste painel com as 6 maiores armadilhas do Word BR**:
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title"><span>AS 6 ARMADILHAS MORTAIS DE ATALHOS NO WORD BR (INGLÊS × PORTUGUÊS)</span></div>
+    <span class="edu-comp-badge">PERIGO MÁXIMO NA PROVA</span>
+  </div>
+  <div class="edu-cards-grid grid-3">
+    <div class="edu-card card-rose">
+      <div class="edu-card-top"><kbd class="edu-kbd edu-kbd-rose edu-kbd-big">Ctrl + B</kbd><span class="card-badge">Não é Bold!</span></div>
+      <h4 class="card-title">SALVAR</h4>
+      <p class="card-text">No Word/Excel BR, <strong>salva</strong> o arquivo (lembre de <em>Backup</em>). Quem aplica Negrito é <kbd class="edu-kbd edu-kbd-indigo">Ctrl + N</kbd>!</p>
+    </div>
+    <div class="edu-card card-rose">
+      <div class="edu-card-top"><kbd class="edu-kbd edu-kbd-rose edu-kbd-big">Ctrl + S</kbd><span class="card-badge">Não Salva!</span></div>
+      <h4 class="card-title">SUBLINHADO</h4>
+      <p class="card-text">Passa linha embaixo do texto (<strong>S</strong> de <strong>S</strong>ublinhado). Nunca marque Salvar para <code>Ctrl+S</code> no Office BR!</p>
+    </div>
+    <div class="edu-card card-rose">
+      <div class="edu-card-top"><kbd class="edu-kbd edu-kbd-rose edu-kbd-big">Ctrl + A</kbd><span class="card-badge">Não é All!</span></div>
+      <h4 class="card-title">ABRIR ARQUIVO</h4>
+      <p class="card-text">Abre um documento salvo (<strong>A</strong> de <strong>A</strong>brir). No navegador seleciona tudo, mas no Word BR <strong>abre arquivo</strong>!</p>
+    </div>
+    <div class="edu-card card-amber">
+      <div class="edu-card-top"><kbd class="edu-kbd edu-kbd-amber edu-kbd-big">Ctrl + T</kbd><span class="card-badge">Tudo</span></div>
+      <h4 class="card-title">SELECIONAR TUDO</h4>
+      <p class="card-text">Seleciona todo o texto do documento (<strong>T</strong> de <strong>T</strong>udo), substituindo o <code>Ctrl+A</code> do inglês.</p>
+    </div>
+    <div class="edu-card card-amber">
+      <div class="edu-card-top"><kbd class="edu-kbd edu-kbd-amber edu-kbd-big">Ctrl + O</kbd><span class="card-badge">Não é Open!</span></div>
+      <h4 class="card-title">NOVO DOCUMENTO</h4>
+      <p class="card-text">Cria um arquivo em branco novo! Como o <code>N</code> foi para Negrito e o <code>A</code> para Abrir, <strong>Novo</strong> ficou em <code>Ctrl+O</code>.</p>
+    </div>
+    <div class="edu-card card-amber">
+      <div class="edu-card-top"><kbd class="edu-kbd edu-kbd-amber edu-kbd-big">Ctrl + U</kbd><span class="card-badge">Não é Underline!</span></div>
+      <h4 class="card-title">SUBSTITUIR</h4>
+      <p class="card-text">Abre a janela Localizar e <strong>Substituir</strong> (segunda letra de s<strong>u</strong>bstituir; Localizar puro é <kbd class="edu-kbd">Ctrl + L</kbd>).</p>
+    </div>
+  </div>
+</div>
+
+Agora consulte a **tabela completa de todos os atalhos campeões** com a lógica em português:
 
 | Atalho no Word BR | O que realmente faz | Por que essa letra? (Lógica BR) | Pegadinha clássica de prova (Inglês × Português) |
 | :--- | :--- | :--- | :--- |
-| **`Ctrl + B`** | **Salvar** o documento | Lembra "**B**ackup / guardar" (para não bater com *S*ublinhado!) | **Armadilha nº 1:** Candidato acha que `Ctrl+B` aplica negrito (*Bold*) ou que `Ctrl+S` salva! |
-| **`Ctrl + N`** | Aplicar **Negrito** | Inicial de **N**egrito | No inglês `Ctrl+N` abre Novo documento; no Word BR, **N** = **N**egrito! |
-| **`Ctrl + I`** | Aplicar **Itálico** | Inicial de **I**tálico | Igual nos dois idiomas. |
-| **`Ctrl + S`** | Aplicar **Sublinhado** | Inicial de **S**ublinhado | **Armadilha nº 2:** `Ctrl+S` **NÃO salva** no Word/Excel BR — ele **Sublinha**! |
-| **`Ctrl + O`** | Abrir **Novo documento** em branco | Herança histórica ou associação inversa com *A*brir (*Open* livre deixou `O` para Novo; em algumas versões `N` ficou preso ao Negrito) | Muitos acham que `Ctrl+O` *Abre* um arquivo (*Open*) — errado! Quem abre é `Ctrl+A`. |
-| **`Ctrl + A`** | **Abrir** um documento existente no computador | Inicial de **A**brir | **Armadilha nº 3:** No Windows/Chrome, `Ctrl+A` seleciona tudo (*All*). No Word BR, **`Ctrl+A` = Abrir**! |
-| **`Ctrl + T`** | **Selecionar Tudo** no documento | Vem de selecionar **T**udo | Substitui o *All* (`Ctrl+A`), já que `Ctrl+A` ficou com *Abrir*. |
-| **`Ctrl + L`** | **Localizar** palavra ou trecho no texto | Inicial de **L**ocalizar | No navegador `Ctrl+L` foca a barra de endereços; no Word BR abre o painel de busca/localização. |
-| **`Ctrl + U`** | **Substituir** palavra por outra no documento | Segunda consoante de s**u**bstituir (`Ctrl+S` já era Sublinhado!) | Muito confundido com *Sublinhado* (*Underline* em inglês) — no BR, **`Ctrl+U` = Substituir**! |
-| **`Ctrl + Q / E / G / J`** | Alinhar **Esquerda (`Q`)**, **Centro (`E`)**, **Direita (`G`)**, **Justificar (`J`)** | Es**q**uerda, c**e**ntralizado, direita (`G`), **J**ustificado | **`Ctrl+E`** não é esquerda (é **Centralizado**!); **`Ctrl+C`** continua sendo Copiar. |
-| **`Ctrl + K`** | Inserir **Hiperlink** (link clicável) | Letra final de lin**k** | Muito útil para linkar editais do Diário Oficial dentro do texto. |
-| **`Ctrl + F1`** | **Exibir ou Ocultar a Faixa de Opções** | F1 de ajuda modificado | Já caiu literal na prova ACCESS de Passos/MG! |
-| **`F7`** | Iniciar revisão de **Ortografia e Gramática** | Tecla de função dedicada no Office | Sempre `F7` no Word, PowerPoint e Excel. |
-| **`F12`** | Abrir janela **Salvar Como** | Tecla de função dedicada no Office | Mais rápido que clicar em *Arquivo → Salvar Como*. |
+| <kbd class="edu-kbd edu-kbd-rose">Ctrl + B</kbd> | **Salvar** o documento | Lembra "**B**ackup / guardar" (para não bater com *S*ublinhado!) | **Armadilha nº 1:** Candidato acha que `Ctrl+B` aplica negrito (*Bold*) ou que `Ctrl+S` salva! |
+| <kbd class="edu-kbd edu-kbd-indigo">Ctrl + N</kbd> | Aplicar **Negrito** | Inicial de **N**egrito | No inglês `Ctrl+N` abre Novo documento; no Word BR, **N** = **N**egrito! |
+| <kbd class="edu-kbd edu-kbd-indigo">Ctrl + I</kbd> | Aplicar **Itálico** | Inicial de **I**tálico | Igual nos dois idiomas. |
+| <kbd class="edu-kbd edu-kbd-rose">Ctrl + S</kbd> | Aplicar **Sublinhado** | Inicial de **S**ublinhado | **Armadilha nº 2:** `Ctrl+S` **NÃO salva** no Word/Excel BR — ele **Sublinha**! |
+| <kbd class="edu-kbd edu-kbd-amber">Ctrl + O</kbd> | Abrir **Novo documento** em branco | Com `N` em Negrito e `A` em Abrir, `O` ficou para Novo | Muitos acham que `Ctrl+O` *Abre* um arquivo (*Open*) — errado! Quem abre é `Ctrl+A`. |
+| <kbd class="edu-kbd edu-kbd-rose">Ctrl + A</kbd> | **Abrir** um documento existente | Inicial de **A**brir | **Armadilha nº 3:** No Windows/Chrome, `Ctrl+A` seleciona tudo (*All*). No Word BR, **`Ctrl+A` = Abrir**! |
+| <kbd class="edu-kbd edu-kbd-emerald">Ctrl + T</kbd> | **Selecionar Tudo** no documento | Vem de selecionar **T**udo | Substitui o *All* (`Ctrl+A`), já que `Ctrl+A` ficou com *Abrir*. |
+| <kbd class="edu-kbd edu-kbd-sky">Ctrl + L</kbd> | **Localizar** palavra ou trecho | Inicial de **L**ocalizar | No navegador `Ctrl+L` foca a barra de endereços; no Word BR abre o painel de busca. |
+| <kbd class="edu-kbd edu-kbd-amber">Ctrl + U</kbd> | **Substituir** palavra por outra | Segunda consoante de s**u**bstituir (`Ctrl+S` já era Sublinhado!) | Muito confundido com *Sublinhado* (*Underline* em inglês) — no BR, **`Ctrl+U` = Substituir**! |
+| <kbd class="edu-kbd edu-kbd-indigo">Ctrl + Q</kbd> <kbd class="edu-kbd edu-kbd-sky">E</kbd> <kbd class="edu-kbd edu-kbd-amber">G</kbd> <kbd class="edu-kbd edu-kbd-emerald">J</kbd> | Alinhar **Esquerda (`Q`)**, **Centro (`E`)**, **Direita (`G`)**, **Justificar (`J`)** | Es**q**uerda, c**e**ntralizado, direita (`G`), **J**ustificado | **`Ctrl+E`** não é esquerda (é **Centralizado**!); **`Ctrl+C`** continua sendo Copiar. |
+| <kbd class="edu-kbd edu-kbd-purple">Ctrl + K</kbd> | Inserir **Hiperlink** (link clicável) | Letra final de lin**k** | Muito útil para linkar editais do Diário Oficial dentro do texto. |
+| <kbd class="edu-kbd edu-kbd-amber">Ctrl + F1</kbd> | **Exibir ou Ocultar a Faixa de Opções** | F1 de ajuda modificado | Já caiu literal na prova ACCESS de Passos/MG! |
+| <kbd class="edu-kbd edu-kbd-emerald">F7</kbd> | Iniciar revisão de **Ortografia e Gramática** | Tecla de função dedicada no Office | Sempre `F7` no Word, PowerPoint e Excel. |
+| <kbd class="edu-kbd edu-kbd-emerald">F12</kbd> | Abrir janela **Salvar Como** | Tecla de função dedicada no Office | Mais rápido que clicar em *Arquivo → Salvar Como*. |
 
 ---
 
@@ -619,11 +746,11 @@ O Excel coloca o nome da aba seguido do **ponto de exclamação (`!`)** antes da
   <div class="edu-ex-list">
     <div class="edu-ex-item">
       <div class="edu-ex-sentence">Na célula <strong>D2</strong> está <mark class="hl-emerald">=B2</mark>*<mark class="hl-indigo">\$B\$10</mark>. Se Lucas copiar para <strong>F5</strong> (+2 colunas, +3 linhas), a fórmula vira <mark class="hl-emerald">=D5</mark>*<mark class="hl-indigo">\$B\$10</mark>.</div>
-      <div class="edu-ex-note">`B2` andou +2 colunas (`B→D`) e +3 linhas (`2→5`); já `\$B\$10` ficou congelado nos dois eixos pelo cifrão.</div>
+      <div class="edu-ex-note"><code>B2</code> andou +2 colunas (<code>B→D</code>) e +3 linhas (<code>2→5</code>); já <code>\$B\$10</code> ficou congelado nos dois eixos pelo cifrão.</div>
     </div>
     <div class="edu-ex-item">
       <div class="edu-ex-sentence">Na aba <strong>Resumo</strong>, a fórmula <code>=<mark class="hl-sky">'BA1'!</mark>D6</code> busca automaticamente o número que está na célula <strong>D6</strong> da planilha <strong>BA1</strong>.</div>
-      <div class="edu-ex-note">Sempre que houver ponto de exclamação `!`, o que vem à esquerda é o nome da planilha (aba) e à direita é a célula.</div>
+      <div class="edu-ex-note">Sempre que houver ponto de exclamação <code>!</code>, o que vem à esquerda é o nome da planilha (aba) e à direita é a célula.</div>
     </div>
   </div>
 </div>
@@ -638,13 +765,46 @@ Esse é o conceito de <mark class="hl-purple">**Formatação Condicional**</mark
 * Ela aplica **cores, bordas, barras de dados ou ícones** automaticamente com base no valor da célula (ex.: *"É maior que 100"*, *"Texto que contém: VENCIDO"*, *"Valores duplicados"*).
 * **Ponto crucial de prova:** A Formatação Condicional muda apenas a **aparência visual** (estilo), **NUNCA altera o valor matemático nem o conteúdo armazenado na célula**! E sempre que o número for atualizado, a cor muda sozinha na hora.
 
-Feche este Eixo gravando os **6 atalhos campeões do Excel BR**:
-* **`Ctrl + B`:** **Salvar** a pasta de trabalho atual (mesma regra do Word BR!).
-* **`F2`:** Entra em **modo de edição** dentro da célula selecionada sem apagar o que já está escrito.
-* **`F4`:** Quando está digitando ou editando uma fórmula, alterna os cifrões (`A1` → `\$A\$1` → `A\$1` → `\$A1`); fora de fórmula, repete a última ação feita.
-* **`Ctrl + 1`:** Abre a janela completa **Formatar Células** (moeda `R$`, porcentagem `%`, datas, bordas, alinhamento).
-* **`Ctrl + ;` (ponto e vírgula):** Insere automaticamente a **data atual** na célula.
-* **`Ctrl + Shift + L`:** Liga ou desliga rapidamente o botão **Filtro (AutoFiltro)** nos cabeçalhos da tabela!
+Feche este Eixo gravando os **6 atalhos campeões do Excel BR** em formato visual de teclas:
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title"><span>OS 6 ATALHOS CAMPEÕES DO MICROSOFT EXCEL BR</span></div>
+    <span class="edu-comp-badge">MEMÓRIA VISUAL</span>
+  </div>
+  <div class="edu-cards-grid grid-3">
+    <div class="edu-card card-rose">
+      <div class="edu-card-top"><kbd class="edu-kbd edu-kbd-rose edu-kbd-big">Ctrl + B</kbd><span class="card-badge">Igual ao Word</span></div>
+      <h4 class="card-title">Salvar Pasta</h4>
+      <p class="card-text">Salva a pasta de trabalho atual no Excel BR (lembre: <code>Ctrl+S</code> aplica Sublinhado!).</p>
+    </div>
+    <div class="edu-card card-indigo">
+      <div class="edu-card-top"><kbd class="edu-kbd edu-kbd-indigo edu-kbd-big">F2</kbd><span class="card-badge">Edição</span></div>
+      <h4 class="card-title">Editar Célula</h4>
+      <p class="card-text">Entra em modo de edição dentro da célula selecionada sem apagar o que já está escrito.</p>
+    </div>
+    <div class="edu-card card-amber">
+      <div class="edu-card-top"><kbd class="edu-kbd edu-kbd-amber edu-kbd-big">F4</kbd><span class="card-badge">Trava $</span></div>
+      <h4 class="card-title">Alternar Cifrões</h4>
+      <p class="card-text">Editando fórmula, cicla <code>A1</code> → <code>\$A\$1</code> → <code>A\$1</code> → <code>\$A1</code>; fora de fórmula, repete a última ação.</p>
+    </div>
+    <div class="edu-card card-sky">
+      <div class="edu-card-top"><kbd class="edu-kbd edu-kbd-sky edu-kbd-big">Ctrl + 1</kbd><span class="card-badge">Formato</span></div>
+      <h4 class="card-title">Formatar Células</h4>
+      <p class="card-text">Abre a janela completa para ajustar moeda (<code>R$</code>), porcentagem (<code>%</code>), datas e bordas.</p>
+    </div>
+    <div class="edu-card card-purple">
+      <div class="edu-card-top"><kbd class="edu-kbd edu-kbd-purple edu-kbd-big">Ctrl + ;</kbd><span class="card-badge">Data</span></div>
+      <h4 class="card-title">Data de Hoje</h4>
+      <p class="card-text">Insere automaticamente a <strong>data atual</strong> fixa na célula (ponto e vírgula).</p>
+    </div>
+    <div class="edu-card card-emerald">
+      <div class="edu-card-top"><kbd class="edu-kbd edu-kbd-emerald edu-kbd-big">Ctrl + Shift + L</kbd><span class="card-badge">Filtro</span></div>
+      <h4 class="card-title">Ligar AutoFiltro</h4>
+      <p class="card-text">Liga ou desliga rapidamente os botões de <strong>Filtro</strong> nos cabeçalhos da tabela!</p>
+    </div>
+  </div>
+</div>
 
 > [!TIP] Síntese Feynman de 3 Linhas — Eixo 3
 > 1. Uma **Pasta de Trabalho (`.xlsx`)** guarda várias **Planilhas (abas)** divididas em **Colunas (letras)** e **Linhas (números)**; toda conta começa com **`=`** e segue a ordem matemática (`()`, `^`, `* /`, `+ -`).

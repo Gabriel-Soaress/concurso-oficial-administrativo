@@ -1706,6 +1706,45 @@
       color: #ffffff;
       border-color: #c084fc;
     }
+    .edu-component { margin: 1.85rem 0; }
+    .lesson-table-wrap { margin: 1.65rem 0; }
+    .lesson-callout { margin: 1.55rem 0; }
+    .edu-kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      padding: 0.16rem 0.52rem;
+      margin: 0 0.08rem;
+      border-radius: 0.44rem;
+      font-family: 'JetBrains Mono', Consolas, Monaco, monospace;
+      font-size: 0.82em;
+      font-weight: 800;
+      line-height: 1.3;
+      white-space: nowrap;
+      vertical-align: middle;
+      background-color: #f8fafc;
+      color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+      border-bottom-width: 3px;
+      border-bottom-color: #94a3b8;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.10);
+    }
+    .edu-kbd-indigo { background-color: #eef2ff; color: #312e81; border-color: #818cf8; border-bottom-color: #4f46e5; }
+    .edu-kbd-rose { background-color: #fff1f2; color: #9f1239; border-color: #fb7185; border-bottom-color: #e11d48; }
+    .edu-kbd-emerald { background-color: #ecfdf5; color: #065f46; border-color: #34d399; border-bottom-color: #059669; }
+    .edu-kbd-amber { background-color: #fffbeb; color: #92400e; border-color: #fbbf24; border-bottom-color: #d97706; }
+    .edu-kbd-sky { background-color: #f0f9ff; color: #075985; border-color: #38bdf8; border-bottom-color: #0284c7; }
+    .edu-kbd-purple { background-color: #faf5ff; color: #6b21a8; border-color: #c084fc; border-bottom-color: #9333ea; }
+    html.dark .edu-kbd { background-color: #1e293b; color: #f1f5f9; border-color: #475569; border-bottom-color: #0f172a; }
+    html.dark .edu-kbd-indigo { background-color: #312e81; color: #e0e7ff; border-color: #6366f1; border-bottom-color: #1e1b4b; }
+    html.dark .edu-kbd-rose { background-color: #881337; color: #ffe4e6; border-color: #f43f5e; border-bottom-color: #4c0519; }
+    html.dark .edu-kbd-emerald { background-color: #064e3b; color: #d1fae5; border-color: #10b981; border-bottom-color: #022c22; }
+    html.dark .edu-kbd-amber { background-color: #78350f; color: #fef3c7; border-color: #f59e0b; border-bottom-color: #451a03; }
+    html.dark .edu-kbd-sky { background-color: #0c4a6e; color: #e0f2fe; border-color: #0ea5e9; border-bottom-color: #082f49; }
+    html.dark .edu-kbd-purple { background-color: #581c87; color: #f3e8ff; border-color: #a855f7; border-bottom-color: #3b0764; }
+    .edu-kbd-big { font-size: 1.05rem; padding: 0.28rem 0.72rem; }
+    .edu-icon-chip { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 0.5rem; background-color: #ffffff; border: 1px solid #cbd5e1; padding: 0.2rem; flex-shrink: 0; }
     .edu-ex-legend {
       display: flex;
       flex-wrap: wrap;
@@ -5761,6 +5800,7 @@
       s = s.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
       s = s.replace(/&lt;u&gt;([\s\S]*?)&lt;\/u&gt;/gi, '<u class="edu-term-highlight">$1</u>');
       s = s.replace(/&lt;mark\s+class=(?:&quot;|"|')hl-(indigo|emerald|sky|amber|rose|purple)(?:&quot;|"|')&gt;([\s\S]*?)&lt;\/mark&gt;/gi, '<mark class="hl-$1">$2</mark>');
+      s = s.replace(/&lt;kbd\s+class=(?:&quot;|"|')(edu-kbd(?:\s+edu-kbd-(?:indigo|emerald|sky|amber|rose|purple))?)(?:&quot;|"|')&gt;([\s\S]*?)&lt;\/kbd&gt;/gi, '<kbd class="$1">$2</kbd>');
       return s;
     }
 

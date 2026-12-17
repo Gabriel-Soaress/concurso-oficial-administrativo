@@ -347,6 +347,10 @@ function formatInlineMd(line: string): string {
     /&lt;mark\s+class=(?:&quot;|"|')hl-(indigo|emerald|sky|amber|rose|purple)(?:&quot;|"|')&gt;([\s\S]*?)&lt;\/mark&gt;/gi,
     '<mark class="hl-$1">$2</mark>'
   );
+  s = s.replace(
+    /&lt;kbd\s+class=(?:&quot;|"|')(edu-kbd(?:\s+edu-kbd-(?:indigo|emerald|sky|amber|rose|purple))?)(?:&quot;|"|')&gt;([\s\S]*?)&lt;\/kbd&gt;/gi,
+    '<kbd class="$1">$2</kbd>'
+  );
   return s;
 }
 
