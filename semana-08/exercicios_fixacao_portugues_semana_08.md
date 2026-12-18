@@ -58,11 +58,15 @@
   "title": "Verbo Transitivo Direto sem preposição",
   "eixo": "Eixo 1 · Equação Base",
   "sentence": "A comissão permanente de licitação analisou <u>a proposta</u> enviada pela empresa vencedora.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
-    "Verbo transitivo direto não exige preposição 'a' (há apenas artigo feminino)",
-    "Fusão obrigatória da preposição 'a' com o artigo feminino de 'proposta'",
     "Substantivo feminino usado em sentido genérico sem artigo definido",
+    "Fusão obrigatória da preposição 'a' com o artigo feminino de 'proposta'",
+    "Verbo transitivo direto não exige preposição 'a' (há apenas artigo feminino)",
     "Caso facultativo antes de complemento nominal feminino no singular"
   ],
   "answerVerdict": "Proibida",
@@ -71,19 +75,22 @@
   "tip": "Faça a troca de 'proposta' por um substantivo masculino como 'projeto'. Aparece 'o' ou 'ao'?"
 }
 ```
-
 ```pair-drill-item
 {
   "id": "pd_e1_02",
   "title": "Regência nominal exigindo preposição 'a'",
   "eixo": "Eixo 1 · Regência + Artigo",
   "sentence": "O parecer técnico da Procuradoria foi favorável <u>à abertura</u> do novo concurso público.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
     "O adjetivo 'favorável' exige preposição 'a', que se funde ao artigo 'a' de 'abertura'",
+    "Adjetivo seguido de substantivo abstrato torna o acento grave opcional",
     "Locução adverbial feminina de modo que dispensa análise de regência",
-    "O verbo de ligação 'ser' exige obrigatoriamente crase antes de qualquer palavra feminina",
-    "Adjetivo seguido de substantivo abstrato torna o acento grave opcional"
+    "O verbo de ligação 'ser' exige obrigatoriamente crase antes de qualquer palavra feminina"
   ],
   "answerVerdict": "Obrigatória",
   "answerReason": "O adjetivo 'favorável' exige preposição 'a', que se funde ao artigo 'a' de 'abertura'",
@@ -91,36 +98,42 @@
   "tip": "Olhe para o adjetivo 'favorável' logo antes do 'a' e troque 'abertura' por 'edital'."
 }
 ```
-
 ```pair-drill-item
 {
   "id": "pd_e1_03",
   "title": "Nome de município sem determinante",
   "eixo": "Eixo 1 · Regra dos Lugares",
   "sentence": "Os auditores do Tribunal de Contas viajaram <u>a Birigui</u> para acompanhar a prestação anual.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
-    "O topônimo 'Birigui' não admite artigo definido feminino ('volto de Birigui')",
-    "O verbo 'viajar' é transitivo direto e nunca exige a preposição 'a'",
     "Nomes de cidades brasileiras tornam o acento grave sempre facultativo",
-    "Topônimos de origem indígena aceitam crase apenas no plural"
+    "Topônimos de origem indígena aceitam crase apenas no plural",
+    "O verbo 'viajar' é transitivo direto e nunca exige a preposição 'a'",
+    "O topônimo 'Birigui' não admite artigo definido feminino ('volto de Birigui')"
   ],
   "answerVerdict": "Proibida",
   "answerReason": "O topônimo 'Birigui' não admite artigo definido feminino ('volto de Birigui')",
   "explanation": "Aplicando a rima dos lugares: <em>volto <strong>de</strong> Birigui</em> (e não <em>da Birigui</em>). Como o topônimo rejeita artigo feminino e não recebeu especificador, há apenas preposição pura → crase proibida."
 }
 ```
-
 ```pair-drill-item
 {
   "id": "pd_e1_04",
   "title": "Cidade normalmente sem artigo, mas especificada",
   "eixo": "Eixo 1 · Topônimo Determinado",
   "sentence": "A delegação cultural retornou <u>à Olinda</u> das ladeiras e igrejas barrocas no feriado.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
-    "Embora 'Olinda' rejeite artigo sozinha, o especificador ativa o artigo definido e obriga a crase",
     "Toda cidade histórica brasileira aceita artigo feminino mesmo sem nenhum adjunto",
+    "Embora 'Olinda' rejeite artigo sozinha, o especificador ativa o artigo definido e obriga a crase",
     "O verbo 'retornar' aceita crase facultativa antes de qualquer nome geográfico",
     "Topônimos femininos nunca recebem crase mesmo quando acompanhados de determinante"
   ],
@@ -129,7 +142,6 @@
   "explanation": "Sozinha, <em>Olinda</em> não admite artigo (<em>volto de Olinda → vou a Olinda</em>). Porém, quando surge o especificador <em>das ladeiras e igrejas barrocas</em>, o nome passa a aceitar artigo (<em>volto <strong>da</strong> Olinda das ladeiras...</em>) → crase obrigatória!"
 }
 ```
-
 ```classifier-item
 {
   "id": "cls_e1_01",
@@ -137,7 +149,9 @@
   "eixo": "Eixo 1 · Mecânica e Lugares",
   "prompt": "Classifique a regra exata que justifica o emprego ou a ausência de crase em cada trecho destacado.",
   "parts": [
-    { "text": "O setor de compras recebeu " },
+    {
+      "text": "O setor de compras recebeu "
+    },
     {
       "text": "a planilha",
       "slotId": "s1",
@@ -146,7 +160,9 @@
       "answer": "Proibida: VTD (só artigo, sem preposição)",
       "explanation": "Quem recebe, recebe algo (VTD). Teste: recebeu o orçamento → sem crase."
     },
-    { "text": ", encaminhou o pedido " },
+    {
+      "text": ", encaminhou o pedido "
+    },
     {
       "text": "à diretoria",
       "slotId": "s2",
@@ -155,7 +171,9 @@
       "answer": "Obrigatória: Regência verbal + artigo (vira AO)",
       "explanation": "Quem encaminha, encaminha algo a alguém (VTDI) + artigo 'a' → encaminhou ao diretor."
     },
-    { "text": ", pediu atenção " },
+    {
+      "text": ", pediu atenção "
+    },
     {
       "text": "à cláusula",
       "slotId": "s3",
@@ -164,7 +182,9 @@
       "answer": "Obrigatória: Regência nominal + artigo (vira AO)",
       "explanation": "O substantivo 'atenção' exige preposição 'a' + artigo 'a' → atenção ao item."
     },
-    { "text": " de frete e enviou cópia " },
+    {
+      "text": " de frete e enviou cópia "
+    },
     {
       "text": "a Araçatuba",
       "slotId": "s4",
@@ -173,20 +193,21 @@
       "answer": "Proibida: Lugar sem artigo (VOLTO DE)",
       "explanation": "Volto DE Araçatuba → sem artigo definido feminino → crase proibida."
     },
-    { "text": "." }
+    {
+      "text": "."
+    }
   ],
   "options": [
-    "Proibida: VTD (só artigo, sem preposição)",
-    "Obrigatória: Regência verbal + artigo (vira AO)",
     "Obrigatória: Regência nominal + artigo (vira AO)",
+    "Facultativa: Regência opcional no singular",
     "Proibida: Lugar sem artigo (VOLTO DE)",
+    "Proibida: VTD (só artigo, sem preposição)",
     "Obrigatória: Lugar especificado (VOLTO DA)",
-    "Facultativa: Regência opcional no singular"
+    "Obrigatória: Regência verbal + artigo (vira AO)"
   ],
   "tip": "Teste cada bloco trocando por um masculino ('o' vs 'ao') ou usando a rima 'Volto da / Volto de' nos nomes de lugar."
 }
 ```
-
 ```classifier-item
 {
   "id": "cls_e1_02",
@@ -194,7 +215,9 @@
   "eixo": "Eixo 1 · Topônimos e VTD",
   "prompt": "Diferencie cada emprego diante de lugares e verbos na narrativa de uma viagem técnica.",
   "parts": [
-    { "text": "A comitiva estadual viajou " },
+    {
+      "text": "A comitiva estadual viajou "
+    },
     {
       "text": "à Paraíba",
       "slotId": "s1",
@@ -203,7 +226,9 @@
       "answer": "Obrigatória: Lugar que aceita artigo (VOLTO DA)",
       "explanation": "Volto DA Paraíba → aceita artigo definido feminino → crase obrigatória."
     },
-    { "text": ", conheceu " },
+    {
+      "text": ", conheceu "
+    },
     {
       "text": "a secretaria",
       "slotId": "s2",
@@ -212,7 +237,9 @@
       "answer": "Proibida: VTD (só artigo, sem preposição)",
       "explanation": "Quem conhece, conhece algo (VTD): conheceu o prédio → não há preposição 'a'."
     },
-    { "text": " estadual de gestão e seguiu " },
+    {
+      "text": " estadual de gestão e seguiu "
+    },
     {
       "text": "à Vitória",
       "slotId": "s3",
@@ -221,18 +248,19 @@
       "answer": "Obrigatória: Lugar especificado (VOLTO DA)",
       "explanation": "Sozinha, Vitória não leva artigo (volto de Vitória), mas o especificador 'das ilhas e baías' ativa o artigo → crase obrigatória."
     },
-    { "text": " das ilhas e baías." }
+    {
+      "text": " das ilhas e baías."
+    }
   ],
   "options": [
-    "Obrigatória: Lugar que aceita artigo (VOLTO DA)",
-    "Proibida: VTD (só artigo, sem preposição)",
-    "Obrigatória: Lugar especificado (VOLTO DA)",
+    "Obrigatória: Regência nominal + artigo",
     "Proibida: Lugar sem artigo (VOLTO DE)",
-    "Obrigatória: Regência nominal + artigo"
+    "Proibida: VTD (só artigo, sem preposição)",
+    "Obrigatória: Lugar que aceita artigo (VOLTO DA)",
+    "Obrigatória: Lugar especificado (VOLTO DA)"
   ]
 }
 ```
-
 ### Questão 01
 **Banca:** Inédita Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
 Leia o fragmento de um memorando da Prefeitura Municipal:
@@ -343,12 +371,16 @@ Está(ão) CORRETA(S) apenas a(s) afirmativa(s):
   "title": "Preposição antes de verbo no infinitivo",
   "eixo": "Eixo 2 · Bloqueio de Verbo",
   "sentence": "O sistema eletrônico de protocolo começa <u>a operar</u> em horário integral no próximo mês.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
-    "Verbos não admitem artigo definido feminino antes de si",
-    "O verbo 'começar' é transitivo direto e dispensa qualquer preposição",
     "Locução verbal de tempo futuro torna o acento grave opcional",
-    "A expressão 'a operar' forma locução adverbial feminina de finalidade"
+    "Verbos não admitem artigo definido feminino antes de si",
+    "A expressão 'a operar' forma locução adverbial feminina de finalidade",
+    "O verbo 'começar' é transitivo direto e dispensa qualquer preposição"
   ],
   "answerVerdict": "Proibida",
   "answerReason": "Verbos não admitem artigo definido feminino antes de si",
@@ -356,19 +388,22 @@ Está(ão) CORRETA(S) apenas a(s) afirmativa(s):
   "tip": "Verifique qual é a classe gramatical da palavra 'operar' logo após o 'a'."
 }
 ```
-
 ```pair-drill-item
 {
   "id": "pd_e2_02",
   "title": "Choque de número: 'a' singular + substantivo plural",
   "eixo": "Eixo 2 · Singular + Plural",
   "sentence": "A ouvidoria municipal respondeu <u>a solicitações</u> registradas por moradores da zona rural.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
-    "O 'a' está no singular antes de palavra feminina no plural (sentido genérico, só preposição)",
+    "A preposição 'a' funde-se obrigatoriamente ao artigo plural mesmo sem o 's'",
     "O verbo 'responder' nunca exige preposição quando se refere a documentos",
     "Substantivos femininos no plural tornam o uso da crase sempre facultativo",
-    "A preposição 'a' funde-se obrigatoriamente ao artigo plural mesmo sem o 's'"
+    "O 'a' está no singular antes de palavra feminina no plural (sentido genérico, só preposição)"
   ],
   "answerVerdict": "Proibida",
   "answerReason": "O 'a' está no singular antes de palavra feminina no plural (sentido genérico, só preposição)",
@@ -376,18 +411,21 @@ Está(ão) CORRETA(S) apenas a(s) afirmativa(s):
   "tip": "Repare se o 'a' concorda em número com 'solicitações' (há um 's' no 'a' ou ele está no singular?)."
 }
 ```
-
 ```pair-drill-item
 {
   "id": "pd_e2_03",
   "title": "Nome masculino com 'à moda de' subentendida",
   "eixo": "Eixo 2 · Exceção Masculino",
   "sentence": "O procurador redigiu uma defesa oral <u>à Rui Barbosa</u> durante a audiência pública.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
     "A expressão subentende a locução feminina 'à moda de / ao estilo de' antes do nome masculino",
-    "Crase estritamente proibida por anteceder nome próprio masculino de pessoa",
     "Uso facultativo por tratar-se de figura histórica amplamente conhecida",
+    "Crase estritamente proibida por anteceder nome próprio masculino de pessoa",
     "O verbo 'redigir' é transitivo indireto e rege obrigatoriamente a preposição 'a'"
   ],
   "answerVerdict": "Obrigatória",
@@ -395,26 +433,28 @@ Está(ão) CORRETA(S) apenas a(s) afirmativa(s):
   "explanation": "A regra proíbe crase antes de masculino, mas esta é a exceção clássica cobrada em provas: o acento grave NÃO está antes de <em>Rui Barbosa</em>, e sim antes da palavra feminina oculta <strong>moda</strong> (<em>à [moda de] Rui Barbosa</em>)."
 }
 ```
-
 ```pair-drill-item
 {
   "id": "pd_e2_04",
   "title": "Pronome de tratamento no cabeçalho oficial",
   "eixo": "Eixo 2 · Pronomes de Tratamento",
   "sentence": "Encaminhamos <u>a Vossa Senhoria</u> o balancete financeiro referente ao primeiro trimestre.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
-    "Pronomes de tratamento como 'Vossa Senhoria' rejeitam artigo definido feminino",
     "O verbo 'encaminhar' não rege preposição quando o destinatário é autoridade",
-    "A crase é obrigatória porque 'Senhoria' é substantivo feminino determinado",
-    "O pronome possessivo 'Vossa' no singular torna a crase facultativa"
+    "O pronome possessivo 'Vossa' no singular torna a crase facultativa",
+    "Pronomes de tratamento como 'Vossa Senhoria' rejeitam artigo definido feminino",
+    "A crase é obrigatória porque 'Senhoria' é substantivo feminino determinado"
   ],
   "answerVerdict": "Proibida",
   "answerReason": "Pronomes de tratamento como 'Vossa Senhoria' rejeitam artigo definido feminino",
   "explanation": "Você nunca diz <em>'A Vossa Senhoria chegou'</em> — diz <em>'Vossa Senhoria chegou'</em> (sem artigo!). Sem artigo, não há fusão. Lembre das únicas 3 exceções de tratamento que aceitam artigo: <strong>à senhora, à senhorita e à dona</strong>."
 }
 ```
-
 ```classifier-item
 {
   "id": "cls_e2_01",
@@ -422,7 +462,9 @@ Está(ão) CORRETA(S) apenas a(s) afirmativa(s):
   "eixo": "Eixo 2 · Proibições × Plural Correto",
   "prompt": "Identifique qual regra explica cada um dos quatro trechos destacados no comunicado oficial.",
   "parts": [
-    { "text": "As inscrições gratuitas estarão abertas " },
+    {
+      "text": "As inscrições gratuitas estarão abertas "
+    },
     {
       "text": "a partir",
       "slotId": "s1",
@@ -431,7 +473,9 @@ Está(ão) CORRETA(S) apenas a(s) afirmativa(s):
       "answer": "Proibida: Antes de verbo",
       "explanation": "'Partir' é verbo no infinitivo e não admite artigo feminino → crase proibida."
     },
-    { "text": " de segunda, com boleto " },
+    {
+      "text": " de segunda, com boleto "
+    },
     {
       "text": "a prazo",
       "slotId": "s2",
@@ -440,7 +484,9 @@ Está(ão) CORRETA(S) apenas a(s) afirmativa(s):
       "answer": "Proibida: Antes de palavra masculina",
       "explanation": "'Prazo' é substantivo masculino (o prazo) → não existe artigo feminino → sem crase."
     },
-    { "text": " vedado " },
+    {
+      "text": " vedado "
+    },
     {
       "text": "a candidatas",
       "slotId": "s3",
@@ -449,7 +495,9 @@ Está(ão) CORRETA(S) apenas a(s) afirmativa(s):
       "answer": "Proibida: 'a' singular + palavra no plural",
       "explanation": "'a' no singular antes de plural 'candidatas' é preposição pura, sentido genérico → sem crase."
     },
-    { "text": " sem cadastro, dando prioridade " },
+    {
+      "text": " sem cadastro, dando prioridade "
+    },
     {
       "text": "às servidoras",
       "slotId": "s4",
@@ -458,20 +506,21 @@ Está(ão) CORRETA(S) apenas a(s) afirmativa(s):
       "answer": "Obrigatória: Preposição 'a' + artigo plural 'as'",
       "explanation": "Agora há o artigo plural 'as' explícito + preposição 'a' de prioridade (prioridade aos servidores) → crase obrigatória!"
     },
-    { "text": " efetivas." }
+    {
+      "text": " efetivas."
+    }
   ],
   "options": [
-    "Proibida: Antes de verbo",
-    "Proibida: Antes de palavra masculina",
-    "Proibida: 'a' singular + palavra no plural",
-    "Obrigatória: Preposição 'a' + artigo plural 'as'",
     "Proibida: Outra preposição antes",
-    "Obrigatória: Locução adverbial feminina"
+    "Proibida: Antes de verbo",
+    "Obrigatória: Locução adverbial feminina",
+    "Obrigatória: Preposição 'a' + artigo plural 'as'",
+    "Proibida: 'a' singular + palavra no plural",
+    "Proibida: Antes de palavra masculina"
   ],
   "tip": "Repare no contraste entre o bloco 3 ('a candidatas', singular + plural) e o bloco 4 ('às servidoras', plural com artigo 'as')."
 }
 ```
-
 ```classifier-item
 {
   "id": "cls_e2_02",
@@ -479,7 +528,9 @@ Está(ão) CORRETA(S) apenas a(s) afirmativa(s):
   "eixo": "Eixo 2 · Pronomes e Preposições",
   "prompt": "Separe os três casos proibidos da única exceção obrigatória presente no despacho.",
   "parts": [
-    { "text": "Os auditores verificaram o estoque " },
+    {
+      "text": "Os auditores verificaram o estoque "
+    },
     {
       "text": "item a item",
       "slotId": "s1",
@@ -488,7 +539,9 @@ Está(ão) CORRETA(S) apenas a(s) afirmativa(s):
       "answer": "Proibida: Palavras repetidas",
       "explanation": "Entre palavras repetidas (item a item, cara a cara, gota a gota) nunca há artigo → crase proibida."
     },
-    { "text": ", não concederam privilégio " },
+    {
+      "text": ", não concederam privilégio "
+    },
     {
       "text": "a nenhuma",
       "slotId": "s2",
@@ -497,7 +550,9 @@ Está(ão) CORRETA(S) apenas a(s) afirmativa(s):
       "answer": "Proibida: Pronome indefinido sem artigo",
       "explanation": "Pronomes indefinidos (nenhuma, qualquer, toda, certa) rejeitam artigo definido → sem crase."
     },
-    { "text": " empresa, depuseram " },
+    {
+      "text": " empresa, depuseram "
+    },
     {
       "text": "perante a",
       "slotId": "s3",
@@ -506,7 +561,9 @@ Está(ão) CORRETA(S) apenas a(s) afirmativa(s):
       "answer": "Proibida: Outra preposição antes",
       "explanation": "'Perante' já ocupa a vaga de preposição! O 'a' seguinte é apenas artigo definido → sem crase."
     },
-    { "text": " comissão e entregaram o laudo " },
+    {
+      "text": " comissão e entregaram o laudo "
+    },
     {
       "text": "à senhora",
       "slotId": "s4",
@@ -515,19 +572,20 @@ Está(ão) CORRETA(S) apenas a(s) afirmativa(s):
       "answer": "Obrigatória: Exceção de tratamento (senhora)",
       "explanation": "'Senhora', 'senhorita' e 'dona' aceitam artigo definido (ao senhor → à senhora) → crase obrigatória!"
     },
-    { "text": " corregedora." }
+    {
+      "text": " corregedora."
+    }
   ],
   "options": [
-    "Proibida: Palavras repetidas",
-    "Proibida: Pronome indefinido sem artigo",
-    "Proibida: Outra preposição antes",
+    "Facultativa: Nome ou tratamento feminino",
     "Obrigatória: Exceção de tratamento (senhora)",
-    "Proibida: Pronome de tratamento sem artigo",
-    "Facultativa: Nome ou tratamento feminino"
+    "Proibida: Palavras repetidas",
+    "Proibida: Outra preposição antes",
+    "Proibida: Pronome indefinido sem artigo",
+    "Proibida: Pronome de tratamento sem artigo"
   ]
 }
 ```
-
 ### Questão 04
 **Banca:** Inédita Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
 Assinale a alternativa que apresenta emprego **INCORRETO** do acento grave indicativo de crase segundo a norma culta:
@@ -633,12 +691,16 @@ Assinale a alternativa em que o emprego (ou a ausência) do acento grave está *
   "title": "Locução conjuntiva proporcional feminina",
   "eixo": "Eixo 3 · Locuções Femininas",
   "sentence": "Os processos serão digitalizados <u>à medida que</u> os arquivos antigos chegarem ao protocolo.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
-    "Locução conjuntiva proporcional formada por substantivo feminino ('medida')",
-    "Fusão da preposição exigida por 'digitalizar' com o artigo de 'medida'",
+    "O pronome relativo 'que' impede a ocorrência do acento grave antes dele",
     "Locuções conjuntivas de proporção tornam o acento grave facultativo",
-    "O pronome relativo 'que' impede a ocorrência do acento grave antes dele"
+    "Fusão da preposição exigida por 'digitalizar' com o artigo de 'medida'",
+    "Locução conjuntiva proporcional formada por substantivo feminino ('medida')"
   ],
   "answerVerdict": "Obrigatória",
   "answerReason": "Locução conjuntiva proporcional formada por substantivo feminino ('medida')",
@@ -646,17 +708,20 @@ Assinale a alternativa em que o emprego (ou a ausência) do acento grave está *
   "tip": "Repare que 'à medida que' funciona em bloco único indicando proporção ('conforme')."
 }
 ```
-
 ```pair-drill-item
 {
   "id": "pd_e3_02",
   "title": "Horário precedido de outra preposição",
   "eixo": "Eixo 3 · Horas × Outra Preposição",
   "sentence": "A audiência de licitação foi remarcada <u>para as 14h</u> no auditório da Prefeitura.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
-    "A presença da preposição 'para' impede a entrada de outra preposição 'a' antes da hora",
     "Toda indicação de hora exata exige crase obrigatória independentemente do termo anterior",
+    "A presença da preposição 'para' impede a entrada de outra preposição 'a' antes da hora",
     "Horas após o meio-dia admitem emprego facultativo do acento grave",
     "O numeral '14h' é masculino e nunca aceita o artigo definido feminino"
   ],
@@ -666,45 +731,50 @@ Assinale a alternativa em que o emprego (ou a ausência) do acento grave está *
   "tip": "Observe a palavrinha que vem imediatamente antes de 'as 14h': ela já é uma preposição!"
 }
 ```
-
 ```pair-drill-item
 {
   "id": "pd_e3_03",
   "title": "Fusão da preposição 'a' no demonstrativo masculino 'aquele'",
   "eixo": "Eixo 3 · Àquele / Àquela / Àquilo",
   "sentence": "Todos os setores administrativos obedeceram rigorosamente <u>àquele</u> decreto municipal.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
-    "O verbo 'obedecer' exige preposição 'a', que se funde ao 'a' inicial do pronome 'aquele'",
     "Crase proibida porque 'decreto' e 'aquele' são termos masculinos",
-    "Crase facultativa porque o pronome demonstrativo dispensa artigo definido",
-    "Trata-se de locução prepositiva fixa que sempre recebe acento grave"
+    "Trata-se de locução prepositiva fixa que sempre recebe acento grave",
+    "O verbo 'obedecer' exige preposição 'a', que se funde ao 'a' inicial do pronome 'aquele'",
+    "Crase facultativa porque o pronome demonstrativo dispensa artigo definido"
   ],
   "answerVerdict": "Obrigatória",
   "answerReason": "O verbo 'obedecer' exige preposição 'a', que se funde ao 'a' inicial do pronome 'aquele'",
   "explanation": "Não caia na armadilha do masculino! Em <strong>àquele</strong>, a crase NÃO usa artigo feminino — ela junta a preposição <code>a</code> (de <em>obedecer a</em>) + a letra inicial <code>a</code> de <em>aquele</em>. Teste: <em>obedeceram <strong>a este</strong> decreto</em> → crase obrigatória!"
 }
 ```
-
 ```pair-drill-item
 {
   "id": "pd_e3_04",
   "title": "Pronome relativo 'a qual' com verbo transitivo direto",
   "eixo": "Eixo 3 · À Qual × A Qual",
   "sentence": "A portaria <u>a qual</u> o secretário assinou ontem já foi publicada no Diário Oficial.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
     "O verbo 'assinar' é transitivo direto e não exige preposição 'a' ('o decreto o qual assinou')",
-    "O pronome relativo 'a qual' exige crase sempre que retoma substantivo feminino",
+    "O verbo 'publicar' exige a preposição 'a' antes do pronome relativo 'a qual'",
     "A crase é facultativa quando o sujeito aparece entre o pronome relativo e o verbo",
-    "O verbo 'publicar' exige a preposição 'a' antes do pronome relativo 'a qual'"
+    "O pronome relativo 'a qual' exige crase sempre que retoma substantivo feminino"
   ],
   "answerVerdict": "Proibida",
   "answerReason": "O verbo 'assinar' é transitivo direto e não exige preposição 'a' ('o decreto o qual assinou')",
   "explanation": "Troque <em>portaria</em> por <em>decreto</em>: <em>O decreto <strong>o qual</strong> o secretário assinou ontem...</em> Não virou <em>ao qual</em> porque quem assina, assina <strong>algo</strong> (VTD). Sem preposição = crase proibida!"
 }
 ```
-
 ```classifier-item
 {
   "id": "cls_e3_01",
@@ -712,7 +782,9 @@ Assinale a alternativa em que o emprego (ou a ausência) do acento grave está *
   "eixo": "Eixo 3 · Horas e Locuções",
   "prompt": "Classifique a regra que governa cada um dos quatro trechos destacados na rotina do balcão.",
   "parts": [
-    { "text": "O protocolo abre " },
+    {
+      "text": "O protocolo abre "
+    },
     {
       "text": "às 8h",
       "slotId": "s1",
@@ -721,7 +793,9 @@ Assinale a alternativa em que o emprego (ou a ausência) do acento grave está *
       "answer": "Obrigatória: Hora exata determinada",
       "explanation": "Indicação de hora exata sem outra preposição antes → crase obrigatória."
     },
-    { "text": ", coloca os formulários " },
+    {
+      "text": ", coloca os formulários "
+    },
     {
       "text": "à disposição",
       "slotId": "s2",
@@ -730,7 +804,9 @@ Assinale a alternativa em que o emprego (ou a ausência) do acento grave está *
       "answer": "Obrigatória: Locução prepositiva feminina",
       "explanation": "'À disposição de' é locução prepositiva de núcleo feminino → crase obrigatória."
     },
-    { "text": " dos munícipes, evita despachos " },
+    {
+      "text": " dos munícipes, evita despachos "
+    },
     {
       "text": "às pressas",
       "slotId": "s3",
@@ -739,7 +815,9 @@ Assinale a alternativa em que o emprego (ou a ausência) do acento grave está *
       "answer": "Obrigatória: Locução adverbial feminina",
       "explanation": "'Às pressas' indica modo (como faz) com núcleo feminino → crase obrigatória."
     },
-    { "text": " e só recebe malotes extras " },
+    {
+      "text": " e só recebe malotes extras "
+    },
     {
       "text": "após as 16h",
       "slotId": "s4",
@@ -748,20 +826,21 @@ Assinale a alternativa em que o emprego (ou a ausência) do acento grave está *
       "answer": "Proibida: Hora bloqueada por outra preposição",
       "explanation": "A preposição 'após' bloqueia a preposição 'a' antes da hora → sem crase."
     },
-    { "text": "." }
+    {
+      "text": "."
+    }
   ],
   "options": [
-    "Obrigatória: Hora exata determinada",
-    "Obrigatória: Locução prepositiva feminina",
+    "Proibida: Antes de numeral sem artigo",
+    "Facultativa: Locução temporal",
     "Obrigatória: Locução adverbial feminina",
     "Proibida: Hora bloqueada por outra preposição",
-    "Proibida: Antes de numeral sem artigo",
-    "Facultativa: Locução temporal"
+    "Obrigatória: Locução prepositiva feminina",
+    "Obrigatória: Hora exata determinada"
   ],
   "tip": "Diferencie horas livres ('às 8h') de horas travadas por outra preposição ('após as 16h'), e separe locução de modo ('às pressas') de locução prepositiva ('à disposição de')."
 }
 ```
-
 ```classifier-item
 {
   "id": "cls_e3_02",
@@ -769,7 +848,9 @@ Assinale a alternativa em que o emprego (ou a ausência) do acento grave está *
   "eixo": "Eixo 3 · Pronomes Demonstrativos e Relativos",
   "prompt": "Aplique o teste do 'a este' e do 'ao qual' para classificar os três pronomes da frase.",
   "parts": [
-    { "text": "O oficial arquivou " },
+    {
+      "text": "O oficial arquivou "
+    },
     {
       "text": "aquele",
       "slotId": "s1",
@@ -778,7 +859,9 @@ Assinale a alternativa em que o emprego (ou a ausência) do acento grave está *
       "answer": "Proibida: VTD + demonstrativo ('arquivou este')",
       "explanation": "Quem arquiva, arquiva algo (VTD): arquivou este contrato → sem preposição, sem crase."
     },
-    { "text": " contrato, mas reportou-se " },
+    {
+      "text": " contrato, mas reportou-se "
+    },
     {
       "text": "àquele",
       "slotId": "s2",
@@ -787,7 +870,9 @@ Assinale a alternativa em que o emprego (ou a ausência) do acento grave está *
       "answer": "Obrigatória: Preposição 'a' + 'aquele' ('a este')",
       "explanation": "Quem se reporta, reporta-se A algo: reportou-se a este parecer → crase obrigatória."
     },
-    { "text": " parecer sobre a cláusula " },
+    {
+      "text": " parecer sobre a cláusula "
+    },
     {
       "text": "à qual",
       "slotId": "s3",
@@ -796,18 +881,19 @@ Assinale a alternativa em que o emprego (ou a ausência) do acento grave está *
       "answer": "Obrigatória: Regência + 'a qual' ('ao qual')",
       "explanation": "Quem recorre, recorre A algo: o artigo AO QUAL a empresa recorreu → 'à qual' com crase!"
     },
-    { "text": " a empresa recorreu." }
+    {
+      "text": " a empresa recorreu."
+    }
   ],
   "options": [
-    "Proibida: VTD + demonstrativo ('arquivou este')",
-    "Obrigatória: Preposição 'a' + 'aquele' ('a este')",
     "Obrigatória: Regência + 'a qual' ('ao qual')",
     "Proibida: VTD + 'a qual' ('o qual')",
-    "Proibida: Antes de palavra masculina"
+    "Proibida: VTD + demonstrativo ('arquivou este')",
+    "Proibida: Antes de palavra masculina",
+    "Obrigatória: Preposição 'a' + 'aquele' ('a este')"
   ]
 }
 ```
-
 ### Questão 07
 **Banca:** Inédita Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
 Leia o aviso de atendimento extraordinário publicado pela Secretaria de Finanças:
@@ -919,11 +1005,15 @@ Assinale a alternativa CORRETA sobre a justificativa do acento grave nos dois pe
   "title": "Pronome possessivo feminino singular antes de substantivo",
   "eixo": "Eixo 4 · Caso Facultativo",
   "sentence": "O técnico de informática enviou o relatório de acesso <u>à sua</u> gerente imediata.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
     "Antes de pronome possessivo feminino no singular seguido de substantivo, o artigo é opcional",
-    "Todo pronome possessivo feminino exige crase obrigatória quando há preposição 'a'",
     "Pronomes possessivos rejeitam artigo definido feminino, tornando a crase proibida",
+    "Todo pronome possessivo feminino exige crase obrigatória quando há preposição 'a'",
     "O adjetivo 'imediata' transforma a expressão em locução adverbial obrigatória"
   ],
   "answerVerdict": "Facultativa",
@@ -932,19 +1022,22 @@ Assinale a alternativa CORRETA sobre a justificativa do acento grave nos dois pe
   "tip": "Verifique se o possessivo 'sua' está no singular e seguido de um substantivo feminino."
 }
 ```
-
 ```pair-drill-item
 {
   "id": "pd_e4_02",
   "title": "Preposição 'até' seguida de substantivo feminino com artigo",
   "eixo": "Eixo 4 · Caso Facultativo",
   "sentence": "O mensageiro caminhou com o malote lacrado até <u>à portaria</u> principal do prédio.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
-    "Após a preposição 'até' seguida de substantivo feminino determinado, a crase é facultativa",
-    "Após qualquer preposição diferente de 'a', a crase é sempre proibida sem exceção",
     "O verbo 'caminhar' exige obrigatoriamente crase quando indica destino físico",
-    "O substantivo 'portaria' está especificado por 'principal', exigindo crase obrigatória"
+    "O substantivo 'portaria' está especificado por 'principal', exigindo crase obrigatória",
+    "Após a preposição 'até' seguida de substantivo feminino determinado, a crase é facultativa",
+    "Após qualquer preposição diferente de 'a', a crase é sempre proibida sem exceção"
   ],
   "answerVerdict": "Facultativa",
   "answerReason": "Após a preposição 'até' seguida de substantivo feminino determinado, a crase é facultativa",
@@ -952,45 +1045,50 @@ Assinale a alternativa CORRETA sobre a justificativa do acento grave nos dois pe
   "tip": "Qual é a única preposição da língua portuguesa que torna a crase facultativa depois dela?"
 }
 ```
-
 ```pair-drill-item
 {
   "id": "pd_e4_03",
   "title": "Limite do facultativo: possessivo substantivo (sem substantivo depois)",
   "eixo": "Eixo 4 · Limite do Possessivo",
   "sentence": "A coordenadora comparou a sua planilha de gastos <u>à minha</u> durante a auditoria.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
+    "Trata-se de locução adverbial feminina de comparação com acento grave fixo",
     "Sem substantivo explícito depois, 'minha' funciona como pronome substantivo e exige crase obrigatória",
-    "Qualquer uso do possessivo 'minha' no singular mantém a crase sempre facultativa",
     "Crase proibida porque o substantivo 'planilha' já apareceu antes na mesma oração",
-    "Trata-se de locução adverbial feminina de comparação com acento grave fixo"
+    "Qualquer uso do possessivo 'minha' no singular mantém a crase sempre facultativa"
   ],
   "answerVerdict": "Obrigatória",
   "answerReason": "Sem substantivo explícito depois, 'minha' funciona como pronome substantivo e exige crase obrigatória",
   "explanation": "Pegadinha de nível alto! Só é facultativa quando o possessivo vem <strong>acompanhando um substantivo</strong> (<em>a/à minha planilha</em>). Quando vem <strong>sozinho substituindo o substantivo</strong> (<em>comparou o seu relatório <strong>ao meu</strong> → <strong>à minha</strong></em>), o artigo é obrigatório → crase obrigatória!"
 }
 ```
-
 ```pair-drill-item
 {
   "id": "pd_e4_04",
   "title": "Trio-Camaleão: palavra 'casa' com especificador",
   "eixo": "Eixo 4 · Trio-Camaleão",
   "sentence": "O motorista oficial levou os envelopes urgentes <u>à casa</u> da secretária de Educação.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
-    "Como 'casa' está especificada ('da secretária de Educação'), passa a aceitar artigo e exige crase",
-    "A palavra 'casa' rejeita crase em qualquer contexto por indicar residência",
     "O termo 'casa' acompanhado de complemento torna o acento grave facultativo",
-    "O verbo 'levar' é transitivo direto e dispensa preposição antes de lugar"
+    "O verbo 'levar' é transitivo direto e dispensa preposição antes de lugar",
+    "A palavra 'casa' rejeita crase em qualquer contexto por indicar residência",
+    "Como 'casa' está especificada ('da secretária de Educação'), passa a aceitar artigo e exige crase"
   ],
   "answerVerdict": "Obrigatória",
   "answerReason": "Como 'casa' está especificada ('da secretária de Educação'), passa a aceitar artigo e exige crase",
   "explanation": "No Trio-Camaleão (<em>casa, terra, distância</em>): sem dono/especificador = sem crase (<em>voltei a casa</em>). Com dono/especificador (<em>casa <strong>da secretária de Educação</strong></em>) = artigo obrigatório → crase obrigatória!"
 }
 ```
-
 ```classifier-item
 {
   "id": "cls_e4_01",
@@ -998,7 +1096,9 @@ Assinale a alternativa CORRETA sobre a justificativa do acento grave nos dois pe
   "eixo": "Eixo 4 · ATÉ A MINHA MARIA e Trio",
   "prompt": "Diferencie os dois casos facultativos dos dois casos proibidos presentes no relato do servidor.",
   "parts": [
-    { "text": "O analista repassou a pauta " },
+    {
+      "text": "O analista repassou a pauta "
+    },
     {
       "text": "à Patrícia",
       "slotId": "s1",
@@ -1007,7 +1107,9 @@ Assinale a alternativa CORRETA sobre a justificativa do acento grave nos dois pe
       "answer": "Facultativa: Nome próprio feminino de pessoa",
       "explanation": "Diante de nome próprio feminino comum (Patrícia), tanto 'a Patrícia' quanto 'à Patrícia' são corretos."
     },
-    { "text": ", agradeceu " },
+    {
+      "text": ", agradeceu "
+    },
     {
       "text": "à minha",
       "slotId": "s2",
@@ -1016,7 +1118,9 @@ Assinale a alternativa CORRETA sobre a justificativa do acento grave nos dois pe
       "answer": "Facultativa: Possessivo feminino singular + substantivo",
       "explanation": "'Minha' está no singular acompanhando o substantivo 'equipe' → crase facultativa."
     },
-    { "text": " equipe, participou de uma capacitação " },
+    {
+      "text": " equipe, participou de uma capacitação "
+    },
     {
       "text": "a distância",
       "slotId": "s3",
@@ -1025,7 +1129,9 @@ Assinale a alternativa CORRETA sobre a justificativa do acento grave nos dois pe
       "answer": "Proibida: 'distância' sem medida especificada",
       "explanation": "Sem indicação de medida exata (ex.: de 20 metros), 'a distância' não leva crase."
     },
-    { "text": " e voltou " },
+    {
+      "text": " e voltou "
+    },
     {
       "text": "a casa",
       "slotId": "s4",
@@ -1034,20 +1140,21 @@ Assinale a alternativa CORRETA sobre a justificativa do acento grave nos dois pe
       "answer": "Proibida: 'casa' sem especificador (próprio lar)",
       "explanation": "'Casa' no sentido do próprio lar, sem dono/adjunto, rejeita artigo → crase proibida."
     },
-    { "text": " cedo." }
+    {
+      "text": " cedo."
+    }
   ],
   "options": [
     "Facultativa: Nome próprio feminino de pessoa",
-    "Facultativa: Possessivo feminino singular + substantivo",
     "Proibida: 'distância' sem medida especificada",
-    "Proibida: 'casa' sem especificador (próprio lar)",
     "Obrigatória: Regência verbal + artigo definido",
+    "Proibida: 'casa' sem especificador (próprio lar)",
+    "Facultativa: Possessivo feminino singular + substantivo",
     "Obrigatória: 'distância' com medida determinada"
   ],
   "tip": "Lembre de 'ATÉ A MINHA MARIA' para os blocos 1 e 2, e confira se 'distância' e 'casa' receberam algum especificador nos blocos 3 e 4."
 }
 ```
-
 ```classifier-item
 {
   "id": "cls_e4_02",
@@ -1055,7 +1162,9 @@ Assinale a alternativa CORRETA sobre a justificativa do acento grave nos dois pe
   "eixo": "Eixo 4 · Terra e Paralelismo",
   "prompt": "Analise os três trechos envolvendo 'terra' e horário em intervalo.",
   "parts": [
-    { "text": "Os fiscais portuários desceram " },
+    {
+      "text": "Os fiscais portuários desceram "
+    },
     {
       "text": "a terra",
       "slotId": "s1",
@@ -1064,7 +1173,9 @@ Assinale a alternativa CORRETA sobre a justificativa do acento grave nos dois pe
       "answer": "Proibida: 'terra' = chão firme, sem especificador",
       "explanation": "'Terra' em oposição a bordo, sem especificador, não admite artigo → sem crase."
     },
-    { "text": ", seguiram em visita " },
+    {
+      "text": ", seguiram em visita "
+    },
     {
       "text": "à terra",
       "slotId": "s2",
@@ -1073,7 +1184,9 @@ Assinale a alternativa CORRETA sobre a justificativa do acento grave nos dois pe
       "answer": "Obrigatória: 'terra' especificada ('natal dos fundadores')",
       "explanation": "Com especificador ('natal dos fundadores'), 'terra' passa a exigir artigo → crase obrigatória."
     },
-    { "text": " natal dos fundadores e atenderam das 7h " },
+    {
+      "text": " natal dos fundadores e atenderam das 7h "
+    },
     {
       "text": "às 13h",
       "slotId": "s3",
@@ -1082,18 +1195,19 @@ Assinale a alternativa CORRETA sobre a justificativa do acento grave nos dois pe
       "answer": "Obrigatória: Paralelismo com artigo ('das... às...')",
       "explanation": "O intervalo abriu com artigo ('das 7h'), exigindo artigo + preposição no fechamento ('às 13h')."
     },
-    { "text": "." }
+    {
+      "text": "."
+    }
   ],
   "options": [
-    "Proibida: 'terra' = chão firme, sem especificador",
     "Obrigatória: 'terra' especificada ('natal dos fundadores')",
-    "Obrigatória: Paralelismo com artigo ('das... às...')",
     "Facultativa: Substantivo feminino de lugar",
+    "Obrigatória: Paralelismo com artigo ('das... às...')",
+    "Proibida: 'terra' = chão firme, sem especificador",
     "Proibida: Paralelismo sem artigo ('de... a...')"
   ]
 }
 ```
-
 ### Questão 10
 **Banca:** Inédita Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
 Assinale a alternativa em que o emprego do acento grave indicativo de crase é **FACULTATIVO**, podendo ser mantido ou retirado sem prejuízo gramatical:
@@ -1170,80 +1284,94 @@ Considerando a regra de paralelismo sintático nos intervalos de tempo, páginas
   "id": "pd_bf_01",
   "title": "Desafio Misto 01",
   "sentence": "A Prefeitura credenciou os servidores no curso de gestão pública <u>a distância</u> oferecido pela escola estadual.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
-    "O substantivo 'distância' aparece sem medida especificada, dispensando o artigo feminino",
     "Locução adverbial feminina de modo exige crase obrigatória em qualquer contexto",
-    "O substantivo 'gestão pública' torna o emprego da crase facultativo antes de 'distância'",
-    "O verbo 'credenciar' exige preposição 'a', que se funde ao artigo de 'distância'"
+    "O verbo 'credenciar' exige preposição 'a', que se funde ao artigo de 'distância'",
+    "O substantivo 'distância' aparece sem medida especificada, dispensando o artigo feminino",
+    "O substantivo 'gestão pública' torna o emprego da crase facultativo antes de 'distância'"
   ],
   "answerVerdict": "Proibida",
   "answerReason": "O substantivo 'distância' aparece sem medida especificada, dispensando o artigo feminino",
   "explanation": "Na norma tradicional cobrada em concursos, <strong>a distância</strong> só recebe crase obrigatória quando há medida especificada (<em>à distância de dez metros</em>). Sem medida, fica sem acento grave."
 }
 ```
-
 ```pair-drill-item
 {
   "id": "pd_bf_02",
   "title": "Desafio Misto 02",
   "sentence": "A chefia imediata entregou a folha de ponto conferida <u>à Carla</u> antes do fechamento do sistema.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
-    "Diante de nome próprio feminino de pessoa, o uso do artigo definido é opcional",
     "Nomes próprios de pessoas jamais admitem artigo feminino na norma culta",
+    "Trata-se de pronome de tratamento que exige crase obrigatória na redação oficial",
     "Como 'entregar' exige preposição 'a', a crase diante de 'Carla' é estritamente obrigatória",
-    "Trata-se de pronome de tratamento que exige crase obrigatória na redação oficial"
+    "Diante de nome próprio feminino de pessoa, o uso do artigo definido é opcional"
   ],
   "answerVerdict": "Facultativa",
   "answerReason": "Diante de nome próprio feminino de pessoa, o uso do artigo definido é opcional",
   "explanation": "Um dos 3 casos facultativos (<em>ATÉ A MINHA MARIA</em>): antes de nome próprio feminino comum (<em>Carla</em>), o artigo é facultativo → <em>entregou a Carla</em> ou <em>entregou à Carla</em>."
 }
 ```
-
 ```pair-drill-item
 {
   "id": "pd_bf_03",
   "title": "Desafio Misto 03",
   "sentence": "Esta é a ata de registro de preços <u>à qual</u> o município aderiu no início do exercício.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
+    "O uso é facultativo porque 'ata' pode ser retomada sem preposição na oração adjetiva",
     "O verbo 'aderir' exige preposição 'a', fundindo-se ao artigo de 'a qual' ('ao qual aderiu')",
-    "Todo pronome relativo feminino leva crase obrigatória independentemente do verbo",
     "A crase é proibida porque 'município' é substantivo masculino logo após o relativo",
-    "O uso é facultativo porque 'ata' pode ser retomada sem preposição na oração adjetiva"
+    "Todo pronome relativo feminino leva crase obrigatória independentemente do verbo"
   ],
   "answerVerdict": "Obrigatória",
   "answerReason": "O verbo 'aderir' exige preposição 'a', fundindo-se ao artigo de 'a qual' ('ao qual aderiu')",
   "explanation": "Quem adere, adere <strong>a</strong> algo! Troque <em>ata</em> por <em>contrato</em>: <em>Este é o contrato <strong>ao qual</strong> o município aderiu</em>. Virou <code>ao qual</code> → <strong>à qual</strong> com crase obrigatória!"
 }
 ```
-
 ```pair-drill-item
 {
   "id": "pd_bf_04",
   "title": "Desafio Misto 04",
   "sentence": "A comissão de sindicância não deu crédito <u>a denúncias</u> anônimas sem indícios documentais.",
-  "verdicts": ["Obrigatória", "Facultativa", "Proibida"],
+  "verdicts": [
+    "Obrigatória",
+    "Facultativa",
+    "Proibida"
+  ],
   "reasons": [
     "O 'a' no singular antes de substantivo feminino no plural indica preposição pura sem artigo",
     "O substantivo 'crédito' não exige a preposição 'a' em construções negativas",
-    "Substantivos femininos no plural acompanhados de adjetivo tornam a crase facultativa",
-    "A crase é obrigatória pela fusão da preposição com o substantivo feminino 'denúncias'"
+    "A crase é obrigatória pela fusão da preposição com o substantivo feminino 'denúncias'",
+    "Substantivos femininos no plural acompanhados de adjetivo tornam a crase facultativa"
   ],
   "answerVerdict": "Proibida",
   "answerReason": "O 'a' no singular antes de substantivo feminino no plural indica preposição pura sem artigo",
   "explanation": "Choque de número: <code>a</code> no singular + <code>denúncias</code> no plural = sem artigo plural <code>as</code>, sentido genérico, crase estritamente proibida!"
 }
 ```
-
 ```classifier-item
 {
   "id": "cls_bf_01",
   "title": "Expediente Completo 01 — Todos os Eixos Misturados",
   "prompt": "Sem dicas: identifique a regra exata de cada uma das quatro ocorrências no memorando.",
   "parts": [
-    { "text": "A reunião começa " },
+    {
+      "text": "A reunião começa "
+    },
     {
       "text": "às 10h",
       "slotId": "s1",
@@ -1252,7 +1380,9 @@ Considerando a regra de paralelismo sintático nos intervalos de tempo, páginas
       "answer": "Obrigatória: Hora exata determinada",
       "explanation": "Hora exata sem outra preposição antes → crase obrigatória."
     },
-    { "text": ", é aberta " },
+    {
+      "text": ", é aberta "
+    },
     {
       "text": "a todos",
       "slotId": "s2",
@@ -1261,7 +1391,9 @@ Considerando a regra de paralelismo sintático nos intervalos de tempo, páginas
       "answer": "Proibida: Pronome indefinido / masculino",
       "explanation": "'Todos' é pronome indefinido masculino → crase estritamente proibida."
     },
-    { "text": " os chefes, será enviada " },
+    {
+      "text": " os chefes, será enviada "
+    },
     {
       "text": "à sua",
       "slotId": "s3",
@@ -1270,7 +1402,9 @@ Considerando a regra de paralelismo sintático nos intervalos de tempo, páginas
       "answer": "Facultativa: Possessivo feminino singular + substantivo",
       "explanation": "Possessivo feminino singular acompanhando substantivo ('sua secretária') → crase facultativa."
     },
-    { "text": " secretária e avançará " },
+    {
+      "text": " secretária e avançará "
+    },
     {
       "text": "à medida que",
       "slotId": "s4",
@@ -1279,26 +1413,29 @@ Considerando a regra de paralelismo sintático nos intervalos de tempo, páginas
       "answer": "Obrigatória: Locução conjuntiva feminina",
       "explanation": "'À medida que' é locução conjuntiva proporcional feminina → crase obrigatória."
     },
-    { "text": " os pareceres forem lidos." }
+    {
+      "text": " os pareceres forem lidos."
+    }
   ],
   "options": [
-    "Obrigatória: Hora exata determinada",
-    "Proibida: Pronome indefinido / masculino",
     "Facultativa: Possessivo feminino singular + substantivo",
     "Obrigatória: Locução conjuntiva feminina",
+    "Proibida: Pronome indefinido / masculino",
     "Obrigatória: Regência verbal + artigo definido",
-    "Proibida: Outra preposição antes"
+    "Proibida: Outra preposição antes",
+    "Obrigatória: Hora exata determinada"
   ]
 }
 ```
-
 ```classifier-item
 {
   "id": "cls_bf_02",
   "title": "Expediente Completo 02 — Todos os Eixos Misturados",
   "prompt": "Sem dicas: classifique as quatro ocorrências de crase presentes no ofício de logística.",
   "parts": [
-    { "text": "O motorista seguiu " },
+    {
+      "text": "O motorista seguiu "
+    },
     {
       "text": "a Campinas",
       "slotId": "s1",
@@ -1307,7 +1444,9 @@ Considerando a regra de paralelismo sintático nos intervalos de tempo, páginas
       "answer": "Proibida: Lugar sem artigo (VOLTO DE)",
       "explanation": "Volto DE Campinas (sem especificador) → sem artigo definido → crase proibida."
     },
-    { "text": ", retornou " },
+    {
+      "text": ", retornou "
+    },
     {
       "text": "à sede",
       "slotId": "s2",
@@ -1316,7 +1455,9 @@ Considerando a regra de paralelismo sintático nos intervalos de tempo, páginas
       "answer": "Obrigatória: Regência verbal + artigo (vira AO)",
       "explanation": "Quem retorna, retorna A algum lugar + artigo 'a' de sede (retornou AO prédio) → crase obrigatória."
     },
-    { "text": " para arquivar documentos " },
+    {
+      "text": " para arquivar documentos "
+    },
     {
       "text": "a partir",
       "slotId": "s3",
@@ -1325,7 +1466,9 @@ Considerando a regra de paralelismo sintático nos intervalos de tempo, páginas
       "answer": "Proibida: Antes de verbo",
       "explanation": "'Partir' é verbo no infinitivo → nunca admite artigo → crase proibida."
     },
-    { "text": " do meio-dia e deu baixa " },
+    {
+      "text": " do meio-dia e deu baixa "
+    },
     {
       "text": "àquela",
       "slotId": "s4",
@@ -1334,19 +1477,20 @@ Considerando a regra de paralelismo sintático nos intervalos de tempo, páginas
       "answer": "Obrigatória: Preposição 'a' + demonstrativo ('a esta')",
       "explanation": "Quem dá baixa, dá baixa A algo (deu baixa A ESTA guia) → fusão em 'àquela'!"
     },
-    { "text": " guia de remessa." }
+    {
+      "text": " guia de remessa."
+    }
   ],
   "options": [
     "Proibida: Lugar sem artigo (VOLTO DE)",
-    "Obrigatória: Regência verbal + artigo (vira AO)",
-    "Proibida: Antes de verbo",
-    "Obrigatória: Preposição 'a' + demonstrativo ('a esta')",
     "Facultativa: Após preposição 'até'",
-    "Proibida: 'a' singular + palavra no plural"
+    "Proibida: Antes de verbo",
+    "Proibida: 'a' singular + palavra no plural",
+    "Obrigatória: Preposição 'a' + demonstrativo ('a esta')",
+    "Obrigatória: Regência verbal + artigo (vira AO)"
   ]
 }
 ```
-
 ### Questão 13
 **Banca:** Inédita Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
 Integrando regência verbal e emprego do acento grave, assinale a alternativa **CORRETA** quanto à norma culta:

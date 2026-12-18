@@ -233,11 +233,26 @@ Explicação final.
 
     // Garante que nenhuma tag inline (<em>, <strong>, <code>, <u>) vaze escapada em nenhum Par Rápido
     const allPairs = [...parsed.axes.flatMap((a) => a.pairDrills), ...parsed.finalPairDrills];
+    const reasonPosCounts = [0, 0, 0, 0];
     for (const pair of allPairs) {
+      const pos = pair.reasons.indexOf(pair.answerReason);
+      expect(pos).toBeGreaterThanOrEqual(0);
+      reasonPosCounts[pos]++;
       for (const field of [pair.sentence, pair.explanation, pair.tip || ""]) {
         const html = renderRichMarkdown(field, `test_pair_${pair.id}`);
         expect(html).not.toMatch(/&lt;\/?(?:em|strong|code|u|b|i)\b/i);
       }
+    }
+    // Posição da justificativa correta equilibrada entre 1..4 (<= 40% em qualquer posição)
+    for (const cnt of reasonPosCounts) {
+      expect(cnt / allPairs.length).toBeLessThanOrEqual(0.4);
+    }
+    // Garante que o banco de opções dos ClassifierItems não esteja em ordem trivial [0, 1, 2...]
+    const allCls = [...parsed.axes.flatMap((a) => a.classifierItems), ...parsed.finalClassifierItems];
+    for (const cls of allCls) {
+      const slotAnswers = cls.parts.filter((p) => p.slotId && p.answer).map((p) => p.answer as string);
+      const positions = slotAnswers.map((ans) => cls.options.indexOf(ans));
+      expect(positions).not.toEqual(slotAnswers.map((_, i) => i));
     }
   });
 });

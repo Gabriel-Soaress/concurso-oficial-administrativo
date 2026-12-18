@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import json
 import re
 import sys
 from collections import Counter
@@ -275,6 +276,82 @@ def check_html_balance(text: str, report: AuditReport) -> None:
         )
 
 
+def check_interactive_blocks(text: str, report: AuditReport) -> None:
+    """Valida blocos pair-drill-item e classifier-item, inclusive equilíbrio de posição das respostas."""
+    pair_blocks = re.findall(r"^```pair-drill-item\s*\n([\s\S]*?)^```\s*$", text, flags=re.M)
+    pair_ids: set[str] = set()
+    pair_positions: list[int] = []
+    for idx, raw in enumerate(pair_blocks, 1):
+        try:
+            obj = json.loads(raw)
+        except Exception as exc:
+            report.add("ERRO", "PairDrill", f"Bloco pair-drill-item #{idx}: JSON inválido ({exc}).")
+            continue
+        pid = str(obj.get("id") or f"#{idx}")
+        if pid in pair_ids:
+            report.add("ERRO", "PairDrill", f"ID duplicado em pair-drill-item: '{pid}'.")
+        pair_ids.add(pid)
+        verdicts = obj.get("verdicts") or []
+        reasons = obj.get("reasons") or []
+        ans_v = obj.get("answerVerdict")
+        ans_r = obj.get("answerReason")
+        if ans_v not in verdicts:
+            report.add("ERRO", "PairDrill", f"{pid}: answerVerdict não encontrado em verdicts.")
+        if ans_r not in reasons:
+            report.add("ERRO", "PairDrill", f"{pid}: answerReason não encontrado em reasons.")
+        else:
+            pair_positions.append(reasons.index(ans_r))
+
+    if len(pair_positions) >= 4:
+        counts = Counter(pair_positions)
+        top_pos, top_cnt = counts.most_common(1)[0]
+        pct = top_cnt / len(pair_positions)
+        if pct >= 0.50:
+            report.add(
+                "ERRO",
+                "Distribuição PairDrill",
+                f"Justificativa correta concentrada na posição {top_pos + 1} em {top_cnt}/{len(pair_positions)} pares ({pct:.0%}). Embaralhe entre todas as posições (máximo <= 40%)!",
+            )
+        elif pct > 0.40:
+            report.add(
+                "AVISO",
+                "Distribuição PairDrill",
+                f"Justificativa correta na posição {top_pos + 1} em {top_cnt}/{len(pair_positions)} pares ({pct:.0%}). Recomenda-se <= 40%.",
+            )
+
+    cls_blocks = re.findall(r"^```classifier-item\s*\n([\s\S]*?)^```\s*$", text, flags=re.M)
+    cls_ids: set[str] = set()
+    monotonic_cls = 0
+    for idx, raw in enumerate(cls_blocks, 1):
+        try:
+            obj = json.loads(raw)
+        except Exception as exc:
+            report.add("ERRO", "Classifier", f"Bloco classifier-item #{idx}: JSON inválido ({exc}).")
+            continue
+        cid = str(obj.get("id") or f"#{idx}")
+        if cid in cls_ids:
+            report.add("ERRO", "Classifier", f"ID duplicado em classifier-item: '{cid}'.")
+        cls_ids.add(cid)
+        opts = obj.get("options") or []
+        slots = [p for p in (obj.get("parts") or []) if p.get("slotId")]
+        slot_positions: list[int] = []
+        for slot in slots:
+            ans = slot.get("answer")
+            if ans not in opts:
+                report.add("ERRO", "Classifier", f"{cid}/{slot.get('slotId')}: answer não encontrado em options.")
+            else:
+                slot_positions.append(opts.index(ans))
+        if len(slot_positions) >= 3 and slot_positions == list(range(len(slot_positions))):
+            monotonic_cls += 1
+
+    if len(cls_blocks) >= 2 and monotonic_cls / len(cls_blocks) >= 0.50:
+        report.add(
+            "ERRO",
+            "Ordem Classifier",
+            f"{monotonic_cls}/{len(cls_blocks)} blocos classifier-item têm options na ordem exata [1, 2, 3...] dos slots. Embaralhe o banco de classificações!",
+        )
+
+
 def audit_file(path: str) -> AuditReport:
     report = AuditReport(path=path)
     with open(path, "r", encoding="utf-8") as f:
@@ -282,6 +359,7 @@ def audit_file(path: str) -> AuditReport:
 
     lines = text.split("\n")
     check_html_balance(text, report)
+    check_interactive_blocks(text, report)
 
     sections: list[tuple[str, list[str]]] = []
     cur_h: str | None = None
