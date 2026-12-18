@@ -153,4 +153,31 @@ describe("renderRichMarkdown (tabelas, tabelas indentadas e blocos ASCII)", () =
     expect(html).toContain("#semespaco");
     expect(html).toContain("| pipe solto sem fechar");
   });
+
+  it("renderiza blocos copy|Título com botão copiar, preserva TABs/cifrões sem KaTeX e funciona dentro de details", () => {
+    const md = [
+      "```copy|Dados TSV",
+      "Setor\tValor\tRef",
+      "Saúde\tR$ 240,00\t=D2*$I$1",
+      "```",
+      "",
+      "<details><summary><b>Ver Gabarito</b></summary>",
+      "",
+      "```copy|Gabarito Passo a Passo",
+      "E03 -> =F2*$K$1 e R$ 100,00",
+      "```",
+      "</details>",
+    ].join("\n");
+    const html = renderRichMarkdown(md, "t_copy_blk");
+    expect(html).toContain('data-copy-code="t_copy_blk_copy_0"');
+    expect(html).toContain('<pre id="t_copy_blk_copy_0"');
+    expect(html).toContain("Dados TSV");
+    expect(html).toContain("Setor\tValor\tRef");
+    expect(html).toContain("=D2*$I$1");
+    expect(html).toContain("R$ 240,00");
+    expect(html).toContain('data-copy-code="t_copy_blk_copy_1"');
+    expect(html).toContain("=F2*$K$1");
+    expect(html).not.toContain('<span class="katex"');
+    expect(html).not.toContain("katex-error");
+  });
 });

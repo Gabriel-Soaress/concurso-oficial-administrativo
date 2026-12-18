@@ -740,10 +740,28 @@ export function renderRichMarkdown(
   });
 
   // Blocos de código ```...```
-  text = text.replace(/```([^\n]*)\n([\s\S]*?)```/g, (_, _lang, codeBody) => {
+  text = text.replace(/```([^\n]*)\n([\s\S]*?)```/g, (_, rawLang, codeBody) => {
     const idx = codeTokens.length;
     const rawCode = codeBody.replace(/\n$/, "");
-    codeTokens.push(renderAsciiCodeBlockHtml(rawCode));
+    const langTrim = String(rawLang || "").trim();
+    if (/^copy(?:\s*\|.*)?$/i.test(langTrim)) {
+      const copyTitle = langTrim.replace(/^copy\s*\|?\s*/i, "").trim() || "Texto Copiável";
+      const safeCtx = String(contextId || "doc").replace(/[^a-zA-Z0-9_-]/g, "_");
+      const copyId = `${safeCtx}_copy_${idx}`;
+      codeTokens.push(`
+        <div class="edu-component my-5">
+          <div class="edu-comp-header">
+            <div class="edu-comp-title"><span>${escapeHtml(copyTitle)}</span></div>
+            <button type="button" data-copy-code="${escapeHtml(copyId)}" class="btn-secondary !py-1 !px-2.5 !text-xs shrink-0">📋 Copiar tudo</button>
+          </div>
+          <div class="p-3 sm:p-4">
+            <pre id="${escapeHtml(copyId)}" class="overflow-x-auto rounded-xl p-3.5 text-xs sm:text-[13px] leading-relaxed font-mono surface-muted text-pri border border-tech whitespace-pre select-all m-0">${escapeHtml(rawCode)}</pre>
+          </div>
+        </div>
+      `);
+    } else {
+      codeTokens.push(renderAsciiCodeBlockHtml(rawCode));
+    }
     return `\n@@CODE_BLOCK_${idx}@@\n`;
   });
 

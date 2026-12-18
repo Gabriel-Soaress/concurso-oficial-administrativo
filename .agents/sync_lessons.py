@@ -105,6 +105,8 @@ def build_short_title(filename, h1_text, kind, q_count, text=""):
             return f"Revisão Geral: {q_count} Questões de Concurso"
         if "```pair-drill-item" in text and "```classifier-item" in text:
             return f"Lab Híbrido de Fixação: {q_count} Atividades (Pares + Arrastar + ACCESS)"
+        if "laboratorio_pratico" in fname_low:
+            return f"Lab Prático Word & Excel + {q_count} Questões ACCESS"
         if fname_low.startswith(("exercicios", "lista")):
             return f"Lista de Fixação: {q_count} Questões Preparatórias"
         if q_count > 0:
