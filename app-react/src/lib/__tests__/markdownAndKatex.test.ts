@@ -180,4 +180,16 @@ describe("renderRichMarkdown (tabelas, tabelas indentadas e blocos ASCII)", () =
     expect(html).not.toContain('<span class="katex"');
     expect(html).not.toContain("katex-error");
   });
+
+  it("renderiza <em>, <strong> e <code> inline (inclusive aninhados) sem vazar tags escapadas", () => {
+    const md =
+      "Sozinha, <em>Olinda</em> não admite artigo (<em>volto <strong>da</strong> Olinda</em>) e <code>a + a = à</code>.";
+    const html = renderRichMarkdown(md, "t_inline_tags");
+    expect(html).toContain("<em>Olinda</em>");
+    expect(html).toContain('<em>volto <strong class="font-extrabold text-pri">da</strong> Olinda</em>');
+    expect(html).toContain(">a + a = à</code>");
+    expect(html).not.toContain("&lt;em&gt;");
+    expect(html).not.toContain("&lt;strong&gt;");
+    expect(html).not.toContain("&lt;code&gt;");
+  });
 });

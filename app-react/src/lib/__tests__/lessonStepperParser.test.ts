@@ -230,5 +230,14 @@ Explicação final.
       parsed.finalClassifierItems.length +
       parsed.finalQuestions.length;
     expect(totalActivities).toBe(50);
+
+    // Garante que nenhuma tag inline (<em>, <strong>, <code>, <u>) vaze escapada em nenhum Par Rápido
+    const allPairs = [...parsed.axes.flatMap((a) => a.pairDrills), ...parsed.finalPairDrills];
+    for (const pair of allPairs) {
+      for (const field of [pair.sentence, pair.explanation, pair.tip || ""]) {
+        const html = renderRichMarkdown(field, `test_pair_${pair.id}`);
+        expect(html).not.toMatch(/&lt;\/?(?:em|strong|code|u|b|i)\b/i);
+      }
+    }
   });
 });
