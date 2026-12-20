@@ -171,9 +171,9 @@ As siglas `1D`, `2D` e `3D` dizem **quantas direções independentes** você est
     <text x="319" y="110" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">10 dm</text>
     <text x="377" y="153" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">10 dm</text>
     <text x="453" y="102" text-anchor="middle" font-size="9" font-weight="700" fill="#047857">100</text>
-    <text x="453" y="114" text-anchor="middle" font-size="8.5" fill="#047857">quadradinhos</text>
+    <text x="453" y="114" text-anchor="middle" font-size="8.2" fill="#047857">quadrados</text>
     <rect x="284" y="160" width="192" height="34" rx="7" fill="#ecfdf5" stroke="#10b981" />
-    <text x="380" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">1 m² = 10 × 10 = 100 dm²</text>
+    <text x="380" y="175" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">1 m² = 10 × 10 = 100 dm²</text>
     <text x="380" y="188" text-anchor="middle" font-size="9.2" fill="#047857">degrau: ×100 (2 casas)</text>
 
     <!-- Painel 3: 3D Cubo Fatiado -->
@@ -205,10 +205,10 @@ As siglas `1D`, `2D` e `3D` dizem **quantas direções independentes** você est
     <text x="554" y="121" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6b21a8">10 dm</text>
     <text x="603" y="154" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6b21a8">10 dm</text>
     <text x="676" y="138" text-anchor="middle" font-size="9" font-weight="700" fill="#6b21a8">10 dm</text>
-    <text x="692" y="96" text-anchor="middle" font-size="8.6" font-weight="700" fill="#7e22ce">10 camadas</text>
-    <text x="692" y="108" text-anchor="middle" font-size="8.6" fill="#7e22ce">de 100</text>
-    <rect x="526" y="160" width="200" height="34" rx="7" fill="#f3e8ff" stroke="#9333ea" />
-    <text x="626" y="175" text-anchor="middle" font-size="10.8" font-weight="700" fill="#6b21a8">1 m³ = 10×10×10 = 1.000 dm³</text>
+    <text x="694" y="96" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7e22ce">10 camadas</text>
+    <text x="694" y="108" text-anchor="middle" font-size="8.5" fill="#7e22ce">de 100</text>
+    <rect x="524" y="160" width="204" height="34" rx="7" fill="#f3e8ff" stroke="#9333ea" />
+    <text x="626" y="175" text-anchor="middle" font-size="10.2" font-weight="700" fill="#6b21a8">1 m³ = 10×10×10 = 1.000 dm³</text>
     <text x="626" y="188" text-anchor="middle" font-size="9.2" fill="#7e22ce">degrau: ×1.000 (3 casas)</text>
   </svg>
 </div>
@@ -302,27 +302,27 @@ A partir dessa única ponte, todas as outras nascem por lógica pura:
     <text x="595" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">2. PONTE SAGRADA: VOLUME ↔ LITRO</text>
 
     <!-- Cubo 1 m³ -->
-    <polygon points="482,112 528,112 548,96 502,96" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
-    <rect x="482" y="112" width="46" height="46" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5" />
-    <polygon points="528,112 548,96 548,142 528,158" fill="#0ea5e9" stroke="#0284c7" stroke-width="1.5" />
-    <text x="505" y="139" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">1 m³</text>
-    <text x="515" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">= 1.000 L</text>
-    <text x="515" y="191" text-anchor="middle" font-size="9" fill="#475569">1 m × 1 m × 1 m</text>
+    <polygon points="476,112 522,112 542,96 496,96" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
+    <rect x="476" y="112" width="46" height="46" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5" />
+    <polygon points="522,112 542,96 542,142 522,158" fill="#0ea5e9" stroke="#0284c7" stroke-width="1.5" />
+    <text x="499" y="139" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">1 m³</text>
+    <text x="506" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">= 1.000 L</text>
+    <text x="506" y="191" text-anchor="middle" font-size="8.6" fill="#475569">1×1×1 m</text>
 
     <!-- Cubo 1 dm³ -->
-    <polygon points="585,126 613,126 626,115 598,115" fill="#a7f3d0" stroke="#059669" stroke-width="1.5" />
-    <rect x="585" y="126" width="28" height="28" fill="#34d399" stroke="#059669" stroke-width="1.5" />
-    <polygon points="613,126 626,115 626,143 613,154" fill="#10b981" stroke="#059669" stroke-width="1.5" />
-    <text x="599" y="144" text-anchor="middle" font-size="8.2" font-weight="700" fill="#064e3b">1dm³</text>
-    <text x="605" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">= 1 L</text>
-    <text x="605" y="191" text-anchor="middle" font-size="9" fill="#475569">10 × 10 × 10 cm</text>
+    <polygon points="579,122 615,122 629,110 593,110" fill="#a7f3d0" stroke="#059669" stroke-width="1.5" />
+    <rect x="579" y="122" width="36" height="36" fill="#34d399" stroke="#059669" stroke-width="1.5" />
+    <polygon points="615,122 629,110 629,146 615,158" fill="#10b981" stroke="#059669" stroke-width="1.5" />
+    <text x="597" y="143" text-anchor="middle" font-size="8.5" font-weight="700" fill="#064e3b">1 dm³</text>
+    <text x="602" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">= 1 L</text>
+    <text x="602" y="191" text-anchor="middle" font-size="8.6" fill="#475569">10×10×10 cm</text>
 
     <!-- Cubo 1 cm³ -->
-    <polygon points="670,136 686,136 694,129 678,129" fill="#fde68a" stroke="#d97706" stroke-width="1.4" />
-    <rect x="670" y="136" width="16" height="16" fill="#fbbf24" stroke="#d97706" stroke-width="1.4" />
-    <polygon points="686,136 694,129 694,145 686,152" fill="#f59e0b" stroke="#d97706" stroke-width="1.4" />
-    <text x="682" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">= 1 mL</text>
-    <text x="682" y="191" text-anchor="middle" font-size="9" fill="#475569">1 cm × 1 cm × 1 cm</text>
+    <polygon points="676,138 694,138 703,130 685,130" fill="#fde68a" stroke="#d97706" stroke-width="1.4" />
+    <rect x="676" y="138" width="18" height="18" fill="#fbbf24" stroke="#d97706" stroke-width="1.4" />
+    <polygon points="694,138 703,130 703,148 694,156" fill="#f59e0b" stroke="#d97706" stroke-width="1.4" />
+    <text x="690" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">= 1 mL</text>
+    <text x="690" y="191" text-anchor="middle" font-size="8.6" fill="#475569">1×1×1 cm</text>
 
     <rect x="466" y="203" width="258" height="20" rx="5" fill="#fef3c7" stroke="#f59e0b" />
     <text x="595" y="217" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">Dica: converta arestas para dm → sai direto em L!</text>
@@ -370,12 +370,12 @@ Se a Prefeitura tem um salão em formato de "L" e a planta omite duas medidas in
     <line x1="164" y1="198" x2="214" y2="198" stroke="#e11d48" stroke-width="4.5" stroke-dasharray="6,4" />
     <text x="189" y="216" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">Portão = 3 m (sem arame!)</text>
 
-    <!-- Cotas -->
-    <text x="189" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">20 m</text>
+    <!-- Cotas (limpas e sem sobreposição!) -->
+    <text x="189" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">20 m (largura total)</text>
     <text x="52" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">12 m</text>
     <text x="326" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">12 m</text>
-    <text x="119" y="214" text-anchor="middle" font-size="9.2" fill="#4338ca">20 m total</text>
-    <text x="259" y="214" text-anchor="middle" font-size="9.2" fill="#4338ca">na base</text>
+    <text x="119" y="191" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4338ca">arame</text>
+    <text x="259" y="191" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4338ca">arame</text>
 
     <!-- Miolo (Área) -->
     <text x="189" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">INTERIOR = ÁREA (2D)</text>
@@ -390,51 +390,60 @@ Se a Prefeitura tem um salão em formato de "L" e a planta omite duas medidas in
     <rect x="376" y="42" width="364" height="222" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
     <text x="558" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">2. TERRENO EM "L" (ACHANDO LADOS ESCONDIDOS)</text>
 
-    <!-- Polígono L proporcional: escala 1m = 14px, origem inferior esquerda (440, 200) -->
-    <!-- Pontos: (440,200) -> (580,200) -> (580,130) -> (524,130) -> (524,88) -> (440,88) -->
+    <!-- Polígono L proporcional: escala 1m = 13px, origem inferior esquerda (422, 198) -->
+    <!-- Pontos: (422,198) -> (552,198) -> (552,133) -> (500,133) -> (500,94) -> (422,94) -->
     <!-- Fundo dividido em 2 retângulos para Área -->
-    <rect x="440" y="88" width="84" height="112" fill="#e0f2fe" stroke="none" />
-    <rect x="524" y="130" width="56" height="70" fill="#fef3c7" stroke="none" />
+    <rect x="422" y="94" width="78" height="104" fill="#e0f2fe" stroke="none" />
+    <rect x="500" y="133" width="52" height="65" fill="#fef3c7" stroke="none" />
 
     <!-- Canto ausente pontilhado (retângulo cheio 10x8) -->
-    <polyline points="524,88 580,88 580,130" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4" />
-    <text x="555" y="109" text-anchor="middle" font-size="8.5" fill="#64748b">empurra</text>
-    <text x="555" y="120" text-anchor="middle" font-size="8.5" fill="#64748b">para fora!</text>
+    <polyline points="500,94 552,94 552,133" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4" />
+    <!-- Mini setas indicando que o degrau empurra para fora sem texto atravessado -->
+    <path d="M 526 128 L 526 101" fill="none" stroke="#d97706" stroke-width="1.4" stroke-dasharray="3,2" />
+    <polygon points="526,97 522,104 530,104" fill="#d97706" />
+    <path d="M 505 113 L 545 113" fill="none" stroke="#e11d48" stroke-width="1.4" stroke-dasharray="3,2" />
+    <polygon points="549,113 542,109 542,117" fill="#e11d48" />
 
     <!-- Lados conhecidos -->
-    <line x1="440" y1="200" x2="580" y2="200" stroke="#4f46e5" stroke-width="3.6" />
-    <line x1="440" y1="88" x2="440" y2="200" stroke="#059669" stroke-width="3.6" />
-    <line x1="440" y1="88" x2="524" y2="88" stroke="#4f46e5" stroke-width="3.6" />
-    <line x1="580" y1="130" x2="580" y2="200" stroke="#059669" stroke-width="3.6" />
+    <line x1="422" y1="198" x2="552" y2="198" stroke="#4f46e5" stroke-width="3.6" />
+    <line x1="422" y1="94" x2="422" y2="198" stroke="#059669" stroke-width="3.6" />
+    <line x1="422" y1="94" x2="500" y2="94" stroke="#4f46e5" stroke-width="3.6" />
+    <line x1="552" y1="133" x2="552" y2="198" stroke="#059669" stroke-width="3.6" />
 
     <!-- Lados ESCONDIDOS em destaque -->
-    <line x1="524" y1="88" x2="524" y2="130" stroke="#e11d48" stroke-width="4" />
-    <line x1="524" y1="130" x2="580" y2="130" stroke="#d97706" stroke-width="4" />
+    <line x1="500" y1="94" x2="500" y2="133" stroke="#e11d48" stroke-width="4" />
+    <line x1="500" y1="133" x2="552" y2="133" stroke="#d97706" stroke-width="4" />
 
     <!-- Rótulos conhecidos -->
-    <text x="510" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">10 m (base inteira)</text>
-    <text x="419" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">8 m</text>
-    <text x="482" y="80" text-anchor="middle" font-size="10.5" font-weight="700" fill="#312e81">6 m</text>
-    <text x="598" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">5 m</text>
+    <text x="487" y="215" text-anchor="middle" font-size="10.5" font-weight="700" fill="#312e81">10 m (base inteira)</text>
+    <text x="401" y="150" text-anchor="middle" font-size="10.8" font-weight="700" fill="#065f46">8 m</text>
+    <text x="461" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#312e81">6 m</text>
+    <text x="570" y="169" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">5 m</text>
 
-    <!-- Chamadas para os lados escondidos -->
-    <text x="646" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">Vertical escondido:</text>
-    <text x="646" y="115" text-anchor="middle" font-size="10.2" font-weight="700" fill="#be123c">? = 8 − 5 = 3 m</text>
-    <line x1="585" y1="108" x2="529" y2="108" stroke="#e11d48" stroke-width="1.2" stroke-dasharray="3,2" />
+    <!-- Chamadas limpas à direita (zero texto cortado!) -->
+    <rect x="594" y="86" width="132" height="36" rx="6" fill="#fff1f2" stroke="#e11d48" stroke-width="1.2" />
+    <text x="660" y="101" text-anchor="middle" font-size="9.2" font-weight="700" fill="#be123c">Vertical escondido:</text>
+    <text x="660" y="115" text-anchor="middle" font-size="10.2" font-weight="700" fill="#881337">? = 8 − 5 = 3 m</text>
+    <line x1="594" y1="104" x2="557" y2="104" stroke="#e11d48" stroke-width="1.3" stroke-dasharray="3,2" />
 
-    <text x="652" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">Horizontal escondido:</text>
-    <text x="652" y="155" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b45309">? = 10 − 6 = 4 m</text>
-    <line x1="588" y1="145" x2="554" y2="133" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,2" />
+    <rect x="594" y="130" width="132" height="36" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+    <text x="660" y="145" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b45309">Horizontal escondido:</text>
+    <text x="660" y="159" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400e">? = 10 − 6 = 4 m</text>
+    <line x1="594" y1="148" x2="557" y2="133" stroke="#d97706" stroke-width="1.3" stroke-dasharray="3,2" />
+
+    <!-- Legenda discreta do truque -->
+    <text x="660" y="182" text-anchor="middle" font-size="8.4" fill="#475569">empurrando os 2 lados</text>
+    <text x="660" y="193" text-anchor="middle" font-size="8.4" fill="#475569">fecha o retângulo 10×8!</text>
 
     <!-- Rótulos internos de Área -->
-    <text x="482" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">6 × 8</text>
-    <text x="482" y="154" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">= 48 m²</text>
-    <text x="552" y="167" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400e">4 × 5</text>
-    <text x="552" y="179" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400e">= 20 m²</text>
+    <text x="461" y="144" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">6 × 8</text>
+    <text x="461" y="157" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">= 48 m²</text>
+    <text x="526" y="167" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400e">4 × 5</text>
+    <text x="526" y="180" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400e">= 20 m²</text>
 
     <!-- Rodapé de cálculo -->
     <rect x="390" y="226" width="336" height="29" rx="6" fill="#fff1f2" stroke="#e11d48" />
-    <text x="558" y="244" text-anchor="middle" font-size="9.3" font-weight="700" fill="#881337">P = 10+8+6+3+4+5 = 36 m (= 2×(10+8))  |  A = 48+20 = 68 m²</text>
+    <text x="558" y="244" text-anchor="middle" font-size="9" font-weight="700" fill="#881337">P = 10+8+6+3+4+5 = 36 m  |  Área = 48 + 20 = 68 m²</text>
   </svg>
 </div>
 
@@ -608,16 +617,15 @@ Imagine uma pilha retangular de folhas que levou um empurrão de lado: os lados 
 
     <!-- Triângulo encaixado à direita -->
     <polygon points="578,162 614,82 614,162" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,3" />
-    <text x="602" y="140" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b45309">cola</text>
-    <text x="602" y="151" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b45309">aqui!</text>
+    <text x="646" y="128" text-anchor="middle" font-size="8.8" font-weight="700" fill="#b45309">← cola aqui!</text>
 
-    <!-- Seta curva por cima -->
-    <path d="M 442 80 Q 530 56 600 80" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,2" />
-    <polygon points="604,82 595,74 593,84" fill="#d97706" />
+    <!-- Seta curva limpa abaixo do título -->
+    <path d="M 442 81 Q 530 66 598 81" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,2" />
+    <polygon points="602,82 594,75 592,84" fill="#d97706" />
 
     <!-- Base e resultado -->
-    <text x="534" y="177" text-anchor="middle" font-size="10.2" font-weight="700" fill="#065f46">base b = 8 m (mesma largura após o corte!)</text>
-    <rect x="430" y="183" width="244" height="20" rx="5" fill="#ecfdf5" stroke="#059669" />
+    <text x="534" y="176" text-anchor="middle" font-size="9.8" font-weight="700" fill="#065f46">base b = 8 m (mesma largura após o corte!)</text>
+    <rect x="430" y="182" width="244" height="22" rx="5" fill="#ecfdf5" stroke="#059669" />
     <text x="552" y="197" text-anchor="middle" font-size="9.8" font-weight="700" fill="#065f46">Vira retângulo 8 × 5 = 40 m²  (A = b · h)</text>
   </svg>
 </div>
@@ -679,8 +687,10 @@ O **trapézio** tem apenas **um par de lados paralelos**, de tamanhos diferentes
     <polygon points="380,76 464,113 380,150 296,113" fill="#fde68a" stroke="#d97706" stroke-width="2.2" />
     <line x1="296" y1="113" x2="464" y2="113" stroke="#92400e" stroke-width="1.6" stroke-dasharray="4,2" />
     <line x1="380" y1="76" x2="380" y2="150" stroke="#92400e" stroke-width="1.6" stroke-dasharray="4,2" />
-    <text x="338" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">D = 12 m</text>
-    <text x="401" y="96" font-size="9.2" font-weight="700" fill="#92400e">d = 8 m</text>
+    <rect x="310" y="96" width="52" height="14" rx="3" fill="#fde68a" />
+    <text x="336" y="106" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400e">D = 12 m</text>
+    <rect x="385" y="121" width="46" height="14" rx="3" fill="#fde68a" />
+    <text x="408" y="131" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400e">d = 8 m</text>
     <text x="315" y="90" font-size="8" fill="#64748b">fora</text>
     <text x="441" y="90" font-size="8" fill="#64748b">fora</text>
     <text x="380" y="165" text-anchor="middle" font-size="9.2" fill="#475569">4 triângulos de dentro = 4 de fora</text>
@@ -852,14 +862,14 @@ Faça o teste mental: pegue um barbante, dê uma volta completa ao redor de um c
     <text x="598" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">2. PEGADINHA DO SEMICÍRCULO (r = 5 m)</text>
 
     <!-- Meia-lua -->
-    <path d="M 526 144 A 72 68 0 0 1 670 144 Z" fill="#e0f2fe" stroke="none" />
-    <path d="M 526 144 A 72 68 0 0 1 670 144" fill="none" stroke="#4f46e5" stroke-width="4" />
-    <line x1="526" y1="144" x2="670" y2="144" stroke="#e11d48" stroke-width="4.2" />
-    <circle cx="598" cy="144" r="3" fill="#1e293b" />
-    <text x="598" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730a3">curva = π·r = 15,7 m</text>
-    <text x="598" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">Área = (π·r²) ÷ 2</text>
-    <text x="598" y="140" text-anchor="middle" font-size="9" fill="#0369a1">= 39,25 m²</text>
-    <text x="598" y="160" text-anchor="middle" font-size="9.8" font-weight="700" fill="#be123c">base reta = 2r = 10 m (NÃO ESQUEÇA!)</text>
+    <path d="M 526 146 A 72 58 0 0 1 670 146 Z" fill="#e0f2fe" stroke="none" />
+    <path d="M 526 146 A 72 58 0 0 1 670 146" fill="none" stroke="#4f46e5" stroke-width="4" />
+    <line x1="526" y1="146" x2="670" y2="146" stroke="#e11d48" stroke-width="4.2" />
+    <circle cx="598" cy="146" r="3" fill="#1e293b" />
+    <text x="598" y="79" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730a3">curva = π·r = 15,7 m</text>
+    <text x="598" y="120" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0369a1">Área = (π·r²) ÷ 2</text>
+    <text x="598" y="133" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0369a1">= 39,25 m²</text>
+    <text x="598" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">base reta = 2r = 10 m (NÃO ESQUEÇA!)</text>
 
     <rect x="472" y="170" width="252" height="27" rx="6" fill="#fff1f2" stroke="#e11d48" />
     <text x="598" y="187" text-anchor="middle" font-size="10" font-weight="700" fill="#881337">Perímetro = 15,7 + 10 = 25,7 m</text>
@@ -913,7 +923,7 @@ Corte uma pizza em **muitas fatias bem finas** e organize-as lado a lado **alter
     <line x1="83" y1="118" x2="175" y2="118" stroke="#e11d48" stroke-width="2" stroke-dasharray="4,2" />
     <line x1="129" y1="118" x2="161" y2="85" stroke="#059669" stroke-width="2.4" />
     <circle cx="129" cy="118" r="3.5" fill="#1e293b" />
-    <text x="150" y="99" font-size="10.5" font-weight="700" fill="#047857">r</text>
+    <text x="142" y="95" font-size="10.5" font-weight="700" fill="#047857">r</text>
     <text x="129" y="133" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">d = 2r</text>
     <text x="129" y="182" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0c4a6e">Borda: C = 2πr = πd</text>
     <text x="129" y="197" text-anchor="middle" font-size="9.2" fill="#475569">π = C ÷ d ≈ 3,14</text>
@@ -948,8 +958,8 @@ Corte uma pizza em **muitas fatias bem finas** e organize-as lado a lado **alter
     <circle cx="636" cy="118" r="24" fill="#f8fafc" stroke="#0284c7" stroke-width="2" />
     <line x1="636" y1="118" x2="660" y2="118" stroke="#0284c7" stroke-width="1.8" />
     <line x1="636" y1="118" x2="668" y2="85" stroke="#b45309" stroke-width="1.8" />
-    <text x="649" y="114" font-size="9.5" font-weight="700" fill="#0369a1">r</text>
-    <text x="659" y="102" font-size="9.5" font-weight="700" fill="#92400e">R</text>
+    <text x="647" y="131" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0369a1">r</text>
+    <text x="665" y="102" font-size="9.5" font-weight="700" fill="#92400e">R</text>
     <text x="636" y="182" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400e">A = π · (R² − r²)</text>
     <text x="636" y="197" text-anchor="middle" font-size="9" fill="#be123c">R=10, r=6 → 3,14×64 = 200,96</text>
   </svg>
@@ -1441,8 +1451,8 @@ O cilindro é uma pilha de moedas idênticas de raio **`r`** até a altura **`h`
     <path d="M 432 94 L 432 146 A 36 12 0 0 0 504 146 L 504 94 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.6" />
     <ellipse cx="468" cy="94" rx="36" ry="12" fill="#bae6fd" stroke="#0284c7" stroke-width="1.6" />
     <line x1="468" y1="94" x2="504" y2="94" stroke="#e11d48" stroke-width="1.8" />
-    <text x="486" y="90" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">r</text>
-    <text x="423" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">h</text>
+    <text x="486" y="104" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">r</text>
+    <text x="422" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">h</text>
 
     <!-- Seta de planificação -->
     <path d="M 515 120 L 548 120" stroke="#64748b" stroke-width="2" />
@@ -1450,10 +1460,10 @@ O cilindro é uma pilha de moedas idênticas de raio **`r`** até a altura **`h`
     <text x="533" y="112" text-anchor="middle" font-size="8.2" fill="#475569">abre</text>
 
     <!-- Rótulo aberto -->
-    <rect x="562" y="94" width="150" height="52" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" />
-    <text x="637" y="123" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0369a1">A lateral = 2πrh</text>
-    <text x="637" y="160" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">base = 2πr</text>
-    <text x="724" y="124" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">h</text>
+    <rect x="562" y="94" width="144" height="52" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" />
+    <text x="634" y="123" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0369a1">A lateral = 2πrh</text>
+    <text x="634" y="160" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">base = 2πr</text>
+    <text x="720" y="124" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">h</text>
 
     <text x="574" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">V = π · r² · h</text>
     <text x="574" y="207" text-anchor="middle" font-size="9.2" fill="#475569">A total = 2πr² + 2πrh (tampa + fundo + rótulo)</text>
