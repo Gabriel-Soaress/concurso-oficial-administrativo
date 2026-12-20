@@ -369,6 +369,28 @@
     }
     .formula-box.lg { font-size: 17.5px; min-height: 46px; padding: 10px 8px; }
     .formula-box.sm { font-size: 13.5px; min-height: 38px; padding: 8px 6px; }
+    .formula-box.stack {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 4px 8px;
+      gap: 0;
+    }
+    .formula-line {
+      padding: 4px 2px;
+      text-align: center;
+    }
+    .formula-line + .formula-line {
+      border-top: 1px dashed #cbd5e1;
+    }
+    .formula-line .mini-tag {
+      font-family: "Segoe UI", Inter, sans-serif;
+      font-size: 8px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-left: 5px;
+      vertical-align: middle;
+    }
 
     .formula-box sub {
       font-size: 0.66em;
@@ -772,7 +794,10 @@
             <span class="f-name">Perímetro Geral &amp; Retângulo</span>
             <svg class="f-icon" viewBox="0 0 38 26"><rect x="3" y="4" width="32" height="18" fill="#eef2ff" stroke="#4338ca" stroke-width="2.2"/></svg>
           </div>
-          <div class="formula-box sm">P = soma dos lados<br />P = 2 · (b + h)</div>
+          <div class="formula-box sm stack">
+            <div class="formula-line">P = soma dos lados</div>
+            <div class="formula-line">P = 2 · (b + h)<span class="mini-tag">(retângulo)</span></div>
+          </div>
           <div class="legend"><span><b>P</b>contorno (1D)</span><span><b>b</b>base</span><span><b>h</b>altura</span></div>
         </div>
 
@@ -781,18 +806,35 @@
             <span class="f-name">Quadrado &amp; Cerca c/ Portão</span>
             <svg class="f-icon" viewBox="0 0 38 26"><polyline points="14,22 4,22 4,4 34,4 34,22 24,22" fill="#eef2ff" stroke="#4338ca" stroke-width="2.2"/><line x1="14" y1="22" x2="24" y2="22" stroke="#be123c" stroke-width="2.2" stroke-dasharray="2.5,2"/></svg>
           </div>
-          <div class="formula-box sm">P = 4 · l<br />Fio = (P − p) · n</div>
-          <div class="legend"><span><b>l</b>lado</span><span><b>p</b>portão</span><span><b>n</b>nº fios</span></div>
-          <div class="tip">⚠ Desconte p ANTES de multiplicar por n!</div>
+          <div class="formula-box sm stack">
+            <div class="formula-line">P = 4 · l<span class="mini-tag">(quadrado)</span></div>
+            <div class="formula-line">Fio = (P − vão) · n</div>
+          </div>
+          <div class="legend"><span><b>l</b>lado</span><span><b>vão</b>largura do portão</span><span><b>n</b>nº de fios</span></div>
+          <div class="tip">⚠ Desconte o vão ANTES de multiplicar por n!</div>
         </div>
 
         <div class="f-card">
           <div class="f-top">
             <span class="f-name">Terreno em “L” (Escondidos)</span>
-            <svg class="f-icon" viewBox="0 0 38 26"><polygon points="4,3 22,3 22,12 34,12 34,23 4,23" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/><polyline points="22,3 34,3 34,12" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="2.5,2"/></svg>
+            <svg class="f-icon" style="width: 54px; height: 36px;" viewBox="0 0 56 36">
+              <polygon points="10,4 32,4 32,16 48,16 48,28 10,28" fill="#eef2ff" stroke="none"/>
+              <polyline points="32,4 48,4 48,16" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+              <polyline points="32,4 10,4 10,28 48,28 48,16" fill="none" stroke="#4338ca" stroke-width="2"/>
+              <line x1="32" y1="4" x2="32" y2="16" stroke="#be123c" stroke-width="2.3"/>
+              <line x1="32" y1="16" x2="48" y2="16" stroke="#d97706" stroke-width="2.3"/>
+              <text x="29" y="35" text-anchor="middle" font-size="7.5" font-weight="800" fill="#4338ca">B</text>
+              <text x="4.5" y="18.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#4338ca">H</text>
+              <text x="27" y="12.5" text-anchor="middle" font-size="7.2" font-weight="800" fill="#be123c">y</text>
+              <text x="40" y="23.5" text-anchor="middle" font-size="7.2" font-weight="800" fill="#b45309">x</text>
+            </svg>
           </div>
-          <div class="formula-box sm">P = 2 · (B<sub>t</sub> + H<sub>t</sub>)<br />d<sub>h</sub> = B<sub>t</sub> − t &nbsp;|&nbsp; d<sub>v</sub> = H<sub>t</sub> − s</div>
-          <div class="legend"><span><b>B<sub>t</sub></b>base total</span><span><b>H<sub>t</sub></b>alt. total</span><span><b>t</b>topo</span><span><b>s</b>lateral</span></div>
+          <div class="formula-box sm stack">
+            <div class="formula-line">P = 2 · (B + H)<span class="mini-tag">(contorno)</span></div>
+            <div class="formula-line">x = B − topo<span class="mini-tag">(horiz.)</span></div>
+            <div class="formula-line">y = H − lado<span class="mini-tag">(vert.)</span></div>
+          </div>
+          <div class="legend"><span><b>B</b>base inteira</span><span><b>H</b>altura inteira</span><span><b>x, y</b>escondidos</span></div>
         </div>
       </div>
     </section>
@@ -912,9 +954,10 @@
             <span class="f-name">1. Raio, Diâmetro e Pi (π)</span>
             <svg class="f-icon" viewBox="0 0 38 26"><circle cx="19" cy="13" r="10.5" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/><line x1="8.5" y1="13" x2="29.5" y2="13" stroke="#be123c" stroke-width="1.4" stroke-dasharray="2.5,1.5"/><line x1="19" y1="13" x2="26.5" y2="5.5" stroke="#047857" stroke-width="1.9"/><circle cx="19" cy="13" r="1.6" fill="#0f172a"/></svg>
           </div>
-          <div class="formula-box sm">
-            d = 2 · r &nbsp;|&nbsp; r =&nbsp;<span class="frac"><span class="num">d</span><span class="den">2</span></span><br />
-            π =&nbsp;<span class="frac"><span class="num">C</span><span class="den">d</span></span>&nbsp;≈ 3,14
+          <div class="formula-box sm stack">
+            <div class="formula-line">d = 2 · r</div>
+            <div class="formula-line">r =&nbsp;<span class="frac"><span class="num">d</span><span class="den">2</span></span></div>
+            <div class="formula-line">π =&nbsp;<span class="frac"><span class="num">C</span><span class="den">d</span></span>&nbsp;≈ 3,14</div>
           </div>
           <div class="legend"><span><b>d</b>diâmetro</span><span><b>r</b>raio</span><span><b>C</b>borda</span></div>
           <div class="tip">⚠ Deu diâmetro? Divida por 2 primeiro!</div>
@@ -926,7 +969,10 @@
             <span class="f-name">2. Comprimento da Borda (1D)</span>
             <svg class="f-icon" viewBox="0 0 38 26"><circle cx="19" cy="13" r="10.5" fill="none" stroke="#0369a1" stroke-width="2.6"/><circle cx="19" cy="13" r="1.6" fill="#0f172a"/></svg>
           </div>
-          <div class="formula-box lg">C = 2 · π · r<br />C = π · d</div>
+          <div class="formula-box stack">
+            <div class="formula-line">C = 2 · π · r</div>
+            <div class="formula-line">C = π · d</div>
+          </div>
           <div class="legend"><span><b>C</b>contorno / volta</span><span><b>r</b>raio</span><span><b>d</b>diâmetro</span></div>
           <div class="tip ok">Palavras-chave: fita, guia, anel, volta</div>
         </div>
@@ -1145,7 +1191,10 @@
 
           <div class="mini-row">
             <span class="mini-label">Efeito de Escala (aresta × k)</span>
-            <div class="formula-box sm">Área × k²<br />Volume × k³</div>
+            <div class="formula-box sm stack">
+              <div class="formula-line">Área × k²</div>
+              <div class="formula-line">Volume × k³</div>
+            </div>
           </div>
 
           <div class="legend"><span><b>a</b>aresta</span><span><b>k</b>fator de escala</span></div>
