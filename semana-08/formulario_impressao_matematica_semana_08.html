@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Folha de Fórmulas — Matemática Semana 08 (Geometria Plana e Espacial)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 9mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: "Segoe UI", Inter, Roboto, Arial, sans-serif;
+      font-size: 11px;
+      line-height: 1.32;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 12px auto 0;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toolbar-note {
+      font-size: 12px;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .btn-print {
+      appearance: none;
+      border: 1px solid #0f172a;
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-print:hover {
+      background: #1e293b;
+    }
+
+    .sheet {
+      width: 192mm;
+      min-height: 277mm;
+      margin: 10px auto 18px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8mm 9mm;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .header {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 15.5px;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .header .sub {
+      margin: 2px 0 0;
+      font-size: 9.8px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .header-meta {
+      text-align: right;
+      font-size: 9.5px;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    .axis {
+      margin-bottom: 9px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .axis-title {
+      background: #f1f5f9;
+      border: 1px solid #334155;
+      border-left: 4px solid #0f172a;
+      padding: 3.5px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .strip {
+      border: 1px solid #cbd5e1;
+      border-top: none;
+      padding: 4px 8px;
+      font-size: 9.6px;
+      background: #fafafa;
+      color: #1e293b;
+    }
+
+    .strip strong {
+      color: #0f172a;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+    }
+
+    th, td {
+      border: 1px solid #64748b;
+      padding: 3.8px 6px;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 800;
+      text-align: left;
+      font-size: 9.2px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    th.col-name { width: 28%; }
+    th.col-formula { width: 27%; text-align: center; }
+    th.col-legend { width: 45%; }
+
+    td.name {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    td.formula {
+      font-family: "Consolas", "Courier New", ui-monospace, monospace;
+      font-weight: 700;
+      font-size: 10.6px;
+      text-align: center;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+
+    td.legend {
+      color: #1e293b;
+      font-size: 9.6px;
+    }
+
+    .warn {
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .alerts-box {
+      border: 1.5px solid #0f172a;
+      border-radius: 4px;
+      padding: 6px 10px;
+      margin-top: 8px;
+      background: #f8fafc;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .alerts-box h2 {
+      margin: 0 0 4px;
+      font-size: 10.2px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #0f172a;
+    }
+
+    .alerts-box ol {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 9.6px;
+    }
+
+    .alerts-box li {
+      margin-bottom: 2px;
+    }
+
+    .footer-line {
+      margin-top: 6px;
+      padding-top: 4px;
+      border-top: 1px dashed #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.8px;
+      color: #475569;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .sheet {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span class="toolbar-note">Folha otimizada para A4 (2 páginas frente e verso, baixo gasto de tinta).</span>
+    <button type="button" class="btn-print" onclick="window.print()">Imprimir / Salvar PDF</button>
+  </div>
+
+  <!-- PÁGINA 1 -->
+  <main class="sheet">
+    <header class="header">
+      <div>
+        <h1>Folha de Fórmulas — Matemática / RLM (Semana 08)</h1>
+        <p class="sub">Geometria Plana e Espacial (Eixos 1 a 5) · Oficial Administrativo — Birigui/SP · Banca Instituto ACCESS</p>
+      </div>
+      <div class="header-meta">
+        Página 1 de 2<br />
+        Data: ___/___/_____
+      </div>
+    </header>
+
+    <!-- EIXO 1 -->
+    <section class="axis">
+      <h2 class="axis-title">Eixo 1 — Unidades de Medida (1D, 2D, 3D + Litros) e Perímetro</h2>
+      <div class="strip">
+        <strong>Escada métrica:</strong> km → hm → dam → <strong>m</strong> → dm → cm → mm &nbsp;|&nbsp;
+        <strong>k</strong>=1.000 · <strong>h</strong>=100 · <strong>da</strong>=10 · <strong>d</strong>=0,1 · <strong>c</strong>=0,01 · <strong>m</strong>=0,001 &nbsp;|&nbsp;
+        <strong>Descer</strong> (maior→menor): <strong>×</strong> · <strong>Subir</strong> (menor→maior): <strong>÷</strong>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-name">Nome</th>
+            <th class="col-formula">Fórmula / Regra</th>
+            <th class="col-legend">Legenda das Letras e Alerta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name">Conversão 1D (Comprimento)</td>
+            <td class="formula">×10 ou ÷10 / degrau</td>
+            <td class="legend">Anda <strong>1 casa</strong> por degrau (linha, fio, muro, perímetro: m, cm).</td>
+          </tr>
+          <tr>
+            <td class="name">Conversão 2D (Área)</td>
+            <td class="formula">×100 ou ÷100 / degrau</td>
+            <td class="legend">Anda <strong>2 casas</strong> por degrau. Ex.: 1 m² = 100 dm² = 10.000 cm².</td>
+          </tr>
+          <tr>
+            <td class="name">Conversão 3D (Volume)</td>
+            <td class="formula">×1.000 ou ÷1.000 / degrau</td>
+            <td class="legend">Anda <strong>3 casas</strong> por degrau. Ex.: 1 m³ = 1.000 dm³ = 1.000.000 cm³.</td>
+          </tr>
+          <tr>
+            <td class="name">Ponte Volume → Litro (Base)</td>
+            <td class="formula">1 dm³ = 1 L</td>
+            <td class="legend"><strong>L:</strong> litro · caixa de 10 × 10 × 10 cm.</td>
+          </tr>
+          <tr>
+            <td class="name">Metro cúbico em litros</td>
+            <td class="formula">1 m³ = 1.000 L</td>
+            <td class="legend"><strong>m³:</strong> metro cúbico · cubo de 1 m de lado.</td>
+          </tr>
+          <tr>
+            <td class="name">Centímetro cúbico em mL</td>
+            <td class="formula">1 cm³ = 1 mL</td>
+            <td class="legend"><strong>mL:</strong> mililitro · lembre que 1 L = 1.000 mL.</td>
+          </tr>
+          <tr>
+            <td class="name">Perímetro (geral)</td>
+            <td class="formula">P = soma dos lados</td>
+            <td class="legend"><strong>P:</strong> perímetro (contorno externo, sempre em 1D).</td>
+          </tr>
+          <tr>
+            <td class="name">Perímetro do Retângulo</td>
+            <td class="formula">P = 2 · (b + h)</td>
+            <td class="legend"><strong>b:</strong> base (comprimento) · <strong>h:</strong> altura (largura).</td>
+          </tr>
+          <tr>
+            <td class="name">Perímetro do Quadrado</td>
+            <td class="formula">P = 4 · l</td>
+            <td class="legend"><strong>l:</strong> lado do quadrado (4 lados iguais).</td>
+          </tr>
+          <tr>
+            <td class="name">Cerca com portão e voltas</td>
+            <td class="formula">Total = (P − p) · n</td>
+            <td class="legend"><strong>P:</strong> perímetro · <strong>p:</strong> portão · <strong>n:</strong> nº de fios. <span class="warn">Desconte p antes de ×n!</span></td>
+          </tr>
+          <tr>
+            <td class="name">Terreno em “L” (escondidos)</td>
+            <td class="formula">d<sub>h</sub> = B<sub>t</sub> − t &nbsp;|&nbsp; d<sub>v</sub> = H<sub>t</sub> − s</td>
+            <td class="legend"><strong>B<sub>t</sub>:</strong> base inteira · <strong>t:</strong> topo · <strong>H<sub>t</sub>:</strong> altura inteira · <strong>s:</strong> lateral menor. Atalho: <strong>P = 2·(B<sub>t</sub> + H<sub>t</sub>)</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- EIXO 2 -->
+    <section class="axis">
+      <h2 class="axis-title">Eixo 2 — Áreas de Polígonos (Superfície Plana — 2D)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-name">Nome</th>
+            <th class="col-formula">Fórmula</th>
+            <th class="col-legend">Legenda das Letras e Alerta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name">Área do Retângulo</td>
+            <td class="formula">A = b · h</td>
+            <td class="legend"><strong>A:</strong> área · <strong>b:</strong> base · <strong>h:</strong> altura (mesma unidade!).</td>
+          </tr>
+          <tr>
+            <td class="name">Área do Quadrado</td>
+            <td class="formula">A = l · l = l²</td>
+            <td class="legend"><strong>l:</strong> lado. <span class="warn">Alerta:</span> l² ≠ 2·l (ex.: 5² = 25, não 10).</td>
+          </tr>
+          <tr>
+            <td class="name">Área do Paralelogramo</td>
+            <td class="formula">A = b · h</td>
+            <td class="legend"><strong>b:</strong> base · <strong>h:</strong> altura reta (90°). <span class="warn">Nunca use o lado inclinado!</span></td>
+          </tr>
+          <tr>
+            <td class="name">Área do Triângulo</td>
+            <td class="formula">A = (b · h) ÷ 2</td>
+            <td class="legend"><strong>b:</strong> base · <strong>h:</strong> altura perpendicular à base. Não esqueça ÷2!</td>
+          </tr>
+          <tr>
+            <td class="name">Área do Losango</td>
+            <td class="formula">A = (D · d) ÷ 2</td>
+            <td class="legend"><strong>D:</strong> diagonal maior · <strong>d:</strong> diagonal menor (de ponta a ponta).</td>
+          </tr>
+          <tr>
+            <td class="name">Área do Trapézio</td>
+            <td class="formula">A = [(B + b) · h] ÷ 2</td>
+            <td class="legend"><strong>B:</strong> base maior · <strong>b:</strong> base menor · <strong>h:</strong> altura (90°). <span class="warn">Some B+b primeiro!</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- EIXO 3 -->
+    <section class="axis">
+      <h2 class="axis-title">Eixo 3 — Círculo e Circunferência</h2>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-name">Nome</th>
+            <th class="col-formula">Fórmula</th>
+            <th class="col-legend">Legenda das Letras e Alerta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name">Raio × Diâmetro</td>
+            <td class="formula">d = 2 · r &nbsp;⇔&nbsp; r = d ÷ 2</td>
+            <td class="legend"><strong>d:</strong> diâmetro (borda a borda) · <strong>r:</strong> raio (centro à borda). <span class="warn">Divida d por 2!</span></td>
+          </tr>
+          <tr>
+            <td class="name">Constante Pi (π)</td>
+            <td class="formula">π = C ÷ d ≈ 3,14</td>
+            <td class="legend"><strong>C:</strong> comprimento da borda · <strong>d:</strong> diâmetro. Use o π que a prova indicar.</td>
+          </tr>
+          <tr>
+            <td class="name">Comprimento da Circunferência</td>
+            <td class="formula">C = 2 · π · r = π · d</td>
+            <td class="legend"><strong>C:</strong> borda/contorno (1D) · <strong>r:</strong> raio · <strong>d:</strong> diâmetro.</td>
+          </tr>
+          <tr>
+            <td class="name">Área do Círculo</td>
+            <td class="formula">A = π · r²</td>
+            <td class="legend"><strong>A:</strong> área do disco preenchido (2D) · <strong>r:</strong> raio.</td>
+          </tr>
+          <tr>
+            <td class="name">Área do Semicírculo</td>
+            <td class="formula">A = (π · r²) ÷ 2</td>
+            <td class="legend"><strong>A:</strong> metade da área do círculo · <strong>r:</strong> raio.</td>
+          </tr>
+          <tr>
+            <td class="name">Perímetro do Semicírculo</td>
+            <td class="formula">P = π · r + 2 · r</td>
+            <td class="legend"><strong>π·r:</strong> meia curva · <strong>2·r:</strong> base reta (diâmetro). <span class="warn">Não esqueça o +2r!</span></td>
+          </tr>
+          <tr>
+            <td class="name">Área da Coroa Circular</td>
+            <td class="formula">A = π · (R² − r²)</td>
+            <td class="legend"><strong>R:</strong> raio externo · <strong>r:</strong> raio interno (buraco). <span class="warn">≠ π·(R − r)²!</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="footer-line">
+      <span>Dica: antes de resolver exercícios, tampe a coluna do meio e tente escrever cada fórmula de cabeça.</span>
+      <span>Semana 08 · Matemática / RLM</span>
+    </footer>
+  </main>
+
+  <!-- PÁGINA 2 -->
+  <main class="sheet page-break">
+    <header class="header">
+      <div>
+        <h1>Folha de Fórmulas — Matemática / RLM (Semana 08)</h1>
+        <p class="sub">Eixos 4 e 5 + Alertas Fatais · Oficial Administrativo — Birigui/SP · Banca Instituto ACCESS</p>
+      </div>
+      <div class="header-meta">
+        Página 2 de 2<br />
+        Revisão: ___/___/_____
+      </div>
+    </header>
+
+    <!-- EIXO 4 -->
+    <section class="axis">
+      <h2 class="axis-title">Eixo 4 — Teorema de Pitágoras, Ternos e Diagonais</h2>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-name">Nome</th>
+            <th class="col-formula">Fórmula / Regra</th>
+            <th class="col-legend">Legenda das Letras e Alerta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name">Teorema de Pitágoras</td>
+            <td class="formula">a² = b² + c²</td>
+            <td class="legend"><strong>a:</strong> hipotenusa (maior lado, oposto ao 90°) · <strong>b, c:</strong> catetos (formam o “L”).</td>
+          </tr>
+          <tr>
+            <td class="name">Achar a Hipotenusa</td>
+            <td class="formula">a = √(b² + c²)</td>
+            <td class="legend">Falta o maior lado → <strong>SOMA</strong> os quadrados e tira a raiz. <span class="warn">≠ b + c!</span></td>
+          </tr>
+          <tr>
+            <td class="name">Achar um Cateto</td>
+            <td class="formula">b = √(a² − c²)</td>
+            <td class="legend">Falta um lado do “L” → <strong>SUBTRAI</strong> do quadrado da hipotenusa.</td>
+          </tr>
+          <tr>
+            <td class="name">Diagonal do Retângulo</td>
+            <td class="formula">d = √(b² + h²)</td>
+            <td class="legend"><strong>d:</strong> diagonal · <strong>b:</strong> base · <strong>h:</strong> altura.</td>
+          </tr>
+          <tr>
+            <td class="name">Diagonal do Quadrado</td>
+            <td class="formula">d = l · √2</td>
+            <td class="legend"><strong>d:</strong> diagonal · <strong>l:</strong> lado. Úteis: <strong>√2 ≈ 1,41</strong> e <strong>√3 ≈ 1,73</strong>.</td>
+          </tr>
+          <tr>
+            <td class="name">Distância entre 2 Pontos</td>
+            <td class="formula">d<sub>AB</sub> = √[(Δx)² + (Δy)²]</td>
+            <td class="legend"><strong>Δx = |x<sub>B</sub> − x<sub>A</sub>|</strong> (horiz.) · <strong>Δy = |y<sub>B</sub> − y<sub>A</sub>|</strong> (vert.) · <strong>A(x<sub>A</sub>, y<sub>A</sub>), B(x<sub>B</sub>, y<sub>B</sub>)</strong>.</td>
+          </tr>
+          <tr>
+            <td class="name">Terno 3 — 4 — 5 (e múltiplos)</td>
+            <td class="formula">3-4-5 | 6-8-10 | 9-12-15</td>
+            <td class="legend">Também caem: <strong>12-16-20</strong> (×4), <strong>15-20-25</strong> (×5) e <strong>30-40-50</strong> (×10).</td>
+          </tr>
+          <tr>
+            <td class="name">Terno 5 — 12 — 13 (e múltiplo)</td>
+            <td class="formula">5-12-13 | 10-24-26</td>
+            <td class="legend">Queridinho da ACCESS (distância entre pontos). Maior número = hipotenusa.</td>
+          </tr>
+          <tr>
+            <td class="name">Terno 8 — 15 — 17</td>
+            <td class="formula">8² + 15² = 289 = 17²</td>
+            <td class="legend">3ª trinca clássica para ganhar tempo sem tirar raiz.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- EIXO 5 -->
+    <section class="axis">
+      <h2 class="axis-title">Eixo 5 — Geometria Espacial (Volumes, Áreas e Capacidade — 3D)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-name">Sólido · Nome da Fórmula</th>
+            <th class="col-formula">Fórmula</th>
+            <th class="col-legend">Legenda das Letras e Alerta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name">Sólidos retos · Regra Geral</td>
+            <td class="formula">V = A<sub>b</sub> · h</td>
+            <td class="legend"><strong>V:</strong> volume · <strong>A<sub>b</sub>:</strong> área da base · <strong>h:</strong> altura (cubo, paralelepípedo, cilindro).</td>
+          </tr>
+          <tr>
+            <td class="name">Cubo · Volume</td>
+            <td class="formula">V = a · a · a = a³</td>
+            <td class="legend"><strong>a:</strong> aresta (as 12 arestas têm a mesma medida).</td>
+          </tr>
+          <tr>
+            <td class="name">Cubo · Área Total</td>
+            <td class="formula">A<sub>t</sub> = 6 · a²</td>
+            <td class="legend"><strong>A<sub>t</sub>:</strong> soma das 6 faces quadradas iguais · <strong>a:</strong> aresta.</td>
+          </tr>
+          <tr>
+            <td class="name">Escala · Multiplicar aresta por k</td>
+            <td class="formula">Área × k² &nbsp;|&nbsp; Vol. × k³</td>
+            <td class="legend"><strong>k:</strong> fator. <span class="warn">Dobrar aresta (k=2): área ×4 e volume ×8!</span></td>
+          </tr>
+          <tr>
+            <td class="name">Paralelepípedo · Volume</td>
+            <td class="formula">V = c · l · h</td>
+            <td class="legend"><strong>c:</strong> comprimento · <strong>l:</strong> largura · <strong>h:</strong> altura/profundidade.</td>
+          </tr>
+          <tr>
+            <td class="name">Paralelepípedo · Área Total</td>
+            <td class="formula">A<sub>t</sub> = 2·(cl + ch + lh)</td>
+            <td class="legend">3 pares de faces iguais. <span class="warn">Sem tampa (piscina): tire um c·l!</span></td>
+          </tr>
+          <tr>
+            <td class="name">Paralelepípedo · Diagonal</td>
+            <td class="formula">D = √(c² + l² + h²)</td>
+            <td class="legend"><strong>D:</strong> linha reta do canto inferior ao canto oposto superior.</td>
+          </tr>
+          <tr>
+            <td class="name">Cilindro · Área da Base</td>
+            <td class="formula">A<sub>b</sub> = π · r²</td>
+            <td class="legend"><strong>r:</strong> raio da base circular · <strong>π ≈ 3,14</strong>.</td>
+          </tr>
+          <tr>
+            <td class="name">Cilindro · Volume</td>
+            <td class="formula">V = π · r² · h</td>
+            <td class="legend"><strong>r:</strong> raio · <strong>h:</strong> altura · resultado em m³ → ×1.000 vira litros.</td>
+          </tr>
+          <tr>
+            <td class="name">Cilindro · Área Lateral (Rótulo)</td>
+            <td class="formula">A<sub>l</sub> = 2 · π · r · h</td>
+            <td class="legend">Rótulo desenrolado = retângulo de base 2πr e altura h.</td>
+          </tr>
+          <tr>
+            <td class="name">Cilindro · Área Total</td>
+            <td class="formula">A<sub>t</sub> = 2πr² + 2πrh</td>
+            <td class="legend">Tampa + fundo (2πr²) + rótulo lateral (2πrh).</td>
+          </tr>
+          <tr>
+            <td class="name">Vazão · Tempo de Enchimento</td>
+            <td class="formula">t = V<sub>litros</sub> ÷ Q</td>
+            <td class="legend"><strong>t:</strong> tempo (ex.: min) · <strong>V<sub>litros</sub>:</strong> volume em L · <strong>Q:</strong> vazão (L/min).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="alerts-box">
+      <h2>5 Alertas Fatais de Prova (Check Rápido antes de Marcar)</h2>
+      <ol>
+        <li><strong>Mesma unidade sempre:</strong> nunca multiplique m com cm. Para sair direto em litros, converta as arestas para <strong>dm</strong> (1 dm³ = 1 L).</li>
+        <li><strong>Diâmetro ≠ Raio:</strong> se o enunciado der <em>diâmetro = 12 m</em>, escreva primeiro no rascunho: <strong>r = 6 m</strong>.</li>
+        <li><strong>Raiz não se distribui na soma:</strong> √(a² + b²) ≠ a + b — o traço horizontal da raiz funciona como parêntese!</li>
+        <li><strong>Semicírculo e Coroa:</strong> perímetro do semicírculo soma <strong>+2r</strong>; coroa circular faz <strong>R² − r²</strong> (não (R − r)²).</li>
+        <li><strong>Efeito cúbico (3D):</strong> dobrar todas as arestas multiplica o volume por <strong>8</strong> (2³), nunca apenas por 2!</li>
+      </ol>
+    </section>
+
+    <section class="alerts-box" style="margin-top: 10px; background: #ffffff;">
+      <h2>Espaço para Anotações Pessoais / Fórmulas que Mais Errei</h2>
+      <div style="height: 22mm; border-bottom: 1px dotted #cbd5e1; margin-bottom: 6mm;"></div>
+      <div style="height: 22mm; border-bottom: 1px dotted #cbd5e1; margin-bottom: 6mm;"></div>
+      <div style="height: 22mm; border-bottom: 1px dotted #cbd5e1;"></div>
+    </section>
+
+    <footer class="footer-line">
+      <span>Sugestão de treino: resolva 5 questões/dia cobrindo 1 fórmula de cada eixo até sair automático.</span>
+      <span>Semana 08 · Matemática / RLM</span>
+    </footer>
+  </main>
+</body>
+</html>

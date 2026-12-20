@@ -107,6 +107,8 @@ def build_short_title(filename, h1_text, kind, q_count, text=""):
             return f"Lab Híbrido de Fixação: {q_count} Atividades (Pares + Arrastar + ACCESS)"
         if "laboratorio_pratico" in fname_low:
             return f"Lab Prático Word & Excel + {q_count} Questões ACCESS"
+        if "formulario" in fname_low or "formulário" in h1_text.lower() or "folha_formulas" in fname_low:
+            return "Folha de Fórmulas para Impressão (Eixos 1 a 5)"
         if fname_low.startswith(("exercicios", "lista")):
             return f"Lista de Fixação: {q_count} Questões Preparatórias"
         if q_count > 0:
