@@ -18,7 +18,7 @@ export interface WeekCurriculum {
   simNum: number;
 }
 
-export type LessonDocKind = "lesson" | "worksheet" | "classifier";
+export type LessonDocKind = "lesson" | "worksheet" | "classifier" | "printable";
 
 export type ClassifierColor = "indigo" | "emerald" | "sky" | "amber" | "rose" | "purple";
 

@@ -9,6 +9,7 @@ import {
   Download,
   FileText,
   Layers,
+  Printer,
   Sparkles,
   Terminal,
 } from "lucide-react";
@@ -326,6 +327,8 @@ export function CronogramaPage() {
                                           <Sparkles className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
                                         ) : doc.isMain ? (
                                           <Layers className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                                        ) : doc.kind === "printable" ? (
+                                          <Printer className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                                         ) : (
                                           <BookOpen className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                                         )}
@@ -350,6 +353,20 @@ export function CronogramaPage() {
                                     <button
                                       type="button"
                                       onClick={() => {
+                                        if (doc.kind === "printable") {
+                                          const filename = doc.filename || "material_impressao.html";
+                                          const blob = new Blob([doc.content], { type: "text/html;charset=utf-8" });
+                                          const url = URL.createObjectURL(blob);
+                                          const a = document.createElement("a");
+                                          a.href = url;
+                                          a.download = filename;
+                                          document.body.appendChild(a);
+                                          a.click();
+                                          a.remove();
+                                          window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+                                          showToast(`Baixado: ${filename}`, "success");
+                                          return;
+                                        }
                                         const filename = buildLessonMdFilename(doc);
                                         triggerMarkdownDownload(
                                           buildFullLessonMarkdown(doc),
@@ -357,8 +374,16 @@ export function CronogramaPage() {
                                         );
                                         showToast(`Baixado: ${filename}`, "success");
                                       }}
-                                      title={`Baixar aula completa (.md): ${doc.filename}`}
-                                      aria-label={`Baixar ${doc.shortTitle} em Markdown`}
+                                      title={
+                                        doc.kind === "printable"
+                                          ? `Baixar material para impressão (.html): ${doc.filename}`
+                                          : `Baixar aula completa (.md): ${doc.filename}`
+                                      }
+                                      aria-label={
+                                        doc.kind === "printable"
+                                          ? `Baixar ${doc.shortTitle} em HTML`
+                                          : `Baixar ${doc.shortTitle} em Markdown`
+                                      }
                                       className="px-2.5 py-2 rounded-lg surface border border-tech text-mut hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-500/50 transition-colors cursor-pointer shrink-0 flex items-center justify-center"
                                     >
                                       <Download className="w-3.5 h-3.5" />

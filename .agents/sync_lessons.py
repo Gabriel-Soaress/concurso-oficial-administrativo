@@ -71,6 +71,10 @@ def detect_kind_and_counts(filename, text):
 
 def build_short_title(filename, h1_text, kind, q_count, text=""):
     fname_low = filename.lower()
+    if kind == "printable":
+        if "formulario" in fname_low or "formulário" in h1_text.lower() or "formulas" in fname_low:
+            return "Folha de Fórmulas para Impressão (A4)"
+        return f"Material para Impressão: {h1_text}"
     if kind == "classifier":
         m_part = re.search(r'parte_0?(\d+)', fname_low)
         if m_part:
@@ -149,6 +153,37 @@ def scan_all_weeks():
                 "file": rel_path,
                 "filename": fname,
                 "title": h1_text,
+                "shortTitle": short_title,
+                "kind": kind,
+                "questionCount": q_count,
+                "isMain": is_main,
+                "content": content
+            })
+
+        html_files = sorted(glob.glob(os.path.join(wdir, "*.html")))
+        for html_path in html_files:
+            fname = os.path.basename(html_path)
+            rel_path = f"{folder_name}/{fname}"
+            with open(html_path, "r", encoding="utf-8") as f:
+                content = f.read()
+
+            title_match = re.search(r'<title>([\s\S]*?)</title>', content, flags=re.I)
+            title_text = re.sub(r'\s+', ' ', title_match.group(1)).strip() if title_match else fname.replace(".html", "")
+
+            subj = classify_subject(fname, title_text)
+            kind = "printable"
+            q_count = 0
+            is_main = False
+            short_title = build_short_title(fname, title_text, kind, q_count, content)
+
+            block_key = f"w{week_num}_{subj}"
+            if block_key not in data:
+                data[block_key] = []
+
+            data[block_key].append({
+                "file": rel_path,
+                "filename": fname,
+                "title": title_text,
                 "shortTitle": short_title,
                 "kind": kind,
                 "questionCount": q_count,

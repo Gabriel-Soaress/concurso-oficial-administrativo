@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -7,8 +7,10 @@ import {
   CheckCircle2,
   ChevronDown,
   Download,
+  ExternalLink,
   Layers,
   ListChecks,
+  Printer,
   Puzzle,
 } from "lucide-react";
 import confetti from "canvas-confetti";
@@ -55,6 +57,8 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
   const [richLesson, setRichLesson] = useState<RichLessonModule | null | undefined>(undefined);
   const [continuousMode, setContinuousMode] = useState(false);
   const [isDocsOpen, setIsDocsOpen] = useState(false);
+  const [printableHeight, setPrintableHeight] = useState(2280);
+  const printableIframeRef = useRef<HTMLIFrameElement | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -86,6 +90,7 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
   useEffect(() => {
     setContinuousMode(false);
     setIsDocsOpen(false);
+    setPrintableHeight(2280);
   }, [blockId, docIdx]);
 
   const docs = lessonsMap?.[blockId] || [];
@@ -176,8 +181,42 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
 
   const handleDownloadFullLesson = () => {
     if (!doc) return;
+    if (doc.kind === "printable") {
+      handleDownloadHtml();
+      return;
+    }
     const filename = buildLessonMdFilename(doc);
     triggerMarkdownDownload(buildFullLessonMarkdown(doc), filename);
+    showToast(`Baixado: ${filename}`, "success");
+  };
+
+  const handlePrintHtml = () => {
+    const win = printableIframeRef.current?.contentWindow;
+    if (!win) return;
+    win.focus();
+    win.print();
+  };
+
+  const handleOpenHtmlNewTab = () => {
+    if (!doc) return;
+    const blob = new Blob([doc.content], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    window.open(url, "_blank", "noopener,noreferrer");
+    window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+  };
+
+  const handleDownloadHtml = () => {
+    if (!doc) return;
+    const filename = doc.filename || "folha_formulas.html";
+    const blob = new Blob([doc.content], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     showToast(`Baixado: ${filename}`, "success");
   };
 
@@ -228,12 +267,12 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
               <button
                 type="button"
                 onClick={handleDownloadFullLesson}
-                aria-label="Baixar aula completa em Markdown"
-                title="Baixar aula completa (.md) — ideal para NotebookLM"
+                aria-label={doc.kind === "printable" ? "Baixar folha em HTML" : "Baixar aula completa em Markdown"}
+                title={doc.kind === "printable" ? "Baixar folha para impressão (.html)" : "Baixar aula completa (.md) — ideal para NotebookLM"}
                 className="btn-secondary !py-1.5 !px-2.5 !text-xs shrink-0"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>.md</span>
+                <span>{doc.kind === "printable" ? ".html" : ".md"}</span>
               </button>
             )}
             <button
@@ -283,10 +322,10 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
                 type="button"
                 onClick={handleDownloadFullLesson}
                 className="btn-secondary !py-1.5 !px-3 !text-xs shrink-0"
-                title="Baixar aula completa em Markdown (ideal para NotebookLM)"
+                title={doc.kind === "printable" ? "Baixar folha para impressão (.html)" : "Baixar aula completa em Markdown (ideal para NotebookLM)"}
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Baixar Aula (.md)</span>
+                <span>{doc.kind === "printable" ? "Baixar (.html)" : "Baixar Aula (.md)"}</span>
               </button>
             )}
             <button
@@ -324,6 +363,8 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
                 <span className="flex items-center gap-2 min-w-0">
                   {currentDoc?.isMain ? (
                     <Layers className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                  ) : currentDoc?.kind === "printable" ? (
+                    <Printer className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                   ) : currentDoc?.kind === "classifier" ? (
                     <Puzzle className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
                   ) : (
@@ -364,6 +405,8 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
                         <span className="flex items-center gap-2 min-w-0">
                           {d.isMain ? (
                             <Layers className="w-3.5 h-3.5 shrink-0" />
+                          ) : d.kind === "printable" ? (
+                            <Printer className="w-3.5 h-3.5 shrink-0" />
                           ) : d.kind === "classifier" ? (
                             <Puzzle className="w-3.5 h-3.5 shrink-0" />
                           ) : (
@@ -395,6 +438,8 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
                   >
                     {d.isMain ? (
                       <Layers className="w-3.5 h-3.5 shrink-0" />
+                    ) : d.kind === "printable" ? (
+                      <Printer className="w-3.5 h-3.5 shrink-0" />
                     ) : d.kind === "classifier" ? (
                       <Puzzle className="w-3.5 h-3.5 shrink-0" />
                     ) : (
@@ -473,6 +518,59 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
               <ListChecks className="w-4 h-4" />
               <span>Marcar Bloco Concluído</span>
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* 1C. MATERIAL IMPRIMÍVEL A4 (HTML) */}
+      {doc && doc.kind === "printable" && (
+        <div className="max-w-5xl mx-auto space-y-4">
+          <div className="surface rounded-2xl p-4 sm:p-5 border border-tech flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-mono text-[11px] font-extrabold uppercase tracking-wider">
+                <Printer className="w-4 h-4 shrink-0" />
+                <span>Material Prontinho para Impressão A4</span>
+              </div>
+              <h2 className="text-sm sm:text-base font-extrabold text-pri mt-0.5 truncate">
+                {doc.title}
+              </h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" onClick={handlePrintHtml} className="btn-primary text-xs px-3.5 py-2">
+                <Printer className="w-3.5 h-3.5" />
+                <span>Imprimir / Salvar PDF</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleOpenHtmlNewTab}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold surface border border-tech text-pri hover:border-indigo-500/50 transition-colors cursor-pointer"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Abrir em Nova Aba</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadHtml}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold surface border border-tech text-sec hover:text-pri hover:border-indigo-500/50 transition-colors cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Baixar HTML</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="rounded-2xl overflow-hidden border border-tech shadow-sm bg-slate-200">
+            <iframe
+              ref={printableIframeRef}
+              srcDoc={doc.content}
+              title={doc.title}
+              className="w-full block border-0"
+              style={{ height: `${printableHeight}px` }}
+              onLoad={() => {
+                const h = printableIframeRef.current?.contentDocument?.documentElement?.scrollHeight;
+                if (h && h > 400) setPrintableHeight(h + 32);
+              }}
+            />
           </div>
         </div>
       )}
@@ -712,6 +810,59 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
               <ListChecks className="w-4 h-4" />
               <span>Marcar Bloco Concluído</span>
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* 1C. MATERIAL IMPRIMÍVEL A4 (HTML) */}
+      {doc && doc.kind === "printable" && (
+        <div className="max-w-5xl mx-auto space-y-4">
+          <div className="surface rounded-2xl p-4 sm:p-5 border border-tech flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-mono text-[11px] font-extrabold uppercase tracking-wider">
+                <Printer className="w-4 h-4 shrink-0" />
+                <span>Material Prontinho para Impressão A4</span>
+              </div>
+              <h2 className="text-sm sm:text-base font-extrabold text-pri mt-0.5 truncate">
+                {doc.title}
+              </h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" onClick={handlePrintHtml} className="btn-primary text-xs px-3.5 py-2">
+                <Printer className="w-3.5 h-3.5" />
+                <span>Imprimir / Salvar PDF</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleOpenHtmlNewTab}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold surface border border-tech text-pri hover:border-indigo-500/50 transition-colors cursor-pointer"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Abrir em Nova Aba</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadHtml}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold surface border border-tech text-sec hover:text-pri hover:border-indigo-500/50 transition-colors cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Baixar HTML</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="rounded-2xl overflow-hidden border border-tech shadow-sm bg-slate-200">
+            <iframe
+              ref={printableIframeRef}
+              srcDoc={doc.content}
+              title={doc.title}
+              className="w-full block border-0"
+              style={{ height: `${printableHeight}px` }}
+              onLoad={() => {
+                const h = printableIframeRef.current?.contentDocument?.documentElement?.scrollHeight;
+                if (h && h > 400) setPrintableHeight(h + 32);
+              }}
+            />
           </div>
         </div>
       )}
