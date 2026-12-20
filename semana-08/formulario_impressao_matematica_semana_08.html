@@ -45,8 +45,8 @@
       background: var(--bg-page);
       color: var(--ink);
       font-family: "Segoe UI", Inter, Roboto, Arial, sans-serif;
-      font-size: 10.5px;
-      line-height: 1.28;
+      font-size: 11px;
+      line-height: 1.32;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -79,18 +79,18 @@
     }
     .btn-print:hover { background: #1e293b; }
 
-    /* Folha A4 fixa */
+    /* Folha A4 fixa e arejada */
     .sheet {
       width: 196mm;
       height: 282mm;
-      margin: 10px auto 16px;
+      margin: 12px auto 18px;
       background: #ffffff;
       border-radius: 6px;
-      padding: 7mm 7.5mm 6mm;
+      padding: 9mm 9mm 7mm;
       box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
       display: flex;
       flex-direction: column;
-      gap: 3.6mm;
+      gap: 6mm;
       overflow: hidden;
     }
     .page-break {
@@ -104,64 +104,63 @@
       justify-content: space-between;
       align-items: center;
       border-left: 5px solid var(--indigo);
-      padding: 2px 0 3px 10px;
+      padding: 3px 0 6px 12px;
       border-bottom: 1.5px solid var(--ink);
-      padding-bottom: 5px;
     }
     .doc-header h1 {
       margin: 0;
-      font-size: 15.5px;
+      font-size: 17px;
       font-weight: 900;
       letter-spacing: -0.025em;
       color: var(--ink);
       text-transform: uppercase;
     }
     .doc-header .sub {
-      margin: 1.5px 0 0;
-      font-size: 9px;
+      margin: 2px 0 0;
+      font-size: 9.8px;
       font-weight: 600;
       color: var(--muted);
     }
     .doc-meta {
       text-align: right;
-      font-size: 8.6px;
+      font-size: 9.2px;
       font-weight: 700;
       color: var(--ink-soft);
       white-space: nowrap;
-      line-height: 1.45;
+      line-height: 1.55;
     }
     .page-badge {
       display: inline-block;
       background: var(--ink);
       color: #ffffff;
-      padding: 1.5px 7px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 8px;
-      letter-spacing: 0.04em;
+      font-size: 8.5px;
+      letter-spacing: 0.05em;
     }
 
     /* Seções por eixo */
     .section {
       display: flex;
       flex-direction: column;
-      gap: 2.2mm;
+      gap: 3.5mm;
     }
     .sec-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 3px 8px;
-      border-radius: 5px;
-      font-size: 9.8px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 11px;
       font-weight: 900;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       border: 1px solid transparent;
     }
     .sec-head .tag {
-      font-size: 8px;
+      font-size: 8.6px;
       font-weight: 700;
-      opacity: 0.85;
+      opacity: 0.88;
       letter-spacing: 0.02em;
       text-transform: none;
     }
@@ -173,55 +172,55 @@
 
     /* Escada Métrica Visual */
     .stair-box {
-      border: 1px solid var(--indigo-bd);
+      border: 1.2px solid var(--indigo-bd);
       background: #fafbff;
-      border-radius: 7px;
-      padding: 5px 8px;
+      border-radius: 9px;
+      padding: 8px 10px;
     }
     .stair-row {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
+      gap: 6px;
       align-items: center;
     }
     .step-chip {
       text-align: center;
       border: 1.2px solid #cbd5e1;
-      border-radius: 6px;
+      border-radius: 7px;
       background: #ffffff;
-      padding: 3.5px 2px;
-      position: relative;
+      padding: 6px 3px;
     }
     .step-chip.base {
-      border: 1.8px solid var(--indigo);
+      border: 2px solid var(--indigo);
       background: var(--indigo-bg);
     }
     .step-chip .unit {
       display: block;
-      font-size: 11.5px;
+      font-size: 13.5px;
       font-weight: 900;
       color: var(--ink);
     }
     .step-chip.base .unit { color: var(--indigo); }
     .step-chip .pref {
       display: block;
-      font-size: 7.4px;
+      font-size: 8.2px;
       color: var(--muted);
       font-weight: 600;
+      margin-top: 1px;
     }
     .stair-legend {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 4px;
-      font-size: 8.2px;
+      margin-top: 7px;
+      font-size: 8.8px;
       color: var(--ink-soft);
       font-weight: 700;
     }
     .arrow-pill {
-      padding: 1px 7px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 7.8px;
+      font-size: 8.4px;
       font-weight: 800;
     }
     .arrow-down { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
@@ -230,32 +229,32 @@
     /* Tabela de Unidades (só no início do Eixo 1!) */
     .units-grid {
       display: grid;
-      grid-template-columns: 1.52fr 1fr;
-      gap: 3mm;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 4mm;
       align-items: stretch;
     }
     .unit-table {
       width: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      border: 1px solid var(--line-strong);
-      border-radius: 7px;
+      border: 1.2px solid var(--line-strong);
+      border-radius: 9px;
       overflow: hidden;
-      font-size: 8.8px;
+      font-size: 10px;
     }
     .unit-table th {
       background: #f1f5f9;
       color: var(--ink);
       font-weight: 800;
       text-transform: uppercase;
-      font-size: 7.6px;
+      font-size: 8.2px;
       letter-spacing: 0.03em;
-      padding: 3.5px 6px;
-      border-bottom: 1px solid var(--line-strong);
+      padding: 6.5px 8px;
+      border-bottom: 1.2px solid var(--line-strong);
       text-align: left;
     }
     .unit-table td {
-      padding: 3.8px 6px;
+      padding: 8px 8px;
       border-bottom: 1px solid var(--line);
       vertical-align: middle;
     }
@@ -263,10 +262,10 @@
     .dim-badge {
       display: inline-block;
       font-weight: 900;
-      font-size: 8.2px;
-      padding: 1px 5px;
+      font-size: 8.8px;
+      padding: 1.5px 6px;
       border-radius: 4px;
-      margin-right: 3px;
+      margin-right: 4px;
     }
     .d1 { background: var(--indigo-bg);  color: var(--indigo); }
     .d2 { background: var(--emerald-bg); color: var(--emerald); }
@@ -274,7 +273,7 @@
     .factor {
       font-family: "Consolas", ui-monospace, monospace;
       font-weight: 800;
-      font-size: 9.2px;
+      font-size: 10.2px;
       color: var(--ink);
       white-space: nowrap;
     }
@@ -283,91 +282,94 @@
     .liters-col {
       display: grid;
       grid-template-rows: repeat(3, 1fr);
-      gap: 2mm;
+      gap: 2.6mm;
     }
     .liter-card {
-      border: 1.3px solid var(--sky-bd);
+      border: 1.4px solid var(--sky-bd);
       background: var(--sky-bg);
-      border-radius: 7px;
-      padding: 3.5px 8px;
+      border-radius: 8px;
+      padding: 6px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
     }
     .liter-card.hero {
       border-color: #0284c7;
       background: #e0f2fe;
     }
     .liter-eq {
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 900;
       color: #0c4a6e;
       letter-spacing: -0.02em;
     }
     .liter-sub {
-      font-size: 7.7px;
+      font-size: 8.4px;
       color: #0369a1;
       font-weight: 700;
       text-align: right;
-      line-height: 1.2;
+      line-height: 1.28;
     }
 
     /* Grids de Cards de Fórmulas */
-    .cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5mm; }
-    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5mm; }
-    .cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.2mm; }
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+    .cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3.5mm; }
 
     .f-card {
-      border: 1.2px solid var(--line);
-      border-radius: 8px;
+      border: 1.3px solid var(--line);
+      border-radius: 10px;
       background: #ffffff;
-      padding: 5px 7px;
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 3px;
+      gap: 6px;
       break-inside: avoid;
     }
-    .sec-indigo  .f-card { border-color: var(--indigo-bd);  border-top: 3px solid var(--indigo); }
-    .sec-emerald .f-card { border-color: var(--emerald-bd); border-top: 3px solid var(--emerald); }
-    .sec-sky     .f-card { border-color: var(--sky-bd);     border-top: 3px solid var(--sky); }
-    .sec-amber   .f-card { border-color: var(--amber-bd);   border-top: 3px solid var(--amber); }
-    .sec-purple  .f-card { border-color: var(--purple-bd);  border-top: 3px solid var(--purple); }
+    .sec-indigo  .f-card { border-color: var(--indigo-bd);  border-top: 3.5px solid var(--indigo); }
+    .sec-emerald .f-card { border-color: var(--emerald-bd); border-top: 3.5px solid var(--emerald); }
+    .sec-sky     .f-card { border-color: var(--sky-bd);     border-top: 3.5px solid var(--sky); }
+    .sec-amber   .f-card { border-color: var(--amber-bd);   border-top: 3.5px solid var(--amber); }
+    .sec-purple  .f-card { border-color: var(--purple-bd);  border-top: 3.5px solid var(--purple); }
 
     .f-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 5px;
+      gap: 6px;
     }
     .f-name {
-      font-size: 9px;
+      font-size: 9.9px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.02em;
       color: var(--ink);
+      line-height: 1.2;
     }
     .f-icon {
       flex: 0 0 auto;
-      width: 34px;
-      height: 24px;
+      width: 44px;
+      height: 30px;
     }
 
     /* Destaque da Fórmula */
     .formula-box {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      padding: 6px 6px;
+      border-radius: 7px;
+      padding: 9px 8px;
       text-align: center;
       font-family: "Cambria Math", "Segoe UI", Georgia, serif;
-      font-size: 13.8px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--ink);
       line-height: 1.25;
-      min-height: 30px;
+      min-height: 42px;
     }
+    .formula-box.lg { font-size: 17.5px; min-height: 46px; padding: 10px 8px; }
+    .formula-box.sm { font-size: 13.5px; min-height: 38px; padding: 8px 6px; }
+
     .formula-box sub {
       font-size: 0.66em;
       vertical-align: -0.22em;
@@ -378,14 +380,12 @@
       margin-top: -1px;
       margin-bottom: -1px;
     }
+
     .sec-indigo  .formula-box { background: #f5f7ff; border-color: #e0e7ff; }
     .sec-emerald .formula-box { background: #f2fcf7; border-color: #d1fae5; }
     .sec-sky     .formula-box { background: #f4faff; border-color: #e0f2fe; }
     .sec-amber   .formula-box { background: #fffdf2; border-color: #fef3c7; }
     .sec-purple  .formula-box { background: #faf8ff; border-color: #ede9fe; }
-
-    .formula-box.lg { font-size: 14.5px; min-height: 34px; }
-    .formula-box.sm { font-size: 11.8px; min-height: 26px; padding: 3px 5px; }
 
     /* Fração real com barra horizontal */
     .frac {
@@ -393,16 +393,16 @@
       flex-direction: column;
       align-items: center;
       vertical-align: middle;
-      line-height: 1.05;
+      line-height: 1.06;
       margin: 0 2px;
       font-size: 0.88em;
     }
     .frac .num {
-      padding: 0 4px 1.5px;
-      border-bottom: 1.5px solid var(--ink);
+      padding: 0 5px 2px;
+      border-bottom: 1.6px solid var(--ink);
     }
     .frac .den {
-      padding: 1.5px 4px 0;
+      padding: 2px 5px 0;
     }
 
     /* Raiz quadrada real com telhado (vínculo) */
@@ -421,44 +421,44 @@
       align-items: center;
     }
     .sqrt .rad-body {
-      border-top: 1.5px solid var(--ink);
-      padding: 1.5px 3px 0 2px;
+      border-top: 1.7px solid var(--ink);
+      padding: 2px 4px 0 2px;
       display: inline-flex;
       align-items: center;
     }
 
     /* Legenda de letras em chips */
     .legend {
-      font-size: 7.9px;
+      font-size: 9px;
       color: var(--ink-soft);
-      line-height: 1.35;
+      line-height: 1.4;
       display: flex;
       flex-wrap: wrap;
-      gap: 2px 6px;
+      gap: 3px 7px;
       align-items: center;
     }
     .legend b {
       display: inline-block;
       background: #f1f5f9;
       border: 1px solid #cbd5e1;
-      border-radius: 3px;
-      padding: 0 3px;
+      border-radius: 3.5px;
+      padding: 0.5px 4px;
       color: var(--ink);
       font-family: "Consolas", ui-monospace, monospace;
-      font-size: 7.7px;
-      margin-right: 1px;
+      font-size: 8.6px;
+      margin-right: 2px;
     }
 
     /* Alerta curto dentro do card */
     .tip {
-      font-size: 7.6px;
+      font-size: 8.4px;
       font-weight: 700;
       color: var(--rose);
       background: var(--rose-bg);
       border: 1px solid var(--rose-bd);
-      border-radius: 4px;
-      padding: 2px 5px;
-      line-height: 1.25;
+      border-radius: 5px;
+      padding: 3.5px 6px;
+      line-height: 1.28;
     }
     .tip.ok {
       color: var(--emerald);
@@ -469,176 +469,191 @@
     /* Faixa de Ternos Pitagóricos */
     .ternos-bar {
       display: grid;
-      grid-template-columns: 1.6fr 1fr 0.9fr;
-      gap: 2.5mm;
+      grid-template-columns: 1.45fr 1fr 0.95fr;
+      gap: 3.5mm;
     }
     .terno-pill {
-      border: 1.3px solid var(--amber-bd);
+      border: 1.4px solid var(--amber-bd);
       background: var(--amber-bg);
-      border-radius: 7px;
-      padding: 4.5px 8px;
+      border-radius: 9px;
+      padding: 9px 11px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+      text-align: center;
+      gap: 4px;
     }
     .terno-main {
       font-family: "Consolas", ui-monospace, monospace;
-      font-size: 13px;
+      font-size: 16px;
       font-weight: 900;
       color: #92400e;
-      white-space: nowrap;
+      letter-spacing: 0.02em;
     }
     .terno-mult {
-      font-size: 7.8px;
+      font-size: 8.8px;
       color: #78350f;
       font-weight: 700;
-      text-align: right;
-      line-height: 1.25;
+      line-height: 1.3;
     }
 
     /* Regra de Ouro Eixo 5 */
     .golden-bar {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 2.5mm;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 4mm;
     }
     .golden-card {
-      border: 1.4px solid var(--purple-bd);
+      border: 1.5px solid var(--purple-bd);
       background: var(--purple-bg);
-      border-radius: 7px;
-      padding: 4px 9px;
+      border-radius: 10px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
     .golden-label {
-      font-size: 8.2px;
+      font-size: 9.6px;
       font-weight: 900;
       text-transform: uppercase;
       color: var(--purple);
-      line-height: 1.2;
+      line-height: 1.25;
     }
     .golden-eq {
       font-family: "Cambria Math", Georgia, serif;
-      font-size: 14px;
+      font-size: 19px;
       font-weight: 800;
       color: var(--ink);
       white-space: nowrap;
     }
+    .golden-eq sub {
+      font-size: 0.65em;
+      vertical-align: -0.22em;
+      line-height: 0;
+    }
 
     /* Cards grandes dos 3 Sólidos */
     .solid-card {
-      border: 1.3px solid var(--purple-bd);
-      border-top: 3.5px solid var(--purple);
-      border-radius: 9px;
+      border: 1.4px solid var(--purple-bd);
+      border-top: 4px solid var(--purple);
+      border-radius: 11px;
       background: #ffffff;
-      padding: 6px 8px;
+      padding: 12px 11px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 9px;
     }
     .solid-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px dashed var(--line);
-      padding-bottom: 4px;
+      border-bottom: 1.2px dashed var(--line);
+      padding-bottom: 8px;
     }
     .solid-title {
-      font-size: 11px;
+      font-size: 13.5px;
       font-weight: 900;
       text-transform: uppercase;
       color: var(--purple);
       margin: 0;
     }
     .solid-vars {
-      font-size: 7.7px;
+      font-size: 8.8px;
       color: var(--muted);
       font-weight: 700;
-      margin-top: 1px;
+      margin-top: 2px;
     }
     .mini-row {
       display: flex;
       flex-direction: column;
-      gap: 1.5px;
+      gap: 3px;
     }
     .mini-label {
-      font-size: 7.6px;
+      font-size: 8.4px;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--ink-soft);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
     }
 
-    /* 5 Alertas Fatais */
+    /* 5 Alertas Fatais (2 linhas amplas: 3 + 2) */
     .alerts-strip {
-      border: 1.4px solid var(--rose-bd);
+      border: 1.6px solid var(--rose-bd);
       background: var(--rose-bg);
-      border-radius: 8px;
-      padding: 6px 8px;
+      border-radius: 10px;
+      padding: 11px 12px;
     }
     .alerts-strip h3 {
-      margin: 0 0 4px;
-      font-size: 8.8px;
+      margin: 0 0 8px;
+      font-size: 10.5px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--rose);
     }
-    .alerts-grid {
+    .alerts-top {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .alerts-bot {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
     }
     .alert-chip {
       background: #ffffff;
-      border: 1px solid var(--rose-bd);
-      border-radius: 6px;
-      padding: 4px 5px;
-      font-size: 7.7px;
+      border: 1.2px solid var(--rose-bd);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 9.6px;
       color: var(--ink);
-      line-height: 1.28;
+      line-height: 1.38;
     }
     .alert-chip strong {
       display: block;
       color: var(--rose);
-      font-size: 7.9px;
-      margin-bottom: 1px;
+      font-size: 10px;
+      margin-bottom: 2px;
     }
 
-    /* Anotações */
-    .notes-box {
-      flex: 1;
-      border: 1.2px dashed var(--line-strong);
-      border-radius: 8px;
-      padding: 5px 9px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 22mm;
+    /* Mini quadro de valores rápidos (preenche bem a página 3 com utilidade real!) */
+    .quick-vals {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3mm;
     }
-    .notes-title {
-      font-size: 8px;
+    .qv-card {
+      border: 1.2px solid var(--line);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 7px 9px;
+      text-align: center;
+    }
+    .qv-label {
+      font-size: 7.8px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
       color: var(--muted);
+      letter-spacing: 0.03em;
     }
-    .note-line {
-      border-bottom: 1px dotted #cbd5e1;
-      flex: 1;
-      min-height: 5.5mm;
+    .qv-val {
+      font-family: "Cambria Math", Georgia, serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 2px;
     }
 
     .sheet-footer {
       margin-top: auto;
-      padding-top: 3px;
+      padding-top: 4px;
       border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
-      font-size: 7.6px;
+      font-size: 8.2px;
       font-weight: 600;
       color: var(--muted);
     }
@@ -652,26 +667,26 @@
         box-shadow: none;
         width: 196mm;
         height: 282mm;
-        padding: 4mm 4.5mm 3mm;
+        padding: 6mm 6mm 4mm;
       }
     }
   </style>
 </head>
 <body>
   <div class="toolbar">
-    <span class="toolbar-info">Folha visual de fórmulas — 2 páginas A4 (frente e verso)</span>
+    <span class="toolbar-info">Folha visual de fórmulas — 3 páginas A4 arejadas para impressão</span>
     <button type="button" class="btn-print" onclick="window.print()">Imprimir / Salvar PDF</button>
   </div>
 
-  <!-- ======================== PÁGINA 1 ======================== -->
+  <!-- ======================== PÁGINA 1 / 3 ======================== -->
   <main class="sheet">
     <header class="doc-header">
       <div>
         <h1>Fórmulas de Geometria — Semana 08</h1>
-        <p class="sub">Eixos 1 a 5 · Oficial Administrativo (Birigui/SP) · Banca Instituto ACCESS</p>
+        <p class="sub">Eixos 1 e 2 · Oficial Administrativo (Birigui/SP) · Banca Instituto ACCESS</p>
       </div>
       <div class="doc-meta">
-        <span class="page-badge">PÁGINA 1 / 2</span><br />
+        <span class="page-badge">PÁGINA 1 / 3</span><br />
         Data: ___/___/_____
       </div>
     </header>
@@ -680,7 +695,7 @@
     <section class="section sec-indigo">
       <div class="sec-head">
         <span>Eixo 1 — Unidades de Medida (1D, 2D, 3D + Litros) e Perímetro</span>
-        <span class="tag">Contorno (1D) · Piso (2D) · Espaço (3D)</span>
+        <span class="tag">Linha (1D) · Piso (2D) · Espaço (3D)</span>
       </div>
 
       <!-- Escada visual -->
@@ -696,12 +711,12 @@
         </div>
         <div class="stair-legend">
           <span class="arrow-pill arrow-up">← SUBIR (menor → maior): DIVIDE (÷)</span>
-          <span>Cada salto entre duas caixinhas = 1 degrau</span>
+          <span>Cada salto entre duas caixas = 1 degrau</span>
           <span class="arrow-pill arrow-down">DESCER (maior → menor): MULTIPLICA (×) →</span>
         </div>
       </div>
 
-      <!-- Tabela formatada + 3 cards de litros -->
+      <!-- Tabela bem formatada + 3 cards de litros -->
       <div class="units-grid">
         <table class="unit-table">
           <thead>
@@ -754,11 +769,11 @@
       <div class="cards-3">
         <div class="f-card">
           <div class="f-top">
-            <span class="f-name">Perímetro &amp; Retângulo</span>
+            <span class="f-name">Perímetro Geral &amp; Retângulo</span>
             <svg class="f-icon" viewBox="0 0 38 26"><rect x="3" y="4" width="32" height="18" fill="#eef2ff" stroke="#4338ca" stroke-width="2.2"/></svg>
           </div>
-          <div class="formula-box sm">P = soma dos lados &nbsp;|&nbsp; 2·(b + h)</div>
-          <div class="legend"><span><b>P</b>perímetro (1D)</span><span><b>b</b>base</span><span><b>h</b>altura</span></div>
+          <div class="formula-box sm">P = soma dos lados<br />P = 2 · (b + h)</div>
+          <div class="legend"><span><b>P</b>contorno (1D)</span><span><b>b</b>base</span><span><b>h</b>altura</span></div>
         </div>
 
         <div class="f-card">
@@ -766,9 +781,9 @@
             <span class="f-name">Quadrado &amp; Cerca c/ Portão</span>
             <svg class="f-icon" viewBox="0 0 38 26"><polyline points="14,22 4,22 4,4 34,4 34,22 24,22" fill="#eef2ff" stroke="#4338ca" stroke-width="2.2"/><line x1="14" y1="22" x2="24" y2="22" stroke="#be123c" stroke-width="2.2" stroke-dasharray="2.5,2"/></svg>
           </div>
-          <div class="formula-box sm">P = 4·l &nbsp;|&nbsp; Fio = (P − p)·n</div>
+          <div class="formula-box sm">P = 4 · l<br />Fio = (P − p) · n</div>
           <div class="legend"><span><b>l</b>lado</span><span><b>p</b>portão</span><span><b>n</b>nº fios</span></div>
-          <div class="tip">⚠ Desconte o portão p ANTES de multiplicar por n!</div>
+          <div class="tip">⚠ Desconte p ANTES de multiplicar por n!</div>
         </div>
 
         <div class="f-card">
@@ -776,8 +791,8 @@
             <span class="f-name">Terreno em “L” (Escondidos)</span>
             <svg class="f-icon" viewBox="0 0 38 26"><polygon points="4,3 22,3 22,12 34,12 34,23 4,23" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/><polyline points="22,3 34,3 34,12" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="2.5,2"/></svg>
           </div>
-          <div class="formula-box sm">P = 2·(B<sub>t</sub> + H<sub>t</sub>)</div>
-          <div class="legend"><span><b>d<sub>h</sub></b>B<sub>t</sub> − topo</span><span><b>d<sub>v</sub></b>H<sub>t</sub> − lateral</span><span><b>B<sub>t</sub></b>base total</span><span><b>H<sub>t</sub></b>alt. total</span></div>
+          <div class="formula-box sm">P = 2 · (B<sub>t</sub> + H<sub>t</sub>)<br />d<sub>h</sub> = B<sub>t</sub> − t &nbsp;|&nbsp; d<sub>v</sub> = H<sub>t</sub> − s</div>
+          <div class="legend"><span><b>B<sub>t</sub></b>base total</span><span><b>H<sub>t</sub></b>alt. total</span><span><b>t</b>topo</span><span><b>s</b>lateral</span></div>
         </div>
       </div>
     </section>
@@ -794,17 +809,18 @@
         <div class="f-card">
           <div class="f-top">
             <span class="f-name">1. Retângulo</span>
-            <svg class="f-icon" viewBox="0 0 38 26"><rect x="3" y="4" width="32" height="18" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/></svg>
+            <svg class="f-icon" viewBox="0 0 38 26"><rect x="3" y="4" width="32" height="18" fill="#d1fae5" stroke="#047857" stroke-width="1.9"/></svg>
           </div>
           <div class="formula-box lg">A = b · h</div>
           <div class="legend"><span><b>A</b>área</span><span><b>b</b>base</span><span><b>h</b>altura</span></div>
+          <div class="tip ok">Mesma unidade antes de multiplicar!</div>
         </div>
 
         <!-- Quadrado -->
         <div class="f-card">
           <div class="f-top">
             <span class="f-name">2. Quadrado</span>
-            <svg class="f-icon" viewBox="0 0 38 26"><rect x="9" y="3" width="20" height="20" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/></svg>
+            <svg class="f-icon" viewBox="0 0 38 26"><rect x="9" y="3" width="20" height="20" fill="#d1fae5" stroke="#047857" stroke-width="1.9"/></svg>
           </div>
           <div class="formula-box lg">A = l · l = l²</div>
           <div class="legend"><span><b>A</b>área</span><span><b>l</b>lado (4 iguais)</span></div>
@@ -815,7 +831,7 @@
         <div class="f-card">
           <div class="f-top">
             <span class="f-name">3. Paralelogramo</span>
-            <svg class="f-icon" viewBox="0 0 38 26"><polygon points="3,22 10,4 35,4 28,22" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/><line x1="10" y1="4" x2="10" y2="22" stroke="#065f46" stroke-width="1.3" stroke-dasharray="2,1.5"/></svg>
+            <svg class="f-icon" viewBox="0 0 38 26"><polygon points="3,22 10,4 35,4 28,22" fill="#d1fae5" stroke="#047857" stroke-width="1.9"/><line x1="10" y1="4" x2="10" y2="22" stroke="#065f46" stroke-width="1.4" stroke-dasharray="2,1.5"/></svg>
           </div>
           <div class="formula-box lg">A = b · h</div>
           <div class="legend"><span><b>b</b>base</span><span><b>h</b>altura reta (90°)</span></div>
@@ -826,12 +842,12 @@
         <div class="f-card">
           <div class="f-top">
             <span class="f-name">4. Triângulo</span>
-            <svg class="f-icon" viewBox="0 0 38 26"><polygon points="3,22 35,22 16,4" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/><line x1="16" y1="4" x2="16" y2="22" stroke="#065f46" stroke-width="1.3" stroke-dasharray="2,1.5"/></svg>
+            <svg class="f-icon" viewBox="0 0 38 26"><polygon points="3,22 35,22 16,4" fill="#d1fae5" stroke="#047857" stroke-width="1.9"/><line x1="16" y1="4" x2="16" y2="22" stroke="#065f46" stroke-width="1.4" stroke-dasharray="2,1.5"/></svg>
           </div>
           <div class="formula-box lg">
             A =&nbsp;<span class="frac"><span class="num">b · h</span><span class="den">2</span></span>
           </div>
-          <div class="legend"><span><b>b</b>base</span><span><b>h</b>altura (90°)</span></div>
+          <div class="legend"><span><b>b</b>base</span><span><b>h</b>altura perpendicular (90°)</span></div>
           <div class="tip ok">Metade do retângulo — não esqueça ÷ 2!</div>
         </div>
 
@@ -839,7 +855,7 @@
         <div class="f-card">
           <div class="f-top">
             <span class="f-name">5. Losango</span>
-            <svg class="f-icon" viewBox="0 0 38 26"><polygon points="19,2 35,13 19,24 3,13" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/><line x1="3" y1="13" x2="35" y2="13" stroke="#065f46" stroke-width="1.1" stroke-dasharray="2,1.5"/><line x1="19" y1="2" x2="19" y2="24" stroke="#065f46" stroke-width="1.1" stroke-dasharray="2,1.5"/></svg>
+            <svg class="f-icon" viewBox="0 0 38 26"><polygon points="19,2 35,13 19,24 3,13" fill="#d1fae5" stroke="#047857" stroke-width="1.9"/><line x1="3" y1="13" x2="35" y2="13" stroke="#065f46" stroke-width="1.2" stroke-dasharray="2,1.5"/><line x1="19" y1="2" x2="19" y2="24" stroke="#065f46" stroke-width="1.2" stroke-dasharray="2,1.5"/></svg>
           </div>
           <div class="formula-box lg">
             A =&nbsp;<span class="frac"><span class="num">D · d</span><span class="den">2</span></span>
@@ -852,7 +868,7 @@
         <div class="f-card">
           <div class="f-top">
             <span class="f-name">6. Trapézio</span>
-            <svg class="f-icon" viewBox="0 0 38 26"><polygon points="3,22 35,22 27,4 11,4" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/><line x1="11" y1="4" x2="11" y2="22" stroke="#065f46" stroke-width="1.2" stroke-dasharray="2,1.5"/></svg>
+            <svg class="f-icon" viewBox="0 0 38 26"><polygon points="3,22 35,22 27,4 11,4" fill="#d1fae5" stroke="#047857" stroke-width="1.9"/><line x1="11" y1="4" x2="11" y2="22" stroke="#065f46" stroke-width="1.3" stroke-dasharray="2,1.5"/></svg>
           </div>
           <div class="formula-box lg">
             A =&nbsp;<span class="frac"><span class="num">(B + b) · h</span><span class="den">2</span></span>
@@ -863,82 +879,105 @@
       </div>
     </section>
 
-    <!-- EIXO 3 -->
+    <footer class="sheet-footer">
+      <span>Dica de memorização: tampe a caixa da fórmula e tente escrever de cabeça + dizer o que significa cada letra.</span>
+      <span>Semana 08 · Geometria Plana e Espacial · Página 1 de 3</span>
+    </footer>
+  </main>
+
+  <!-- ======================== PÁGINA 2 / 3 ======================== -->
+  <main class="sheet page-break">
+    <header class="doc-header" style="border-left-color: var(--sky);">
+      <div>
+        <h1>Fórmulas de Geometria — Semana 08</h1>
+        <p class="sub">Eixos 3 e 4 · Círculo, Pitágoras, Diagonais e Ternos Pitagóricos</p>
+      </div>
+      <div class="doc-meta">
+        <span class="page-badge">PÁGINA 2 / 3</span><br />
+        Data: ___/___/_____
+      </div>
+    </header>
+
+    <!-- EIXO 3 (6 cards separados e espaçosos!) -->
     <section class="section sec-sky">
       <div class="sec-head">
         <span>Eixo 3 — Círculo e Circunferência</span>
         <span class="tag">Borda (1D) × Disco (2D) · π ≈ 3,14</span>
       </div>
 
-      <div class="cards-2">
-        <!-- Raio/Diâmetro/Pi -->
+      <div class="cards-3">
+        <!-- 1. Raio, Diâmetro e Pi -->
         <div class="f-card">
           <div class="f-top">
             <span class="f-name">1. Raio, Diâmetro e Pi (π)</span>
-            <svg class="f-icon" viewBox="0 0 38 26"><circle cx="19" cy="13" r="10.5" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/><line x1="8.5" y1="13" x2="29.5" y2="13" stroke="#be123c" stroke-width="1.4" stroke-dasharray="2.5,1.5"/><line x1="19" y1="13" x2="26.5" y2="5.5" stroke="#047857" stroke-width="1.8"/><circle cx="19" cy="13" r="1.6" fill="#0f172a"/></svg>
+            <svg class="f-icon" viewBox="0 0 38 26"><circle cx="19" cy="13" r="10.5" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/><line x1="8.5" y1="13" x2="29.5" y2="13" stroke="#be123c" stroke-width="1.4" stroke-dasharray="2.5,1.5"/><line x1="19" y1="13" x2="26.5" y2="5.5" stroke="#047857" stroke-width="1.9"/><circle cx="19" cy="13" r="1.6" fill="#0f172a"/></svg>
           </div>
-          <div class="formula-box">
-            d = 2 · r &nbsp;&nbsp;|&nbsp;&nbsp; r =&nbsp;<span class="frac"><span class="num">d</span><span class="den">2</span></span> &nbsp;&nbsp;|&nbsp;&nbsp; π =&nbsp;<span class="frac"><span class="num">C</span><span class="den">d</span></span>&nbsp;≈ 3,14
+          <div class="formula-box sm">
+            d = 2 · r &nbsp;|&nbsp; r =&nbsp;<span class="frac"><span class="num">d</span><span class="den">2</span></span><br />
+            π =&nbsp;<span class="frac"><span class="num">C</span><span class="den">d</span></span>&nbsp;≈ 3,14
           </div>
-          <div class="legend"><span><b>d</b>diâmetro (borda a borda)</span><span><b>r</b>raio (centro à borda)</span></div>
-          <div class="tip">⚠ Prova deu DIÂMETRO? Divida por 2 antes da área!</div>
+          <div class="legend"><span><b>d</b>diâmetro</span><span><b>r</b>raio</span><span><b>C</b>borda</span></div>
+          <div class="tip">⚠ Deu diâmetro? Divida por 2 primeiro!</div>
         </div>
 
-        <!-- Comprimento -->
+        <!-- 2. Comprimento -->
         <div class="f-card">
           <div class="f-top">
             <span class="f-name">2. Comprimento da Borda (1D)</span>
-            <svg class="f-icon" viewBox="0 0 38 26"><circle cx="19" cy="13" r="10.5" fill="none" stroke="#0369a1" stroke-width="2.6"/><circle cx="19" cy="13" r="1.5" fill="#0f172a"/></svg>
+            <svg class="f-icon" viewBox="0 0 38 26"><circle cx="19" cy="13" r="10.5" fill="none" stroke="#0369a1" stroke-width="2.6"/><circle cx="19" cy="13" r="1.6" fill="#0f172a"/></svg>
           </div>
-          <div class="formula-box lg">C = 2 · π · r = π · d</div>
-          <div class="legend"><span><b>C</b>contorno / volta inteira</span><span><b>r</b>raio</span><span><b>d</b>diâmetro</span></div>
-          <div class="tip ok">Palavras-chave: fita, guia, anel, cerca redonda, volta</div>
+          <div class="formula-box lg">C = 2 · π · r<br />C = π · d</div>
+          <div class="legend"><span><b>C</b>contorno / volta</span><span><b>r</b>raio</span><span><b>d</b>diâmetro</span></div>
+          <div class="tip ok">Palavras-chave: fita, guia, anel, volta</div>
         </div>
 
-        <!-- Área do Círculo -->
+        <!-- 3. Área do Círculo -->
         <div class="f-card">
           <div class="f-top">
             <span class="f-name">3. Área do Círculo (2D)</span>
-            <svg class="f-icon" viewBox="0 0 38 26"><circle cx="19" cy="13" r="10.5" fill="#bae6fd" stroke="#0369a1" stroke-width="1.8"/><line x1="19" y1="13" x2="29.5" y2="13" stroke="#0f172a" stroke-width="1.5"/></svg>
+            <svg class="f-icon" viewBox="0 0 38 26"><circle cx="19" cy="13" r="10.5" fill="#bae6fd" stroke="#0369a1" stroke-width="1.8"/><line x1="19" y1="13" x2="29.5" y2="13" stroke="#0f172a" stroke-width="1.6"/></svg>
           </div>
           <div class="formula-box lg">A = π · r²</div>
-          <div class="legend"><span><b>A</b>área do disco cheio</span><span><b>r</b>raio</span><span><b>π</b>3,14 (ou o valor da prova)</span></div>
-          <div class="tip ok">Pizza fatiada → retângulo de base (π·r) × altura r</div>
+          <div class="legend"><span><b>A</b>área do disco</span><span><b>r</b>raio</span><span><b>π</b>≈ 3,14</span></div>
+          <div class="tip ok">Use sempre o raio r (nunca o diâmetro!)</div>
         </div>
 
-        <!-- Semicírculo & Coroa -->
+        <!-- 4. Área do Semicírculo -->
         <div class="f-card">
           <div class="f-top">
-            <span class="f-name">4. Semicírculo &amp; Coroa Circular</span>
-            <svg class="f-icon" viewBox="0 0 38 26"><circle cx="27" cy="13" r="9.5" fill="#fde68a" stroke="#b45309" stroke-width="1.4"/><circle cx="27" cy="13" r="4.5" fill="#ffffff" stroke="#0369a1" stroke-width="1.4"/><path d="M 2 18 A 7.5 7.5 0 0 1 17 18 Z" fill="#bae6fd" stroke="#0369a1" stroke-width="1.5"/><line x1="2" y1="18" x2="17" y2="18" stroke="#be123c" stroke-width="2"/></svg>
+            <span class="f-name">4. Área do Semicírculo</span>
+            <svg class="f-icon" viewBox="0 0 38 26"><path d="M 5 19 A 14 14 0 0 1 33 19 Z" fill="#bae6fd" stroke="#0369a1" stroke-width="1.8"/><circle cx="19" cy="19" r="1.4" fill="#0f172a"/></svg>
           </div>
-          <div class="formula-box sm">
-            Semi: A =&nbsp;<span class="frac"><span class="num">πr²</span><span class="den">2</span></span> · P = πr + 2r &nbsp;|&nbsp; Coroa: π·(R² − r²)
+          <div class="formula-box lg">
+            A =&nbsp;<span class="frac"><span class="num">π · r²</span><span class="den">2</span></span>
           </div>
+          <div class="legend"><span><b>A</b>metade da área do disco</span><span><b>r</b>raio</span></div>
+          <div class="tip ok">Metade exata do círculo inteiro</div>
+        </div>
+
+        <!-- 5. Perímetro do Semicírculo -->
+        <div class="f-card">
+          <div class="f-top">
+            <span class="f-name">5. Perímetro do Semicírculo</span>
+            <svg class="f-icon" viewBox="0 0 38 26"><path d="M 5 19 A 14 14 0 0 1 33 19" fill="#e0f2fe" stroke="#4338ca" stroke-width="2.2"/><line x1="5" y1="19" x2="33" y2="19" stroke="#be123c" stroke-width="2.6"/></svg>
+          </div>
+          <div class="formula-box lg">P = π · r + 2 · r</div>
+          <div class="legend"><span><b>π·r</b>meia curva</span><span><b>2·r</b>base reta</span></div>
+          <div class="tip">⚠ Não esqueça de somar a base reta (+2r)!</div>
+        </div>
+
+        <!-- 6. Coroa Circular -->
+        <div class="f-card">
+          <div class="f-top">
+            <span class="f-name">6. Área da Coroa Circular</span>
+            <svg class="f-icon" viewBox="0 0 38 26"><circle cx="19" cy="13" r="10.8" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/><circle cx="19" cy="13" r="5" fill="#ffffff" stroke="#0369a1" stroke-width="1.6"/><line x1="19" y1="13" x2="29.8" y2="13" stroke="#b45309" stroke-width="1.2"/></svg>
+          </div>
+          <div class="formula-box">A = π · (R² − r²)</div>
           <div class="legend"><span><b>R</b>raio externo</span><span><b>r</b>raio interno (buraco)</span></div>
-          <div class="tip">⚠ Semi soma +2r! Coroa ≠ π·(R − r)²!</div>
+          <div class="tip">⚠ Nunca faça π · (R − r)²!</div>
         </div>
       </div>
     </section>
-
-    <footer class="sheet-footer">
-      <span>Dica de memorização: tampe a caixa da fórmula e tente escrever de cabeça + explicar cada letra.</span>
-      <span>Semana 08 · Geometria Plana e Espacial · Página 1 de 2</span>
-    </footer>
-  </main>
-
-  <!-- ======================== PÁGINA 2 ======================== -->
-  <main class="sheet page-break">
-    <header class="doc-header" style="border-left-color: var(--amber);">
-      <div>
-        <h1>Fórmulas de Geometria — Semana 08</h1>
-        <p class="sub">Eixos 4 e 5 + Ternos + Alertas Fatais · Oficial Administrativo (Birigui/SP)</p>
-      </div>
-      <div class="doc-meta">
-        <span class="page-badge">PÁGINA 2 / 2</span><br />
-        Revisão: ___/___/_____
-      </div>
-    </header>
 
     <!-- EIXO 4 -->
     <section class="section sec-amber">
@@ -948,34 +987,34 @@
       </div>
 
       <div class="cards-3">
-        <!-- Teorema -->
+        <!-- 1. Teorema -->
         <div class="f-card">
           <div class="f-top">
             <span class="f-name">1. Teorema de Pitágoras</span>
-            <svg class="f-icon" viewBox="0 0 38 26"><polygon points="6,22 33,22 6,4" fill="#fef3c7" stroke="#0f172a" stroke-width="1.6"/><rect x="6" y="17" width="5" height="5" fill="none" stroke="#0f172a" stroke-width="1.1"/></svg>
+            <svg class="f-icon" viewBox="0 0 38 26"><polygon points="6,22 33,22 6,4" fill="#fef3c7" stroke="#0f172a" stroke-width="1.7"/><rect x="6" y="17" width="5" height="5" fill="none" stroke="#0f172a" stroke-width="1.2"/></svg>
           </div>
           <div class="formula-box lg">a² = b² + c²</div>
-          <div class="legend"><span><b>a</b>hipotenusa (maior, oposto ao 90°)</span><span><b>b, c</b>catetos (“L”)</span></div>
+          <div class="legend"><span><b>a</b>hipotenusa (maior, oposto 90°)</span><span><b>b, c</b>catetos</span></div>
         </div>
 
-        <!-- Hipotenusa -->
+        <!-- 2. Hipotenusa -->
         <div class="f-card">
           <div class="f-top">
             <span class="f-name">2. Achar Hipotenusa (SOMA)</span>
-            <svg class="f-icon" viewBox="0 0 38 26"><line x1="6" y1="4" x2="6" y2="22" stroke="#047857" stroke-width="2"/><line x1="6" y1="22" x2="33" y2="22" stroke="#047857" stroke-width="2"/><line x1="6" y1="4" x2="33" y2="22" stroke="#be123c" stroke-width="2.5"/></svg>
+            <svg class="f-icon" viewBox="0 0 38 26"><line x1="6" y1="4" x2="6" y2="22" stroke="#047857" stroke-width="2"/><line x1="6" y1="22" x2="33" y2="22" stroke="#047857" stroke-width="2"/><line x1="6" y1="4" x2="33" y2="22" stroke="#be123c" stroke-width="2.6"/></svg>
           </div>
           <div class="formula-box lg">
             a =&nbsp;<span class="sqrt"><span class="rad-sym">√</span><span class="rad-body">b² + c²</span></span>
           </div>
           <div class="legend"><span><b>a</b>maior lado (ex.: rampa)</span><span><b>b, c</b>conhecidos</span></div>
-          <div class="tip">⚠ O traço da raiz é parêntese: √(b²+c²) ≠ b + c!</div>
+          <div class="tip">⚠ O traço é parêntese: √(b²+c²) ≠ b + c!</div>
         </div>
 
-        <!-- Cateto -->
+        <!-- 3. Cateto -->
         <div class="f-card">
           <div class="f-top">
             <span class="f-name">3. Achar Cateto (SUBTRAI)</span>
-            <svg class="f-icon" viewBox="0 0 38 26"><line x1="6" y1="4" x2="6" y2="22" stroke="#be123c" stroke-width="2.5" stroke-dasharray="2.5,1.5"/><line x1="6" y1="22" x2="33" y2="22" stroke="#047857" stroke-width="2"/><line x1="6" y1="4" x2="33" y2="22" stroke="#4338ca" stroke-width="2"/></svg>
+            <svg class="f-icon" viewBox="0 0 38 26"><line x1="6" y1="4" x2="6" y2="22" stroke="#be123c" stroke-width="2.6" stroke-dasharray="2.5,1.5"/><line x1="6" y1="22" x2="33" y2="22" stroke="#047857" stroke-width="2"/><line x1="6" y1="4" x2="33" y2="22" stroke="#4338ca" stroke-width="2"/></svg>
           </div>
           <div class="formula-box lg">
             b =&nbsp;<span class="sqrt"><span class="rad-sym">√</span><span class="rad-body">a² − c²</span></span>
@@ -984,11 +1023,11 @@
           <div class="tip ok">Ex.: escada na parede (escada = hipotenusa)</div>
         </div>
 
-        <!-- Diagonal Retângulo -->
+        <!-- 4. Diagonal Retângulo -->
         <div class="f-card">
           <div class="f-top">
             <span class="f-name">4. Diagonal do Retângulo</span>
-            <svg class="f-icon" viewBox="0 0 38 26"><rect x="4" y="5" width="30" height="17" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><line x1="4" y1="22" x2="34" y2="5" stroke="#be123c" stroke-width="2"/></svg>
+            <svg class="f-icon" viewBox="0 0 38 26"><rect x="4" y="5" width="30" height="17" fill="#fef3c7" stroke="#b45309" stroke-width="1.7"/><line x1="4" y1="22" x2="34" y2="5" stroke="#be123c" stroke-width="2.2"/></svg>
           </div>
           <div class="formula-box">
             d =&nbsp;<span class="sqrt"><span class="rad-sym">√</span><span class="rad-body">b² + h²</span></span>
@@ -996,11 +1035,11 @@
           <div class="legend"><span><b>d</b>diagonal</span><span><b>b</b>base</span><span><b>h</b>altura</span></div>
         </div>
 
-        <!-- Diagonal Quadrado -->
+        <!-- 5. Diagonal Quadrado -->
         <div class="f-card">
           <div class="f-top">
             <span class="f-name">5. Diagonal do Quadrado</span>
-            <svg class="f-icon" viewBox="0 0 38 26"><rect x="9" y="3" width="20" height="20" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><line x1="9" y1="23" x2="29" y2="3" stroke="#be123c" stroke-width="2"/></svg>
+            <svg class="f-icon" viewBox="0 0 38 26"><rect x="9" y="3" width="20" height="20" fill="#fef3c7" stroke="#b45309" stroke-width="1.7"/><line x1="9" y1="23" x2="29" y2="3" stroke="#be123c" stroke-width="2.2"/></svg>
           </div>
           <div class="formula-box">
             d = l ·&nbsp;<span class="sqrt"><span class="rad-sym">√</span><span class="rad-body">2</span></span>
@@ -1008,11 +1047,11 @@
           <div class="legend"><span><b>l</b>lado</span><span><b>√2</b>≈ 1,41</span><span><b>√3</b>≈ 1,73</span></div>
         </div>
 
-        <!-- Distância 2 pontos -->
+        <!-- 6. Distância 2 pontos -->
         <div class="f-card">
           <div class="f-top">
             <span class="f-name">6. Distância entre 2 Pontos</span>
-            <svg class="f-icon" viewBox="0 0 38 26"><line x1="8" y1="20" x2="30" y2="20" stroke="#047857" stroke-width="1.3" stroke-dasharray="2,1.5"/><line x1="30" y1="20" x2="30" y2="6" stroke="#4338ca" stroke-width="1.3" stroke-dasharray="2,1.5"/><line x1="8" y1="20" x2="30" y2="6" stroke="#be123c" stroke-width="2"/><circle cx="8" cy="20" r="2.2" fill="#0f172a"/><circle cx="30" cy="6" r="2.2" fill="#0f172a"/></svg>
+            <svg class="f-icon" viewBox="0 0 38 26"><line x1="8" y1="20" x2="30" y2="20" stroke="#047857" stroke-width="1.4" stroke-dasharray="2,1.5"/><line x1="30" y1="20" x2="30" y2="6" stroke="#4338ca" stroke-width="1.4" stroke-dasharray="2,1.5"/><line x1="8" y1="20" x2="30" y2="6" stroke="#be123c" stroke-width="2.2"/><circle cx="8" cy="20" r="2.3" fill="#0f172a"/><circle cx="30" cy="6" r="2.3" fill="#0f172a"/></svg>
           </div>
           <div class="formula-box sm">
             d<sub>AB</sub> =&nbsp;<span class="sqrt"><span class="rad-sym">√</span><span class="rad-body">(Δx)² + (Δy)²</span></span>
@@ -1025,18 +1064,37 @@
       <div class="ternos-bar">
         <div class="terno-pill">
           <span class="terno-main">3 — 4 — 5</span>
-          <span class="terno-mult">6-8-10 · 9-12-15 · 12-16-20<br />15-20-25 · 30-40-50</span>
+          <span class="terno-mult">6-8-10 (×2) · 9-12-15 (×3) · 12-16-20 (×4)<br />15-20-25 (×5) · 30-40-50 (×10)</span>
         </div>
         <div class="terno-pill">
           <span class="terno-main">5 — 12 — 13</span>
-          <span class="terno-mult">múltiplo: 10-24-26<br />(queridinho da ACCESS)</span>
+          <span class="terno-mult">múltiplo: 10-24-26 (×2)<br />queridinho do Instituto ACCESS</span>
         </div>
         <div class="terno-pill">
           <span class="terno-main">8 — 15 — 17</span>
-          <span class="terno-mult">64 + 225 = 289<br />(maior = hipotenusa)</span>
+          <span class="terno-mult">64 + 225 = 289 = 17²<br />maior número = hipotenusa</span>
         </div>
       </div>
     </section>
+
+    <footer class="sheet-footer">
+      <span>Dica: nos ternos pitagóricos, o maior número é SEMPRE a hipotenusa (em frente ao ângulo de 90°).</span>
+      <span>Semana 08 · Geometria Plana e Espacial · Página 2 de 3</span>
+    </footer>
+  </main>
+
+  <!-- ======================== PÁGINA 3 / 3 ======================== -->
+  <main class="sheet page-break">
+    <header class="doc-header" style="border-left-color: var(--purple);">
+      <div>
+        <h1>Fórmulas de Geometria — Semana 08</h1>
+        <p class="sub">Eixo 5 (Geometria Espacial 3D) + Valores Rápidos + 5 Alertas Fatais</p>
+      </div>
+      <div class="doc-meta">
+        <span class="page-badge">PÁGINA 3 / 3</span><br />
+        Data: ___/___/_____
+      </div>
+    </header>
 
     <!-- EIXO 5 -->
     <section class="section sec-purple">
@@ -1050,7 +1108,7 @@
         <div class="golden-card">
           <span class="golden-label">Regra de Ouro<br />(todo sólido reto)</span>
           <span class="golden-eq">V = A<sub>b</sub> · h</span>
-          <span class="legend"><span><b>V</b>volume</span><span><b>A<sub>b</sub></b>área da base</span><span><b>h</b>altura</span></span>
+          <span class="legend"><span><b>V</b>volume</span><span><b>A<sub>b</sub></b>base</span><span><b>h</b>altura</span></span>
         </div>
         <div class="golden-card">
           <span class="golden-label">Vazão / Tempo<br />de Enchimento</span>
@@ -1066,9 +1124,9 @@
           <div class="solid-head">
             <div>
               <h3 class="solid-title">1. Cubo</h3>
-              <div class="solid-vars">6 faces quadradas · 12 arestas iguais (<b>a</b>)</div>
+              <div class="solid-vars">6 faces quadradas · 12 arestas (<b>a</b>)</div>
             </div>
-            <svg width="42" height="36" viewBox="0 0 42 36">
+            <svg width="52" height="44" viewBox="0 0 42 36">
               <polygon points="8,14 26,14 35,6 17,6" fill="#ddd6fe" stroke="#6d28d9" stroke-width="1.4"/>
               <rect x="8" y="14" width="18" height="18" fill="#a78bfa" stroke="#6d28d9" stroke-width="1.4"/>
               <polygon points="26,14 35,6 35,24 26,32" fill="#7c3aed" stroke="#6d28d9" stroke-width="1.4"/>
@@ -1081,13 +1139,13 @@
           </div>
 
           <div class="mini-row">
-            <span class="mini-label">Área Total (6 faces)</span>
+            <span class="mini-label">Área Total (6 faces iguais)</span>
             <div class="formula-box">A<sub>t</sub> = 6 · a²</div>
           </div>
 
           <div class="mini-row">
             <span class="mini-label">Efeito de Escala (aresta × k)</span>
-            <div class="formula-box sm">Área × k² &nbsp;|&nbsp; Vol. × k³</div>
+            <div class="formula-box sm">Área × k²<br />Volume × k³</div>
           </div>
 
           <div class="legend"><span><b>a</b>aresta</span><span><b>k</b>fator de escala</span></div>
@@ -1101,7 +1159,7 @@
               <h3 class="solid-title">2. Paralelepípedo</h3>
               <div class="solid-vars"><b>c</b> comp. · <b>l</b> larg. · <b>h</b> altura/prof.</div>
             </div>
-            <svg width="48" height="36" viewBox="0 0 48 36">
+            <svg width="56" height="44" viewBox="0 0 48 36">
               <polygon points="4,15 34,15 44,7 14,7" fill="#ddd6fe" stroke="#6d28d9" stroke-width="1.4"/>
               <rect x="4" y="15" width="30" height="16" fill="#a78bfa" stroke="#6d28d9" stroke-width="1.4"/>
               <polygon points="34,15 44,7 44,23 34,31" fill="#7c3aed" stroke="#6d28d9" stroke-width="1.4"/>
@@ -1115,7 +1173,7 @@
 
           <div class="mini-row">
             <span class="mini-label">Área Total (3 pares de faces)</span>
-            <div class="formula-box sm">A<sub>t</sub> = 2·(cl + ch + lh)</div>
+            <div class="formula-box sm">A<sub>t</sub> = 2 · (cl + ch + lh)</div>
           </div>
 
           <div class="mini-row">
@@ -1134,17 +1192,17 @@
           <div class="solid-head">
             <div>
               <h3 class="solid-title">3. Cilindro Reto</h3>
-              <div class="solid-vars"><b>r</b> raio da base · <b>h</b> altura · π ≈ 3,14</div>
+              <div class="solid-vars"><b>r</b> raio · <b>h</b> altura · π ≈ 3,14</div>
             </div>
-            <svg width="38" height="36" viewBox="0 0 38 36">
+            <svg width="46" height="44" viewBox="0 0 38 36">
               <path d="M 6 9 L 6 27 A 13 4.8 0 0 0 32 27 L 32 9 Z" fill="#a78bfa" stroke="#6d28d9" stroke-width="1.4"/>
               <ellipse cx="19" cy="9" rx="13" ry="4.8" fill="#ddd6fe" stroke="#6d28d9" stroke-width="1.4"/>
-              <line x1="19" y1="9" x2="32" y2="9" stroke="#be123c" stroke-width="1.4"/>
+              <line x1="19" y1="9" x2="32" y2="9" stroke="#be123c" stroke-width="1.5"/>
             </svg>
           </div>
 
           <div class="mini-row">
-            <span class="mini-label">Volume (3D) · Base: A<sub>b</sub> = π · r²</span>
+            <span class="mini-label">Base (A<sub>b</sub> = π · r²) &amp; Volume (3D)</span>
             <div class="formula-box lg">V = π · r² · h</div>
           </div>
 
@@ -1163,33 +1221,60 @@
       </div>
     </section>
 
-    <!-- 5 ALERTAS FATAIS -->
-    <section class="alerts-strip">
-      <h3>5 Alertas Fatais antes de Marcar a Alternativa</h3>
-      <div class="alerts-grid">
-        <div class="alert-chip"><strong>1. Unidade única</strong>Nunca multiplique <em>m</em> com <em>cm</em>. Converta para <b>dm</b> p/ sair em litros!</div>
-        <div class="alert-chip"><strong>2. Diâmetro ≠ Raio</strong>Se a prova disser “diâmetro 12 m”, escreva primeiro <b>r = 6 m</b>!</div>
-        <div class="alert-chip"><strong>3. Raiz da soma</strong><b>√(a² + b²) ≠ a + b</b>. Resolva tudo debaixo do traço primeiro.</div>
-        <div class="alert-chip"><strong>4. Semi &amp; Coroa</strong>Semicírculo soma <b>+2r</b> no perímetro. Coroa usa <b>R² − r²</b>.</div>
-        <div class="alert-chip"><strong>5. Escala 3D</strong>Dobrar a aresta multiplica o volume por <b>8 (2³)</b>, nunca por 2!</div>
+    <!-- VALORES RÁPIDOS DE REFERÊNCIA -->
+    <section class="section">
+      <div class="quick-vals">
+        <div class="qv-card">
+          <div class="qv-label">Constante Pi</div>
+          <div class="qv-val">π ≈ 3,14</div>
+        </div>
+        <div class="qv-card">
+          <div class="qv-label">Raiz de 2</div>
+          <div class="qv-val">√2 ≈ 1,41</div>
+        </div>
+        <div class="qv-card">
+          <div class="qv-label">Raiz de 3</div>
+          <div class="qv-val">√3 ≈ 1,73</div>
+        </div>
+        <div class="qv-card">
+          <div class="qv-label">Capacidade</div>
+          <div class="qv-val">1 m³ = 1.000 L</div>
+        </div>
       </div>
     </section>
 
-    <!-- ANOTAÇÕES -->
-    <section class="notes-box">
-      <div class="notes-title">Anotações Pessoais / Fórmulas que Mais Errei</div>
-      <div class="note-line"></div>
-      <div class="note-line"></div>
-      <div class="note-line"></div>
-      <div class="note-line"></div>
-      <div class="note-line"></div>
-      <div class="note-line"></div>
-      <div class="note-line"></div>
+    <!-- 5 ALERTAS FATAIS (2 linhas espaçosas: 3 + 2) -->
+    <section class="alerts-strip">
+      <h3>5 Alertas Fatais antes de Marcar a Alternativa</h3>
+      <div class="alerts-top">
+        <div class="alert-chip">
+          <strong>1. Unidade única sempre</strong>
+          Nunca multiplique <em>m</em> com <em>cm</em>. Para sair direto em litros, converta as arestas para <b>dm</b> (1 dm³ = 1 L).
+        </div>
+        <div class="alert-chip">
+          <strong>2. Diâmetro ≠ Raio</strong>
+          Se o enunciado disser “diâmetro = 12 m”, escreva primeiro no rascunho: <b>r = 6 m</b> antes de calcular área ou volume!
+        </div>
+        <div class="alert-chip">
+          <strong>3. Raiz da soma</strong>
+          <b>√(a² + b²) ≠ a + b</b>. O traço horizontal da raiz funciona como parêntese — resolva tudo debaixo dele primeiro.
+        </div>
+      </div>
+      <div class="alerts-bot">
+        <div class="alert-chip">
+          <strong>4. Semicírculo &amp; Coroa Circular</strong>
+          No perímetro do semicírculo, some a base reta (<b>πr + 2r</b>). Na coroa circular, subtraia os quadrados: <b>π·(R² − r²)</b> — nunca (R − r)².
+        </div>
+        <div class="alert-chip">
+          <strong>5. Efeito de Escala em 3D</strong>
+          Ao dobrar todas as arestas de um sólido (k = 2), a área multiplica por <b>4 (2²)</b> e o volume multiplica por <b>8 (2³)</b> — nunca apenas dobra!
+        </div>
+      </div>
     </section>
 
     <footer class="sheet-footer">
-      <span>Dica de ouro: use esta folha na 1ª bateria de exercícios e guarde-a fechada na revisão de sábado.</span>
-      <span>Semana 08 · Geometria Plana e Espacial · Página 2 de 2</span>
+      <span>Sugestão de treino: use esta folha na 1ª lista e tente resolver os simulados de sábado sem consultar.</span>
+      <span>Semana 08 · Geometria Plana e Espacial · Página 3 de 3</span>
     </footer>
   </main>
 </body>
