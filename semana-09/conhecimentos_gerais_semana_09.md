@@ -65,80 +65,147 @@
 
 ## EIXO 1: Ordem Mundial, Multipolaridade, ONU e Conflitos Globais Contemporâneos
 
-Você já notou como o preço do pão, do diesel no posto da esquina ou da ração animal pode subir na mesma semana em que explode uma crise a **10.000 km de distância**? Essa conexão invisível entre o mapa do mundo e o bolso do cidadão é exatamente o que estudamos em **Geopolítica**.
+> [!ESCALAS]
+> **MÉTODO DIDÁTICO: CAUSA ➔ FATO ➔ CONSEQUÊNCIA (3 ESCALAS)**
+> CAUSA: O fim da Guerra Fria abriu caminho para uma ordem **multipolar** sem um único país ditando regras, mas disputas territoriais antigas, choque de alianças militares e corrida tecnológica reacenderam guerras e sanções.
+> FATO: O Conselho de Segurança da ONU frequentemente fica paralisado pelo **poder de veto dos 5 membros permanentes (P5)**, enquanto os conflitos na **Ucrânia**, no **Oriente Médio** e a rivalidade **EUA × China** pressionam insumos agrícolas, petróleo e rotas marítimas.
+> CONSEQUÊNCIA: Em **São Paulo** (maior polo industrial e corredor de escoamento pelo Porto de Santos) e em **Birigui/Noroeste Paulista**, crises a milhares de quilômetros encarecem o **adubo (fertilizantes NPK)** usado na cana e no pasto, o **diesel** do frete rodoviário e os **insumos importados** das fábricas de calçados infantis.
 
-### 1. O que é Geopolítica e Como a Ordem Mundial Evoluiu (Um Conceito por Vez)
+Você já notou como o preço do pão francês, do diesel no posto da esquina ou da ração do gado pode subir na mesma semana em que explode uma crise a **10.000 km de distância**? Essa conexão invisível entre o mapa do mundo e o bolso do cidadão é o objeto de estudo das **Relações Internacionais** e da **Geopolítica**. Antes de analisar qualquer guerra ou tratado de 2026, vamos construir os alicerces um tijolo por vez — sem soltar nenhum termo técnico sem explicar o que ele faz na vida real.
 
-Imagine o planeta como um grande condomínio onde cada país é um apartamento, mas sem um único "síndico absoluto" capaz de obrigar todos pela força. **Geopolítica** é o estudo de como os países usam sua **localização geográfica**, seus **recursos naturais** (petróleo, água, alimentos, minérios), sua **força econômica** e seu **poder militar** para ganhar influência e proteger seus interesses nesse tabuleiro.
+### 1. Quatro Palavras-Chave que Explicam o Tabuleiro Mundial (Do Zero)
 
-A forma como o poder se distribui entre os países em cada época histórica chama-se **Ordem Mundial**. Vamos ver a evolução histórica **um estágio de cada vez**:
+Imagine o planeta como um **condomínio com 193 apartamentos** (os países). Dentro da sua própria casa, cada morador dita as regras da sala, da cozinha e do quarto. O problema é que, **no corredor entre os apartamentos, não existe um "síndico com polícia própria"** capaz de prender ou multar um morador gigante que desobedece. É exatamente a partir desse dilema que nascem os conceitos abaixo:
 
-1. **Ordem Bipolar (Guerra Fria: 1945–1991):**
-   * *Por que existiu?* Após a Segunda Guerra Mundial (1945), a Europa saiu destruída e sobraram **duas superpotências** disputando influência ideológica, econômica e militar sem lutar diretamente uma contra a outra (por isso "guerra *fria*"): **Estados Unidos** (capitalismo) e **União Soviética** (socialismo).
-   * *Analogia simples:* Um cabo de guerra com apenas dois gigantes puxando pontas opostas.
-2. **Ordem Unipolar (anos 1990):**
-   * *O que aconteceu?* Em **1991**, a União Soviética se dissolveu. Durante cerca de uma década, os **Estados Unidos** reinaram quase sozinhos como superpotência militar e financeira global.
-3. **Ordem Multipolar (século XXI — hoje):**
-   * *O que mudou?* A ascensão econômica e tecnológica da **China**, o fortalecimento da **União Europeia**, o retorno assertivo da **Rússia** e a coordenação de grandes potências emergentes (**Índia, Brasil, Indonésia, Arábia Saudita**) criaram **vários polos de poder simultâneos**! Não existe mais um único país ditando sozinho todas as regras do mundo.
+* **Soberania:** É o direito de um país **mandar no próprio território**, criar suas leis, cobrar impostos e escolher seu governo sem receber ordens de fora. Quando um exército estrangeiro invade o território de outro Estado ou tenta impor leis à força, há violação de soberania. *(Analogia: a tranca da porta do seu apartamento — o vizinho não pode entrar e mudar os móveis de lugar porque quer.)*
+* **Geopolítica:** É o estudo de como cada país usa sua **posição no mapa** (ter saída para o mar, controlar um estreito, fazer fronteira com potências), seus **recursos naturais** (petróleo, água doce, minérios, terras férteis), sua **economia** e sua **força militar** para defender seus interesses e ganhar influência sobre os demais.
+* **Hegemonia:** É quando um país (ou pequeno grupo) consegue ser **tão forte** em economia, moeda, tecnologia e defesa que dita o "ritmo natural" das regras seguidas pelos outros.
+* **Hard Power (Poder Duro) × Soft Power (Poder Brando):** Existem duas formas de convencer outros países a fazerem o que você deseja:
+  * *Hard Power:* é a **força ou ameaça direta** — exércitos, mísseis, bloqueios navais e **sanções econômicas** (proibir comércio, congelar dinheiro em bancos). É o "convencer pelo medo ou pelo bolso".
+  * *Soft Power:* é a **capacidade de atrair e persuadir** pela cultura, música, cinema, universidades, diplomacia respeitada, ajuda humanitária e liderança ambiental. Quando o Brasil é chamado para mediar negociações de paz ou liderar debates climáticos sem usar tanques de guerra, está exercendo *soft power*.
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
-    <div class="edu-comp-title"><span>ENTENDENDO A TRANSIÇÃO DAS ORDENS MUNDIAIS</span></div>
-    <span class="edu-comp-badge">Linha Lógica</span>
+    <div class="edu-comp-title"><span>ENTENDENDO OS FUNDAMENTOS NA PRÁTICA REAL</span></div>
+    <span class="edu-comp-badge">1 Conceito → Exemplo</span>
   </div>
   <div class="edu-ex-legend">
-    <span><mark class="hl-rose">Bipolar (1945–1991)</mark></span>
-    <span><mark class="hl-indigo">Unipolar (1991–2001)</mark></span>
-    <span><mark class="hl-emerald">Multipolar (Hoje)</mark></span>
+    <span><mark class="hl-indigo">Soberania</mark></span>
+    <span><mark class="hl-amber">Geopolítica</mark></span>
+    <span><mark class="hl-rose">Hard Power</mark></span>
+    <span><mark class="hl-emerald">Soft Power</mark></span>
   </div>
   <div class="edu-ex-list">
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-rose">Guerra Fria</mark>: EUA × URSS dividiam o mundo em dois blocos rivais (ex.: OTAN vs. Pacto de Varsóvia).</div>
-      <div class="edu-ex-note">Países tinham menos margem para negociar simultaneamente com os dois lados sem sofrer pressão diplomática.</div>
+      <div class="edu-ex-sentence"><mark class="hl-indigo">Soberania</mark>: O Brasil decide sua própria política ambiental, suas tarifas e suas alianças diplomáticas pelo Congresso e pelo governo eleito.</div>
+      <div class="edu-ex-note">Por isso, a Constituição brasileira proíbe que um país intervenha militarmente nos assuntos internos de outro (princípio da <u>não intervenção</u>).</div>
     </div>
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-indigo">Pós-Guerra Fria</mark>: Queda do Muro de Berlim (1989) e fim da URSS (1991) deixaram os EUA como potência hegemônica isolada.</div>
-      <div class="edu-ex-note">Auge da globalização financeira e das cadeias produtivas integradas sob liderança norte-americana.</div>
+      <div class="edu-ex-sentence"><mark class="hl-amber">Geopolítica</mark>: O Egito ganha enorme peso mundial apenas por controlar o <u>Canal de Suez</u>, atalho marítimo entre Ásia e Europa.</div>
+      <div class="edu-ex-note">Mesmo sem ser a maior economia da Terra, quem controla uma passagem estratégica ou reservas de petróleo/lítio entra no centro das decisões globais.</div>
     </div>
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-emerald">Multipolaridade Atual</mark>: O Brasil vende soja à China, negocia acordo com a União Europeia e discute comércio com os EUA ao mesmo tempo.</div>
-      <div class="edu-ex-note">Nenhum polo concentra sozinho todo o poder econômico, produtivo e diplomático do planeta.</div>
+      <div class="edu-ex-sentence"><mark class="hl-rose">Hard Power</mark>: Congelar reservas financeiras de um país invasor ou deslocar porta-aviões para uma rota comercial.</div>
+      <div class="edu-ex-note">Gera obediência imediata, mas costuma provocar desgaste diplomático e retaliações econômicas.</div>
+    </div>
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><mark class="hl-emerald">Soft Power</mark>: Exportar séries, tecnologia, pesquisa agrícola tropical (como a Embrapa) e credibilidade em conferências da ONU.</div>
+      <div class="edu-ex-note">Conquista respeito e parceiros comerciais voluntários — algo muito mais barato e duradouro do que uma guerra.</div>
     </div>
   </div>
 </div>
 
-### 2. A ONU, o Conselho de Segurança (Poder de Veto) e o Multilateralismo
+### 2. Como a Ordem Mundial Evoluiu da Guerra Fria até Hoje (Um Estágio por Vez)
 
-Se o mundo não tem um governo único, como os países evitam que toda briga vire guerra mundial? Após o trauma de 1945, criaram a **ONU (Organização das Nações Unidas)** — uma grande mesa mundial de negociação baseada no **multilateralismo** (palavra simples: decidir regras em **conjunto entre muitos países**, em vez de uma potência decidir sozinha pelo **unilateralismo**).
+Chamamos de **Ordem Mundial** o "mapa do poder" de cada época histórica: quem manda mais, quem concorre com quem e quais regras organizam o planeta. Essa configuração mudou três vezes nos últimos 80 anos. Vamos ver **um degrau por vez**:
 
-* **Assembleia Geral da ONU:** Reúne os 193 países-membros; **cada país tem 1 voto**, mas suas decisões funcionam como recomendações políticas (não obrigam pela força).
-* **Conselho de Segurança da ONU (CSNU):** É o único órgão da ONU com poder legal para **impor sanções econômicas ou autorizar intervenções armadas**. Ele tem **15 cadeiras**:
-  * **10 membros rotativos** (eleitos por 2 anos, sem veto — o Brasil já ocupou essa cadeira diversas vezes);
-  * **5 membros permanentes (os "P5")**, vencedores da Segunda Guerra Mundial: **Estados Unidos, Rússia, China, França e Reino Unido**.
-* **O Poder de Veto (o ponto mais cobrado em concurso!):** Se apenas **1 dos 5 membros permanentes** disser **"NÃO"** (vetar), qualquer resolução do Conselho de Segurança morre na hora — mesmo que os outros 14 países votem a favor! É por isso que o Conselho costuma ficar **travado** em guerras envolvendo diretamente um P5 ou seu aliado.
-* **Posição histórica do Brasil:** A diplomacia brasileira defende a **reforma do Conselho de Segurança** (para incluir países do Sul Global e refletir o mundo atual, não apenas o de 1945) e o **multilateralismo** com solução pacífica de controvérsias (art. 4º da Constituição Federal de 1988!).
+#### Estágio A — Ordem Bipolar (Guerra Fria: 1945–1991)
+Quando a Segunda Guerra Mundial terminou em 1945, as antigas potências europeias (Reino Unido, França, Alemanha) estavam destruídas e endividadas. No vazio deixado por elas, emergiram **duas superpotências** que defendiam modelos opostos de sociedade:
+* **Bloco Ocidental (Estados Unidos):** defendia o **capitalismo** (propriedade privada, livre iniciativa, economia de mercado). Para reconstruir a Europa Ocidental e impedir o avanço do socialismo, os EUA lançaram o **Plano Marshall** (ajuda financeira maciça) e fundaram em 1949 a **OTAN** (*Organização do Tratado do Atlântico Norte*), uma aliança militar onde "atacar um membro equivale a atacar todos".
+* **Bloco Oriental (União Soviética — URSS):** defendia o **socialismo** (economia planejada pelo Estado, partido único). Em resposta à OTAN, criou em 1955 o **Pacto de Varsóvia**, reunindo países do Leste Europeu.
 
-### 3. Os 3 Grandes Focos de Tensão Global (Um por Vez)
+*Por que se chamou "Guerra Fria"?* Porque EUA e URSS **nunca travaram uma guerra direta de tiros entre si** — ambos possuíam bombas nucleares capazes de destruir o planeta (*destruição mútua assegurada*). Em vez disso, disputavam em "guerras por procuração" (Coreia, Vietnã, Afeganistão), corrida espacial, espionagem e propaganda. **Analogia simples:** imagine um cabo de guerra em que apenas dois gigantes puxam cada ponta — quase todo país era pressionado a escolher um dos lados.
 
-#### Foco 1: Guerra Rússia × Ucrânia (desde fevereiro de 2022)
-* **O que causou:** A Rússia opõe-se à aproximação da Ucrânia com o Ocidente — especialmente à possível entrada ucraniana na **OTAN** (*Organização do Tratado do Atlântico Norte*, aliança militar liderada pelos EUA desde a Guerra Fria) e na União Europeia. Em fevereiro de 2022, a Rússia invadiu o território ucraniano.
-* **O que está em jogo:** Soberania territorial ucraniana, segurança energética da Europa (que dependia do gás natural russo) e uma onda de **sanções econômicas** ocidentais contra bancos e exportações russas.
-* **Efeito real no Brasil:** Muita gente pensa que essa guerra está longe demais — **erro!** A **Rússia é o principal fornecedor de fertilizantes (adubo NPK)** do agronegócio brasileiro! Quando o conflito encarece fertilizantes e trigo no mundo, o custo de produção da lavoura brasileira sobe diretamente, pressionando o preço dos alimentos no supermercado.
+#### Estágio B — Ordem Unipolar (anos 1990 até o início dos anos 2000)
+No final dos anos 1980, a economia soviética entrou em colapso (falta de produtos, gastos militares insustentáveis e insatisfação popular). Dois marcos encerraram a Guerra Fria: a **queda do Muro de Berlim (1989)** e a **dissolução oficial da União Soviética (1991)** em 15 países independentes (entre eles Rússia e Ucrânia!).
 
-#### Foco 2: Oriente Médio (Gaza, Irã e o Gargalo do Mar Vermelho)
-* **O que é:** Conflito prolongado envolvendo **Israel**, grupos armados como o **Hamas** (na Faixa de Gaza) e o **Hezbollah** (no Líbano), além de tensões diretas com o **Irã** e ataques a navios comerciais por rebeldes **Houthis** (no Iêmen) no **Mar Vermelho**.
-* **Conceito-chave de prova — *Chokepoint* (Gargalo Marítimo Estratégico):** Imagine uma avenida por onde passam quase todos os caminhões de entrega da cidade; se um acidente fecha uma pista, o frete inteiro atrasa e fica mais caro. Nos oceanos, esses estreitos vitais chamam-se ***chokepoints***:
-  * **Canal de Suez / Mar Vermelho:** atalho marítimo entre Ásia e Europa. Quando os navios precisam desviar dando a volta inteira pelo sul da África, o frete sobe e a entrega atrasa semanas.
-  * **Estreito de Ormuz:** corredor por onde escoa cerca de um quinto do petróleo mundial. Qualquer ameaça militar ali faz o **barril de petróleo disparar**, encarecendo gasolina, diesel e plástico no mundo todo.
+De repente, sobrou **apenas uma superpotência** militar, financeira e tecnológica: os **Estados Unidos**. Foi a chamada **Ordem Unipolar** — o auge da **globalização acelerada**, em que empresas americanas e europeias espalharam suas fábricas pelo planeta em busca de mão de obra mais barata e acreditou-se que o mundo inteiro seguiria um modelo econômico único.
 
-#### Foco 3: Rivalidade Estratégica EUA × China (Disputa Tecnológica)
-* **Não é só exército:** Ao contrário da Guerra Fria antiga (EUA × URSS, que pouco comerciavam entre si), **EUA e China são gigantescos parceiros econômicos** — e ao mesmo tempo rivais diretos na corrida do século XXI por **semicondutores (chips avançados)**, **Inteligência Artificial**, **redes 5G**, **veículos elétricos** e **minerais críticos / terras raras** (elementos químicos indispensáveis para baterias, turbinas e celulares, nos quais o Brasil também tem reservas relevantes!).
+#### Estágio C — Ordem Multipolar (século XXI — o mundo de hoje)
+Nenhuma hegemonia solitária dura para sempre. A partir dos anos 2000, o centro de gravidade da economia começou a se deslocar: a **China** tornou-se a "fábrica do mundo" e segunda maior economia global; a **União Europeia** consolidou seu mercado integrado; a **Rússia** recuperou peso energético e militar; a **Índia** virou o país mais populoso da Terra; e potências regionais emergentes (**Brasil, Indonésia, Arábia Saudita, África do Sul**) passaram a negociar em voz própria.
 
-> [!ESCALAS]
-> **MÉTODO DIDÁTICO: CAUSA ➔ FATO ➔ CONSEQUÊNCIA (3 ESCALAS)**
-> CAUSA: Fim da Guerra Fria levou à multipolaridade, mas conflitos territoriais (Ucrânia e Oriente Médio) e a disputa tecnológica EUA × China reacenderam sanções e insegurança em rotas marítimas estratégicas.
-> FATO: O Conselho de Segurança da ONU fica travado pelo poder de veto dos 5 membros permanentes (P5), enquanto o Brasil mantém diplomacia multilateral defendendo paz e acesso estável a insumos externos.
-> CONSEQUÊNCIA: Em **São Paulo** (maior consumidor industrial e corredor de exportação pelo Porto de Santos) e em **Birigui/Noroeste Paulista**, guerras distantes encarecem fertilizantes agrícolas, combustíveis, fretes internacionais e insumos sintéticos usados nas fábricas de calçados infantis.
+Hoje vivemos uma **Ordem Multipolar** — ou seja, **vários polos de poder simultâneos**. Nenhum país consegue sozinho aprovar todas as regras do comércio, da tecnologia ou da segurança mundial. Para o Brasil, isso traz um ganho e um desafio: podemos conversar e negociar ao mesmo tempo com EUA, China, Europa e vizinhos, mas precisamos de jogo de cintura diplomático quando dois desses polos entram em atrito!
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title"><span>LINHA DO TEMPO COMPARATIVA: BIPOLAR ➔ UNIPOLAR ➔ MULTIPOLAR</span></div>
+    <span class="edu-comp-badge">Evolução Histórica</span>
+  </div>
+  <div class="edu-ex-legend">
+    <span><mark class="hl-rose">Bipolar (1945–1991)</mark></span>
+    <span><mark class="hl-indigo">Unipolar (1991–2001)</mark></span>
+    <span><mark class="hl-emerald">Multipolar (Século XXI)</mark></span>
+  </div>
+  <div class="edu-ex-list">
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><mark class="hl-rose">Guerra Fria (Bipolar)</mark>: EUA (OTAN / Plano Marshall) × URSS (Pacto de Varsóvia) dividiam o mapa em dois blocos ideológicos.</div>
+      <div class="edu-ex-note">Países tinham baixa liberdade para comerciar com ambos os lados; a economia do Leste e a do Oeste quase não se cruzavam.</div>
+    </div>
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><mark class="hl-indigo">Pós-Guerra Fria (Unipolar)</mark>: Queda do Muro de Berlim (1989) e fim da URSS (1991) deixaram os EUA como potência hegemônica isolada.</div>
+      <div class="edu-ex-note">Expansão das empresas multinacionais, criação da OMC (1995) e abertura rápida dos mercados globais.</div>
+    </div>
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><mark class="hl-emerald">Multipolaridade Atual</mark>: O Brasil vende soja e minério à China, ativa acordo comercial com a União Europeia e discute tarifas com os EUA simultaneamente.</div>
+      <div class="edu-ex-note">O poder se espalhou por vários centros econômicos, militares e tecnológicos — exigindo diplomacia ativa e pragmática.</div>
+    </div>
+  </div>
+</div>
+
+### 3. A ONU, o Poder de Veto e os Princípios do Brasil (Art. 4º da Constituição)
+
+Se não existe um "governo do planeta", como os países evitam que qualquer desentendimento vire uma terceira guerra mundial? Em **1945**, após cerca de 60 milhões de mortes na Segunda Guerra, foi fundada a **ONU (Organização das Nações Unidas)** — um fórum permanente para resolver conflitos pela conversa e pela lei internacional (**multilateralismo**, isto é, decisões tomadas em **conjunto por muitos países**, em oposição ao **unilateralismo**, quando uma potência decide sozinha o que fazer).
+
+Entenda a diferença entre os **dois órgãos mais cobrados em concurso**:
+
+* **Assembleia Geral da ONU (o "Plenário do Mundo"):** Reúne os **193 países-membros** em pé de igualdade formal: **cada país tem direito a 1 voto** (o voto do Brasil vale exatamente o mesmo que o dos Estados Unidos ou da China!). Ela debate grandes temas globais (clima, pobreza, paz) e aprova resoluções que funcionam como **recomendações políticas** — isto é, têm enorme peso moral, mas **não obrigam pela força militar**.
+* **Conselho de Segurança da ONU — CSNU (a "Sala de Comando"):** É o **único órgão** da ONU com poder jurídico obrigatório para **impor sanções econômicas, embargos ou autorizar intervenções armadas (forças de paz)**. Para não ficar grande demais, ele tem apenas **15 cadeiras**, divididas em dois grupos:
+  * **10 membros rotativos** (eleitos para mandatos de 2 anos, sem poder de veto — o Brasil já ocupou essa cadeira 11 vezes, sendo um dos recordistas!).
+  * **5 membros permanentes — os chamados "P5"** (vencedores da Segunda Guerra Mundial): **Estados Unidos, Rússia, China, França e Reino Unido**.
+
+**Por que os 5 têm "poder de veto" — e qual o problema hoje?**
+No sistema do CSNU, se apenas **1 dos 5 membros permanentes disser "NÃO" (vetar)**, a resolução morre imediatamente, mesmo que os outros 14 países votem a favor! *Por que criaram uma regra tão desigual em 1945?* Porque os fundadores da ONU temiam que, se uma decisão contrariasse diretamente uma superpotência nuclear, ela simplesmente abandonaria a ONU e dispararia outra guerra mundial. O efeito colateral no século XXI, porém, é visível: **toda vez que uma guerra envolve diretamente um P5 ou um aliado próximo dele, o Conselho fica travado!** (Ex.: a Rússia veta resoluções sobre a Ucrânia; os EUA vetam ou bloqueiam determinadas resoluções envolvendo Israel.)
+
+**O que a Constituição do Brasil manda fazer?**
+O **artigo 4º da Constituição Federal de 1988** fixa os princípios das relações internacionais do Brasil: **independência nacional**, **prevalência dos direitos humanos**, **autodeterminação dos povos** (cada nação escolhe seu destino), **não intervenção**, **igualdade entre os Estados**, **defesa da paz** e **solução pacífica dos conflitos**. Com base nisso, o Brasil integra o **G4** (junto de **Alemanha, Índia e Japão**) pedindo a **reforma do Conselho de Segurança da ONU**, porque um órgão desenhado em **1945** não representa mais o mundo multipolar atual — América Latina e África não têm sequer uma cadeira permanente!
+
+### 4. As Três Grandes Frentes de Conflito Global (Origem ➔ Disputa ➔ Bolso Brasileiro)
+
+Muitos candidatos decoram nomes de países sem entender *por que* a guerra começou nem *por que* isso cai numa prova de Birigui/SP. Vamos desmontar **uma frente de cada vez**:
+
+#### Frente 1 — Guerra Rússia × Ucrânia (desde fevereiro de 2022)
+* **Origem histórica:** A Ucrânia foi parte da União Soviética até 1991. Após se tornar independente, ficou espremida geograficamente entre a **Rússia** (a leste) e a **União Europeia / OTAN** (a oeste). Em **2014**, após protestos pró-Europa em Kiev, a Rússia anexou a península da **Crimeia** (região estratégica no Mar Negro). Em **fevereiro de 2022**, temendo a entrada da Ucrânia na OTAN — que colocaria tropas da aliança militar ocidental na fronteira russa —, o governo russo invadiu o território ucraniano em larga escala.
+* **O que virou arma econômica (sanções e SWIFT):** Em resposta, EUA e Europa impuseram pesadas **sanções econômicas** contra a Rússia, congelando ativos financeiros e desconectando grandes bancos russos do **SWIFT** *(explique do zero: o SWIFT funciona como um "WhatsApp seguro dos bancos do mundo" — é o sistema de mensagens usado para mandar e receber pagamentos internacionais; sair dele dificulta receber em dólar ou euro)*. A Europa também cortou rapidamente a compra de **gás natural russo**, disparando o custo da energia europeia.
+* **Como isso bate direto no prato do brasileiro (o choque dos fertilizantes!):** Para produzir toneladas de cana, soja, milho, café e pastagens em solos tropicais, a agricultura brasileira precisa de três nutrientes químicos essenciais — o chamado **adubo NPK**: **N**itrogênio, **P** (Fósforo, do latim *Phosphorus*) e **K** (Potássio, do latim *Kalium*). O Brasil **importa mais de 80% de todo o fertilizante que consome**, e a **Rússia é historicamente o maior fornecedor individual do país** (especialmente de potássio e ureia/nitrogenados!). Além disso, Rússia e Ucrânia são grandes exportadoras mundiais de **trigo**. Resultado em cadeia: guerra → restrições de frete/pagamento → alta mundial do NPK e do trigo → **custo maior para o produtor do Noroeste Paulista** → pressão nos preços de pão, massas, leite e carne!
+
+#### Frente 2 — Oriente Médio (Israel–Hamas, Líbano, Irã e Mar Vermelho)
+* **Origem histórica resumida (sem termos soltos):** A disputa territorial entre israelenses e palestinos remonta ao século XX — especialmente após a criação do **Estado de Israel em 1948**, guerras regionais seguintes e o impasse sobre o território de um futuro Estado palestino (Cisjordânia e Faixa de Gaza). Em **7 de outubro de 2023**, o grupo armado **Hamas** (que controla Gaza) realizou ataques em território israelense, desencadeando uma grande guerra em Gaza que logo se alastrou em tensões regionais com o **Hezbollah** (no Líbano), confrontos diretos envolvendo o **Irã** e ataques a navios comerciais pelos rebeldes **Houthis** (no Iêmen).
+* **Conceito-chave de prova — *Chokepoints* (Gargalos Marítimos Estratégicos):** Pense em uma rodovia movimentada onde, em certo ponto, todas as faixas se afunilam em uma única ponte estreita. Se acontecer um acidente nessa ponte, o trânsito inteiro trava e o frete atrasa. Nos oceanos, essas "pontes estreitas" que conectam continentes chamam-se ***chokepoints***. Dois deles estão bem no Oriente Médio:
+  1. **Canal de Suez / Estreito de Bab el-Mandeb (Mar Vermelho):** É o atalho mais curto entre as fábricas da Ásia e os portos da Europa e do Atlântico. Diante dos ataques Houthis a navios mercantes, grandes companhias passaram a **abandonar o atalho** e dar a volta inteira pelo sul da África (**Cabo da Boa Esperança**). Consequência: **+10 a 14 dias de navegação**, mais combustível gasto, **seguros marítimos muito mais caros** e escassez de contêineres — encarecendo peças industriais, tecidos e insumos sintéticos importados pela indústria brasileira!
+  2. **Estreito de Ormuz (entre Irã e Omã):** Por esse corredor estreito entre o Golfo Pérsico e o oceano aberto passa cerca de **20% de todo o petróleo transportado por mar no planeta**! Qualquer risco de bloqueio faz imediatamente o preço do barril de petróleo (referência *Brent*) disparar. Como o Brasil transporta a imensa maioria de suas mercadorias por **rodovias e caminhões**, petróleo mais caro = diesel mais caro = frete mais caro da fazenda ou fábrica em **Birigui** até o **Porto de Santos**!
+
+#### Frente 3 — Rivalidade Estratégica EUA × China (Tecnologia e Cadeias Globais)
+* **Por que NÃO é igual à Guerra Fria antiga?** Durante a Guerra Fria, EUA e URSS quase não compravam nem vendiam nada um para o outro. Hoje é o oposto: **EUA e China são gigantescos parceiros comerciais interdependentes** — e, ao mesmo tempo, rivais declarados na liderança tecnológica do século XXI.
+* **Os três termos técnicos que você precisa dominar:**
+  1. **Semicondutores (chips avançados):** São pastilhas minúsculas de silício que funcionam como o **"cérebro eletrônico"** de absolutamente tudo hoje — celulares, computadores, máquinas industriais, carros elétricos, radares e servidores de Inteligência Artificial. A produção dos chips mais modernos concentra-se fortemente na ilha de **Taiwan** (especialmente na gigante TSMC), motivo pelo qual qualquer tensão militar ali assusta a economia global.
+  2. **Terras raras e minerais críticos:** Apesar do nome curioso, "terras raras" não são exatamente raras na crosta terrestre, mas são **caras e complexas de refinar**. Junto com **lítio, níquel, grafite e nióbio**, são ingredientes indispensáveis para baterias de carros elétricos, turbinas eólicas, ímãs de motores e smartphones. A China domina grande parte do refino mundial — e o **Brasil possui reservas estratégicas valiosíssimas** desses minerais, ganhando enorme trunfo geopolítico!
+  3. ***Nearshoring* e *Friendshoring*:** Quando perceberam que depender só de fábricas na China era arriscado (pandemia + tarifas + tensões), multinacionais começaram a redesenhar suas cadeias produtivas. ***Nearshoring*** significa trazer a fábrica para **perto geograficamente** (ex.: empresas americanas migrando para o México); ***friendshoring*** significa mover fornecedores para **países politicamente aliados ou confiáveis**. Isso abre oportunidades de investimento também para o Brasil, caso ofereça segurança jurídica e energia limpa!
+
+| Frente de Tensão | Origem / Gatilho Central | Mecanismo Econômico Mundial | Reflexo em Brasil / SP / Birigui |
+| :--- | :--- | :--- | :--- |
+| **Rússia × Ucrânia** (2022–atual) | Crimeia (2014), expansão da **OTAN** e invasão de 2022. | Sanções financeiras (**SWIFT**), gás europeu, trigo e **fertilizantes NPK**. | Alta no custo de **adubo** para cana, soja, milho e pastagens no interior paulista; pressão no pão/alimentos. |
+| **Oriente Médio** (Gaza / Irã / Mar Vermelho) | Impasse Israel–Palestina (1948+), ataques de out/2023 e escalada regional. | Bloqueio/ameaça em ***chokepoints***: **Suez/Bab el-Mandeb** (contêineres) e **Ormuz** (20% do petróleo). | Desvio de navios (+10 a 14 dias), fretes/seguros altos, alta do **diesel** no transporte SP–Porto de Santos. |
+| **EUA × China** (Guerra Tecnológica) | Disputa pela liderança produtiva e tecnológica do século XXI. | Controle de **semicondutores** (Taiwan), **terras raras**, tarifas, *nearshoring* e *friendshoring*. | Pressão sobre cadeias globais, mas chance estratégica para o Brasil com **minerais críticos** e energia renovável. |
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -257,67 +324,114 @@ A atual rivalidade estratégica entre **Estados Unidos e China** é apontada por
 
 ## EIXO 2: Blocos Econômicos, Mercosul e o Histórico Acordo Mercosul–União Europeia (2026)
 
-Se você é dono de uma fábrica em Birigui e quer vender calçados para a França ou para a Argentina, enfrenta dois obstáculos principais: o **imposto de importação (tarifa)** e as **exigências burocráticas/sanitárias**. Para derrubar esses muros e vender em maior escala, países vizinhos se unem formando **Blocos Econômicos**.
+> [!ESCALAS]
+> **MÉTODO DIDÁTICO: CAUSA ➔ FATO ➔ CONSEQUÊNCIA (3 ESCALAS)**
+> CAUSA: Em um mundo mais protecionista e multipolar, nenhum país vende bem sozinho — é preciso ampliar mercados, reduzir impostos de fronteira e ganhar poder de barganha negociando em grupo.
+> FATO: O **Mercosul** (união aduaneira imperfeita criada em 1991) e a **União Europeia** (integração mais profunda do planeta) assinaram seu acordo histórico em **17 de janeiro de 2026 (Assunção)**, dividido em **EMPA** (tratado amplo) e **ITA** (comercial), com **aplicação provisória do ITA desde 1º de maio de 2026**.
+> CONSEQUÊNCIA: Cria uma das maiores áreas de livre comércio do planeta; em **São Paulo**, amplia o mercado potencial para máquinas, químicos e alimentos processados (exigindo modernização frente à concorrência europeia); em **Birigui**, favorece o acesso tarifário gradual do **polo calçadista infantil** e da agroindústria regional à Europa, sob novas regras de rastreabilidade ambiental e trabalhista.
 
-### 1. Os 4 Estágios dos Blocos Econômicos (Um por Vez — Do Mais Simples ao Mais Completo)
+Imagine que você administra uma fábrica de calçados infantis em Birigui e quer fechar um contrato de venda com uma rede de lojas em Paris ou em Buenos Aires. Na porta de entrada do outro país, o seu produto esbarra em dois muros bem concretos:
+* **Tarifa alfandegária (imposto de importação):** é um **"pedágio de fronteira"**. Se o país comprador cobra 20% de imposto sobre o seu sapato, o calçado brasileiro fica muito mais caro na vitrine do que o fabricado lá dentro!
+* **Barreira não tarifária:** mesmo sem cobrar imposto extra, o governo comprador pode exigir laudos sanitários rígidos, selos ambientais, certificados trabalhistas ou regras de rotulagem difíceis de cumprir — travando a entrada da mercadoria por exigências técnicas.
 
-Pense na integração entre países como uma **escada de 4 degraus**: cada degrau mantém tudo o que o anterior já tinha e adiciona **uma regra nova**.
+Para derrubar parte desses muros, vender em maior escala, garantir previsibilidade nos contratos e negociar de igual para igual com gigantes como Estados Unidos e China, países decidem se unir em **Blocos Econômicos**.
 
-1. **Degrau 1 — Zona de Livre Comércio (ZLC):**
-   * *O que faz:* Reduz ou zera tarifas alfandegárias **apenas entre os países do grupo**, mas cada país continua cobrando **a tarifa que quiser** de quem vem de fora!
-   * *Exemplo real:* **USMCA** (antigo NAFTA — EUA, Canadá e México).
-2. **Degrau 2 — União Aduaneira:**
-   * *O que adiciona:* Além de zerar tarifas internas, os países passam a cobrar uma **mesma tarifa única de fora**, chamada **TEC (Tarifa Externa Comum)**.
-   * *Exemplo real:* **Mercosul** *(classificado como **união aduaneira imperfeita**, porque cada membro ainda mantém listas de exceções fora da TEC!)*.
-3. **Degrau 3 — Mercado Comum:**
-   * *O que adiciona:* Libera não apenas mercadorias, mas **as quatro liberdades**: circulação de **bens, serviços, capitais (dinheiro/investimentos) e pessoas (trabalhadores)** — alguém de um país pode morar e trabalhar livremente no outro.
-   * *Exemplo real:* Mercado Único da **União Europeia**.
-4. **Degrau 4 — União Econômica e Monetária:**
-   * *O que adiciona:* É o grau máximo: adota **política monetária comum**, um **Banco Central supranacional** e uma **moeda única**.
-   * *Exemplo real:* **Zona do Euro** (subconjunto dos países da União Europeia que adotam o Euro — lembre-se que nem todo país da UE usa o Euro, ex.: Polônia e Suécia!).
+### 1. Os 4 Estágios de Integração Econômica (Um Degrau de Cada Vez)
+
+Não pense que todo bloco econômico funciona do mesmo jeito — esse é um dos erros que mais derrubam candidatos! Enxergue a integração entre países como uma **escada de 4 degraus**: cada degrau mantém **tudo** o que o anterior já conquistou e acrescenta **um compromisso novo** (exigindo ceder um pouquinho mais de soberania).
+
+#### Degrau 1 — Zona de Livre Comércio (ZLC)
+* **O que resolve:** Elimina ou reduz gradualmente as tarifas de importação **entre os países do próprio grupo**, barateando as trocas internas.
+* **O que NÃO tem:** Cada país continua totalmente livre para cobrar **a tarifa que quiser** de países de fora do bloco. *(Analogia: um grupo de amigos que empresta ferramentas entre si sem cobrar aluguel, mas cada um cobra o preço que bem entender de estranhos na rua.)*
+* **Exemplo clássico:** **USMCA** (acordo que substituiu o antigo NAFTA, reunindo Estados Unidos, Canadá e México).
+
+#### Degrau 2 — União Aduaneira
+* **O que adiciona sobre a ZLC:** Além do livre comércio interno, os membros combinam uma **Tarifa Externa Comum (TEC)** — isto é, **todo produto vindo de fora do bloco paga a mesma alíquota de imposto**, não importa por qual porto ou fronteira entre! *(Analogia: além de emprestar ferramentas de graça entre si, os amigos levantam um "muro tarifário único" com a mesma tabela de entrada para quem vem de fora.)*
+* **Por que isso importa?** Sem a TEC, um importador esperto traria um produto da Ásia pelo país do bloco que cobrasse imposto mais baixo e depois revenderia sem tarifa para o vizinho (*triangulação comercial*). A TEC bloqueia essa brecha!
+* **Exemplo clássico:** **Mercosul** — atenção à etiqueta exata de prova: ele é uma **União Aduaneira Imperfeita**, porque os membros ainda mantêm **listas de exceções** fora da TEC para proteger setores sensíveis de cada economia.
+
+#### Degrau 3 — Mercado Comum
+* **O que adiciona sobre a União Aduaneira:** Passa a garantir as chamadas **4 liberdades de circulação** entre os países-membros: circulação livre de **(1) bens/mercadorias**, **(2) serviços**, **(3) capitais (dinheiro e investimentos)** e **(4) pessoas/trabalhadores**.
+* **Na prática:** Um engenheiro brasileiro, um enfermeiro português ou um contador italiano poderia morar, abrir empresa e trabalhar legalmente em qualquer país do bloco sem precisar de visto complexo de trabalho, porque normas profissionais e fronteiras internas são harmonizadas.
+* **Exemplo clássico:** Mercado Único da **União Europeia** (reforçado no trânsito de pessoas pelo Espaço Schengen).
+
+#### Degrau 4 — União Econômica e Monetária
+* **O que adiciona sobre o Mercado Comum:** É o nível máximo de integração alcançado no mundo atual. Os países abrem mão da própria moeda nacional e criam uma **moeda única**, comandada por um **Banco Central supranacional** que define uma taxa de juros e uma política monetária comum para todos.
+* **Vantagem × Custo:** Facilita absurdamente o comércio e o turismo (ninguém perde dinheiro trocando moeda a cada fronteira), mas tira de cada país o poder de desvalorizar sozinho sua moeda ou alterar juros por conta própria em uma crise local.
+* **Exemplo clássico:** **Zona do Euro** (gerida pelo **Banco Central Europeu — BCE**). *Pegadinha clássica:* nem todo país da União Europeia adota o Euro! Polônia, Suécia, Dinamarca e Hungria, por exemplo, estão na UE, mas mantêm suas moedas nacionais.
+
+| Estágio (Degrau) | Tarifa Interna Zero? | Tarifa Externa Comum (TEC)? | 4 Liberdades (bens, serviços, capitais e pessoas)? | Moeda Única + BC Comum? | Exemplo Clássico |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **1. Zona de Livre Comércio** | Sim | Não | Não | Não | USMCA (antigo NAFTA) |
+| **2. União Aduaneira** | Sim | **Sim** | Não | Não | **Mercosul** *(imperfeita)* |
+| **3. Mercado Comum** | Sim | Sim | **Sim** | Não | Mercado Único da UE |
+| **4. União Econômica e Monetária** | Sim | Sim | Sim | **Sim** | **Zona do Euro** (UE) |
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
-    <div class="edu-comp-title"><span>COMPARATIVO DIRETO: O QUE ENTRA EM CADA DEGRAU</span></div>
+    <div class="edu-comp-title"><span>FLASH VISUAL: COMO NÃO CONFUNDIR OS BLOCOS NA PROVA</span></div>
     <span class="edu-comp-badge">Pegadinha Clássica</span>
   </div>
   <div class="edu-ex-legend">
-    <span><mark class="hl-sky">ZLC (Interno)</mark></span>
-    <span><mark class="hl-emerald">União Aduaneira (+TEC)</mark></span>
-    <span><mark class="hl-indigo">Mercado Comum (+Pessoas/Capitais)</mark></span>
-    <span><mark class="hl-amber">Monetária (+Moeda Única)</mark></span>
+    <span><mark class="hl-sky">USMCA (ZLC)</mark></span>
+    <span><mark class="hl-emerald">Mercosul (Aduaneira)</mark></span>
+    <span><mark class="hl-indigo">UE (Mercado Comum)</mark></span>
+    <span><mark class="hl-amber">Euro (Monetária)</mark></span>
   </div>
   <div class="edu-ex-list">
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-emerald">Mercosul</mark> = <strong>União Aduaneira imperfeita</strong> (adota TEC, com exceções nacionais; <u>não</u> tem moeda única!).</div>
-      <div class="edu-ex-note">Criado em 1991 (Tratado de Assunção): <strong>Brasil, Argentina, Paraguai, Uruguai</strong> e a <strong>Bolívia</strong> (membro pleno desde 2024). A Venezuela está <strong>suspensa</strong>.</div>
+      <div class="edu-ex-sentence"><mark class="hl-emerald">Mercosul</mark> = <strong>União Aduaneira imperfeita</strong> (tem TEC com exceções; <u>não</u> tem moeda única nem Banco Central unificado!).</div>
+      <div class="edu-ex-note">Se a questão afirmar que Brasil e Argentina usam uma moeda única chamada "Sur", marque FALSO sem hesitar!</div>
     </div>
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-amber">União Europeia</mark> = Integração mais profunda do planeta, combinando <strong>Mercado Comum</strong> e <strong>União Monetária</strong> (Zona do Euro).</div>
-      <div class="edu-ex-note">Enquanto a China compra principalmente <em>commodities</em> do Brasil, os vizinhos do Mercosul compram grande volume de <strong>produtos industrializados</strong> brasileiros (carros, máquinas, calçados).</div>
+      <div class="edu-ex-sentence"><mark class="hl-amber">União Europeia</mark> = 27 países no Mercado Comum; parte deles avança até a <strong>União Monetária</strong> (Zona do Euro).</div>
+      <div class="edu-ex-note">Dica de ouro: toda Zona do Euro é UE, mas nem todo país da UE está na Zona do Euro.</div>
     </div>
   </div>
 </div>
 
-### 2. O Histórico Acordo Mercosul–União Europeia (1999 → 2026)
+### 2. O Mercosul por Dentro: História, Membros e Importância para São Paulo
 
-Depois de **mais de 25 anos de negociações** (iniciadas em 1999!), o acordo entre os dois blocos finalmente saiu do papel em **2026**. Entenda **por que demorou tanto** e **o que realmente entrou em vigor**:
+Fundado em **26 de março de 1991** pelo **Tratado de Assunção** (e estruturado juridicamente em **1994** pelo **Protocolo de Ouro Preto**, que lhe deu personalidade jurídica internacional para negociar acordos em bloco!), o **Mercosul** (*Mercado Comum do Sul*) nasceu para substituir décadas de desconfiança militar na América do Sul por integração comercial e cooperação democrática.
 
-* **Por que levou mais de duas décadas?** É um acordo entre duas economias com forças diferentes (*troca complementar*):
-  * O **Mercosul** é fortíssimo no **agronegócio** (carne bovina, frango, açúcar, etanol, soja, café). Os produtores rurais europeus — especialmente com forte pressão política na **França** e na **Polônia** — temiam concorrência mais barata e pressionaram por cotas limitadas e **exigências ambientais rigorosas** (como não desmatamento e rastreabilidade).
-  * A **União Europeia** é fortíssima em **indústria de alta tecnologia, máquinas, veículos, químicos e serviços**. Indústrias do Mercosul temiam perder espaço com a queda de tarifas, exigindo prazos longos e graduais de redução tarifária (10 a 15 anos em setores sensíveis).
-* **A Assinatura Histórica (17 de janeiro de 2026 — Assunção, Paraguai):** Após a conclusão técnica do texto (*Pacote de Brasília*), os blocos assinaram oficialmente o acordo em Assunção. Para **evitar que um único parlamento nacional europeu travasse toda a parte comercial por anos**, adotou-se uma arquitetura jurídica dividida em **dois instrumentos distintos**:
-  1. **EMPA (*Acordo de Parceria UE–Mercosul*):** É o tratado amplo (engloba **diálogo político, cooperação e comércio**). Como abrange temas fora da competência exclusiva da UE, precisa ser ratificado por **todos** os parlamentos nacionais dos países europeus (processo longo).
-  2. **ITA (*Interim Trade Agreement* — Acordo Provisório de Comércio):** Isola **exclusivamente o núcleo comercial** (redução de tarifas, cotas agrícolas, regras de origem), matéria de competência direta da União Europeia!
-* **Status Prático em 2026:**
-  * No **Mercosul**, os quatro países fundadores aprovaram rapidamente; o **Brasil** concluiu a aprovação no Congresso e promulgou o ITA em **março de 2026**.
-  * Na **Europa**, apesar de resistências políticas e de um pedido de parecer do Parlamento Europeu ao **Tribunal de Justiça da União Europeia (TJUE)** sobre a divisão jurídica EMPA/ITA, o **ITA entrou em aplicação provisória em 1º de maio de 2026**! (Pedidos de liminar para suspender essa aplicação foram negados pelo TJUE).
+Conheça o mapa atual do bloco (sem confundir categorias!):
+* **Estados-Partes (membros plenos):** os quatro fundadores — **Brasil, Argentina, Paraguai e Uruguai** — mais a **Bolívia** (que concluiu seu processo de adesão plena em 2024).
+* **Membro suspenso:** a **Venezuela** ingressou como membro pleno em 2012, mas encontra-se **suspensa** por aplicação da **Cláusula Democrática (Protocolo de Ushuaia)**, regra que exige respeito à ordem democrática para participar das decisões do bloco.
+* **Estados Associados:** **Chile, Peru, Colômbia, Equador, Guiana e Suriname**. Eles têm acordos de livre comércio e participam de reuniões políticas, mas **não aplicam a TEC** nem têm poder de veto nas decisões aduaneiras.
 
-> [!ESCALAS]
-> **MÉTODO DIDÁTICO: CAUSA ➔ FATO ➔ CONSEQUÊNCIA (3 ESCALAS)**
-> CAUSA: Necessidade de ampliar e diversificar mercados diante da escalada protecionista global e de complementar a pauta agrícola sul-americana com tecnologia e investimentos europeus.
-> FATO: Assinado em **17 de janeiro de 2026 (Assunção)** e estruturado em **EMPA** (tratado amplo) + **ITA** (comercial), o Acordo Mercosul–UE entrou em **aplicação provisória comercial em 1º de maio de 2026**.
-> CONSEQUÊNCIA: Cria uma das maiores zonas de livre comércio do mundo; em **São Paulo**, abre acesso gradual a mercados europeus para máquinas, químicos e serviços com concorrência ampliada na indústria; em **Birigui**, favorece a exportação do setor **calçadista infantil** e de derivados agroindustriais, mas exige certificação ambiental, trabalhista e de rastreabilidade.
+**Por que o Mercosul é "imperfeito" — e por que a Argentina importa tanto para SP?**
+Além das listas nacionais de exceção à TEC, setores estratégicos como o **automotivo** e o **açúcar** ainda seguem regras especiais negociadas à parte (por isso "união aduaneira *imperfeita*"). Ainda assim, o Mercosul é **vital para o Estado de São Paulo**: enquanto a China compra principalmente *commodities* brutas (soja, minério, petróleo), a **Argentina e os vizinhos sul-americanos compram majoritariamente produtos industrializados brasileiros** — carros, ônibus, autopeças, máquinas agrícolas, embalagens e **calçados** — que geram empregos urbanos mais qualificados!
+
+### 3. O Histórico Acordo Mercosul–União Europeia (1999 → 2026)
+
+Depois de **mais de 25 anos de negociações** (iniciadas ainda em 1999!), o tratado entre os dois blocos finalmente se tornou realidade em 2026, criando uma das maiores zonas integradas de comércio do planeta (reunindo mais de 700 milhões de consumidores!). Vamos entender **cada engrenagem** por trás dessa demora e do funcionamento atual:
+
+#### A. A Lógica Econômica: Complementaridade Produtiva
+Dizemos que duas economias têm **complementaridade produtiva** quando aquilo que uma produz bem é exatamente o que a outra precisa comprar. No nosso caso:
+* **O Mercosul** tem enorme vantagem competitiva em **alimentos e agroindústria** (carne bovina, frango, açúcar, etanol, suco de laranja, soja, café) e bens como calçados e celulose.
+* **A União Europeia** tem enorme vantagem competitiva em **máquinas industriais de precisão, fármacos, equipamentos médicos, veículos de alta tecnologia, químicos e serviços financeiros**.
+
+#### B. Por que Demorou Mais de 25 Anos? (Os 4 Nós da Negociação)
+1. **A resistência agrícola europeia e a PAC:** A UE mantém há décadas a **PAC (*Política Agrícola Comum*)**, um sistema bilionário de subsídios para manter pequenos e médios agricultores europeus vivos mesmo com custos altos e terras menores. Produtores rurais da **França** e da **Polônia**, com fortíssimo peso político e protestos de trator em Bruxelas, temiam que carne, açúcar e etanol sul-americanos mais baratos quebrassem o mercado interno deles.
+2. **Cotas tarifárias:** Para acalmar os europeus, o acordo não abriu o portão de uma vez para carnes e açúcar — criou **cotas tarifárias** (um limite anual de toneladas que entra com imposto zero ou muito reduzido; o que passar do limite continua pagando tarifa alta).
+3. **Cláusulas espelho e Lei Antidesmatamento (EUDR):** Como a Europa impõe regras ambientais e trabalhistas severas aos seus fazendeiros, passou a exigir **cláusulas espelho** (que o produto importado siga padrões equivalentes de sustentabilidade) e aprovou a **EUDR (*Regulamento da UE para Produtos Livres de Desmatamento*)**, exigindo **rastreabilidade por satélite** para provar que carne, soja, café, couro ou madeira não vieram de áreas desmatadas ilegalmente. Críticos no Brasil chamam excessos desse tipo de *protecionismo verde*; defensores europeus chamam de *compromisso climático*.
+4. **Desgravação tarifária gradual (proteção à indústria):** Do nosso lado, fábricas do Mercosul temiam ser engolidas por máquinas e carros europeus da noite para o dia. A solução foi a **desgravação tarifária gradual**: em vez de zerar impostos amanhã, eles caem em **"escadinha" ao longo de 10 a 15 anos**, dando tempo para a indústria brasileira modernizar máquinas, ganhar produtividade e se adaptar.
+
+#### C. A Engenharia Jurídica de 2026: EMPA × ITA (Cai em Prova!)
+Após a conclusão técnica do texto (*Pacote de Brasília*), os blocos realizaram a **assinatura formal em 17 de janeiro de 2026, em Assunção (Paraguai)**. Só que havia um risco político gigante: na União Europeia, acordos amplos exigem aprovação de **cada um dos 27 parlamentos nacionais** — ou seja, um único parlamento contrário poderia congelar tudo por uma década! Para destravar a economia, o acordo foi dividido em **dois instrumentos jurídicos**:
+
+1. **EMPA (*Acordo de Parceria UE–Mercosul*):** É o tratado completo (engloba **diálogo político, cooperação ambiental/educacional e comércio**). Como toca em temas de competência dos governos nacionais, depende da ratificação longa de **todos** os parlamentos nacionais da UE.
+2. **ITA (*Interim Trade Agreement* — Acordo Provisório de Comércio):** Isola **apenas o núcleo comercial** (tarifas, cotas, acesso a mercados, compras públicas e regras de origem). Como comércio externo é competência exclusiva da União Europeia, o ITA pode avançar **muito mais rápido**!
+
+**Situação confirmada em 2026:**
+* No Mercosul, os parlamentos avançaram rapidamente: o **Congresso Nacional do Brasil aprovou e o governo promulgou o ITA em março de 2026**.
+* Na Europa, mesmo com pressão política e um pedido de parecer jurídico enviado pelo Parlamento Europeu ao **Tribunal de Justiça da União Europeia (TJUE)** questionando a separação EMPA/ITA, os pedidos de liminar para barrar o acordo foram **negados pelo TJUE** — e o **ITA entrou em aplicação provisória em 1º de maio de 2026**!
+
+| Dimensão | Oportunidades (Ganhos Esperados) | Desafios e Cuidados Exigidos |
+| :--- | :--- | :--- |
+| **Brasil (Macroeconomia)** | Diversificação de mercados fora da dependência exclusiva de China/EUA; atração de investimentos europeus; acesso facilitado para carnes, café, açúcar, etanol e frutas (em cotas/prazos). | Cumprir **rastreabilidade ambiental** (EUDR), enfrentar cotas limitadas e manter competitividade industrial após os prazos de desgravação. |
+| **Estado de São Paulo** | Maior acesso a insumos tecnológicos e máquinas modernas com imposto menor; ampliação de vendas de suco de laranja, etanol, alimentos processados e serviços. | Concorrência mais forte sobre indústrias paulistas de veículos, químicos e equipamentos que antes eram protegidas por tarifas altas. |
+| **Birigui & Noroeste Paulista** | **Polo calçadista infantil** ganha vantagem competitiva gradual para exportar à Europa frente a concorrentes asiáticos; cadeia sucroenergética e pecuária amplia horizonte de compradores. | Exigência rigorosa de **certificação trabalhista, rastreabilidade de couro/insumos** e modernização do design e da logística até o Porto de Santos. |
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -373,7 +487,7 @@ Depois de **mais de 25 anos de negociações** (iniciadas em 1999!), o acordo en
 > [!TIP]
 > **Síntese Feynman de 3 Linhas — Eixo 2**
 > 1. Os blocos econômicos sobem 4 degraus: **ZLC** (tarifa interna zero) → **União Aduaneira** (`+ TEC`, caso do **Mercosul** imperfeito) → **Mercado Comum** (`+ pessoas/capitais`) → **União Monetária** (`+ moeda única`, caso do Euro).
-> 2. O **Acordo Mercosul–UE** levou mais de 25 anos pelo choque entre o agro sul-americano (resistiado por França/Polônia) e a indústria europeia, mais exigências ambientais.
+> 2. O **Acordo Mercosul–UE** levou mais de 25 anos pelo choque entre o agro sul-americano (resistido por França/Polônia) e a indústria europeia, mais exigências ambientais.
 > 3. Assinado em **17/01/2026 (Assunção)**, foi dividido em **EMPA** (amplo, trâmite lento) e **ITA** (núcleo comercial, em **aplicação provisória desde 1º/05/2026**).
 
 ---
@@ -436,36 +550,102 @@ Entre os fatores que mais dificultaram a conclusão do **Acordo Mercosul–Uniã
 
 ## EIXO 3: BRICS+, Sul Global e o Novo Equilíbrio Geoeconômico
 
-Se o **Mercosul–UE** aproxima o Brasil de um bloco tradicional europeu, o **BRICS+** representa o movimento complementar: articular as grandes economias emergentes para ter mais peso nas decisões do planeta.
-
-### 1. Do Acrônimo BRIC (2001) ao Conceito de Sul Global
-
-* **Origem curiosa (2001):** O economista Jim O'Neill (do banco *Goldman Sachs*) cunhou a sigla **BRIC** (*Brasil, Rússia, Índia e China*) apenas como rótulo financeiro para apontar quatro países grandes com rápido potencial de crescimento econômico no século XXI.
-* **Virou bloco político (2009–2011):** Os governos abraçaram a ideia e começaram a realizar cúpulas anuais em 2009. Em **2011**, a entrada da **África do Sul** acrescentou o **"S"** maiúsculo, formando o **BRICS**.
-* **O que significa "Sul Global"?** Não é um conceito puramente geográfico (pois China e Índia ficam no Hemisfério Norte!). **Sul Global** designa o conjunto de **países em desenvolvimento e emergentes** (América Latina, África, Ásia e Oriente Médio) que defendem maior voz em órgãos internacionais dominados há 80 anos por EUA e Europa Ocidental — como o **FMI**, o **Banco Mundial** e o **Conselho de Segurança da ONU**.
-
-### 2. O Novo Banco de Desenvolvimento (NDB) e o Comércio em Moedas Locais
-
-* **NDB ("Banco do BRICS", criado em 2014/2015, sede em Xangai):** Funciona como uma alternativa ao Banco Mundial e ao FMI para **financiar obras de infraestrutura** (energia limpa, rodovias, saneamento, portos) e projetos sustentáveis em países emergentes — e já financiou obras no próprio Brasil (inclusive em infraestrutura paulista e reconstrução no RS!). *(Atenção à pegadinha: o BRICS **NÃO** é uma união aduaneira com TEC como o Mercosul, nem tem mercado comum! É um **foro de concertação política, econômica e financeira**.)*
-* **Comércio em moedas locais ≠ moeda única imediata:** O BRICS discute ampliar pagamentos bilaterais diretamente em **real, yuan, rupia, rublo etc.** para **reduzir custos de câmbio** e diminuir a dependência exclusiva do dólar norte-americano. Porém, **ainda NÃO existe uma moeda única oficial circulando no BRICS** — essa é uma das pegadinhas favoritas de prova!
-
-### 3. A Expansão BRICS+ (2024–2025) e a Cúpula do Rio de Janeiro (julho/2025)
-
-Entre 2024 e 2025, o bloco deu o maior salto da sua história:
-
-1. **Expansão de 2024 (+5 membros plenos):** Ingressaram **Egito, Etiópia, Irã, Arábia Saudita e Emirados Árabes Unidos**, juntando-se aos 5 originais (**Brasil, Rússia, Índia, China e África do Sul**).
-2. **Entrada da Indonésia (6 de janeiro de 2025 — 11º membro pleno):** Sob presidência rotativa do **Brasil**, foi anunciado o ingresso pleno da **Indonésia** (maior economia do Sudeste Asiático e 4º país mais populoso do mundo!), elevando o grupo para **11 membros plenos**.
-3. **XVII Cúpula do BRICS no Rio de Janeiro (6 e 7 de julho de 2025):**
-   * *Tema oficial:* **"Fortalecendo a Cooperação do Sul Global para uma Governança mais Inclusiva e Sustentável"**.
-   * *Pautas centrais:* reforma da governança global (ONU/FMI), multipolaridade, financiamento climático (preparando terreno para a COP30 em Belém!), governança da Inteligência Artificial e facilitação de comércio/pagamentos alternativos.
-   * **Criação e consolidação dos "Países Parceiros":** Para acolher o grande interesse internacional sem diluir rapidamente a tomada de decisões dos plenos, a Declaração do Rio formalizou a nova categoria de **10 países parceiros**: **Belarus, Bolívia, Cazaquistão, Cuba, Malásia, Nigéria, Tailândia, Uganda, Uzbequistão e Vietnã**.
-4. **Autonomia pragmática do Brasil:** O Brasil participa do BRICS+ **sem alinhamento automático** contra o Ocidente! A diplomacia brasileira mantém um pé no **BRICS+** (para ampliar vendas e peso do Sul Global), outro no **Mercosul / Acordo com a UE** e diálogo econômico constante com os **Estados Unidos**.
-
 > [!ESCALAS]
 > **MÉTODO DIDÁTICO: CAUSA ➔ FATO ➔ CONSEQUÊNCIA (3 ESCALAS)**
-> CAUSA: Emergentes buscam reduzir a dependência exclusiva de instituições financeiras e moedas ocidentais após crises globais e guerras tarifárias.
-> FATO: Em 2024–2025, o **BRICS+** chegou a **11 membros plenos** (com a entrada da **Indonésia** em jan/2025) e acolheu **10 países parceiros** na **XVII Cúpula do Rio de Janeiro (jul/2025)**.
-> CONSEQUÊNCIA: Fortalece o peso comercial do **Brasil** com Ásia, África e Oriente Médio (inclusive compradores crescentes de carne, açúcar e etanol do **interior paulista**), traz opções de financiamento pelo **NDB** para infraestrutura em **SP** e amplia mercados potenciais para exportadores da região de **Birigui** — sem romper laços comerciais com UE ou EUA.
+> CAUSA: Economias emergentes cresceram muito no século XXI, mas continuam sub-representadas em instituições criadas em 1944–1945 (FMI, Banco Mundial e Conselho de Segurança da ONU) e buscam reduzir a dependência exclusiva do dólar e de sanções ocidentais.
+> FATO: Em 2024–2025, o **BRICS+** deu um salto histórico, chegando a **11 membros plenos** (com a **Indonésia** anunciada em 6 de janeiro de 2025 sob presidência brasileira) e formalizando **10 países parceiros** na **XVII Cúpula do Rio de Janeiro (6 e 7 de julho de 2025)**.
+> CONSEQUÊNCIA: Amplia o acesso do **Brasil** a grandes compradores de alimentos e energia na Ásia, África e Oriente Médio, cria rotas extras de financiamento pelo **NDB** para infraestrutura em **São Paulo** e abre novos horizontes de venda para o **agro** e a **indústria regional de Birigui** — sem romper laços comerciais com UE ou EUA.
+
+Se o **Acordo Mercosul–UE** aproxima o Brasil de um bloco tradicional europeu, o **BRICS+** representa o movimento complementar da nossa diplomacia: unir grandes economias emergentes para ganhar peso real nas decisões financeiras, comerciais e políticas do planeta.
+
+### 1. Sul Global e Governança Global (Por Que Esse Fórum Nasceu?)
+
+Antes de decorar siglas e países, entenda o **problema histórico** que explica a existência do BRICS+.
+
+#### O que é "Governança Global" e o Sistema de Bretton Woods (1944)?
+Quando a Segunda Guerra Mundial estava terminando, em **1944**, representantes de países vencedores se reuniram na cidade americana de **Bretton Woods** para desenhar as regras do dinheiro e da reconstrução do planeta. Dessa reunião nasceram duas instituições gigantescas que existem até hoje:
+* **FMI (Fundo Monetário Internacional):** funciona como uma espécie de **"socorro financeiro emergencial"** para países que ficam sem dólares para pagar contas externas (porém empresta dinheiro exigindo cortes de gastos e reformas econômicas rígidas).
+* **Banco Mundial:** financia grandes projetos de desenvolvimento e combate à pobreza (estradas, energia, saneamento, escolas).
+
+**Por que o sistema ficou ultrapassado?** Tanto no FMI quanto no Banco Mundial, o **peso do voto de cada país depende da cota de dinheiro** que ele coloca — e essa divisão foi moldada para refletir a economia de 1944! Resultado: Estados Unidos e países europeus concentram poder desproporcional de decisão (e, por tradição, os EUA indicam o presidente do Banco Mundial enquanto a Europa indica o diretor do FMI), mesmo depois de China, Índia, Brasil e Indonésia terem se tornado potências econômicas de primeira grandeza!
+
+#### O que significa "Sul Global" (e por que NÃO é só geografia)?
+**Atenção à pegadinha:** o conceito de **Sul Global** **não** se refere apenas a países abaixo da Linha do Equador! A Austrália e a Nova Zelândia ficam no Hemisfério Sul geográfico, mas são países ricos e aliados do **Norte Global**. Já a China e a Índia ficam no Hemisfério Norte geográfico, mas lideram o **Sul Global**!
+
+O termo designa o conjunto de **países em desenvolvimento e emergentes** (América Latina, África, Ásia e Oriente Médio) que compartilham o interesse de **reformar a governança global** para ter mais voz e financiamento justo. *(Diferença histórica: na Guerra Fria se falava em "Terceiro Mundo" para designar países não alinhados nem aos EUA nem à URSS; hoje o termo "Sul Global" foca em **peso econômico, desenvolvimento e coordenação multipolar**, sem obrigar ruptura com o Ocidente.)*
+
+### 2. A História do BRIC (2001) ao NDB e às Moedas Locais
+
+* **Origem financeira curiosa (2001):** O economista **Jim O'Neill**, do banco de investimentos *Goldman Sachs*, inventou a sigla **BRIC** (*Brasil, Rússia, Índia e China*) apenas como rótulo de mercado financeiro para chamar atenção a quatro gigantes que poderiam liderar o crescimento econômico mundial no século XXI.
+* **Salto político (2009–2011):** Os próprios governos abraçaram a ideia e iniciaram reuniões anuais de chefes de Estado em **2009**. Em **2011**, convidaram a **África do Sul** (*South Africa*) para representar o continente africano — nascendo o **"S"** maiúsculo de **BRICS**!
+* **Os dois braços financeiros criados em 2014–2015:**
+  1. **NDB (*Novo Banco de Desenvolvimento*, o "Banco do BRICS"):** Com sede em **Xangai (China)**, funciona como uma espécie de **"BNDES dos emergentes"** — uma alternativa ao Banco Mundial para financiar obras concretas de **infraestrutura** (energia limpa, rodovias, saneamento, mobilidade urbana, portos) com mais agilidade e sem exigências políticas invasivas. O NDB **já financiou projetos reais dentro do Brasil** (inclusive infraestrutura urbana/transportes em São Paulo e reconstrução pós-enchentes no Rio Grande do Sul!).
+  2. **CRA (*Arranjo Contingente de Reservas*):** Imagine um **fundo de emergência coletivo** — como vizinhos que guardam parte do dinheiro num cofre comum para socorrer quem sofrer um imprevisto de liquidez em moeda estrangeira, reduzindo a dependência exclusiva do FMI em crises cambiais!
+
+#### Comércio em Moedas Locais × Desdolarização × Mito da "Moeda Única"
+Esse é o ponto que mais gera manchete sensacionalista e pegadinha de concurso. Vamos desmontar **passo a passo**:
+
+<div class="edu-component my-6">
+  <div class="edu-comp-header">
+    <div class="edu-comp-title"><span>ENTENDENDO COMO FUNCIONA O PAGAMENTO EM MOEDAS LOCAIS</span></div>
+    <span class="edu-comp-badge">Desmonte de Mito</span>
+  </div>
+  <div class="edu-ex-legend">
+    <span><mark class="hl-rose">Modelo Tradicional (via Dólar)</mark></span>
+    <span><mark class="hl-emerald">Moeda Local Direta</mark></span>
+    <span><mark class="hl-amber">Mito da Moeda Única</mark></span>
+  </div>
+  <div class="edu-ex-list">
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><mark class="hl-rose">Modelo Tradicional</mark>: Um frigorífico brasileiro vende carne à China → o chinês converte <strong>yuan em dólar</strong> → o banco americano intermedia → o brasileiro converte <strong>dólar em real</strong>.</div>
+      <div class="edu-ex-note">Essa "dupla conversão" cobra taxas bancárias extras e expõe as duas pontas ao risco de sanções financeiras ou escassez de dólar.</div>
+    </div>
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><mark class="hl-emerald">Comércio em Moedas Locais</mark>: Brasil e China permitem faturar diretamente usando <strong>real e yuan</strong> por acordos entre bancos centrais.</div>
+      <div class="edu-ex-note">Reduz custos cambiais e amplia a chamada <u>desdolarização parcial</u> (diminuir a dependência <em>exclusiva</em> do dólar, sem eliminar o dólar do comércio mundial!).</div>
+    </div>
+    <div class="edu-ex-item">
+      <div class="edu-ex-sentence"><mark class="hl-amber">Atenção de Prova — NÃO EXISTE Moeda Única do BRICS!</mark>: Ao contrário da <strong>Zona do Euro</strong>, o BRICS+ <u>não</u> criou cédula nem moeda digital única oficial circulando entre seus membros.</div>
+      <div class="edu-ex-note">Economias muito diferentes (inflação, juros e controles cambiais opostos) tornam uma moeda única extremamente difícil no curto prazo.</div>
+    </div>
+  </div>
+</div>
+
+### 3. A Expansão BRICS+ (2024–2025) e a XVII Cúpula do Rio de Janeiro
+
+Entre 2024 e 2025, o agrupamento deu o maior salto territorial, populacional e energético da sua história, passando a ser chamado frequentemente de **BRICS+**:
+
+* **11 Membros Plenos (a partir de 2025):**
+  1. Os **5 fundadores:** **Brasil, Rússia, Índia, China e África do Sul**.
+  2. Os **5 ingressantes de 2024:** **Egito** (Canal de Suez), **Etiópia** (grande polo demográfico da África Oriental), **Irã**, **Arábia Saudita** e **Emirados Árabes Unidos** (três gigantes globais do petróleo e gás no Oriente Médio — ampliando enormemente o peso energético do grupo!).
+  3. O **11º membro pleno (6 de janeiro de 2025):** sob a presidência rotativa do **Brasil**, foi anunciado o ingresso pleno da **Indonésia** — simplesmente a maior economia do Sudeste Asiático e o 4º país mais populoso da Terra!
+
+| Categoria no BRICS+ | Países Integrantes (2025) | Peso Estratégico Principal |
+| :--- | :--- | :--- |
+| **5 Fundadores (2009–2011)** | Brasil, Rússia, Índia, China e África do Sul | Alimentos, energia, minérios, indústria global, demografia e representação em 3 continentes. |
+| **Expansão 2024 (+5)** | Egito, Etiópia, Irã, Arábia Saudita e Emirados Árabes Unidos | Controle de rotas marítimas (**Suez**), grande peso no **petróleo mundial** e presença no Oriente Médio e África. |
+| **Expansão Jan/2025 (+1)** | **Indonésia** *(11º membro pleno)* | Maior economia do Sudeste Asiático, minerais críticos (níquel) e mercado consumidor gigantesco. |
+| **10 Países Parceiros (Jul/2025)** | Belarus, Bolívia, Cazaquistão, Cuba, Malásia, Nigéria, Tailândia, Uganda, Uzbequistão e Vietnã | Faixa de cooperação ampliada em América Latina, África, Ásia Central, Leste Europeu e Sudeste Asiático. |
+
+* **XVII Cúpula do BRICS — Rio de Janeiro (6 e 7 de julho de 2025):**
+  * **Tema oficial:** *"Fortalecendo a Cooperação do Sul Global para uma Governança mais Inclusiva e Sustentável"*.
+  * **Por que criaram a faixa de "Países Parceiros"?** Dezenas de países queriam entrar no grupo, mas colocar 20 ou 30 de uma vez dificultaria chegar a consenso em declarações conjuntas. A solução diplomática foi criar a categoria de **Países Parceiros** (participam de cúpulas, grupos de trabalho e comércio, sem poder de decisão plena) — formalizando **10 parceiros** em 2025 (repare na **pegadinha de prova**: a **Bolívia** é **membro pleno** no *Mercosul*, mas **país parceiro** no *BRICS+*!).
+  * **Agenda principal do Rio:** reforma do Conselho de Segurança da ONU e do FMI, financiamento climático justo (preparando o terreno diplomático para a **COP30 em Belém**!), governança inclusiva da Inteligência Artificial e mecanismos voluntários para baratear pagamentos entre países emergentes.
+
+### 4. Tabela Anti-Pegadinha: BRICS+ × Mercosul × União Europeia
+
+Uma das questões mais clássicas de concursos municipais é misturar as características desses três grupos. Guarde este quadro na memória antes da prova:
+
+| Critério de Prova | **BRICS+** | **Mercosul** | **União Europeia (UE)** |
+| :--- | :--- | :--- | :--- |
+| **O que realmente é?** | **Foro** político, econômico e financeiro de concertação | Bloco econômico (**União Aduaneira imperfeita**) | Bloco econômico mais avançado (**Mercado Comum + Monetária**) |
+| **Tem Tarifa Externa Comum (TEC)?** | **NÃO** | **SIM** *(com exceções)* | **SIM** |
+| **Tem livre circulação de pessoas?** | **NÃO** | Não plena *(acordos de residência)* | **SIM** *(4 liberdades)* |
+| **Tem moeda única circulando?** | **NÃO** *(apenas comércio em moedas locais)* | **NÃO** | **SIM**, na **Zona do Euro** |
+| **Possui banco próprio?** | **SIM** — **NDB** (sede em Xangai) | Não (possui FOCEM para infraestrutura regional) | **SIM** — **Banco Central Europeu (BCE)** |
+
+**O "Pulo do Gato" da Diplomacia Brasileira — Autonomia Pragmática:**
+O Brasil **NÃO** participa do BRICS+ como um "clube anti-EUA" ou de **alinhamento automático** contra o Ocidente! Seguindo a tradição do Itamaraty de **pragmatismo** (colocar o interesse concreto de empregos, comércio e paz do Brasil acima de disputas ideológicas de terceiros), o país mantém simultaneamente: um pé no **BRICS+** (para ampliar vendas e voz do Sul Global), outro no **Mercosul e no Acordo com a União Europeia (ITA)** e diálogo aberto com os **Estados Unidos**.
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -596,66 +776,100 @@ A criação da categoria de **Países Parceiros**, consolidada na Declaração d
 
 ## EIXO 4: Comércio Exterior, Balança Comercial, "Tarifaço" e Efeitos no Brasil, SP e Birigui
 
-Agora juntamos tudo no bolso real do país, do Estado de São Paulo e de Birigui! Quando você ouve no jornal que *"o Brasil registrou superávit comercial, mas o tarifaço atingiu a indústria paulista"*, o que isso realmente significa?
+> [!ESCALAS]
+> **MÉTODO DIDÁTICO: CAUSA ➔ FATO ➔ CONSEQUÊNCIA (3 ESCALAS)**
+> CAUSA: Escalada do protecionismo global em 2025–2026 (guerra tarifária EUA × China e "tarifaço" contra produtos brasileiros) redesenhou rotas comerciais e elevou incertezas para empresas exportadoras.
+> FATO: As vendas de **manufaturados** brasileiros aos EUA sofreram forte retração (levando o Brasil a acionar painel de controvérsias na **OMC**, autorizado em dezembro de 2026), enquanto a **China** absorveu mais *commodities* (**desvio de comércio**).
+> CONSEQUÊNCIA: O **Estado de São Paulo** (coração industrial do país e sede do **Porto de Santos**, maior porto da América Latina) sente mais forte a pressão tarifária sobre manufaturados; em **Birigui e no Noroeste Paulista**, o agro (cana/açúcar/etanol e pecuária) se apoia na demanda asiática e global, enquanto o **polo calçadista infantil** encara o desafio duplo de competir com importados asiáticos e **diversificar destinos de exportação** (Mercosul, UE via ITA e outros mercados).
 
-### 1. Dicionário Zero do Comércio Exterior (Um Conceito por Vez)
+Agora vamos juntar todas as peças da Semana 09 no bolso real do Brasil, do Estado de São Paulo e de Birigui! Quando você ouve no jornal que *"o Brasil teve superávit comercial, mas o tarifaço atingiu a indústria paulista e a reprimarização preocupa"*, não precisa decorar nada no susto — vamos explicar **um conceito por vez**, com exemplos práticos e contas simples.
+
+### 1. Balança Comercial e Reservas Cambiais (O Placar de Entrada e Saída)
+
+Imagine a economia do Brasil como uma **mercearia gigante**. Todo mês, entra dinheiro do que ela **vende para outros países (exportações)** e sai dinheiro do que ela **compra de fora (importações)**. A diferença matemática entre esses dois lados chama-se **Balança Comercial**:
+
+* **Superávit Comercial** (`Exportações > Importações`): o país vendeu **mais** do que comprou. Sobrou dólar entrando! Isso ajuda a **fortalecer a moeda nacional** no longo prazo e engordar as **reservas cambiais**.
+* **Déficit Comercial** (`Importações > Exportações`): o país comprou **mais** do que vendeu. Saiu mais dólar do que entrou! *(Pegadinha clássica: déficit comercial **não** significa que o país está consumindo "mais produtos nacionais" — significa justamente o oposto: gastou mais comprando de fora!)*
+* **O que são Reservas Cambiais?** Pense nelas como a **"poupança em dólar" guardada pelo Banco Central** do Brasil. Quando há um susto internacional (guerra, fuga de investidores, queda brusca nas exportações), essas reservas garantem que o país consiga continuar pagando importações essenciais (remédios, fertilizantes, máquinas) e segurar pânico no câmbio!
+
+### 2. Pauta Exportadora: *Commodities* × Manufaturados (e o Risco da "Reprimarização")
+
+Não importa apenas **quanto** um país exporta — importa muito **o quê** ele vende! O cardápio de produtos que um país vende ao mundo chama-se **pauta exportadora**. E ele se divide em dois grandes times:
+
+* ***Commodities* (Produtos Primários / Básicos):** são bens agrícolas ou minerais pouco transformados, padronizados e vendidos em grande volume, cujo preço não é definido pela fazenda, mas pelas **bolsas internacionais** (Chicago, Londres etc.). Exemplos do Brasil: **soja, minério de ferro, petróleo bruto, açúcar, café em grão e carne**.
+* **Produtos Manufaturados (Industrializados):** passaram por fábricas, engenharia, design e tecnologia antes de ir para o navio. Por isso têm maior **valor agregado** — ou seja, **cada quilo vendido vale muito mais** e deixa mais salários e impostos dentro do país! Exemplos: **aviões (Embraer), máquinas industriais, carros, fármacos e calçados infantis (como os fabricados em Birigui!)**.
+
+*Analogia direta:* vender **1 tonelada de ferro bruto** rende muito menos riqueza e menos empregos especializados do que vender **1 tonelada de motores ou máquinas feitas com esse mesmo ferro**. Quando a pauta de um país volta a depender cada vez mais de produtos básicos e perde espaço em produtos industrializados, economistas chamam esse fenômeno de **reprimarização da pauta** — um risco porque os preços das *commodities* sobem e despencam em ciclos que o Brasil não controla sozinho!
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
-    <div class="edu-comp-title"><span>DICIONÁRIO ESSENCIAL: AS 5 PALAVRAS QUE A ACCESS AMA COBRAR</span></div>
-    <span class="edu-comp-badge">Sem Termo Solto</span>
+    <div class="edu-comp-title"><span>ENTENDENDO AS PRINCIPAIS FERRAMENTAS DO PROTECIONISMO × OMC</span></div>
+    <span class="edu-comp-badge">1 Conceito → Exemplo</span>
   </div>
   <div class="edu-ex-legend">
-    <span><mark class="hl-emerald">Balança Comercial</mark></span>
-    <span><mark class="hl-amber">Commodities × Manufaturados</mark></span>
-    <span><mark class="hl-rose">Protecionismo</mark></span>
+    <span><mark class="hl-rose">Tarifas e Cotas</mark></span>
+    <span><mark class="hl-amber">Subsídio e Dumping</mark></span>
+    <span><mark class="hl-sky">Barreiras Técnicas/Verdes</mark></span>
     <span><mark class="hl-indigo">OMC</mark></span>
   </div>
   <div class="edu-ex-list">
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-emerald">Balança Comercial</mark>: É o placar entre tudo o que o país <strong>VENDE para fora (exportações)</strong> e tudo o que <strong>COMPRA de fora (importações)</strong>.</div>
-      <div class="edu-ex-note">Se vendeu <strong>MAIS</strong> do que comprou = <strong>Superávit</strong> (entra mais dólar no país, fortalecendo reservas cambiais). Se comprou <strong>MAIS</strong> do que vendeu = <strong>Déficit</strong>.</div>
+      <div class="edu-ex-sentence"><mark class="hl-rose">Tarifa <em>ad valorem</em></mark>: Um percentual cobrado sobre o valor da mercadoria importada (ex.: 25% ou 50% de imposto ao entrar no porto). <mark class="hl-rose">Cota</mark>: limite físico de toneladas que podem entrar por ano.</div>
+      <div class="edu-ex-note">Ambas são armas clássicas do <strong>protecionismo</strong> — encarecem o produto estrangeiro para proteger produtores locais, mas costumam gerar retaliações e inflação!</div>
     </div>
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-amber">Commodities × Manufaturados</mark>: <em>Commodities</em> são bens primários/básicos (soja, minério de ferro, petróleo, café, açúcar, carne); <em>manufaturados</em> são produtos industrializados de maior valor agregado (máquinas, aviões, carros, <strong>calçados</strong>).</div>
-      <div class="edu-ex-note">O Brasil é potência exportadora de <em>commodities</em> (sobretudo para a China), mas precisa também exportar manufaturados (sobretudo para EUA, Mercosul e UE) para gerar empregos industriais qualificados!</div>
+      <div class="edu-ex-sentence"><mark class="hl-amber">Subsídio</mark>: Quando um governo paga parte do custo dos seus produtores locais (ex.: PAC europeia) para deixá-los mais baratos. <mark class="hl-amber">Dumping</mark>: prática desleal de vender abaixo do custo real para quebrar fábricas concorrentes e dominar o mercado depois.</div>
+      <div class="edu-ex-note">Se um país comprova <em>dumping</em> estrangeiro, pode aplicar tarifas compensatórias (<em>antidumping</em>) previstas em regras internacionais.</div>
     </div>
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-rose">Protecionismo</mark> × <strong>Livre-Comércio</strong>: Protecionismo usa <strong>tarifas (impostos de importação)</strong>, <strong>cotas</strong> (limite de quantidade) ou barreiras técnicas/ambientais para dificultar a entrada de estrangeiros e proteger produtores locais.</div>
-      <div class="edu-ex-note">O efeito colateral é conhecido: tarifas altas encarecem produtos importados, prejudicam empresas dependentes de insumos externos e costumam gerar <strong>retaliações (guerras comerciais)</strong>!</div>
+      <div class="edu-ex-sentence"><mark class="hl-sky">Barreiras Sanitárias, Técnicas e Ambientais</mark>: Exigir certificados contra doenças (ex.: febre aftosa), normas elétricas ou selos de desmatamento zero (ex.: EUDR europeia).</div>
+      <div class="edu-ex-note">Protegem a saúde e o meio ambiente quando têm base científica — mas também podem ser usadas de modo disfarçado para frear concorrentes eficientes.</div>
     </div>
     <div class="edu-ex-item">
-      <div class="edu-ex-sentence"><mark class="hl-indigo">OMC (Organização Mundial do Comércio)</mark>: O "juiz" multilateral do comércio global — cria regras e arbitra disputas tarifárias entre países por meio de painéis técnicos.</div>
-      <div class="edu-ex-note">Atenção à pegadinha ACCESS: a OMC <strong>NÃO</strong> autoriza tarifas arbitrárias sem restrições! Ela existe justamente para coibir abusos protecionistas unilaterais.</div>
+      <div class="edu-ex-sentence"><mark class="hl-indigo">OMC (Organização Mundial do Comércio)</mark>: Criada em 1995, funciona como o <u>árbitro multilateral</u> do comércio global, baseada no princípio da <em>Nação Mais Favorecida</em> (em regra, não discriminar um parceiro sem justificativa em acordo).</div>
+      <div class="edu-ex-note"><strong>Pegadinha favorita da ACCESS:</strong> a OMC <u>NÃO</u> autoriza tarifas arbitrárias sem restrições! Ela julga abusos por meio de <u>painéis de solução de controvérsias</u>.</div>
     </div>
   </div>
 </div>
 
-### 2. O Efeito Duplo da Taxa de Câmbio (Dólar Alto × Dólar Baixo)
+### 3. Taxa de Câmbio na Conta Simples: Quem Ganha e Quem Perde com o Dólar Alto?
 
-Muita gente pergunta: *"Dólar alto é bom ou ruim para o Brasil?"* A resposta certa em concurso é: **depende de que lado do balcão você está!**
+Muita gente trava nessa pergunta: *"Afinal, dólar alto é bom ou ruim para o Brasil?"* A resposta de ouro em concurso é: **tem efeito duplo — depende de que lado do balcão você está!**
 
-| Cenário do Dólar | Quem GANHA (Efeito Positivo) | Quem PERDE (Efeito Negativo) |
+Vamos provar isso com **uma conta de padaria** usando o exemplo real de uma fábrica de **Birigui**:
+* **Cenário 1 — Fábrica exportando um par de calçados infantis por 20 dólares:**
+  * Se o dólar está em **4 reais**: ao converter o pagamento no banco, a fábrica recebe **80 reais** (`20 × 4`).
+  * Se o dólar sobe para **6 reais** (*real desvalorizado*): pelo **mesmo** sapato vendido aos mesmos 20 dólares, a fábrica agora recebe **120 reais** (`20 × 6`) — **50% mais reais no caixa!** Ela também pode até baixar o preço em dólar para vender mais que o concorrente.
+* **Cenário 2 — Essa mesma fábrica importando uma máquina industrial que custa 10.000 dólares:**
+  * Com o dólar a **4 reais**: a máquina sai por **40.000 reais**.
+  * Com o dólar a **6 reais**: a mesma máquina pula para **60.000 reais**! Isso encarece o investimento, peças importadas, trigo, gasolina, chips e insumos sintéticos — **empurrando os preços para cima (inflação)!**
+
+| Cenário da Taxa de Câmbio | Quem GANHA (Efeito Positivo) | Quem PERDE (Efeito Negativo) |
 | :--- | :--- | :--- |
-| **Dólar Alto** (Real desvalorizado) | **Exportadores** (quem vende em dólar recebe mais reais ao converter — soja, carne, calçado exportado) e o **turismo receptivo**. | **Importadores e consumidores**: encarece trigo, combustíveis, chips, peças eletrônicas, máquinas e insumos químicos — **pressionando a inflação**. |
-| **Dólar Baixo** (Real valorizado) | **Consumidores e indústria dependente de insumos importados** (ajuda a segurar a inflação e baratear máquinas/viagens ao exterior). | **Exportadores nacionais** perdem competitividade em preço no mercado externo e enfrentam concorrência mais barata de importados. |
+| **Dólar Alto** *(Real desvalorizado)* | **Exportadores** (soja, carne, aço, calçado vendido fora recebem mais reais) e o **turismo estrangeiro** no Brasil. | **Importadores e consumidores internos:** encarece combustíveis, trigo, remédios importados, máquinas e insumos químicos, pressionando a **inflação**. |
+| **Dólar Baixo** *(Real valorizado)* | **Consumidores** e indústrias que compram peças/máquinas de fora (segura a inflação e barateia viagens e eletrônicos importados). | **Exportadores nacionais** recebem menos reais por dólar vendido e sofrem concorrência mais barata de produtos estrangeiros dentro do país. |
 
-### 3. O "Tarifaço" dos EUA (2025–2026), o Desvio de Comércio para a China e os Efeitos em SP e Birigui
+### 4. O "Tarifaço" dos EUA (2025–2026), Painel na OMC e Desvio de Comércio
 
-Nos anos de **2025 e 2026**, o comércio mundial viveu um forte retorno do protecionismo:
+Nos anos de **2025 e 2026**, o comércio internacional sofreu um dos maiores choques protecionistas das últimas décadas — e os efeitos apareceram no noticiário econômico brasileiro todo mês:
 
-1. **O "Tarifaço" Norte-Americano contra o Brasil (2025–2026):** Sob o governo Donald Trump, os Estados Unidos aplicaram **sobretaxas comerciais elevadas** sobre produtos brasileiros, derrubando embarques bilaterais em mais de 25% no início de 2026 e gerando déficits pontuais na balança bilateral com os EUA. Os mais penalizados foram os **manufaturados** (máquinas, aço, equipamentos de transporte e alimentos processados). Diante disso, o Brasil recorreu ao sistema de solução de controvérsias da **OMC** (que autorizou abertura de painel em dezembro de 2026 para apurar a legalidade das tarifas!).
-2. **A China e o "Desvio de Comércio":** A **China é o maior parceiro comercial do Brasil desde 2009**. Com a guerra tarifária cruzada entre Washington e Pequim, os compradores chineses ampliaram ainda mais as compras de *commodities* brasileiras (soja, minério de ferro, petróleo e carnes) para garantir sua segurança alimentar e energética — movimento chamado de **desvio de comércio**.
-3. **Efeito Desigual dentro do Próprio Brasil (Regiões):**
-   * Estados fortes em *commodities* para a Ásia (sobretudo no **Centro-Oeste**) conseguiram compensar parte das perdas com a demanda chinesa.
-   * Já o **Sudeste — especialmente o Estado de São Paulo**, coração da indústria de transformação brasileira — sentiu o impacto mais duro das tarifas americanas sobre manufaturados!
-4. **A Lição Estratégica — Diversificação de Mercados:** Tanto empresas privadas quanto governos descobriram na pele que **depender de um único país comprador ou fornecedor é arriscado**. Por isso, **diversificar mercados e origens** (somando China, Mercosul–UE, BRICS+ e novos parceiros na Ásia e América Latina) tornou-se prioridade para dar **resiliência** às cadeias produtivas.
+1. **O "Tarifaço" Norte-Americano (2025–2026):** Sob o governo de Donald Trump, os Estados Unidos impuseram **sobretaxas tarifárias elevadas** sobre diversos produtos brasileiros, provocando queda **superior a 25%** nas exportações do Brasil ao mercado americano no início de 2026 e revertendo pontualmente saldos bilaterais que antes eram mais equilibrados. O detalhe decisivo: os Estados Unidos são grandes compradores da nossa **pauta industrial/manufaturada** (máquinas, aço/ferro, equipamentos de transporte, celulose e alimentos processados). Ou seja, as tarifas atingiram em cheio fábricas e empregos urbanos!
+2. **A Resposta Multilateral (OMC):** Em vez de apenas partir para uma briga caótica, o Brasil acionou o mecanismo oficial de solução de controvérsias da **OMC** — que, em **dezembro de 2026**, autorizou a abertura de um **painel técnico** para examinar a legalidade das tarifas americanas frente às regras internacionais consolidadas.
+3. **A China e o "Desvio de Comércio" (*Trade Diversion*):** A **China é o principal parceiro comercial do Brasil desde 2009**. Com a disputa tarifária cruzada entre Estados Unidos e China, compradores chineses passaram a evitar produtos americanos encarecidos e **redirecionaram suas compras para o Brasil** — ampliando embarques de soja, milho, carnes, petróleo e minério de ferro! *Analogia simples:* se a sua padaria habitual de repente dobra o preço do pão por causa de uma briga no bairro, você atravessa a rua e passa a comprar tudo no padeiro vizinho. Esse movimento econômico chama-se **desvio de comércio**.
+4. **Impacto Regional Assimétrico dentro do Brasil:** Esse choque não bateu igual no país inteiro!
+   * Regiões fortemente voltadas ao agro para a Ásia — como o **Centro-Oeste** — conseguiram compensar parte da turbulência com o aumento de compras chinesas.
+   * Já o **Sudeste — com destaque absoluto para o Estado de São Paulo**, coração da indústria de transformação brasileira — sentiu o impacto mais duro sobre empregos, encomendas e margens das indústrias que vendem manufaturados aos Estados Unidos!
 
-> [!ESCALAS]
-> **MÉTODO DIDÁTICO: CAUSA ➔ FATO ➔ CONSEQUÊNCIA (3 ESCALAS)**
-> CAUSA: Escalada do protecionismo global (guerra tarifária EUA × China e "tarifaço" contra produtos brasileiros em 2025–2026) redesenhou fluxos comerciais e elevou incertezas logísticas.
-> FATO: As vendas de manufaturados brasileiros aos EUA recuaram (levando o Brasil a acionar painel na **OMC**), enquanto a **China** absorveu mais *commodities* (desvio de comércio).
-> CONSEQUÊNCIA: **São Paulo** (indústria de transformação e **Porto de Santos**, maior porto da América Latina) sente diretamente a pressão tarifária sobre manufaturados; em **Birigui e no Noroeste Paulista**, o agro (cana/açúcar/etanol, pecuária) se apoia na demanda global, e o **polo calçadista infantil** enfrenta o duplo desafio da concorrência asiática e da busca por novos destinos exportadores (como Mercosul e União Europeia via ITA).
+### 5. Da Escala Global até São Paulo e Birigui (Noroeste Paulista)
+
+Olhe como tudo o que vimos nas quatro frentes se conecta diretamente ao mapa onde você mora e vai trabalhar como Oficial Administrativo:
+
+* **Estado de São Paulo e o Porto de Santos:** São Paulo concentra a maior base industrial do Brasil e o **Porto de Santos** — o **maior porto da América Latina**, por onde escoa cerca de um terço do comércio exterior brasileiro! Quando sobem fretes no Mar Vermelho, caem compras dos EUA ou entra em vigor o ITA com a Europa, o movimento de contêineres em Santos sente imediatamente.
+* **Noroeste Paulista (Cadeia Sucroenergética e Pecuária):** A economia regional em torno de Birigui, Araçatuba e região tem forte peso em **cana-de-açúcar (açúcar e etanol)** e **pecuária**. Ela está diretamente ligada ao tabuleiro global por três fios: **(a)** preço e oferta de **fertilizantes russos (NPK)**, **(b)** cotação internacional do **petróleo** (que influencia a competitividade do etanol!) e **(c)** **taxa de câmbio** e demanda externa por carne e açúcar na Ásia e Oriente Médio (BRICS+).
+* **Polo Calçadista Infantil de Birigui:** Conhecida nacionalmente como a **"Capital Brasileira do Calçado Infantil"**, Birigui produz bens **manufaturados** que vivem os dois lados da globalização ao mesmo tempo:
+  * *Na venda para fora:* um dólar competitivo e **acordos que reduzem tarifas** (Mercosul e **ITA com a União Europeia** a partir de maio/2026) ajudam as fábricas locais a conquistar novos compradores estrangeiros!
+  * *Na concorrência e nos insumos:* a indústria local sofre forte competição de calçados asiáticos mais baratos e depende de matérias-primas químicas/sintéticas cujos preços variam com petróleo, frete marítimo e câmbio.
+* **A Grande Lição de Prova (e de Gestão):** Tanto para uma prefeitura quanto para uma fábrica ou um país inteiro, **concentrar todos os ovos em uma única cesta (um só comprador ou um só fornecedor) multiplica o risco**. Por isso, a palavra de ordem no comércio exterior atual é **DIVERSIFICAÇÃO** — combinar China, EUA, Mercosul–UE, BRICS+ e novos mercados para construir **resiliência** econômica!
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
