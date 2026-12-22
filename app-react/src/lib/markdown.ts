@@ -72,8 +72,8 @@ function buildCfcPipelineHtml(title: string, causa: CfcPart, fato: CfcPart, cons
     let s = String(txt).trim();
     const cfcMath: string[] = [];
     s = s
-      .replace(/(?<![a-zA-Z0-9_\\])R\$/g, "@@CFC_BRL@@")
-      .replace(/(?<![a-zA-Z0-9_\\])US\$/g, "@@CFC_USD@@");
+      .replace(/(?<![a-zA-Z0-9_\\$])R\$/g, "@@CFC_BRL@@")
+      .replace(/(?<![a-zA-Z0-9_\\$])US\$/g, "@@CFC_USD@@");
     s = s.replace(/\$([^\$\n]+?)\$/g, (_, tex) => {
       const idx = cfcMath.length;
       cfcMath.push(renderInlineMathResponsive(tex));
@@ -776,8 +776,8 @@ export function renderRichMarkdown(
 
   // Proteger R$ / US$ e processar matemática Display & Inline
   text = text
-    .replace(/(?<![a-zA-Z0-9_\\])R\$/g, "@@CURR_BRL@@")
-    .replace(/(?<![a-zA-Z0-9_\\])US\$/g, "@@CURR_USD@@")
+    .replace(/(?<![a-zA-Z0-9_\\$])R\$/g, "@@CURR_BRL@@")
+    .replace(/(?<![a-zA-Z0-9_\\$])US\$/g, "@@CURR_USD@@")
     .replace(/\\\$/g, "@@ESC_DOLLAR@@");
 
   text = text.replace(/\$\$([\s\S]*?)\$\$/g, (_, tex) => {

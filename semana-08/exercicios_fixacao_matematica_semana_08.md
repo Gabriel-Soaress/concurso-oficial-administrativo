@@ -550,11 +550,11 @@ Para revisar rapidamente as áreas de polígonos antes do simulado, relacione ca
 3. Área de um **quadrado** cujo perímetro mede $P = 36\text{ m}$.
 4. Área de um **paralelogramo** de base $b = 9\text{ m}$, altura reta $h = 4\text{ m}$ e lado inclinado $7\text{ m}$.
 
-**Coluna II**
-(__) $36\text{ m}^2$
-(__) $9\text{ m}$
-(__) $81\text{ m}^2$
-(__) $30\text{ m}^2$
+**Coluna II**  
+(   ) $36\text{ m}^2$  
+(   ) $9\text{ m}$  
+(   ) $81\text{ m}^2$  
+(   ) $30\text{ m}^2$
 
 A sequência CORRETA da Coluna II, de cima para baixo, é:
 
@@ -631,10 +631,10 @@ Qual será o **perímetro** da base dessa nova bancada menor, em centímetros?
 **Banca:** Adaptada Padrão Instituto ACCESS | **Cargo:** Oficial Administrativo
 Revisando os **5 Alertas Fatais** da Geometria antes de marcar o gabarito final, avalie as afirmações abaixo e assinale **V** (verdadeiro) ou **F** (falso):
 
-(__) Na coroa circular de raios $R$ e $r$, a área correta é dada por $\pi \cdot (R^2 - r^2)$, que **NÃO** é igual a $\pi \cdot (R - r)^2$.
-(__) No triângulo retângulo, a raiz da soma dos quadrados $\sqrt{b^2 + c^2}$ equivale exatamente a $b + c$.
-(__) Em um paralelepípedo de dimensões $c = 2\text{ m}$, $l = 3\text{ m}$ e $h = 6\text{ m}$, a diagonal espacial mede exatamente $7\text{ m}$.
-(__) O perímetro total de um semicírculo fechado corresponde apenas à metade do comprimento da circunferência ($\pi \cdot r$), sem incluir a base reta.
+(   ) Na coroa circular de raios $R$ e $r$, a área correta é dada por $\pi \cdot (R^2 - r^2)$, que **NÃO** é igual a $\pi \cdot (R - r)^2$.  
+(   ) No triângulo retângulo, a raiz da soma dos quadrados $\sqrt{b^2 + c^2}$ equivale exatamente a $b + c$.  
+(   ) Em um paralelepípedo de dimensões $c = 2\text{ m}$, $l = 3\text{ m}$ e $h = 6\text{ m}$, a diagonal espacial mede exatamente $7\text{ m}$.  
+(   ) O perímetro total de um semicírculo fechado corresponde apenas à metade do comprimento da circunferência ($\pi \cdot r$), sem incluir a base reta.
 
 A sequência CORRETA, de cima para baixo, é:
 
