@@ -60,6 +60,7 @@ export interface PairDrillItem {
   id: string;
   title: string;
   eixo?: string;
+  prompt?: string;
   sentence: string;
   verdicts: string[];
   reasons: string[];

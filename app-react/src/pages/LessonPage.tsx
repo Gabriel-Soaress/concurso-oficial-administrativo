@@ -633,7 +633,7 @@ export function LessonPage({ mode = "summary" }: LessonPageProps) {
                   data={{ introMd: "", items: parsedLesson.finalClassifierItems, outroMd: "" }}
                   badgeLabel="Arena Mista · Sem Dicas"
                   title={`Arrastar e Soltar · Bateria Final (${parsedLesson.finalClassifierItems.length} ${parsedLesson.finalClassifierItems.length === 1 ? "frase" : "frases"})`}
-                  subtitle="Classifique cada ocorrência de crase misturando todos os Eixos em frases completas de expediente."
+                  subtitle="Classifique cada trecho destacado misturando todos os Eixos em frases completas de expediente."
                 />
               )}
 

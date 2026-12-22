@@ -35,6 +35,9 @@ function normalizePairDrillItem(raw: unknown): PairDrillItem | null {
   if (typeof obj.eixo === "string" && obj.eixo.trim()) {
     item.eixo = obj.eixo.trim();
   }
+  if (typeof obj.prompt === "string" && obj.prompt.trim()) {
+    item.prompt = obj.prompt.trim();
+  }
   if (typeof obj.tip === "string" && obj.tip.trim()) {
     item.tip = obj.tip.trim();
   }

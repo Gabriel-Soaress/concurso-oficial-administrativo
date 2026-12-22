@@ -255,4 +255,75 @@ Explicação final.
       expect(positions).not.toEqual(slotAnswers.map((_, i) => i));
     }
   });
+
+  it("divide corretamente o Lab Híbrido de Pontuação da Semana 09 (4 Eixos + Bateria Final com 50 atividades)", () => {
+    const filePath = path.resolve(
+      __dirname,
+      "../../../../semana-09/exercicios_fixacao_portugues_semana_09.md"
+    );
+    const md = fs.readFileSync(filePath, "utf8");
+    const parsed = parseLessonIntoAxes(md);
+
+    expect(parsed.hasAxes).toBe(true);
+    expect(parsed.axes).toHaveLength(4);
+
+    for (const axis of parsed.axes) {
+      expect(axis.theoryMd).toContain("BLOCO DE RESUMO RÁPIDO");
+      expect(axis.theoryMd).not.toContain("pair-drill-item");
+      expect(axis.theoryMd).not.toContain("classifier-item");
+      expect(axis.pairDrills).toHaveLength(4);
+      expect(axis.classifierItems).toHaveLength(2);
+      expect(axis.checkpointQuestions).toHaveLength(3);
+
+      // Eixos 1–4: exatamente 2 Pares Rápidos com dica e 2 sem dica; 1º Arrastar com dica e 2º sem dica
+      expect(axis.pairDrills.filter((p) => Boolean(p.tip))).toHaveLength(2);
+      expect(Boolean(axis.classifierItems[0].tip)).toBe(true);
+      expect(axis.classifierItems[1].tip).toBeUndefined();
+    }
+
+    // Bateria Final: 100% sem dicas, 4 Pares + 2 Arrastar + 8 Múltipla Escolha
+    expect(parsed.finalPairDrills).toHaveLength(4);
+    expect(parsed.finalClassifierItems).toHaveLength(2);
+    expect(parsed.finalQuestions).toHaveLength(8);
+    expect(parsed.finalPairDrills.every((p) => !p.tip)).toBe(true);
+    expect(parsed.finalClassifierItems.every((c) => !c.tip)).toBe(true);
+
+    const totalActivities =
+      parsed.axes.reduce(
+        (acc, a) => acc + a.pairDrills.length + a.classifierItems.length + a.checkpointQuestions.length,
+        0
+      ) +
+      parsed.finalPairDrills.length +
+      parsed.finalClassifierItems.length +
+      parsed.finalQuestions.length;
+    expect(totalActivities).toBe(50);
+
+    // Garante distribuição exata 5/5/5/5 de answerReason, prompt preservado e zero tags escapadas
+    const allPairs = [...parsed.axes.flatMap((a) => a.pairDrills), ...parsed.finalPairDrills];
+    const reasonPosCounts = [0, 0, 0, 0];
+    for (const pair of allPairs) {
+      expect(pair.prompt?.length).toBeGreaterThan(5);
+      const pos = pair.reasons.indexOf(pair.answerReason);
+      expect(pos).toBeGreaterThanOrEqual(0);
+      reasonPosCounts[pos]++;
+      for (const field of [pair.sentence, pair.explanation, pair.tip || ""]) {
+        const html = renderRichMarkdown(field, `test_lp9_pair_${pair.id}`);
+        expect(html).not.toMatch(/&lt;\/?(?:em|strong|code|u|b|i)\b/i);
+      }
+    }
+    expect(reasonPosCounts).toEqual([5, 5, 5, 5]);
+
+    // Garante que os veredictos de Eixo 4 sejam ["Correta", "Incorreta"]
+    for (const pair of parsed.axes[3].pairDrills) {
+      expect(pair.verdicts).toEqual(["Correta", "Incorreta"]);
+    }
+
+    // Garante que o banco de opções dos ClassifierItems não esteja em ordem trivial [0, 1, 2...]
+    const allCls = [...parsed.axes.flatMap((a) => a.classifierItems), ...parsed.finalClassifierItems];
+    for (const cls of allCls) {
+      const slotAnswers = cls.parts.filter((p) => p.slotId && p.answer).map((p) => p.answer as string);
+      const positions = slotAnswers.map((ans) => cls.options.indexOf(ans));
+      expect(positions).not.toEqual(slotAnswers.map((_, i) => i));
+    }
+  });
 });

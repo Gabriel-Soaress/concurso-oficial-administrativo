@@ -31,7 +31,7 @@ function getVerdictAccent(verdict: string): {
   dot: string;
 } {
   const norm = verdict.trim().toLowerCase();
-  if (norm.startsWith("obrig")) {
+  if (norm.startsWith("obrig") || norm.startsWith("corret") || norm.startsWith("adequad")) {
     return {
       idle: "border-emerald-500/30 hover:border-emerald-500/70 hover:bg-emerald-500/[0.06] text-pri",
       selected:
@@ -47,7 +47,7 @@ function getVerdictAccent(verdict: string): {
       dot: "bg-amber-500",
     };
   }
-  if (norm.startsWith("proib")) {
+  if (norm.startsWith("proib") || norm.startsWith("incorret") || norm.startsWith("inadequad")) {
     return {
       idle: "border-rose-500/30 hover:border-rose-500/70 hover:bg-rose-500/[0.06] text-pri",
       selected:
@@ -67,7 +67,7 @@ export function PairDrillLab({
   docId,
   items,
   title = "Desafios Rápidos em Par",
-  subtitle = "Marque o veredicto (Obrigatória, Facultativa ou Proibida) e a justificativa gramatical correspondente.",
+  subtitle = "Marque o veredicto principal e a justificativa gramatical correspondente.",
   badgeLabel = "Treino Rápido em Par",
   compact = false,
 }: PairDrillLabProps) {
@@ -318,7 +318,7 @@ export function PairDrillLab({
               {/* Frase em Destaque */}
               <div className="rounded-xl p-4 sm:p-5 surface-muted border border-tech space-y-2.5">
                 <div className="text-[11px] font-mono uppercase tracking-wider font-bold text-mut">
-                  Analise o emprego da crase no trecho sublinhado
+                  {item.prompt || "Analise o trecho destacado na frase abaixo"}
                 </div>
                 <p
                   className="text-base sm:text-[17px] leading-relaxed font-medium text-pri"
@@ -343,7 +343,7 @@ export function PairDrillLab({
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-mono font-bold uppercase tracking-wider text-sec">
-                    1º Passo · Veredicto da Crase
+                    1º Passo · Veredicto Principal
                   </span>
                   {isChecked && (
                     <span
@@ -358,7 +358,7 @@ export function PairDrillLab({
                   )}
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div className={`grid grid-cols-1 ${item.verdicts.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"} gap-2.5`}>
                   {item.verdicts.map((verdict) => {
                     const isSelected = userV === verdict;
                     const isExpected = isPairDrillVerdictCorrect(verdict, item.answerVerdict);

@@ -127,7 +127,7 @@ export function LessonAxisView({
           docId={docId}
           items={axis.pairDrills}
           title={`Desafios Rápidos em Par · Eixo ${axis.index}`}
-          subtitle="Marque se a crase é Obrigatória, Facultativa ou Proibida e selecione a justificativa exata para fechar o par."
+          subtitle="Marque o veredicto principal e selecione a justificativa gramatical exata para fechar o par."
           compact
         />
       )}
