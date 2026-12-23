@@ -326,4 +326,26 @@ Explicação final.
       expect(positions).not.toEqual(slotAnswers.map((_, i) => i));
     }
   });
+
+  it("preserva os Treinos Relâmpago da Matemática Semana 09 sem alterar checkpoints nem Bateria Final", () => {
+    const filePath = path.resolve(
+      __dirname,
+      "../../../../semana-09/matematica_semana_09.md"
+    );
+    const md = fs.readFileSync(filePath, "utf8");
+    const parsed = parseLessonIntoAxes(md);
+
+    expect(parsed.hasAxes).toBe(true);
+    expect(parsed.axes).toHaveLength(5);
+    expect(parsed.finalQuestions).toHaveLength(10);
+
+    for (const axis of parsed.axes) {
+      expect(axis.checkpointQuestions).toHaveLength(3);
+      expect(axis.theoryMd).toContain("Treino Relâmpago");
+      const html = renderRichMarkdown(axis.theoryMd, `test_rlm9_${axis.id}`);
+      expect(html).toContain("data-toggle-details");
+      expect(html).toContain("katex");
+      expect(html).not.toMatch(/&lt;\/?(?:details|summary)\b/i);
+    }
+  });
 });

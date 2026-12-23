@@ -3,7 +3,7 @@
 > **Cargo-Alvo:** Oficial Administrativo — Concurso Municipal (Prefeitura de Birigui/SP)  
 > **Banca Referência:** Instituto ACCESS  
 > **Pré-Requisitos Reais na Trilha (RLM):** Conecta diretamente as **Semanas 01 a 03** — especialmente **frações, simplificação, decimais, potenciação e porcentagem** (para transformar `6/20` em `0,30` e `30%`) e **Teoria dos Conjuntos / Diagramas de Venn** (Semana 02 — fundamental para entender a união `OU` e não contar a interseção duas vezes!). *(Nota: se o seu prompt automático mencionou "Sintaxe Simples e Composta", desconsidere — aquela linha veio do molde de Língua Portuguesa; aqui a base real é aritmética, frações e conjuntos!)*  
-> **Estrutura da Aula:** 5 Eixos progressivos + **6 diagramas SVG responsivos** + **15 Checkpoints diretos** + Bateria Final de **10 Questões no Padrão Instituto ACCESS** (5 oficiais conferidas nos gabaritos definitivos + 5 adaptadas personificadas) = **25 Questões comentadas**.
+> **Estrutura da Aula:** 5 Eixos progressivos + **6 diagramas SVG responsivos** + **17 Treinos Relâmpago diretos** (respostas recolhíveis após cada subtópico) + **15 Checkpoints diretos** + Bateria Final de **10 Questões no Padrão Instituto ACCESS** (5 oficiais conferidas nos gabaritos definitivos + 5 adaptadas personificadas) = **25 Questões comentadas**.
 
 ---
 
@@ -206,6 +206,23 @@ Quando uma tarefa exige **várias decisões em sequência** (você faz a etapa 1
   </div>
 </div>
 
+> [!NOTE]
+> 🎯 **Treino Relâmpago 1.2 — Soma (OU) ou Multiplica (E)?**
+> Resolva no caderno, sem olhar a resposta. São contas diretas só para fixar a regra:
+> 1. Numa sorveteria há **5 sabores de sorvete de massa** e **3 tipos de picolé**. Se você comprar apenas **1 item**, quantas opções tem?
+> 2. Para montar um lanche, você escolhe **1 entre 4 pães** e **1 entre 3 recheios**. Quantos lanches diferentes pode montar?
+> 3. Um cadeado simples usa **1 letra** (entre `A`, `B` ou `C`) seguida de **1 algarismo** (de `0` a `9`). Quantos códigos existem?
+> 4. Para ir da cidade **A** até a cidade **C**, há **3 caminhos** de `A` até `B` e **4 caminhos** de `B` até `C`, **ou** **2 caminhos diretos** de `A` até `C`. Quantas rotas possíveis existem ao todo?
+
+<details><summary><b>🔓 Ver Respostas do Treino Relâmpago 1.2</b></summary>
+
+1. Escolha única (**OU**): $5 + 3 =$ **8** *(escolher massa exclui escolher picolé na mesma compra)*.
+2. Etapas em sequência (**E**): $4 \times 3 =$ **12** *(cada pão combina com todos os 3 recheios)*.
+3. Etapas em sequência (**E**): $3 \times 10 =$ **30** *(são 3 letras e 10 algarismos de `0` a `9`)*.
+4. Rota via B (**E**) ou rota direta (**OU**): $(3 \times 4) + 2 = 12 + 2 =$ **14** *(multiplica dentro do caminho `A → B → C`, soma com as rotas diretas)*.
+
+</details>
+
 ### 1.3. O Método dos Tracinhos e a "Regra da Casa Chata"
 
 Para resolver problemas de **senhas, placas e números**, você quase nunca precisa de fórmula — basta desenhar **um tracinho para cada posição** e escrever em cima dele **quantas opções ainda cabem naquela casa**:
@@ -244,6 +261,25 @@ Números de 3 algarismos DISTINTOS com {0, 1, 2, 3, 4} (5 opções ao todo):
 > - **Caso 1 — Terminando em `0`:** a 1ª casa fica livre! (todas as demais podem ser usadas).
 > - **Caso 2 — Terminando em outro par (`2, 4, ...`):** a 1ª casa **não** pode usar o par escolhido **nem** o `0`!
 
+> [!NOTE]
+> 🎯 **Treino Relâmpago 1.3 — Tracinhos e Casa Chata**
+> Resolva no caderno, desenhando os tracinhos antes de multiplicar:
+> 1. Quantos códigos de **3 letras** podem ser formados usando as **26 letras** do alfabeto, **podendo repetir** letras?
+> 2. Quantas senhas de **3 dígitos distintos** existem usando os algarismos de `0` a `9`?
+> 3. Quantos números de **3 algarismos** podem ser formados com `{1, 2, 3, 4, 5}`, **podendo repetir** algarismos?
+> 4. Quantos números de **3 algarismos distintos** podem ser formados com `{0, 1, 2, 3, 4, 5}`?
+> 5. Quantos números **ímpares** de **3 algarismos distintos** podem ser formados com `{1, 2, 3, 4, 5}`?
+
+<details><summary><b>🔓 Ver Respostas do Treino Relâmpago 1.3</b></summary>
+
+1. Pode repetir: `[26] × [26] × [26] =` **17.576** *(nenhuma letra é gasta ao usar)*.
+2. Sem repetição (10 dígitos): `[10] × [9] × [8] =` **720** *(a cada tracinho sobra 1 opção a menos)*.
+3. Pode repetir (5 dígitos, sem o zero): `[5] × [5] × [5] =` **125**.
+4. Casa Chata na centena (não pode `0`): `[5] × [5] × [4] =` **100** *(1ª casa: `{1,2,3,4,5}`; 2ª casa: o `0` entra e sai 1 já usado; 3ª casa: sobram 4)*.
+5. Casa Chata na unidade (precisa ser ímpar: `{1,3,5}`): unidade `[3]`, depois centena `[4]`, depois dezena `[3]` → $3 \times 4 \times 3 =$ **36** *(preencha a restrição primeiro!)*.
+
+</details>
+
 ### 1.4. Fatorial (`n!`): A Fila que Encolhe e Por Que `0! = 1`
 
 Quando você multiplica um número inteiro positivo por todos os antecessores até chegar ao `1`, isso aparece o tempo inteiro em contagem. Para evitar escrever `7 × 6 × 5 × 4 × 3 × 2 × 1` toda vez, a Matemática inventou o ponto de exclamação chamado **fatorial (`n!`)**:
@@ -275,6 +311,27 @@ Olhe a escada descendente de dividir pelo próprio número:
 **O Truque de Ouro da Simplificação Fatorial:** Nunca calcule `8!` inteiro (`40.320`) para dividir por `6!` (`720`). **Desça o maior fatorial até enxergar o menor e corte!**
 
 $$\frac{8!}{6!} = \frac{8 \cdot 7 \cdot \cancel{6!}}{\cancel{6!}} = 8 \cdot 7 = 56 \qquad\qquad \frac{7!}{5!\,2!} = \frac{7 \cdot 6 \cdot \cancel{5!}}{\cancel{5!} \cdot 2} = \frac{42}{2} = 21$$
+
+> [!NOTE]
+> 🎯 **Treino Relâmpago 1.4 — Fatorial e simplificação**
+> Resolva no caderno sem expandir fatoriais gigantes:
+> 1. Quanto vale $5!$?
+> 2. Simplifique $\dfrac{6!}{4!}$.
+> 3. Simplifique $\dfrac{10!}{8!}$.
+> 4. Simplifique $\dfrac{9!}{7!\,2!}$.
+> 5. Quanto vale $0! + 1!$?
+> 6. Simplifique $\dfrac{100!}{99!}$.
+
+<details><summary><b>🔓 Ver Respostas do Treino Relâmpago 1.4</b></summary>
+
+1. $5 \times 4 \times 3 \times 2 \times 1 =$ **120**.
+2. $\dfrac{6 \cdot 5 \cdot \cancel{4!}}{\cancel{4!}} = 6 \times 5 =$ **30** *(desce até cortar o `4!`)*.
+3. $\dfrac{10 \cdot 9 \cdot \cancel{8!}}{\cancel{8!}} = 10 \times 9 =$ **90**.
+4. $\dfrac{9 \cdot 8 \cdot \cancel{7!}}{\cancel{7!} \cdot 2} = \dfrac{72}{2} =$ **36**.
+5. $1 + 1 =$ **2** *(lembre que `0! = 1` e `1! = 1`)*.
+6. $\dfrac{100 \cdot \cancel{99!}}{\cancel{99!}} =$ **100** *(todo fatorial dividido pelo seu antecessor dá o próprio número!)*.
+
+</details>
 
 > [!TIP]
 > **Síntese Feynman de 3 Linhas — Eixo 1**
@@ -391,6 +448,25 @@ Um **anagrama** nada mais é do que **uma permutação das letras de uma palavra
 - **`MESA`** → `4` letras todas diferentes → $P_4 = 4! =$ **24 anagramas** (valem `MESA`, `SAME`, `EMSA`, `ASEM`...).
 - **`CARGO`** → `5` letras todas diferentes → $P_5 = 5! =$ **120 anagramas**.
 
+> [!NOTE]
+> 🎯 **Treino Relâmpago 2.2 — Permutação simples e anagramas**
+> Resolva no caderno — lembre que todo mundo entra e o anagrama não precisa ter sentido:
+> 1. De quantas formas **3 livros diferentes** podem ser alinhados numa prateleira?
+> 2. De quantas maneiras **6 pessoas** podem formar uma fila?
+> 3. Quantos anagramas tem a palavra **`PATO`**?
+> 4. Quantos anagramas tem a palavra **`LIVRO`**?
+> 5. Quantos anagramas de **`PATO`** **começam com a letra `P`**?
+
+<details><summary><b>🔓 Ver Respostas do Treino Relâmpago 2.2</b></summary>
+
+1. $P_3 = 3! = 3 \times 2 \times 1 =$ **6**.
+2. $P_6 = 6! =$ **720**.
+3. `PATO` tem 4 letras distintas: $P_4 = 4! =$ **24**.
+4. `LIVRO` tem 5 letras distintas: $P_5 = 5! =$ **120**.
+5. `P` fica fixo na 1ª posição; sobram `A, T, O` para permutar: $P_3 = 3! =$ **6** *(elemento travado sai da permutação!)*.
+
+</details>
+
 ### 2.3. Permutação com Repetição — Por Que Dividimos para Apagar os "Clones"?
 
 Agora olhe para a palavra **`CASA`**. Ela tem `4` letras, então será que tem `4! = 24` anagramas? **NÃO!** Se você trocar o primeiro **`A`** com o segundo **`A`**, continua lendo **`CASA`** — ninguém percebe diferença alguma!
@@ -446,6 +522,25 @@ $$P_n^{a, b, \dots} = \frac{n!}{a!\,b!\cdots}$$
 - **Exemplo (`BANANA`):** `6` letras ao todo (`A` aparece **3** vezes; `N` aparece **2** vezes; `B` aparece 1 vez):
   $$P_6^{3, 2} = \frac{6!}{3!\,2!} = \frac{6 \cdot 5 \cdot 4 \cdot \cancel{3!}}{\cancel{3!} \cdot 2} = \frac{120}{2} = \mathbf{60\text{ anagramas}}$$
 
+> [!NOTE]
+> 🎯 **Treino Relâmpago 2.3 — Apagando os clones**
+> Calcule o número de anagramas de cada palavra dividindo pelos fatoriais das letras repetidas:
+> 1. **`OVO`** *(dica extra: depois tente listar todos os casos para conferir!)*
+> 2. **`ARARA`**
+> 3. **`PAPEL`**
+> 4. **`CAPITAL`**
+> 5. **`SOSSEGO`**
+
+<details><summary><b>🔓 Ver Respostas do Treino Relâmpago 2.3</b></summary>
+
+1. 3 letras, `O` aparece 2×: $\dfrac{3!}{2!} = \dfrac{6}{2} =$ **3** *(lista real: `OVO`, `OOV`, `VOO`)*.
+2. 5 letras, `A` aparece 3× e `R` aparece 2×: $\dfrac{5!}{3!\,2!} = \dfrac{120}{6 \cdot 2} = \dfrac{120}{12} =$ **10**.
+3. 5 letras, `P` aparece 2×: $\dfrac{5!}{2!} = \dfrac{120}{2} =$ **60**.
+4. 7 letras, `A` aparece 2×: $\dfrac{7!}{2!} = \dfrac{5.040}{2} =$ **2.520**.
+5. 7 letras, `S` aparece 3× e `O` aparece 2×: $\dfrac{7!}{3!\,2!} = \dfrac{5.040}{6 \cdot 2} = \dfrac{5.040}{12} =$ **420**.
+
+</details>
+
 ### 2.4. Dois Casos Especiais Favoritos de Prova
 
 **Caso A — Elementos que Precisam Ficar Juntos ("Truque do Elástico"):**  
@@ -464,6 +559,25 @@ Para impedir que a gente conte a mesma roda $n$ vezes (1 giro para cada assento)
 $$PC_n = (n - 1)!$$
 
 Para `5` diretores em mesa redonda: $PC_5 = (5 - 1)! = 4! =$ **24 disposições distintas** (e não `5! = 120`!).
+
+> [!NOTE]
+> 🎯 **Treino Relâmpago 2.4 — Elástico e mesa redonda**
+> Resolva usando o Truque do Elástico (juntos) ou a âncora `(n − 1)!` (mesa redonda):
+> 1. **4 amigos** numa fila, sendo que **2 deles** querem ficar **sempre juntos** (em qualquer ordem). Quantas filas?
+> 2. **5 pessoas** numa fila, sendo que **3 delas** querem ficar **sempre juntas** (em qualquer ordem). Quantas filas?
+> 3. De quantas formas **4 pessoas** podem se sentar em volta de uma **mesa redonda**?
+> 4. De quantas formas **7 pessoas** podem se sentar em volta de uma **mesa redonda**?
+> 5. Quantos anagramas de **`LIVRO`** têm as letras **`LI` juntas e nessa exata ordem**?
+
+<details><summary><b>🔓 Ver Respostas do Treino Relâmpago 2.4</b></summary>
+
+1. 3 blocos (`[AB]`, `C`, `D`) × troca interna do casal: $3! \times 2! = 6 \times 2 =$ **12**.
+2. 3 blocos (`[ABC]`, `D`, `E`) × troca interna do trio: $3! \times 3! = 6 \times 6 =$ **36**.
+3. Mesa redonda: $PC_4 = (4 - 1)! = 3! =$ **6** *(fixa 1 pessoa como âncora)*.
+4. Mesa redonda: $PC_7 = (7 - 1)! = 6! =$ **720**.
+5. Bloco `[LI]` colado + `V`, `R`, `O` = 4 blocos: $4! =$ **24** *(não multiplica por `2!` porque a ordem `"LI"` é fixa!)*.
+
+</details>
 
 > [!TIP]
 > **Síntese Feynman de 3 Linhas — Eixo 2**
@@ -586,6 +700,27 @@ Antes de pensar em letra `P`, `A` ou `C`, faça apenas **duas perguntas** ao enu
   </svg>
 </div>
 
+> [!NOTE]
+> 🎯 **Treino Relâmpago 3.1 — Só classifique: Permutação, Arranjo ou Combinação?**
+> **Sem fazer nenhuma conta!** Use as duas perguntas do fluxograma e diga apenas o nome da ferramenta:
+> 1. Escolher um **representante e um vice** entre **10 alunos**.
+> 2. Escolher **3 frutas** entre **7** disponíveis para fazer uma salada de frutas.
+> 3. Organizar **5 pessoas** em uma fila.
+> 4. Criar uma senha de **4 dígitos distintos**.
+> 5. Sortear os **6 números** de um bilhete da Mega-Sena.
+> 6. Formar anagramas com todas as letras da palavra **`BOLA`**.
+
+<details><summary><b>🔓 Ver Respostas do Treino Relâmpago 3.1</b></summary>
+
+1. **Arranjo** *(só 2 de 10 entram, e trocar representante com vice muda o resultado!)*.
+2. **Combinação** *(só 3 de 7 entram, e maçã+banana+uva é a mesma salada que uva+maçã+banana!)*.
+3. **Permutação** *(todos os 5 entram na fila, só muda a ordem)*.
+4. **Arranjo** *(4 de 10 entram, e `1234` ≠ `4321` — a ordem importa!)*.
+5. **Combinação** *(6 de 60 entram, e no bilhete a ordem em que as dezenas saem não importa)*.
+6. **Permutação** *(todas as 4 letras entram, só trocam de lugar)*.
+
+</details>
+
 ### 3.2. Arranjo Simples ($A_{n,p}$): Quando a Ordem Importa!
 
 Imagine **8 candidatos** disputando **3 cargos diferentes**: **Presidente**, **Secretário** e **Tesoureiro**.  
@@ -600,6 +735,23 @@ $$A_{n,p} = \frac{n!}{(n - p)!} = \underbrace{n \cdot (n-1) \cdots}_{p\text{ tra
   [ 8 ] × [ 7 ] × [ 6 ]  =  336 chapas diferentes!
 ```
 *(Conferindo pela fórmula: $A_{8,3} = \frac{8!}{5!} = 8 \times 7 \times 6 = 336$. Dá exatamente o mesmo!)*
+
+> [!NOTE]
+> 🎯 **Treino Relâmpago 3.2 — Arranjo pelos tracinhos**
+> Monte os tracinhos decrescentes e calcule:
+> 1. $A_{5,2}$
+> 2. $A_{6,3}$
+> 3. Pódio de **1º, 2º e 3º lugar** em uma corrida com **10 corredores**.
+> 4. Escolher **presidente e vice** entre **7 candidatos**.
+
+<details><summary><b>🔓 Ver Respostas do Treino Relâmpago 3.2</b></summary>
+
+1. 2 tracinhos partindo de 5: `[5] × [4] =` **20**.
+2. 3 tracinhos partindo de 6: `[6] × [5] × [4] =` **120**.
+3. 3 lugares distintos: `[10] × [9] × [8] =` **720** *(pódio muda se trocar 1º com 2º!)*.
+4. 2 cargos distintos: `[7] × [6] =` **42**.
+
+</details>
 
 ### 3.3. Combinação Simples ($C_{n,p}$): Por Que Dividimos por $p!$?
 
@@ -658,6 +810,23 @@ $$C_{8,3} = \frac{8 \cdot 7 \cdot 6}{3 \cdot 2 \cdot 1} = \frac{336}{6} = \mathb
 
 *(Cada comissão real tinha aparecido `3! = 6` vezes embaralhada no Arranjo — ao dividir por `6`, todos os clones somem!)*
 
+> [!NOTE]
+> 🎯 **Treino Relâmpago 3.3 — Combinação: tracinhos ÷ `p!`**
+> Faça os tracinhos e divida por `p!` para apagar os clones:
+> 1. $C_{5,2}$
+> 2. $C_{6,3}$
+> 3. Escolher **2 sabores de pizza** (meio a meio) entre **7 sabores** do cardápio.
+> 4. Formar uma **comissão de 4 pessoas** (sem cargos) entre **9 pessoas**.
+
+<details><summary><b>🔓 Ver Respostas do Treino Relâmpago 3.3</b></summary>
+
+1. $\dfrac{5 \cdot 4}{2!} = \dfrac{20}{2} =$ **10**.
+2. $\dfrac{6 \cdot 5 \cdot 4}{3!} = \dfrac{120}{6} =$ **20**.
+3. Ordem dos sabores não muda a pizza: $C_{7,2} = \dfrac{7 \cdot 6}{2!} = \dfrac{42}{2} =$ **21**.
+4. Comissão sem cargo: $C_{9,4} = \dfrac{9 \cdot 8 \cdot 7 \cdot 6}{4!} = \dfrac{3.024}{24} =$ **126** *(atalho: `4! = 24 = 8 × 3`, corte o `8` e simplifique `9 ÷ 3 = 3`, ficando `3 × 7 × 6 = 126`)*.
+
+</details>
+
 ### 3.4. Atalho da Simetria, Combinações com Restrição e Tabela Definitiva
 
 - **Atalho da Simetria ($C_{n,p} = C_{n, n-p}$):** Escolher `8` pessoas para ir ao curso dentre `10` é matematicamente idêntico a escolher **`2` pessoas para ficar fora**!
@@ -666,6 +835,25 @@ $$C_{8,3} = \frac{8 \cdot 7 \cdot 6}{3 \cdot 2 \cdot 1} = \frac{336}{6} = \mathb
 - **Combinações com Restrição:**
   - *"Quero 2 homens **E** 1 mulher"* → **multiplica**: $C_{H,2} \times C_{M,1}$.
   - *"Quero **pelo menos 1** mulher"* → **Total − Nenhum** ($C_{\text{total}} - C_{\text{só homens}}$) — economiza metade da prova!
+
+> [!NOTE]
+> 🎯 **Treino Relâmpago 3.4 — Simetria e restrição**
+> Resolva usando o atalho mais curto:
+> 1. Calcule $C_{12,10}$ usando a simetria.
+> 2. Quantos **apertos de mão** trocam **10 pessoas** se cada uma cumprimenta todas as outras uma única vez?
+> 3. Num campeonato com **8 times**, cada par joga **1 vez** entre si. Quantas partidas ao todo?
+> 4. Entre **5 homens e 4 mulheres**, quantas comissões de **3 pessoas** têm **exatamente 2 homens e 1 mulher**?
+> 5. No mesmo grupo (**5 homens e 4 mulheres**), quantas comissões de **3 pessoas** têm **pelo menos 1 mulher**?
+
+<details><summary><b>🔓 Ver Respostas do Treino Relâmpago 3.4</b></summary>
+
+1. Simetria: $C_{12,10} = C_{12,2} = \dfrac{12 \cdot 11}{2} =$ **66** *(escolher 10 = deixar 2 de fora!)*.
+2. Cada aperto junta 2 pessoas: $C_{10,2} = \dfrac{10 \cdot 9}{2} =$ **45**.
+3. Cada jogo junta 2 times: $C_{8,2} = \dfrac{8 \cdot 7}{2} =$ **28**.
+4. Regra do **E** (multiplica): $C_{5,2} \times C_{4,1} = \dfrac{5 \cdot 4}{2} \times 4 = 10 \times 4 =$ **40**.
+5. **Total − Nenhum** (todas as comissões − só homens): $C_{9,3} - C_{5,3} = \dfrac{9 \cdot 8 \cdot 7}{6} - \dfrac{5 \cdot 4 \cdot 3}{6} = 84 - 10 =$ **74**.
+
+</details>
 
 | Ferramenta | Todos entram? | A ordem importa? | O que fazer na conta? | Exemplo clássico de prova |
 | :--- | :---: | :---: | :---: | :--- |
@@ -776,6 +964,23 @@ Antes da fórmula, conheça os 4 nomes que aparecem nos enunciados:
   </div>
 </div>
 
+> [!NOTE]
+> 🎯 **Treino Relâmpago 4.1 — Monte Ω e o Evento**
+> Antes de calcular frações, treine enxergar o todo (`Ω`) e o pedaço desejado (`E`):
+> 1. Ao lançar **1 moeda**, qual é `Ω` e quanto vale `n(Ω)`?
+> 2. Ao lançar **1 dado comum**, para o evento *"sair número maior que 4"*, escreva `E`, `n(E)` e `n(Ω)`.
+> 3. Ao sortear **1 dia da semana**, para o evento *"ser fim de semana"*, quanto valem `n(Ω)` e `n(E)`?
+> 4. Ao lançar **2 moedas**, escreva `Ω` completo e informe `n(Ω)`.
+
+<details><summary><b>🔓 Ver Respostas do Treino Relâmpago 4.1</b></summary>
+
+1. `Ω = {cara, coroa}` → **`n(Ω) = 2`**.
+2. `E = {5, 6}` → **`n(E) = 2`** e `n(Ω) = 6` *(o `4` não entra porque é "maior que 4")*.
+3. `n(Ω) =` **7** *(os 7 dias)*; `E = {sábado, domingo}` → **`n(E) = 2`**.
+4. `Ω = {(Ca,Ca), (Ca,Co), (Co,Ca), (Co,Co)}` → **`n(Ω) = 4`** *(`(Ca,Co)` e `(Co,Ca)` são resultados diferentes!)*.
+
+</details>
+
 ### 4.2. A Fórmula de Laplace, as 3 Roupas e a Régua da Chance
 
 Com resultados equiprováveis, a probabilidade é apenas a **fração da parte pelo todo** (repare como ela reaproveita diretamente as frações e porcentagens das Semanas 01 e 03!):
@@ -832,6 +1037,25 @@ E olhe a **Régua da Probabilidade** — ela serve como **alarme automático con
   </svg>
 </div>
 
+> [!NOTE]
+> 🎯 **Treino Relâmpago 4.2 — Laplace e as 3 roupas**
+> Calcule a probabilidade (simplificando sempre que possível):
+> 1. Num dado comum, qual é $P(\text{sair } 3)$?
+> 2. Num dado comum, qual é $P(\text{sair número primo})$ em fração, decimal e porcentagem?
+> 3. Numa urna com **5 bolas vermelhas e 15 brancas**, qual é $P(\text{vermelha})$ nas 3 roupas?
+> 4. Converta: $\dfrac{3}{5}$ para decimal e `%`; e `0,125` para fração simplificada e `%`.
+> 5. Num dado comum, qual é $P(\text{sair } 8)$?
+
+<details><summary><b>🔓 Ver Respostas do Treino Relâmpago 4.2</b></summary>
+
+1. Apenas 1 face tem `3`: $P = \mathbf{\dfrac{1}{6}}$.
+2. Primos de 1 a 6 são `{2, 3, 5}` (3 casos — lembre que `1` não é primo!): $\dfrac{3}{6} =$ **`1/2` = `0,5` = `50%`**.
+3. Total = $5 + 15 = 20$ bolas: $\dfrac{5}{20} =$ **`1/4` = `0,25` = `25%`**.
+4. $\dfrac{3}{5} =$ **`0,6` = `60%`**; `0,125` $= \dfrac{125}{1000} =$ **`1/8` = `12,5%`**.
+5. Nenhuma face tem `8`: $\dfrac{0}{6} =$ **0** *(evento impossível na régua!)*.
+
+</details>
+
 ### 4.3. Evento Complementar: O Atalho do `"NÃO"` e do `"PELO MENOS UM"`
 
 Se chover tem `30%` de chance, qual é a chance de **NÃO** chover? Óbvio: `100% − 30% = 70%`!  
@@ -844,6 +1068,23 @@ Por que isso vale **ouro puro** em concursos? Porque quando a questão pergunta 
 - **Exemplo (3 moedas lançadas juntas — total $2^3 = 8$ resultados):** Qual a probabilidade de sair **pelo menos uma cara**?
   - O oposto de *"pelo menos uma cara"* é **"nenhuma cara"** (todas coroas: `(C, C, C)` → apenas **`1` caso** em `8`!).
   - $P(\text{pelo menos 1 cara}) = 1 - \frac{1}{8} = \frac{7}{8} = 87{,}5\%$!
+
+> [!NOTE]
+> 🎯 **Treino Relâmpago 4.3 — O atalho do NÃO / PELO MENOS UM**
+> Use $P(\bar{E}) = 1 - P(E)$ em cada item:
+> 1. Se a chance de chover amanhã é **`0,35`**, qual a chance de **NÃO** chover?
+> 2. Ao lançar **1 dado comum**, qual a probabilidade de **NÃO sair 6**?
+> 3. Ao lançar **2 moedas**, qual a probabilidade de sair **pelo menos 1 cara**?
+> 4. Ao lançar **5 moedas**, qual a probabilidade de sair **pelo menos 1 coroa**?
+
+<details><summary><b>🔓 Ver Respostas do Treino Relâmpago 4.3</b></summary>
+
+1. $1 - 0{,}35 =$ **`0,65` = `65%`**.
+2. $1 - \dfrac{1}{6} =$ **$\dfrac{5}{6}$** *(todas as 5 faces restantes)*.
+3. Oposto = "nenhuma cara" = `(Co, Co)` ($1$ em $4$): $1 - \dfrac{1}{4} =$ **$\dfrac{3}{4}$** *(75%)*.
+4. Total = $2^5 = 32$; oposto = "nenhuma coroa" (5 caras) = $\dfrac{1}{32}$: $1 - \dfrac{1}{32} =$ **$\dfrac{31}{32}$**.
+
+</details>
 
 > [!TIP]
 > **Síntese Feynman de 3 Linhas — Eixo 4**
@@ -954,6 +1195,23 @@ $$P(A \cup B) = P(A) + P(B) - P(A \cap B)$$
 **Exemplo rápido (40 servidores):** `12` falam inglês, `10` falam espanhol e `4` falam **ambos**. Sorteando 1 servidor, qual a chance de falar inglês **OU** espanhol?
 $$P(I \cup E) = \frac{12}{40} + \frac{10}{40} - \frac{4}{40} = \frac{18}{40} = \frac{9}{20} = \mathbf{45\%}$$
 
+> [!NOTE]
+> 🎯 **Treino Relâmpago 5.1 — União (OU)**
+> Verifique primeiro se há sobreposição (`A ∩ B`) antes de somar:
+> 1. Num dado comum, qual é $P(\text{sair 2 OU 5})$?
+> 2. Num dado comum, qual é $P(\text{sair número par OU maior que 3})$?
+> 3. Numa turma de **30 alunos**, **18** gostam de futebol, **12** de vôlei e **6** dos dois. Sorteando 1 aluno, qual é $P(\text{futebol OU vôlei})$?
+> 4. Entre fichas numeradas de **1 a 20**, sorteando 1 ficha, qual é $P(\text{múltiplo de 2 OU de 5})$?
+
+<details><summary><b>🔓 Ver Respostas do Treino Relâmpago 5.1</b></summary>
+
+1. Mutuamente exclusivos (sem interseção): $\dfrac{1}{6} + \dfrac{1}{6} = \dfrac{2}{6} =$ **$\dfrac{1}{3}$**.
+2. Pares `{2,4,6}` (3) + maiores que 3 `{4,5,6}` (3) − repetidos `{4,6}` (2): $\dfrac{3 + 3 - 2}{6} = \dfrac{4}{6} =$ **$\dfrac{2}{3}$** *(conferindo: `{2,4,5,6}` = 4 de 6)*.
+3. $\dfrac{18 + 12 - 6}{30} = \dfrac{24}{30} =$ **$\dfrac{4}{5}$ = `80%`**.
+4. Múltiplos de 2: `10`; de 5: `4`; de ambos (múltiplos de 10 → `10` e `20`): `2`. Logo $\dfrac{10 + 4 - 2}{20} = \dfrac{12}{20} =$ **$\dfrac{3}{5}$ = `60%`**.
+
+</details>
+
 ### 5.2. Regra do `E` (Eventos Sucessivos — Com × Sem Reposição)
 
 Quando acontecem dois sorteios **em sequência** (`1º` **E** `2º`), **multiplique as chances**:
@@ -967,6 +1225,25 @@ Quando acontecem dois sorteios **em sequência** (`1º` **E** `2º`), **multipli
    > [!WARNING]
    > **Erro mais comum de prova!** Pode sair **`(Azul, Verde)` OU `(Verde, Azul)`** — são **2 caminhos diferentes**! Multiplique por **`2`** (ou some os dois casos):
    $$P = \left(\frac{4}{10} \times \frac{6}{9}\right) + \left(\frac{6}{10} \times \frac{4}{9}\right) = \frac{24}{90} + \frac{24}{90} = \frac{48}{90} = \mathbf{\frac{8}{15}}$$
+
+> [!NOTE]
+> 🎯 **Treino Relâmpago 5.2 — Sucessivos (E): com × sem reposição**
+> Multiplique etapa por etapa e fique atento se a bola volta ou fica na mão:
+> 1. Ao lançar **2 moedas**, qual é $P(\text{cara E cara})$?
+> 2. Ao lançar **1 dado duas vezes**, qual é $P(\text{6 E 6})$?
+> 3. Urna com **3 vermelhas e 2 brancas** (total `5`). Em 2 retiradas **COM reposição**, qual é $P(\text{ambas vermelhas})$?
+> 4. Na **mesma urna**, em 2 retiradas **SEM reposição**, qual é $P(\text{ambas vermelhas})$?
+> 5. Na **mesma urna**, em 2 retiradas **SEM reposição**, qual é $P(\text{1 vermelha e 1 branca, em qualquer ordem})$?
+
+<details><summary><b>🔓 Ver Respostas do Treino Relâmpago 5.2</b></summary>
+
+1. Independentes: $\dfrac{1}{2} \times \dfrac{1}{2} =$ **$\dfrac{1}{4}$**.
+2. Independentes: $\dfrac{1}{6} \times \dfrac{1}{6} =$ **$\dfrac{1}{36}$**.
+3. Com reposição (urna intacta na 2ª): $\dfrac{3}{5} \times \dfrac{3}{5} =$ **$\dfrac{9}{25}$**.
+4. Sem reposição (cai em cima e embaixo!): $\dfrac{3}{5} \times \dfrac{2}{4} = \dfrac{6}{20} =$ **$\dfrac{3}{10}$**.
+5. Duas ordens — `(V, B) OU (B, V)`: $\left(\dfrac{3}{5} \times \dfrac{2}{4}\right) + \left(\dfrac{2}{5} \times \dfrac{3}{4}\right) = \dfrac{6}{20} + \dfrac{6}{20} = \dfrac{12}{20} =$ **$\dfrac{3}{5}$** *(60%)*.
+
+</details>
 
 ### 5.3. Probabilidade Condicional (`"SABENDO QUE..."`) — A Tesoura do Espaço Amostral
 
@@ -984,6 +1261,29 @@ $$P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{n(A \cap B)}{n(B)}$$
 - Passe a tesoura e olhe **só a linha do Arquivo** (total = **`24`**, não `40`!):
   $$P(\text{Comiss.} \mid \text{Arquivo}) = \frac{6}{24} = \frac{1}{4} = \mathbf{25\%}$$
 
+| Turma | Aprovado | Reprovado | Total |
+| :--- | :---: | :---: | :---: |
+| Homens | 15 | 5 | 20 |
+| Mulheres | 18 | 2 | 20 |
+| **Total** | **33** | **7** | **40** |
+
+> [!NOTE]
+> 🎯 **Treino Relâmpago 5.3 — Condicional (a tesoura)**
+> Use a tabela acima para os itens 1 a 3 — passe a tesoura e corte tudo o que não interessa:
+> 1. Sorteando um aluno ao acaso (**sem condição**), qual é $P(\text{aprovado})$?
+> 2. **Sabendo que é mulher**, qual é $P(\text{aprovada})$?
+> 3. **Sabendo que foi reprovado**, qual é $P(\text{ser homem})$?
+> 4. Ao lançar um dado comum, **sabendo que saiu número par**, qual é $P(\text{ser 2})$?
+
+<details><summary><b>🔓 Ver Respostas do Treino Relâmpago 5.3</b></summary>
+
+1. Sem condição (total geral = 40): **$\dfrac{33}{40}$**.
+2. Tesoura na linha **Mulheres** (novo total = 20): $\dfrac{18}{20} =$ **$\dfrac{9}{10}$ = `90%`**.
+3. Tesoura na coluna **Reprovado** (novo total = 7): **$\dfrac{5}{7}$**.
+4. Tesoura nos pares `{2, 4, 6}` (novo total = 3): **$\dfrac{1}{3}$** *(não é `1/6`, porque os ímpares foram descartados!)*.
+
+</details>
+
 ### 5.4. Combinatória + Probabilidade (Sorteio Simultâneo)
 
 Quando o enunciado manda **"sortear simultaneamente 2 ou mais itens"**, não precisa se preocupar com ordens de saída — use **Combinação (`Cₙ,ₚ`) em cima e embaixo**!
@@ -993,6 +1293,23 @@ $$P = \frac{\text{Combinações FAVORÁVEIS}}{\text{Combinações TOTAIS}}$$
 Voltando à urna de **`4` azuis e `6` verdes** (`10` bolas), sorteando **2 bolas simultaneamente**, qual a chance de **ambas serem azuis**?
 $$P = \frac{C_{4,2}}{C_{10,2}} = \frac{\frac{4 \cdot 3}{2}}{\frac{10 \cdot 9}{2}} = \frac{6}{45} = \mathbf{\frac{2}{15}}$$
 *(Repare que bateu **exatamente** com o $\frac{4}{10} \times \frac{3}{9} = \frac{2}{15}$ do item 5.2!)*
+
+> [!NOTE]
+> 🎯 **Treino Relâmpago 5.4 — Sorteio simultâneo com combinação**
+> Monte $P = \dfrac{\text{Combinações favoráveis}}{\text{Combinações totais}}$ em cada item:
+> 1. Urna com **3 bolas azuis e 2 verdes** (`5` ao todo). Sorteando **2 simultaneamente**, qual é $P(\text{ambas azuis})$?
+> 2. Em um grupo de **4 homens e 3 mulheres** (`7` ao todo), sorteiam-se **2 pessoas simultaneamente**. Qual é $P(\text{duas mulheres})$?
+> 3. No mesmo grupo (**4 homens e 3 mulheres**), qual é $P(\text{1 homem e 1 mulher})$?
+> 4. No mesmo grupo, qual é $P(\text{pelo menos 1 homem})$? *(Dica: use o item 2!)*
+
+<details><summary><b>🔓 Ver Respostas do Treino Relâmpago 5.4</b></summary>
+
+1. $\dfrac{C_{3,2}}{C_{5,2}} = \dfrac{3}{10} =$ **$\dfrac{3}{10}$** *(conferindo em sequência: $\frac{3}{5} \times \frac{2}{4} = \frac{3}{10}$)*.
+2. $\dfrac{C_{3,2}}{C_{7,2}} = \dfrac{3}{21} =$ **$\dfrac{1}{7}$**.
+3. $\dfrac{C_{4,1} \times C_{3,1}}{C_{7,2}} = \dfrac{4 \times 3}{21} = \dfrac{12}{21} =$ **$\dfrac{4}{7}$**.
+4. Complementar do item 2 (oposto de *"pelo menos 1 homem"* = *"duas mulheres"*): $1 - \dfrac{1}{7} =$ **$\dfrac{6}{7}$**.
+
+</details>
 
 > [!TIP]
 > **Síntese Feynman de 3 Linhas — Eixo 5**
