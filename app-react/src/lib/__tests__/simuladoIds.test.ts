@@ -416,4 +416,116 @@ describe("Simulado 05 (Semanas 01 a 06)", () => {
     expect(dataSrc).not.toMatch(/prova-auto\/(?:1[0-2]|[1-9])\.pdf/);
     expect(dataSrc).not.toContain("(__)");
   });
+
+  it("carrega e valida o simulado-07-sem-01-08 (80 questões: 8 Sem 08 + 12 Sem 01–07 por matéria, 5A/5B/5C/5D e resumos)", () => {
+    const repoRoot = path.resolve(__dirname, "../../../..");
+    const dataSrc = fs.readFileSync(path.join(repoRoot, "revisao/simulado-07-sem-01-08-data.js"), "utf8");
+    const resumosSrc = fs.readFileSync(path.join(repoRoot, "revisao/resumos-07-sem-01-08.js"), "utf8");
+    const registrySrc = fs.readFileSync(path.join(repoRoot, "simulados-registry.js"), "utf8");
+
+    const sandbox: { window: Record<string, unknown> } = { window: {} };
+    vm.runInNewContext(dataSrc, sandbox);
+    vm.runInNewContext(resumosSrc, sandbox);
+    vm.runInNewContext(registrySrc, sandbox);
+
+    const registry = sandbox.window.SIMULADOS_REGISTRY as SimuladoRegistryEntry[];
+    expect(Array.isArray(registry)).toBe(true);
+
+    const entry = registry.find((s) => s.id === "simulado-07-sem-01-08");
+    expect(entry).toBeDefined();
+    expect(entry!.totalQuestoes).toBe(80);
+    expect(entry!.materias.map((m) => [m.key, m.count])).toEqual([
+      ["portugues", 20],
+      ["especificos", 20],
+      ["gerais", 20],
+      ["matematica", 20],
+    ]);
+
+    const payload = entry!.getData();
+    expect(payload).not.toBeNull();
+    expect(Array.isArray(payload!.materias)).toBe(true);
+    expect(payload!.materias).toHaveLength(4);
+
+    const normalized = normalizeSimuladoPayload(payload);
+    expect(normalized).not.toBeNull();
+    expect(normalized!.materias).toHaveLength(4);
+
+    const seenIds = new Set<string>();
+    let totalSem8 = 0;
+    let totalSem17 = 0;
+
+    for (const mat of normalized!.materias) {
+      expect(mat.questoes).toHaveLength(20);
+      const textIds = new Set((mat.textos || []).map((t) => t.id));
+      const dist: Record<string, number> = { A: 0, B: 0, C: 0, D: 0 };
+      const weeksSeen = new Set<number>();
+      let matSem8 = 0;
+      let matSem17 = 0;
+
+      mat.questoes.forEach((q, idx) => {
+        expect(q.id).toBeTruthy();
+        expect(q.id).toBe(q.qid);
+        expect(seenIds.has(q.id!)).toBe(false);
+        seenIds.add(q.id!);
+        expect(q.num).toBe(idx + 1);
+        expect(q.numero).toBe(idx + 1);
+
+        const sem = (q as { semana?: number }).semana;
+        if (sem === 8) {
+          matSem8 += 1;
+        } else if (typeof sem === "number" && sem >= 1 && sem <= 7) {
+          matSem17 += 1;
+          weeksSeen.add(sem);
+        }
+
+        expect(Object.keys(q.alternativas).sort()).toEqual(["A", "B", "C", "D"]);
+        for (const alt of ["A", "B", "C", "D"]) {
+          expect(q.alternativas[alt].trim().length).toBeGreaterThan(0);
+        }
+        expect(["A", "B", "C", "D"]).toContain(q.gabarito);
+        dist[q.gabarito] += 1;
+        expect((q.comentario || "").trim().length).toBeGreaterThan(20);
+
+        if (q.texto_id) {
+          expect(textIds.has(q.texto_id)).toBe(true);
+        }
+      });
+
+      expect(matSem8).toBe(8);
+      expect(matSem17).toBe(12);
+      expect(weeksSeen.size).toBe(7);
+      expect(dist).toEqual({ A: 5, B: 5, C: 5, D: 5 });
+      totalSem8 += matSem8;
+      totalSem17 += matSem17;
+    }
+
+    expect(seenIds.size).toBe(80);
+    expect(totalSem8).toBe(32);
+    expect(totalSem17).toBe(48);
+
+    const idMap = buildSimuladoQuestionIdMap(normalized);
+    expect(idMap.size).toBe(80);
+    expect(idMap.get("portugues:0")).toEqual({
+      canonicalId: "pt7_q01",
+      legacyId: "pt7_q01",
+      globalNum: 1,
+    });
+    expect(idMap.get("matematica:19")).toEqual({
+      canonicalId: "mat7_q20",
+      legacyId: "mat7_q20",
+      globalNum: 80,
+    });
+
+    const resumos = entry!.getResumos();
+    expect(resumos).not.toBeNull();
+    expect(Object.keys(resumos!).sort()).toEqual(["especificos", "gerais", "matematica", "portugues"]);
+    for (const k of ["portugues", "especificos", "gerais", "matematica"]) {
+      const section = resumos?.[k];
+      expect(section).toBeDefined();
+      expect(section?.content?.trim().length ?? 0).toBeGreaterThan(500);
+    }
+
+    expect(dataSrc).not.toMatch(/prova-auto\/(?:1[0-2]|[1-9])\.pdf/);
+    expect(dataSrc).not.toContain("(__)");
+  });
 });

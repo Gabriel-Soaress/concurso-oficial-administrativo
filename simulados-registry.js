@@ -155,6 +155,29 @@
       getResumos: function () {
         return root.REVISAO_06_DATA || null;
       }
+    },
+    {
+      id: "simulado-07-sem-01-08",
+      titulo: "Simulado 07 · Semanas 01 a 08",
+      subtitulo: "Caderno de Prova Padrão Instituto ACCESS — Nível Médio",
+      descricao: "Simulado acumulativo completo das Semanas 01 a 08 com 80 questões (40% Semana 08 — 8 por matéria — e 60% Semanas 01 a 07 — 12 por matéria), priorizando 36 questões oficiais autênticas do Instituto ACCESS (2023–2026) — incluindo 2 prints reais de Word e Excel — e 44 adaptadas simétricas: Língua Portuguesa (até Domínio da Crase), Conhecimentos Específicos (até Word BR e Excel BR), Conhecimentos Gerais (até IA, 5G, Sustentabilidade, Agenda 2030 e COP30) e Matemática/RLM (até Geometria Plana e Espacial).",
+      semanas: "Semanas 01 a 08",
+      badge: "Padrão Instituto ACCESS",
+      icone: "🌟",
+      totalQuestoes: 80,
+      tempoSugeridoMinutos: 240, // 4h00
+      materias: [
+        { key: "portugues", titulo: "Língua Portuguesa", icone: "📚", count: 20 },
+        { key: "especificos", titulo: "Conhecimentos Específicos", icone: "⚖️", count: 20 },
+        { key: "gerais", titulo: "Conhecimentos Gerais", icone: "🌍", count: 20 },
+        { key: "matematica", titulo: "Raciocínio Lógico e Mat.", icone: "🧮", count: 20 }
+      ],
+      getData: function () {
+        return normalizeSimuladoData(root.SIMULADO_07_DATA);
+      },
+      getResumos: function () {
+        return root.REVISAO_07_DATA || null;
+      }
     }
   ];
 })(typeof window !== "undefined" ? window : globalThis);
