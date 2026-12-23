@@ -348,4 +348,32 @@ Explicação final.
       expect(html).not.toMatch(/&lt;\/?(?:details|summary)\b/i);
     }
   });
+
+  it("divide corretamente a Lista de Fixação da Semana 09 de Matemática (5 Eixos + Arena Mista = 55 atividades)", () => {
+    const filePath = path.resolve(
+      __dirname,
+      "../../../../semana-09/exercicios_fixacao_matematica_semana_09.md"
+    );
+    const md = fs.readFileSync(filePath, "utf8");
+    const parsed = parseLessonIntoAxes(md);
+
+    expect(parsed.hasAxes).toBe(true);
+    expect(parsed.axes).toHaveLength(5);
+    expect(parsed.finalQuestions).toHaveLength(10);
+
+    for (const axis of parsed.axes) {
+      expect(axis.checkpointQuestions).toHaveLength(4);
+      expect(axis.theoryMd).toContain("RESUMO RÁPIDO");
+      expect(axis.theoryMd).toContain("Treino Rápido Direto");
+      const html = renderRichMarkdown(axis.theoryMd, `test_fix_rlm9_${axis.id}`);
+      expect(html).toContain("data-toggle-details");
+      expect(html).toContain("katex");
+      expect(html).not.toMatch(/&lt;\/?(?:details|summary)\b/i);
+    }
+
+    expect(parsed.finalIntroMd).toContain("Sprint Relâmpago Misto");
+    const finalIntroHtml = renderRichMarkdown(parsed.finalIntroMd || "", "test_fix_rlm9_final_intro");
+    expect(finalIntroHtml).toContain("data-toggle-details");
+    expect(finalIntroHtml).not.toMatch(/&lt;\/?(?:details|summary)\b/i);
+  });
 });
