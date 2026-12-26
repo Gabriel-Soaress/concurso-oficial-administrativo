@@ -10,6 +10,7 @@ export const STORAGE_KEYS = {
   THEME: "app_theme",
   SIDEBAR_COLLAPSED: "concurso_sidebar_collapsed_v1",
   SIMULADO_PREFIX: "concurso_simulado_state_",
+  SIMULADO_BACKUP_PREFIX: "concurso_simulado_backup_",
   LEGACY_SIM_01: "revisao_simulado_v1",
 } as const;
 

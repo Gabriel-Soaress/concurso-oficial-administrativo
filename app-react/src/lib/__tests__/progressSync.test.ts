@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   MAX_KEEPALIVE_BODY_BYTES,
   PATCH_PROGRESS_SQL,
+  PATCH_SIMULADOS_MERGE_SQL,
   PATCH_STUDY_TIME_ONLY_SQL,
   UPSERT_PROGRESS_SQL,
   buildKeepaliveExitRequestBody,
+  buildSimuladosPatchKeepaliveBody,
   buildStudyTimeOnlyKeepaliveBody,
   extractCompactPatchChecklist,
   isPlainRecordEqual,
@@ -151,5 +153,66 @@ describe("progressSync", () => {
     expect(JSON.parse(parsed.params[1]).totalSeconds).toBe(1800);
     expect(bodyStr).not.toContain("_simulados");
     expect(bodyStr).not.toContain("_quizStore");
+  });
+
+  it("buildSimuladosPatchKeepaliveBody mescla apenas os simulados alterados sem sobrescrever outros ou _quizStore", () => {
+    const bodyStr = buildSimuladosPatchKeepaliveBody(3, {
+      "simulado-05-sem-01-06": {
+        answers: { pt5_q01: "C", mat5_q01: "B" },
+        eliminated: {},
+        corrected: false,
+        correctedMaterias: { portugues: true },
+        elapsedSeconds: 1200,
+        updatedAt: 1798240000000,
+      },
+    });
+
+    const parsed = JSON.parse(bodyStr);
+    expect(parsed.query).toBe(PATCH_SIMULADOS_MERGE_SQL);
+    expect(parsed.query).toContain("jsonb_set");
+    expect(parsed.query).toContain("'{_simulados}'");
+    expect(parsed.query).toContain("|| $2::jsonb");
+    expect(parsed.params[0]).toBe(3);
+
+    const dirtyPayload = JSON.parse(parsed.params[1]);
+    expect(Object.keys(dirtyPayload)).toEqual(["simulado-05-sem-01-06"]);
+    expect(dirtyPayload["simulado-05-sem-01-06"].answers.pt5_q01).toBe("C");
+    expect(bodyStr).not.toContain("_quizStore");
+    expect(bodyStr).not.toContain("simulado-04-sem-01-05");
+  });
+
+  it("buildKeepaliveExitRequestBody com omitSimulados omite _simulados mesmo quando cabe abaixo de 56 KB", () => {
+    const checklist: ChecklistState = {
+      w6_port: true,
+      _theme: "dark",
+      _simulados: {
+        "simulado-05-sem-01-06": {
+          answers: { pt5_q01: "C" },
+          eliminated: {},
+          corrected: false,
+          correctedMaterias: {},
+          elapsedSeconds: 300,
+        },
+      },
+    };
+
+    const result = buildKeepaliveExitRequestBody(
+      3,
+      {
+        checklist,
+        examsDone: {},
+        difficultyNotes: "",
+        currentWeek: 6,
+      },
+      { omitSimulados: true }
+    );
+
+    expect(result.isCompactPatch).toBe(true);
+    const parsed = JSON.parse(result.body);
+    expect(parsed.query).toBe(PATCH_PROGRESS_SQL);
+    const patchedChecklist = JSON.parse(parsed.params[1]);
+    expect(patchedChecklist._simulados).toBeUndefined();
+    expect(patchedChecklist.w6_port).toBe(true);
+    expect(checklist._simulados).toBeDefined();
   });
 });

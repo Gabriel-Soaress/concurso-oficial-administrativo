@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Clock, RotateCcw } from "lucide-react";
+import { storage } from "@/services/storage";
 import { loadSimuladosRegistry } from "@/services/simuladosLoader";
 import { useAuth } from "@/contexts/AuthContext";
 import { useProgress } from "@/contexts/ProgressContext";
@@ -38,8 +39,35 @@ export function SimuladosHubPage() {
     }
   }, [user?.id, refreshFromCloud]);
 
-  const handleReset = async (sim: SimuladoRegistryEntry) => {
-    if (!window.confirm(`Zerar todas as respostas e o cronômetro de "${sim.titulo}"?`)) return;
+  const handleReset = async (
+    sim: SimuladoRegistryEntry,
+    answeredCount: number,
+    anyCorr: boolean
+  ) => {
+    const currentState = getSimuladoState(sim.id);
+    const corrCount = Object.values(currentState.correctedMaterias || {}).filter(Boolean).length;
+    const summary = anyCorr
+      ? `${answeredCount} resposta(s) e ${corrCount || (currentState.corrected ? sim.materias.length : 0)} matéria(s) corrigida(s)`
+      : `${answeredCount} resposta(s)`;
+
+    if (
+      !window.confirm(
+        `Zerar o simulado inteiro "${sim.titulo}"?\n\nIsso vai apagar ${summary} de TODAS as matérias e o cronômetro.`
+      )
+    ) {
+      return;
+    }
+    if (
+      (answeredCount > 0 || anyCorr) &&
+      !window.confirm(
+        `Confirmação final: deseja mesmo apagar permanentemente ${summary} de "${sim.titulo}"?\n(Um backup local automático será guardado antes de zerar.)`
+      )
+    ) {
+      return;
+    }
+    if (answeredCount > 0 || anyCorr) {
+      storage.saveSimuladoBackup(sim.id, currentState);
+    }
     const now = Date.now();
     const res = await saveSimuladoState(
       sim.id,
@@ -55,9 +83,9 @@ export function SimuladosHubPage() {
       { syncNow: true }
     );
     if (res.syncedCloud) {
-      showToast("Simulado zerado e atualizado na nuvem!", "success");
+      showToast("Simulado zerado e atualizado na nuvem! (Backup local salvo.)", "success");
     } else if (res.reason === "unauthenticated") {
-      showToast("Simulado zerado localmente.", "info");
+      showToast("Simulado zerado localmente. (Backup local salvo.)", "info");
     } else {
       showToast("Simulado zerado localmente, mas falhou ao sincronizar na nuvem.", "error");
     }
@@ -185,9 +213,10 @@ export function SimuladosHubPage() {
                 {(answeredCount > 0 || anyCorr || state.elapsedSeconds > 0) && (
                   <button
                     type="button"
-                    onClick={() => void handleReset(sim)}
-                    className="btn-secondary !py-2.5 !px-3"
-                    title="Zerar simulado"
+                    onClick={() => void handleReset(sim, answeredCount, anyCorr)}
+                    className="btn-secondary !py-2.5 !px-3 hover:text-rose-600 dark:hover:text-rose-400"
+                    title="Zerar todas as matérias deste simulado"
+                    aria-label={`Zerar ${sim.titulo}`}
                   >
                     <RotateCcw className="w-4 h-4" />
                   </button>

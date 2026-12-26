@@ -1,4 +1,4 @@
-import type { ChecklistState, ExamsDoneState, StudyTimeStats } from "@/types";
+import type { ChecklistState, ExamsDoneState, SimuladoState, StudyTimeStats } from "@/types";
 
 export const UPSERT_PROGRESS_SQL = `INSERT INTO concurso_progresso (usuario_id, checklist, provas_feitas, notas_dificuldade, semana_atual, updated_at)
          VALUES ($1, $2::jsonb, $3::jsonb, $4, $5, NOW())
@@ -36,6 +36,22 @@ export const PATCH_STUDY_TIME_ONLY_SQL = `INSERT INTO concurso_progresso (usuari
            updated_at = NOW();`;
 
 /**
+ * Mescla exclusivamente as chaves alteradas dentro de `checklist._simulados`
+ * sem tocar em outros simulados, `_studyTime`, `_quizStore`, `_axesProgress`
+ * ou blocos da trilha.
+ */
+export const PATCH_SIMULADOS_MERGE_SQL = `INSERT INTO concurso_progresso (usuario_id, checklist, provas_feitas, notas_dificuldade, semana_atual, updated_at)
+         VALUES ($1, jsonb_build_object('_simulados', $2::jsonb), '{}'::jsonb, '', 1, NOW())
+         ON CONFLICT (usuario_id) DO UPDATE SET
+           checklist = jsonb_set(
+             COALESCE(concurso_progresso.checklist, '{}'::jsonb),
+             '{_simulados}',
+             COALESCE(concurso_progresso.checklist->'_simulados', '{}'::jsonb) || $2::jsonb,
+             true
+           ),
+           updated_at = NOW();`;
+
+/**
  * Limite seguro abaixo dos 65.536 bytes impostos pelo Chromium/Fetch API
  * para requisições com `keepalive: true`.
  */
@@ -53,15 +69,24 @@ export interface KeepaliveExitPayload {
   isCompactPatch: boolean;
 }
 
+export interface CompactPatchOptions {
+  omitSimulados?: boolean;
+}
+
 /**
  * Extrai uma cópia rasa de `checklist` omitindo `_quizStore` e `_quizzes`
- * (mantendo `_axesProgress`, `_studyTime`, `_simulados`, `_theme`, `_collapsedWeeks`
- * e todos os blocos da trilha). Não muta o objeto original.
+ * (e opcionalmente `_simulados`), mantendo `_axesProgress`, `_studyTime`,
+ * `_theme`, `_collapsedWeeks` e todos os blocos da trilha. Não muta o objeto original.
  */
-export function extractCompactPatchChecklist(checklist: ChecklistState): ChecklistState {
+export function extractCompactPatchChecklist(
+  checklist: ChecklistState,
+  options?: CompactPatchOptions
+): ChecklistState {
+  const omitSimulados = Boolean(options?.omitSimulados);
   const compact: ChecklistState = {};
   for (const [key, value] of Object.entries(checklist || {})) {
     if (key === "_quizStore" || key === "_quizzes") continue;
+    if (omitSimulados && key === "_simulados") continue;
     compact[key] = value;
   }
   return compact;
@@ -89,20 +114,26 @@ function utf8ByteLength(text: string): number {
 
 /**
  * Monta o corpo POST para flush de saída com `keepalive: true`.
- * Se o payload completo passar de `MAX_KEEPALIVE_BODY_BYTES`, usa `PATCH_PROGRESS_SQL`
- * com `extractCompactPatchChecklist` para garantir persistência imediata de eixos,
- * tempo de estudo, simulados e blocos sem estourar o limite de 64 KiB.
+ * Quando `options?.omitSimulados` for `true`, usa sempre `PATCH_PROGRESS_SQL`
+ * sem `_simulados` para impedir que uma aba que não tocou em simulados
+ * sobrescreva progresso recente de outro aparelho/aba.
+ * Caso o payload completo ultrapasse `MAX_KEEPALIVE_BODY_BYTES`, alterna para
+ * `PATCH_PROGRESS_SQL` com `extractCompactPatchChecklist`.
  */
 export function buildKeepaliveExitRequestBody(
   userId: number,
-  snap: ProgressSnapshot
+  snap: ProgressSnapshot,
+  options?: CompactPatchOptions
 ): KeepaliveExitPayload {
-  const fullBody = buildFullProgressRequestBody(userId, snap);
-  if (utf8ByteLength(fullBody) <= MAX_KEEPALIVE_BODY_BYTES) {
-    return { body: fullBody, isCompactPatch: false };
+  const omitSimulados = Boolean(options?.omitSimulados);
+  if (!omitSimulados) {
+    const fullBody = buildFullProgressRequestBody(userId, snap);
+    if (utf8ByteLength(fullBody) <= MAX_KEEPALIVE_BODY_BYTES) {
+      return { body: fullBody, isCompactPatch: false };
+    }
   }
 
-  const compactChecklist = extractCompactPatchChecklist(snap.checklist);
+  const compactChecklist = extractCompactPatchChecklist(snap.checklist, { omitSimulados });
   const compactBody = JSON.stringify({
     query: PATCH_PROGRESS_SQL,
     params: [
@@ -125,6 +156,20 @@ export function buildStudyTimeOnlyKeepaliveBody(userId: number, studyTime: Study
   return JSON.stringify({
     query: PATCH_STUDY_TIME_ONLY_SQL,
     params: [userId, JSON.stringify(studyTime)],
+  });
+}
+
+/**
+ * Monta corpo POST com `keepalive: true` para mesclar exclusivamente os simulados
+ * alterados dentro de `checklist._simulados` sem afetar outros simulados ou `_quizStore`.
+ */
+export function buildSimuladosPatchKeepaliveBody(
+  userId: number,
+  dirtySimulados: Record<string, SimuladoState>
+): string {
+  return JSON.stringify({
+    query: PATCH_SIMULADOS_MERGE_SQL,
+    params: [userId, JSON.stringify(dirtySimulados)],
   });
 }
 

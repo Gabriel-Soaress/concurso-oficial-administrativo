@@ -16,6 +16,7 @@ import {
   XCircle,
 } from "lucide-react";
 import confetti from "canvas-confetti";
+import { storage } from "@/services/storage";
 import { loadSimuladosRegistry } from "@/services/simuladosLoader";
 import { useAuth } from "@/contexts/AuthContext";
 import { useProgress } from "@/contexts/ProgressContext";
@@ -74,6 +75,7 @@ export function SimuladoRunPage() {
   const [entry, setEntry] = useState<SimuladoRegistryEntry | null | undefined>(undefined);
   const [savingAction, setSavingAction] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [backupVersion, setBackupVersion] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -103,6 +105,10 @@ export function SimuladoRunPage() {
   const data = useMemo(() => (entry ? entry.getData() : null), [entry]);
   const resumos = useMemo(() => (entry ? entry.getResumos() : null), [entry]);
   const questionIdMap = useMemo(() => buildSimuladoQuestionIdMap(data), [data]);
+  const backup = useMemo(() => {
+    void backupVersion;
+    return simId ? storage.getSimuladoBackup(simId) : null;
+  }, [simId, backupVersion]);
 
   const handleSyncSeconds = useCallback(
     (elapsedSeconds: number) => {
@@ -347,10 +353,36 @@ export function SimuladoRunPage() {
   };
 
   const resetAll = async () => {
-    if (!window.confirm("Zerar todas as respostas e reiniciar o simulado?")) return;
+    const currentState = getSimuladoState(simId);
+    const answered = countAnsweredForPayload(currentState, data);
+    const corrCount = Object.values(currentState.correctedMaterias || {}).filter(Boolean).length;
+    const summary =
+      corrCount > 0 || currentState.corrected
+        ? `${answered} resposta(s) e ${corrCount || data.materias.length} matéria(s) corrigida(s)`
+        : `${answered} resposta(s)`;
+
+    if (
+      !window.confirm(
+        `Zerar o simulado inteiro?\n\nIsso vai apagar ${summary} de TODAS as matérias e o cronômetro.`
+      )
+    ) {
+      return;
+    }
+    if (
+      (answered > 0 || corrCount > 0 || currentState.corrected) &&
+      !window.confirm(
+        `Confirmação final: deseja mesmo apagar permanentemente todas as ${answered} resposta(s) deste simulado?\n(Um backup local automático será guardado antes de zerar.)`
+      )
+    ) {
+      return;
+    }
     if (savingAction) return;
     setSavingAction(true);
     try {
+      if (answered > 0 || corrCount > 0 || currentState.corrected) {
+        storage.saveSimuladoBackup(simId, currentState);
+        setBackupVersion((v) => v + 1);
+      }
       const now = Date.now();
       const res = await saveSimuladoState(
         simId,
@@ -366,18 +398,56 @@ export function SimuladoRunPage() {
         { syncNow: true }
       );
       if (res.syncedCloud) {
-        showToast("Simulado reiniciado e sincronizado na nuvem!", "info");
+        showToast("Simulado zerado e sincronizado na nuvem! (Backup local salvo.)", "info");
       } else if (res.reason === "unauthenticated") {
-        showToast("Simulado reiniciado localmente.", "info");
+        showToast("Simulado zerado localmente. (Backup local salvo.)", "info");
       } else {
         showToast(
-          "Simulado reiniciado localmente, mas houve erro ao salvar na nuvem.",
+          "Simulado zerado localmente, mas houve erro ao salvar na nuvem.",
           "error"
         );
       }
     } finally {
       setSavingAction(false);
     }
+  };
+
+  const anyCorrected =
+    state.corrected || Object.values(state.correctedMaterias || {}).some(Boolean);
+  const backupAnswered = backup ? countAnsweredForPayload(backup, data) : 0;
+
+  const restoreBackup = async () => {
+    if (!backup || savingAction) return;
+    setSavingAction(true);
+    try {
+      const { backedUpAt: _ignored, resetAt: _ignoredReset, ...rest } = backup;
+      void _ignored;
+      void _ignoredReset;
+      const res = await saveSimuladoState(
+        simId,
+        {
+          ...rest,
+          updatedAt: Date.now(),
+        },
+        { syncNow: true }
+      );
+      storage.clearSimuladoBackup(simId);
+      setBackupVersion((v) => v + 1);
+      if (res.syncedCloud) {
+        showToast("Backup restaurado e salvo na nuvem!", "success");
+      } else if (res.reason === "unauthenticated") {
+        showToast("Backup restaurado localmente!", "success");
+      } else {
+        showToast("Backup restaurado localmente, mas falhou ao sincronizar na nuvem.", "error");
+      }
+    } finally {
+      setSavingAction(false);
+    }
+  };
+
+  const discardBackup = () => {
+    storage.clearSimuladoBackup(simId);
+    setBackupVersion((v) => v + 1);
   };
 
   const visibleMaterias =
@@ -549,6 +619,41 @@ export function SimuladoRunPage() {
       {/* VISÃO 1: CADERNO DE QUESTÕES */}
       {activeTab === "questoes" && (
         <div className="space-y-6">
+          {backup && answeredTotal === 0 && !anyCorrected && (
+            <div className="surface rounded-2xl p-4 border border-amber-500/40 bg-amber-500/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="min-w-0 space-y-0.5">
+                <p className="text-xs sm:text-sm font-bold text-amber-800 dark:text-amber-300">
+                  Backup local encontrado para este simulado
+                </p>
+                <p className="text-[11px] sm:text-xs text-sec">
+                  {backupAnswered} resposta(s) guardada(s) antes do último reset
+                  {backup.backedUpAt
+                    ? ` em ${new Date(backup.backedUpAt).toLocaleString("pt-BR")}`
+                    : ""}
+                  .
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  disabled={savingAction}
+                  onClick={() => void restoreBackup()}
+                  className="btn-primary !py-1.5 !px-3.5 !text-xs disabled:opacity-60"
+                >
+                  Restaurar backup
+                </button>
+                <button
+                  type="button"
+                  disabled={savingAction}
+                  onClick={discardBackup}
+                  className="btn-secondary !py-1.5 !px-3 !text-xs disabled:opacity-60"
+                >
+                  Descartar
+                </button>
+              </div>
+            </div>
+          )}
+
           <SimuladoResultBox data={data} state={state} />
 
           {/* Barra de Filtros por Matéria + Ações Globais (Mobile-First) */}
@@ -636,10 +741,11 @@ export function SimuladoRunPage() {
                 type="button"
                 disabled={savingAction}
                 onClick={() => void resetAll()}
-                className="btn-secondary !py-2 !px-3 !text-xs justify-center disabled:opacity-60"
+                title="Apaga todas as respostas de todas as matérias deste simulado"
+                className="btn-secondary !py-2 !px-3 !text-xs justify-center hover:text-rose-600 dark:hover:text-rose-400 disabled:opacity-60"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>Reiniciar</span>
+                <span>Zerar Simulado</span>
               </button>
             </div>
           </div>

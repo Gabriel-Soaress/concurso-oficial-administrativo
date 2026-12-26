@@ -160,7 +160,11 @@ export const storage = {
     try {
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
-        if (key && key.startsWith(STORAGE_KEYS.SIMULADO_PREFIX)) {
+        if (
+          key &&
+          (key.startsWith(STORAGE_KEYS.SIMULADO_PREFIX) ||
+            key.startsWith(STORAGE_KEYS.SIMULADO_BACKUP_PREFIX))
+        ) {
           keysToRemove.push(key);
         }
       }
@@ -243,5 +247,31 @@ export const storage = {
       // Ignora erro de acesso ao localStorage
     }
     return result;
+  },
+
+  saveSimuladoBackup(simId: string, state: SimuladoState): void {
+    const clean = sanitizeSimuladoState(state);
+    if (!hasMeaningfulSimuladoData(clean)) return;
+    safeSet(STORAGE_KEYS.SIMULADO_BACKUP_PREFIX + simId, {
+      ...clean,
+      backedUpAt: Date.now(),
+    });
+  },
+
+  getSimuladoBackup(simId: string): (SimuladoState & { backedUpAt?: number }) | null {
+    const parsed = safeParse<(Partial<SimuladoState> & { backedUpAt?: number }) | null>(
+      localStorage.getItem(STORAGE_KEYS.SIMULADO_BACKUP_PREFIX + simId),
+      null
+    );
+    const normalized = normalizeStoredSimulado(parsed);
+    if (!normalized || !hasMeaningfulSimuladoData(normalized)) return null;
+    return {
+      ...normalized,
+      ...(typeof parsed?.backedUpAt === "number" ? { backedUpAt: parsed.backedUpAt } : {}),
+    };
+  },
+
+  clearSimuladoBackup(simId: string): void {
+    safeRemove(STORAGE_KEYS.SIMULADO_BACKUP_PREFIX + simId);
   },
 };

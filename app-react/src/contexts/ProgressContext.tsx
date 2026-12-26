@@ -28,8 +28,10 @@ import {
   sanitizeSimuladoState,
 } from "@/lib/legacyQuizBridge";
 import {
+  PATCH_STUDY_TIME_ONLY_SQL,
   UPSERT_PROGRESS_SQL,
   buildKeepaliveExitRequestBody,
+  buildSimuladosPatchKeepaliveBody,
   buildStudyTimeOnlyKeepaliveBody,
   isPlainRecordEqual,
   type ProgressSnapshot,
@@ -167,9 +169,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const hasNonStudyTimePendingRef = useRef(false);
   const hasTopLevelPendingRef = useRef(false);
   const hasQuizStorePendingRef = useRef(false);
+  const hasAxesPendingRef = useRef(false);
   const hasExamsPendingRef = useRef(false);
   const hasDifficultyNotesPendingRef = useRef(false);
   const hasCurrentWeekPendingRef = useRef(false);
+  const dirtySimuladoIdsRef = useRef<Set<string>>(new Set());
 
   const latestRef = useRef<ProgressSnapshot>({
     checklist,
@@ -187,9 +191,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     hasNonStudyTimePendingRef.current = false;
     hasTopLevelPendingRef.current = false;
     hasQuizStorePendingRef.current = false;
+    hasAxesPendingRef.current = false;
     hasExamsPendingRef.current = false;
     hasDifficultyNotesPendingRef.current = false;
     hasCurrentWeekPendingRef.current = false;
+    dirtySimuladoIdsRef.current.clear();
   }, []);
 
   const resetInMemoryProgressState = useCallback(() => {
@@ -253,10 +259,38 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         try {
           while (activeUserIdRef.current === targetUserId) {
             const targetVersion = mutationVersionRef.current;
+
+            // Caminho rápido seguro para ticks puros de _studyTime:
+            // grava apenas checklist._studyTime sem fazer UPSERT completo de 143 KB nem tocar em _simulados.
+            if (
+              !hasNonStudyTimePendingRef.current &&
+              !options?.forceRemoteMerge &&
+              !pendingForceRemoteMergeRef.current &&
+              hydratedUserIdRef.current === targetUserId &&
+              latestRef.current.checklist._studyTime
+            ) {
+              await dbQuery(PATCH_STUDY_TIME_ONLY_SQL, [
+                targetUserId,
+                JSON.stringify(latestRef.current.checklist._studyTime),
+              ]);
+              if (activeUserIdRef.current !== targetUserId) return false;
+              setSyncError(null);
+              if (
+                mutationVersionRef.current === targetVersion &&
+                !hasNonStudyTimePendingRef.current &&
+                !pendingForceRemoteMergeRef.current
+              ) {
+                clearPendingDirtyFlags();
+                return true;
+              }
+              continue;
+            }
+
             const shouldMergeRemote = Boolean(
               options?.forceRemoteMerge ||
                 pendingForceRemoteMergeRef.current ||
                 hydratedUserIdRef.current !== targetUserId ||
+                dirtySimuladoIdsRef.current.size > 0 ||
                 Date.now() - lastPullAtRef.current > STALE_PUSH_MERGE_MS
             );
 
@@ -391,8 +425,31 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       const studyTime = latestRef.current.checklist._studyTime;
       if (!studyTime) return;
       body = buildStudyTimeOnlyKeepaliveBody(user.id, studyTime);
+    } else if (
+      dirtySimuladoIdsRef.current.size > 0 &&
+      !hasTopLevelPendingRef.current &&
+      !hasQuizStorePendingRef.current &&
+      !hasAxesPendingRef.current &&
+      !hasExamsPendingRef.current &&
+      !hasDifficultyNotesPendingRef.current &&
+      !hasCurrentWeekPendingRef.current
+    ) {
+      const dirtyMap: Record<string, SimuladoState> = {};
+      for (const simKey of dirtySimuladoIdsRef.current) {
+        const st = latestRef.current.checklist._simulados?.[simKey];
+        if (st) dirtyMap[simKey] = st;
+      }
+      if (Object.keys(dirtyMap).length > 0) {
+        body = buildSimuladosPatchKeepaliveBody(user.id, dirtyMap);
+      } else {
+        body = buildKeepaliveExitRequestBody(user.id, latestRef.current, {
+          omitSimulados: true,
+        }).body;
+      }
     } else {
-      body = buildKeepaliveExitRequestBody(user.id, latestRef.current).body;
+      body = buildKeepaliveExitRequestBody(user.id, latestRef.current, {
+        omitSimulados: dirtySimuladoIdsRef.current.size === 0,
+      }).body;
     }
 
     void fetch(API_ENDPOINT, {
@@ -573,7 +630,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       pushTimerRef.current = window.setTimeout(() => {
         pushTimerRef.current = null;
         void pushProgressNow();
-      }, 650);
+      }, 450);
     },
     [user, pushProgressNow, pullAndSync]
   );
@@ -685,6 +742,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
           hasTopLevelPendingRef.current = true;
         } else if (scope === "quiz") {
           hasQuizStorePendingRef.current = true;
+        } else if (scope === "axis") {
+          hasAxesPendingRef.current = true;
         }
       }
       scheduleCloudPush(Boolean(options?.immediate));
@@ -946,13 +1005,17 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
       hasPendingPushRef.current = true;
       hasNonStudyTimePendingRef.current = true;
+      dirtySimuladoIdsRef.current.add(simId);
+      if (simId === "simulado-sem-01-02") {
+        dirtySimuladoIdsRef.current.add("revisao_simulado_v1");
+      }
 
       if (options?.syncNow) {
         const ok = await pushProgressNow({ forceRemoteMerge: true });
         return { savedLocal: true, syncedCloud: ok, reason: ok ? "ok" : "error" };
       }
 
-      scheduleCloudPush(true);
+      scheduleCloudPush(false);
       return { savedLocal: true, syncedCloud: true, reason: "ok" };
     },
     [user, pushProgressNow, scheduleCloudPush]
