@@ -39,7 +39,7 @@ function getVerdictAccent(verdict: string): {
       dot: "bg-emerald-500",
     };
   }
-  if (norm.startsWith("facult")) {
+  if (norm.startsWith("facult") || norm.startsWith("muda") || norm.includes("altera")) {
     return {
       idle: "border-amber-500/35 hover:border-amber-500/75 hover:bg-amber-500/[0.07] text-pri",
       selected:
