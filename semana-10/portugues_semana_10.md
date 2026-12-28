@@ -105,6 +105,11 @@ Antes de pensar em gramática, compare o **tom de certeza** das palavras. Na lí
 
 ### 1.2. Tempo e Modo Verbal na Reescrita
 
+> [!NOTE]
+> 🔁 **Relembrando a Base (Semana 03 — Modos e Tempos Verbais):**
+> - **Modo** é a "atitude" de quem fala: **Indicativo** (fato real/certo), **Subjuntivo** (hipótese, dúvida, desejo) e **Imperativo** (ordem/pedido).
+> - **Tempo** diz *quando* acontece: **presente** (*revisam*), **pretérito perfeito** (passado concluído: *revisaram*), **pretérito imperfeito** (passado contínuo/habitual: *revisavam*), **futuro do presente** (certeza futura: *revisarão*) e **futuro do pretérito** (hipótese dependente de condição: *revisariam*).
+
 Um dos erros mais silenciosos acontece quando a banca troca a **terminação do verbo** na reescrita — parecendo parecida no som, mas mudando totalmente o **quando** ou o **se** da ação!
 
 Relembre de forma lógica os 3 modos verbais (Semana 03):
@@ -173,6 +178,12 @@ Já a **ambiguidade** (duplo sentido sem querer) acontece muito com os pronomes 
 ---
 
 ### 1.4. Armadilhas Integradas: Regência, Crase e Concordância na Reescrita
+
+> [!NOTE]
+> 🔁 **Relembrando a Base (Semanas 04, 06, 07 e 08 — VTD/VTI, Verbo Impessoal e Crase):**
+> - **VTD** (Verbo Transitivo Direto) liga-se ao alvo **sem preposição** (*ver o vídeo*); **VTI** (Indireto) exige **preposição** (*assistir **a**o vídeo*, *obedecer **à** norma*).
+> - **Verbo impessoal (`haver` = existir)** não tem sujeito → fica sempre no singular (*há falhas*). Já *existir* tem sujeito e concorda (*existem falhas*).
+> - **Crase (`à`)** = preposição `a` + artigo feminino `a`. Teste: troque a palavra feminina por uma masculina; se virar **`ao`**, vai crase!
 
 Quando você troca **um verbo ou substantivo por um sinônimo**, a palavra nova traz sua própria **mochila de regras**: pode exigir preposição diferente (e gerar crase!) ou mudar o sujeito (e alterar a concordância!).
 
@@ -272,6 +283,11 @@ Se você troca uma placa de *"Curva à direita"* por *"Siga em frente"*, o carro
 ---
 
 ### 2.1. Oposição: Adversativas × Concessivas (e o Duelo nº 1 da ACCESS!)
+
+> [!NOTE]
+> 🔁 **Relembrando a Base (Semanas 03, 05 e 09 — Coordenadas × Subordinadas e Vírgula):**
+> - **Orações coordenadas** (ex.: *adversativas*) ligam duas frases com sentido próprio — o verbo costuma ficar no **Indicativo**. A conjunção **`mas`** é fixa no início da oração; já *porém, contudo, todavia, entretanto e no entanto* podem se deslocar para o meio **entre duas vírgulas**.
+> - **Orações subordinadas** (ex.: *concessivas*) dependem da oração principal para fechar o sentido; nas concessivas, o verbo normalmente vai para o **Subjuntivo** (*fosse, chegue, falhe*).
 
 Existem **duas** famílias que indicam contraste/oposição, e elas se comportam de jeitos diferentes dentro da frase:
 
@@ -525,6 +541,11 @@ O fato real é **idêntico**! A banca ama pedir essa troca (**transposição de 
 
 ### 3.1. Condição de Entrada: Qual Verbo Aceita Voz Passiva?
 
+> [!NOTE]
+> 🔁 **Relembrando a Base (Semanas 03 e 04 — Transitividade Verbal e Particípio):**
+> - **VTD** (*assinar algo*) e **VTDI** (*entregar algo a alguém*) possuem **Objeto Direto** (alvo sem preposição). Já **VTI puro** (*precisar de*), **VI** (*chegar*) e **VL** (*ser/estar*) **não** têm Objeto Direto.
+> - **Particípio** é a forma do verbo terminada em **`-ado / -ido`** (ou irregular, como *feito, aberto, escrito, pago*). Junto do auxiliar *ser*, ele funciona como adjetivo e **concorda em gênero e número** com o sujeito (*a carta foi **assinada***; *os editais foram **aprovados***).
+
 Nem toda frase consegue fazer o movimento em "X"! Para ter **quem sofre a ação** virando sujeito, a frase original precisa de um **Objeto Direto** (o alvo direto, sem preposição).
 
 - **ACEITAM voz passiva:** apenas **VTD** (*assinar, comprar, aprovar, analisar*) e **VTDI** (*entregar algo a alguém* — só o Objeto Direto vira sujeito!).
@@ -574,6 +595,11 @@ O segredo de 90% das questões de voz verbal é **uma única regra**: o verbo au
 ---
 
 ### 3.3. Voz Passiva Sintética (`VTD + se`) × Indeterminação do Sujeito (`IIS`)
+
+> [!NOTE]
+> 🔁 **Relembrando a Base (Semana 06 — Concordância com o Pronome SE):**
+> - **Com VTD/VTDI (sem preposição):** o `se` é **Partícula Apassivadora (`PA`)** → o termo seguinte é o **sujeito paciente**, então o verbo **concorda** com ele (*Arquiva-se o processo / Arquivam-se os processos*).
+> - **Com VTI, VI ou VL (geralmente com preposição `de`, `em`, `a`):** o `se` é **Índice de Indeterminação do Sujeito (`IIS`)** → não há sujeito expresso, então o verbo fica **travado na 3ª pessoa do singular** (*Precisa-se de técnicos*).
 
 Na **Voz Passiva Sintética**, a gente enxuga a passiva analítica usando o pronome **`se`** (chamado aqui de **Partícula Apassivadora — `PA`**). Como o verbo continua na voz passiva, **o termo sem preposição continua sendo o SUJEITO** — logo, o verbo **tem que concordar com ele**!
 
@@ -697,6 +723,11 @@ A segunda metade das questões de reescrita do Instituto ACCESS mexe **na ordem 
 
 ### 4.1. Deslocamento de Termos e a "Regra da Pinça"
 
+> [!NOTE]
+> 🔁 **Relembrando a Base (Semanas 04 e 09 — Ordem Direta SVC e Adjunto Adverbial):**
+> - A **Ordem Direta** da frase é **`Sujeito → Verbo → Complemento → Adjunto Adverbial`** — nessa sequência natural **não** se usa vírgula entre sujeito e verbo nem entre verbo e objeto.
+> - **Adjunto adverbial** é o termo que traz circunstância (tempo, lugar, modo, conformidade — ex.: *ontem*, *na sala 2*, *segundo o edital*). Quando sai do fim da frase (deslocado), pede vírgula: **obrigatória** se longo (3+ palavras) e **facultativa** se curto (1–2 palavras).
+
 Quando você tira uma expressão circunstancial (**adjunto adverbial**) do final da frase e move para **o início**, usa **1 vírgula**. Quando você coloca essa mesma expressão **no meio da frase** (entre o sujeito e o verbo, ou entre o verbo e o objeto), precisa de **2 vírgulas** (uma abrindo e outra fechando) — **ou nenhuma**, se for curta! Colocar **apenas uma** cria erro grave.
 
 <div class="edu-component my-6">
@@ -726,6 +757,10 @@ Quando você tira uma expressão circunstancial (**adjunto adverbial**) do final
 ---
 
 ### 4.2. A Tríade Equivalente de Isolamento e a Regra da Simetria
+
+> [!NOTE]
+> 🔁 **Relembrando a Base (Semanas 04 e 09 — Aposto Explicativo):**
+> - **Aposto explicativo** é um termo de **núcleo substantivo** que explica ou resume um nome já citado (ex.: *Birigui, **capital do calçado**, ...*). Diferente do *aposto especificativo* (ex.: *cidade de Birigui*, sem vírgula), o explicativo vem **sempre isolado**.
 
 Para isolar uma explicação no meio de uma frase (como um **aposto explicativo** ou comentário acessório), a gramática oferece **três sinais equivalentes**:
 
@@ -783,6 +818,11 @@ Lembre da diferença crucial da **Semana 09**: existem trocas de pontuação que
 ---
 
 ### 4.4. Coesão Referencial na Reescrita (`onde`, `cujo`, `o qual`, `este`/`esse`)
+
+> [!NOTE]
+> 🔁 **Relembrando a Base (Semanas 02 e 05 — Pronome Relativo e Anáfora):**
+> - **Anáfora** é o ato de retomar uma palavra que já apareceu antes para evitar repetição feia.
+> - **Pronome relativo** (`que`, `o qual`, `cujo`, `onde`) faz dois serviços de uma vez: **retoma** um termo anterior (anáfora) e **cola** duas orações em uma frase só (ex.: *"Li o ofício. O ofício chegou."* → *"Li o ofício **que** chegou."*).
 
 Quando a banca junta duas frases curtas em uma frase só usando um **pronome relativo**, três armadilhas aparecem o tempo todo:
 

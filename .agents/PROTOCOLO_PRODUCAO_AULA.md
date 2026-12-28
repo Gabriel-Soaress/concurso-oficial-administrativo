@@ -16,6 +16,8 @@ Este guia resume **o jeito que funciona melhor** para produzir aulas neste works
 2. **Um conceito por vez → exemplos claros → próximo conceito:**
    - Nunca explique 3 ou 4 classificações juntas em bloco para só depois listar exemplos misturados.
    - Padrão fluido: explique o **Conceito A** → mostre logo abaixo os **exemplos destacados do Conceito A** → passe para o **Conceito B** → mostre os **exemplos do Conceito B**.
+3. **Bloco de Relembrar a Base (conteúdos antigos já vistos):**
+   - Sempre que a aula retomar ou depender de um conceito de semanas anteriores (ex.: VTD/VTI, modos verbais, aposto, crase, frações, Diagrama de Venn, Protocolo), insira imediatamente antes um callout curto `> [!NOTE]` (**🔁 Relembrando a Base — Semana XX**) de 2 a 4 linhas explicando rapidamente o essencial, evitando que o aluno trave por não lembrar da base.
 3. **Exemplos limpos, curtos e naturais:**
    - Use frases que qualquer pessoa visualiza na hora, sem forçar "Prefeitura" onde um exemplo simples do cotidiano explica melhor a mecânica (especialmente em Português e Matemática). Em Específicos, conte naturalmente como a repartição funciona na prática.
 4. **Quadros comparativos e analogias integradas ao texto:**
@@ -70,6 +72,12 @@ Sempre mantenha todas as tags `<div ...>` e `</div>` perfeitamente balanceadas:
 ### C. Grids de Cards CSS, Callouts e Pipeline 3 Escalas
 - Cards lado a lado para resumir 2, 3 ou 4 peças: `<div class="edu-component my-6">` com `<div class="edu-cards-grid grid-3">` e `<div class="edu-card card-indigo|card-emerald|card-amber|card-rose|card-sky">`.
 - Callouts Markdown: `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, `> [!CAUTION]`.
+  - **Bloco de Relembrar a Base** (sempre que depender de tema antigo):
+    ```markdown
+    > [!NOTE]
+    > 🔁 **Relembrando a Base (Semana XX — Nome do Conceito):**
+    > Explicação rápida e objetiva em 2 a 4 linhas recapitulando exatamente a regra ou lógica necessária antes de seguir.
+    ```
 - Conexão de 3 Escalas em Conhecimentos Gerais: `> [!ESCALAS]` com `CAUSA:`, `FATO:`, `CONSEQUÊNCIA:`.
 - Contas matemáticas armadas: bloco ```` ```text ````. (Proibido caixas ASCII desenhadas com `┌───┐`!).
 

@@ -6,6 +6,7 @@ export type PromptMode = "web" | "agent";
 const VISUAL_DIDACTICS_GUIDE = `
 ESTILO DIDÁTICO E VISUAL NO MARKDOWN (.md):
 - Explique sempre o contexto e o "porquê" antes de dar o nome técnico (sem termos soltos nem molde mecânico tipo D-E-A-M-P-C).
+- Bloco de Relembrar (conteúdos antigos): sempre que o assunto retomar ou depender de algum conceito já visto em semanas anteriores, insira um bloco curto > [!NOTE] ("🔁 Relembrando a Base — Semana XX") de 2 a 4 linhas explicando rapidamente o conceito-base antes de avançar.
 - Regra de clareza ("1 conceito -> exemplos -> próximo conceito"): sempre que houver subtipos, explique UM por vez, mostre logo abaixo seus exemplos claros com destaque colorido nas palavras-chave, e só depois avance ao próximo.
 - Recursos visuais limpos no .md (funcionam no site original e no React dividido por Eixos):
   • Destaques em palavras: <mark class="hl-indigo">...</mark>, <mark class="hl-emerald">...</mark>, <mark class="hl-sky">...</mark>, <mark class="hl-amber">...</mark>, <mark class="hl-rose">...</mark>, <mark class="hl-purple">...</mark> e <u>termo-alvo</u>.
