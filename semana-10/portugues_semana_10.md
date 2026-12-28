@@ -764,7 +764,7 @@ Quando você tira uma expressão circunstancial (**adjunto adverbial**) do final
 
 Para isolar uma explicação no meio de uma frase (como um **aposto explicativo** ou comentário acessório), a gramática oferece **três sinais equivalentes**:
 
-> **`, ... ,`** &nbsp;↔&nbsp; **`— ... —`** &nbsp;↔&nbsp; **`( ... )`**
+> **`, ... ,`** ↔ **`— ... —`** ↔ **`( ... )`**
 
 Mas há uma regra sagrada: a **Regra da Simetria**. Se você **abriu** a explicação com travessão, **feche** com travessão! Se abriu com parêntese, feche com parêntese! **Jamais** misture abertura e fechamento diferentes — exceto quando, logo após o travessão de fechamento, a frase exige vírgula por **outra razão** (ex.: encerrar uma oração deslocada anterior, como *`— e as imagens explicavam isso —, essa distinção...`*).
 
