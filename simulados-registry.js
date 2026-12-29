@@ -178,6 +178,29 @@
       getResumos: function () {
         return root.REVISAO_07_DATA || null;
       }
+    },
+    {
+      id: "simulado-08-sem-01-09",
+      titulo: "Simulado 08 · Semanas 01 a 09",
+      subtitulo: "Caderno de Prova Padrão Instituto ACCESS — Nível Médio",
+      descricao: "Simulado acumulativo completo das Semanas 01 a 09 com 80 questões (40% Semana 09 — 8 por matéria — e 60% Semanas 01 a 08 — 12 por matéria), priorizando 49 questões oficiais autênticas do Instituto ACCESS (4 alternativas, 2023–2026) + 4 adaptadas fiéis da UFAC 2026 e 27 adaptadas simétricas: Língua Portuguesa (até Pontuação Aplicada à Sintaxe), Conhecimentos Específicos (até Informática Aplicada II — E-mail, Arquivos, Navegadores e Segurança), Conhecimentos Gerais (até Relações Internacionais, Mercosul–UE, BRICS+ e Comércio Exterior) e Matemática/RLM (até Análise Combinatória e Cálculo de Probabilidades).",
+      semanas: "Semanas 01 a 09",
+      badge: "Padrão Instituto ACCESS",
+      icone: "🧭",
+      totalQuestoes: 80,
+      tempoSugeridoMinutos: 240, // 4h00
+      materias: [
+        { key: "portugues", titulo: "Língua Portuguesa", icone: "📚", count: 20 },
+        { key: "especificos", titulo: "Conhecimentos Específicos", icone: "⚖️", count: 20 },
+        { key: "gerais", titulo: "Conhecimentos Gerais", icone: "🌍", count: 20 },
+        { key: "matematica", titulo: "Raciocínio Lógico e Mat.", icone: "🧮", count: 20 }
+      ],
+      getData: function () {
+        return normalizeSimuladoData(root.SIMULADO_08_DATA);
+      },
+      getResumos: function () {
+        return root.REVISAO_08_DATA || null;
+      }
     }
   ];
 })(typeof window !== "undefined" ? window : globalThis);
