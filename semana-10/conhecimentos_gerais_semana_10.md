@@ -34,10 +34,10 @@ Entendendo a **causa histórica**, você acerta a arte e a literatura **por lóg
 > 🔁 **Relembrando a Base (Semanas 01 e 03 — Ciclos Econômicos da Colônia ao Império):**
 > Entre os séculos XVI e XIX, o Brasil viveu três grandes fases econômicas e políticas: o **período colonial** (açúcar no Nordeste e depois **ouro em Minas Gerais** no século XVIII), a **Independência em 1822** (Império, necessidade de criar identidade própria) e o fim do século XIX (**Abolição da Escravidão em 1888** e **Proclamação da República em 1889**). Cada virada dessas mudou diretamente o que pintores e escritores retratavam.
 
-> [!ESCALAS] MÉTODO DIDÁTICO: CAUSA → FATO → CONSEQUÊNCIA (3 ESCALAS)
-> - **BRASIL / MUNDO:** As crises religiosas na Europa (Contrarreforma), as revoluções burguesas e a transição da colônia para nação independente moldaram sucessivamente o **Barroco**, o **Romantismo** e o **Realismo**.
-> - **ESTADO DE SÃO PAULO:** Enquanto o ouro enriquecia Minas no século XVIII, São Paulo ainda era um ponto de partida de expedições (**Bandeiras**); no século XIX, ganhou força intelectual (Faculdade de Direito do Largo São Francisco) e protagonismo econômico com o café.
-> - **BIRIGUI E NOROESTE PAULISTA:** Nessas datas (1600–1889), o Noroeste Paulista ainda **não** era ocupado por cidades ferroviárias — era território habitado por povos indígenas (como os **Kaingang**), cuja memória histórica só começou a se cruzar com a urbanização paulista no início do século XX (NOB, 1905–1911).
+> [!ESCALAS] MÉTODO DIDÁTICO: CAUSA ➔ FATO ➔ CONSEQUÊNCIA (3 ESCALAS)
+> • **CAUSA (BRASIL / MUNDO):** As crises religiosas na Europa (Contrarreforma), as revoluções burguesas e a transição da colônia para nação independente moldaram sucessivamente o **Barroco**, o **Romantismo** e o **Realismo**.
+> • **FATO (ESTADO DE SÃO PAULO):** Enquanto o ouro enriquecia Minas no século XVIII, São Paulo ainda era um ponto de partida de expedições (**Bandeiras**); no século XIX, ganhou força intelectual (Faculdade de Direito do Largo São Francisco) e protagonismo econômico com o café.
+> • **CONSEQUÊNCIA (BIRIGUI E NOROESTE PAULISTA):** Nessas datas (1600–1889), o Noroeste Paulista ainda **não** era ocupado por cidades ferroviárias — era território habitado por povos indígenas (como os **Kaingang**), cuja memória histórica só começou a se cruzar com a urbanização paulista no início do século XX (NOB, 1905–1911).
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
@@ -256,10 +256,10 @@ Sobre a vertente **Naturalista** da literatura brasileira do final do século XI
 > 🔁 **Relembrando a Base (Semanas 02 e 03 — República Velha, Café, Ferrovias e Imigração em São Paulo):**
 > Na **República Velha** (1889–1930), São Paulo enriqueceu com o **café**, construiu **ferrovias** que empurraram a população rumo ao interior e recebeu milhões de **imigrantes** (italianos, espanhóis, japoneses, alemães). Foi essa São Paulo dinâmica — industrializada, cosmopolita e cheia de contrastes — que bancou e provocou uma virada cultural gigantesca.
 
-> [!ESCALAS] MÉTODO DIDÁTICO: CAUSA → FATO → CONSEQUÊNCIA (3 ESCALAS)
-> - **BRASIL / MUNDO:** As vanguardas europeias do início do século XX (como Cubismo e Futurismo) inspiraram jovens artistas brasileiros a romper com a arte acadêmica engessada e pensar uma cultura genuinamente nacional.
-> - **ESTADO DE SÃO PAULO:** Em **fevereiro de 1922** (centenário da Independência!), a riqueza do café permitiu realizar a **Semana de Arte Moderna** no **Theatro Municipal de São Paulo**, transformando o estado no epicentro cultural do país.
-> - **BIRIGUI E NOROESTE PAULISTA:** Enquanto a capital agitava 1922, **Birigui** acabara de se emancipar politicamente (**8 de dezembro de 1921** — apenas **dois meses antes** da Semana!). O mesmo dinheiro do café e das ferrovias que modernizou a capital impulsionou a urbanização, o comércio e as primeiras escolas e praças do Noroeste Paulista.
+> [!ESCALAS] MÉTODO DIDÁTICO: CAUSA ➔ FATO ➔ CONSEQUÊNCIA (3 ESCALAS)
+> • **CAUSA (BRASIL / MUNDO):** As vanguardas europeias do início do século XX (como Cubismo e Futurismo) inspiraram jovens artistas brasileiros a romper com a arte acadêmica engessada e pensar uma cultura genuinamente nacional.
+> • **FATO (ESTADO DE SÃO PAULO):** Em **fevereiro de 1922** (centenário da Independência!), a riqueza do café permitiu realizar a **Semana de Arte Moderna** no **Theatro Municipal de São Paulo**, transformando o estado no epicentro cultural do país.
+> • **CONSEQUÊNCIA (BIRIGUI E NOROESTE PAULISTA):** Enquanto a capital agitava 1922, **Birigui** acabara de se emancipar politicamente (**8 de dezembro de 1921** — apenas **dois meses antes** da Semana!). O mesmo dinheiro do café e das ferrovias que modernizou a capital impulsionou a urbanização, o comércio e as primeiras escolas e praças do Noroeste Paulista.
 
 ---
 
@@ -401,10 +401,10 @@ Sobre a **2ª Fase do Modernismo Brasileiro (1930–1945)**, marcada pela crise 
 > 🔁 **Relembrando a Base (Semanas 02 e 06 — Anos JK, Regime Militar e Redemocratização de 1988):**
 > Entre os anos 1950 e 1988, o Brasil saltou do **otimismo desenvolvimentista de Juscelino Kubitschek** (construção de Brasília, 1960), atravessou o **Regime Militar (1964–1985)** (com censura artística e repressão política) e chegou à **Redemocratização e Constituição de 1988** (garantia de liberdade de expressão e direitos culturais). A música, o cinema e a literatura reagiram diretamente a cada um desses momentos.
 
-> [!ESCALAS] MÉTODO DIDÁTICO: CAUSA → FATO → CONSEQUÊNCIA (3 ESCALAS)
-> - **BRASIL / MUNDO:** A expansão da TV, do rádio, dos festivais de música e do cinema internacional projetou a cultura brasileira no exterior — da **Bossa Nova** ao **1º Oscar de Melhor Filme Internacional (*Ainda Estou Aqui*, 2025)**.
-> - **ESTADO DE SÃO PAULO:** Nos anos 1960, os **festivais de música das TVs paulistas** (como a TV Record em SP) serviram de palco nacional para a explosão da **Tropicália** e da MPB crítica.
-> - **BIRIGUI E NOROESTE PAULISTA:** A consolidação das emissoras de rádio/TV, escolas, bibliotecas e da cultura digital integrou o Noroeste Paulista aos mesmos debates nacionais — trazendo espetáculos, cinema, literatura contemporânea e valorização da diversidade (inclusive via **SECULTUR**, **SESI** e **SESC**).
+> [!ESCALAS] MÉTODO DIDÁTICO: CAUSA ➔ FATO ➔ CONSEQUÊNCIA (3 ESCALAS)
+> • **CAUSA (BRASIL / MUNDO):** A expansão da TV, do rádio, dos festivais de música e do cinema internacional projetou a cultura brasileira no exterior — da **Bossa Nova** ao **1º Oscar de Melhor Filme Internacional (*Ainda Estou Aqui*, 2025)**.
+> • **FATO (ESTADO DE SÃO PAULO):** Nos anos 1960, os **festivais de música das TVs paulistas** (como a TV Record em SP) serviram de palco nacional para a explosão da **Tropicália** e da MPB crítica.
+> • **CONSEQUÊNCIA (BIRIGUI E NOROESTE PAULISTA):** A consolidação das emissoras de rádio/TV, escolas, bibliotecas e da cultura digital integrou o Noroeste Paulista aos mesmos debates nacionais — trazendo espetáculos, cinema, literatura contemporânea e valorização da diversidade (inclusive via **SECULTUR**, **SESI** e **SESC**).
 
 ---
 
@@ -558,10 +558,10 @@ Assinale a alternativa **CORRETA** a respeito da atuação e do reconhecimento d
 > 🔁 **Relembrando a Base (Semanas 02, 03 e 04 — CF/88, Formação de SP e Símbolos de Birigui):**
 > A **Constituição Federal de 1988** (Artigos **215 e 216**) transformou a cultura em **direito fundamental** e obrigou o poder público (União, estados e municípios) a proteger o patrimônio cultural brasileiro. Em **Birigui**, essa memória nasce da convivência entre os **Kaingang**, a chegada da **ferrovia NOB (1911)**, os **imigrantes** e a transformação industrial calçadista (1958).
 
-> [!ESCALAS] MÉTODO DIDÁTICO: CAUSA → FATO → CONSEQUÊNCIA (3 ESCALAS)
-> - **BRASIL / MUNDO:** A **UNESCO** reconhece bens de valor universal (como Ouro Preto e Cais do Valongo), enquanto no Brasil o **IPHAN** (criado em 1937, inspirado no anteprojeto de Mário de Andrade) protege bens **materiais e imateriais**.
-> - **ESTADO DE SÃO PAULO:** O estado atua por meio do **CONDEPHAAT** (tombamento estadual) e do **SISEM-SP** (Sistema Estadual de Museus), valorizando desde a arquitetura cafeeira e ferroviária até tradições da **cultura caipira** e imigrante.
-> - **BIRIGUI E NOROESTE PAULISTA:** A cidade preserva sua memória por meio do **Museu Histórico "Dr. Renato Cordeiro"** (sede definitiva no **Paço das Artes**, Praça James Mellor, desde set/2023), da **Biblioteca "Dr. Nilo Peçanha"**, da **Praça Dr. Gama**, da **Antiga Estação da NOB** e de conselhos locais (**COMPAC**) articulados à **SECULTUR**.
+> [!ESCALAS] MÉTODO DIDÁTICO: CAUSA ➔ FATO ➔ CONSEQUÊNCIA (3 ESCALAS)
+> • **CAUSA (BRASIL / MUNDO):** A **UNESCO** reconhece bens de valor universal (como Ouro Preto e Cais do Valongo), enquanto no Brasil o **IPHAN** (criado em 1937, inspirado no anteprojeto de Mário de Andrade) protege bens **materiais e imateriais**.
+> • **FATO (ESTADO DE SÃO PAULO):** O estado atua por meio do **CONDEPHAAT** (tombamento estadual) e do **SISEM-SP** (Sistema Estadual de Museus), valorizando desde a arquitetura cafeeira e ferroviária até tradições da **cultura caipira** e imigrante.
+> • **CONSEQUÊNCIA (BIRIGUI E NOROESTE PAULISTA):** A cidade preserva sua memória por meio do **Museu Histórico "Dr. Renato Cordeiro"** (sede definitiva no **Paço das Artes**, Praça James Mellor, desde set/2023), da **Biblioteca "Dr. Nilo Peçanha"**, da **Praça Dr. Gama**, da **Antiga Estação da NOB** e de conselhos locais (**COMPAC**) articulados à **SECULTUR**.
 
 <div class="edu-component my-6">
   <div class="edu-comp-header">
